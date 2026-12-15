@@ -239,3 +239,13 @@
 > The prompt you give to the sub-agents will also be saved in the prompt md files. 
 
 **Outcome:** Created [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (backfilled with `SA-001`–`SA-008` from Session 1's 4-seat Adversarial Council), built [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py) wired into both `run-opencode-deepseek.sh` and `run-cline-free.sh`, and installed Antigravity `PostToolUse` hook [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py) in [`.agents/hooks.json`](../../.agents/hooks.json) so EVERY prompt sent to Antigravity sub-agents (`invoke_subagent`/`send_message`) and external CLI agents is saved verbatim automatically with secret redaction.
+
+---
+
+### P-023 · 2026-12-15 15:11 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> There is Claude.md and Gemini.md, which will be used when will they be conflicting between the models? 
+
+**Outcome:** Explained which AI tools auto-load [`GEMINI.md`](../../GEMINI.md) (Antigravity / Gemini CLI), [`CLAUDE.md`](../../CLAUDE.md) (Claude Code), [`AGENTS.md`](../../AGENTS.md) (Antigravity, OpenCode, Cline, Codex — single source of truth), and [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) (Copilot), and verified via the Antigravity `agy-customizations` rules guide and direct file inspection that they do not conflict because `CLAUDE.md` and `GEMINI.md` are both 7-line thin pointers delegating all rules to `AGENTS.md` and `docs/trackers/*`.
