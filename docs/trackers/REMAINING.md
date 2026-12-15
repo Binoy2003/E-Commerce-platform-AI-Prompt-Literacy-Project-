@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 15:15 (+06:00) · **Current Phase:** Phase 0 Planning + Adversarial Council Eval (`DEC-001`) + Mind-Bending Zero-GPU Features (`docs/24`) COMPLETE → Ready to Push & Start Phase 1
+**Last updated:** 2026-12-15 15:26 (+06:00) · **Current Phase:** Phase 0 Planning (`docs/plan/01`–`25`, Council `DEC-001`, Docker/GHCR, Commercial API Platform) COMPLETE → Ready to Push & Start Phase 1
 
 ---
 
@@ -17,10 +17,10 @@
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate | **3** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
-| 4. Phase 4 — Headline & Mind-Bending Features (Concierge, Agent API, AI Dress Trial, *Dor-Dam*, Voice, Dhaka Room Visualizer, Smart Fit) | **13** | Depends on Phase 3 |
+| 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **72** | |
+| **TOTAL REMAINING** | **76** | |
 
 ---
 
@@ -97,9 +97,9 @@
 
 ---
 
-## ⬜ 4. Phase 4 — Headline & Mind-Bending Zero-GPU Features Not Done Yet (13 items)
+## ⬜ 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform Not Done Yet (17 items)
 
-*Target parallel branches: `feat/p4-embeddings-visual`, `feat/p4-concierge`, `feat/p4-agent-api`, `feat/p4-tryon-dordam-room`*
+*Target parallel branches: `feat/p4-embeddings-visual`, `feat/p4-concierge`, `feat/p4-agent-api`, `feat/p4-tryon-dordam-room`, `feat/p4-commercial-api`*
 
 - [ ] **P4-01** (`05-ai-concierge-engineer`): Build Gemini text + image embedding pipeline (`product_embeddings` + HNSW indexes) and tunable hybrid ranker (`ranker.ts` + `ranker.config.ts`) `[FR-CAT-04]`.
 - [ ] **P4-02** (`05-ai-concierge-engineer`): Build Visual Photo Search (`/search/visual`, `/api/search/visual` with magic-byte + 5 MB validation) `[XF-02]`.
@@ -112,8 +112,12 @@
 - [ ] **P4-09** (`04-ui-craftsman`): Build **Voice-First Bangla / Banglish / English Shopping** ("বলে কিনুন" using native browser Web Speech API `bn-BD` / `en-US` with graceful unsupported-browser hide) `[XF-19, TC-AI-016]`.
 - [ ] **P4-10** (`04-ui-craftsman` + `05-ai-concierge-engineer`): Build **"See It in Your Dhaka Room" 2D Interactive Visualizer** (60fps zero-WebGL HTML5 Canvas drag/scale/shadow blend + 3 Dhaka room presets + Gemini Flash Vision Free room-harmony stylist check) `[XF-20, TC-AI-017]`.
 - [ ] **P4-11** (`02-builder-lite` + `05-ai-concierge-engineer`): Build **South Asian Smart Fit & Size Predictor** ("My Exact Fit" — deterministic < 1ms TS sizing model + Dhaka-summer fabric shrink tip + saved fit profile) `[XF-21, TC-AI-018]`.
-- [ ] **P4-12** (`05-ai-concierge-engineer`): Build frozen evaluation harnesses with 20% held-out splits: `evals/search/` (60 en/bn/Banglish queries), `evals/concierge/` (30 scenarios + all 23 `security/llm-redteam-cases.yaml` cases `RT-01`–`RT-23`), and `evals/visual/` (40 photo queries) `[B7, B8, B9, SEC-10]`.
-- [ ] **P4-13** (**Phase 4 Gate**): Pass E2E journeys 4, 6, 8, `TC-AI-001..018`, 23/23 `RT-01..23` red-team cases, and pre-autoresearch Concierge score ≥ 75% (0 price hallucinations).
+- [ ] **P4-12** (`05-ai-concierge-engineer`): Build frozen evaluation harnesses with 20% held-out splits: `evals/search/` (60 en/bn/Banglish queries), `evals/concierge/` (30 scenarios + all 23 `docs/security/llm-redteam-cases.yaml` cases `RT-01`–`RT-23`), and `evals/visual/` (40 photo queries) `[B7, B8, B9, SEC-10]`.
+- [ ] **P4-13** (`03-builder-fullstack`): Build Commercial API Gateway (`src/modules/api-platform/`: `/api/v1/products`, `/search`, `/bd/geo`, `/bd/shipping-quote`, `/ai/fit-predict`, `/ai/concierge`, `/ai/bargain-quote`) with prefix + timing-safe SHA-256 `api_keys` auth, scope checks, 24h key rotation, and RFC 9457 errors `[XF-22, TC-API-001..003]`.
+- [ ] **P4-14** (`03-builder-fullstack`): Build Postgres `UNLOGGED` RPM rate-limiter + atomic monthly quota metering (`api_usage_monthly`, weighted 10-unit AI calls, `RateLimit-*` headers) + API plan subscriptions (Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999 via SSLCommerz Sandbox, Stripe Billing Test & Docker simulator) `[XF-24, TC-API-004..005]`.
+- [ ] **P4-15** (`03-builder-fullstack`): Build Signed Outbound Webhooks (`webhook_endpoints`, `webhook_deliveries`, `X-Haat-Signature` HMAC-SHA256, 3× retry backoff, DNS/private-IP anti-SSRF blocker, "Send Test Event") `[XF-25, TC-API-006..007]`.
+- [ ] **P4-16** (`04-ui-craftsman` + `03-builder-fullstack`): Build Public `/developers` (Scalar OpenAPI 3.1 playground + BDT/USD pricing calculator) & Tabbed `/developers/dashboard` (Keys, Usage & Metering, Webhooks & Logs, Billing/Invoices) + `/admin` API Revenue tab `[XF-23, TC-API-008]`.
+- [ ] **P4-17** (**Phase 4 Gate**): Pass E2E journeys 4, 6, 8, `TC-AI-001..018`, `TC-API-001..008`, 23/23 `RT-01..23` red-team cases, and pre-autoresearch Concierge score ≥ 75% (0 price hallucinations).
 
 ---
 

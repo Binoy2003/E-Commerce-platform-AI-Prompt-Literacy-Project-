@@ -179,3 +179,13 @@
 > Make all the md files live in a folder, and the coding files will live inside of a folder. 
 
 **Outcome:** Reorganized the entire repository cleanly via `git mv` into two top-level separation zones: **`docs/`** (all Markdown files — `plan/01..24`, `trackers/{BOOT,BRAND_ASSETS,HANDOFF,STATUS,TODO,REMAINING,LESSONS_LEARNED,SECURITY}.md`, `agents/`, `prompts/`, `autoresearch/`, `security/`, `decisions/`, `handoffs/`, `proposals/`, `benchmarks/`, `proposal/`, plus [`docs/README.md`](../README.md)) and **`app/`** (all coding, scripts, Dockerfiles, `.env.example`, `vercel.json`, `render.yaml`, with zero `.md` files inside `app/`); kept only minimal tool-required root auto-loaders (`README.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`) and root `docker-compose*.yml`; updated all Antigravity hooks, Git hooks, GitHub Actions workflows, and rewrote 262 relative Markdown links (74 Markdown files verified with 0 broken links); smoke-tested hooks/YAML/scripts, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-017 · 2026-12-15 14:56 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> We will be also selling the API of our platform. Make plans for that too. 
+
+**Outcome:** Designed the **Commercial API Platform & Monetization Blueprint** at [`docs/plan/25-api-monetization-platform.md`](../plan/25-api-monetization-platform.md) covering 5 productized BD Commerce/Agentic/Geo/AI/Webhook APIs (`/api/v1/*`, `/api/agent/v1/*`), 4 BDT/USD tiers (Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999 / Enterprise via SSLCommerz Sandbox, Stripe Billing Test & offline Docker billing simulator), Scalar OpenAPI 3.1 `/developers` + tabbed `/developers/dashboard`, timing-safe SHA-256 `api_keys` with 24h rotation, zero-cost Postgres `UNLOGGED` RPM + monthly quota metering (`RateLimit-*` headers), and HMAC-SHA256 signed outbound webhooks with DNS/private-IP anti-SSRF protection; integrated into [`03-requirements.md`](../plan/03-requirements.md) (`XF-22`–`XF-25`), [`06-data-model.md`](../plan/06-data-model.md) (7 API/webhook tables), [`20-master-test-cases.md`](../plan/20-master-test-cases.md) (`TC-API-001`–`008`, now 139 `TC-*` cases), [`REMAINING.md`](../trackers/REMAINING.md) (76 items), [`TODO.md`](../trackers/TODO.md), [`HANDOFF.md`](../trackers/HANDOFF.md), [`BOOT.md`](../trackers/BOOT.md), [`docs/README.md`](../README.md), and [`README.md`](../../README.md); verified all counts/links, exported Session 1, and committed cleanly to `main`.

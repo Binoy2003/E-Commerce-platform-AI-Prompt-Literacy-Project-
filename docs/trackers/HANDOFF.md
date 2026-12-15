@@ -2,7 +2,7 @@
 
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), and [`AGENTS.md`](../../AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 15:22 (+06:00)
+- **Last updated:** 2026-12-15 15:26 (+06:00)
 - **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
@@ -16,9 +16,9 @@
 
 1. **Verbatim brief conversion:**
    - [E-Commerce_Platform_Project_Proposal-v2.md](../proposal/E-Commerce_Platform_Project_Proposal-v2.md) converted verbatim from the PDF.
-2. **Full 24-document planning suite (`docs/01`–`docs/24`) + `BRAND_ASSETS.md` + `LESSONS_LEARNED.md` + `DEC-001`:**
-   - Includes 4-seat Adversarial Council Evaluation (`DEC-001`, `ADR-008`), pull-and-run Docker/GHCR stack (`docs/23`), and 5 low-end-CPU / \$0 free-cloud mind-bending features (`docs/24`: AI Dress Trial via HF ZeroGPU `CatVTON`, AI *Dor-Dam* BD Bargain Negotiator, Bangla Voice Shopping, 60fps 2D Dhaka Room Visualizer, and South Asian Smart Fit).
-   - Live unfinished-items tracker at [`REMAINING.md`](./REMAINING.md) (72 remaining items across Human Blockers + Phases 1, 1.5, 2–6) and AI mistake memory at [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) (`L-001`–`L-010`, auto-injected on `SessionStart`).
+2. **Full 25-document planning suite (`docs/plan/01`–`25`) + `BRAND_ASSETS.md` + `LESSONS_LEARNED.md` + `DEC-001`:**
+   - Includes 4-seat Adversarial Council Evaluation (`DEC-001`, `ADR-008`), pull-and-run Docker/GHCR stack (`23`), 5 zero-GPU / \$0 free-cloud mind-bending features (`24`), and **Commercial API Monetization Platform (`25` — scoped keys, Scalar OpenAPI docs, `/developers/dashboard`, Postgres metering, BDT/USD test plans, anti-SSRF signed webhooks)**.
+   - Live unfinished-items tracker at [`REMAINING.md`](./REMAINING.md) (76 remaining items across Human Blockers + Phases 1, 1.5, 2–6) and AI mistake memory at [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) (`L-001`–`L-010`, auto-injected on `SessionStart`).
 3. **Guardrails, Cybersecurity Test Suite & Free-Tier Deployment Files:**
    - [`SECURITY.md`](./SECURITY.md), [`security/rls-matrix.md`](../security/rls-matrix.md), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml), [`security/financial-security-cases.md`](../security/financial-security-cases.md), [`scripts/security/check-headers.mjs`](../../app/scripts/security/check-headers.mjs).
    - 100% Free-Tier deployment files: [`.env.example`](../../app/.env.example), [`vercel.json`](../../app/vercel.json), [`render.yaml`](../../app/render.yaml), [`Dockerfile`](../../app/Dockerfile), [`.dockerignore`](../../app/.dockerignore), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, and [`.github/dependabot.yml`](../../.github/dependabot.yml).

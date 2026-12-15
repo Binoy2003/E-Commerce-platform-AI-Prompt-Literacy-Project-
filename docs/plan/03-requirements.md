@@ -92,6 +92,10 @@ IDs are referenced in commits, tests and PRs.
 | XF-19 | **Voice-First Bangla / Banglish / English Shopping** ("বলে কিনুন" via browser Web Speech API `bn-BD` + Concierge) | Effortless hands-free mobile BD shopping; 0 KB ML weight, 0 GPU, \$0 | M | 4 |
 | XF-20 | **"See It in Your Dhaka Room" 2D Visualizer + Gemini Vision Stylist** (HTML5 60fps canvas + shadow blend + room palette check) | Solves home/craft return hesitation on budget phones (replaces heavy 3D WebGL!) | S | 4 |
 | XF-21 | **South Asian Smart Fit & Size Predictor** ("My Exact Fit" — deterministic TS sizing + Dhaka-summer fabric shrink tip) | Cuts fashion returns; < 1ms CPU, \$0 | S | 4 |
+| XF-22 | **Commercial API Gateway & Scoped Key Lifecycle** (`/api/v1/*`: Catalog, BD Geo/Shipping Quote, Smart Fit, AI Micro-APIs; SHA-256 hashed `hk_test_`/`hk_live_` keys, 24h rotation, instant revoke; see [25](./25-api-monetization-platform.md)) | Turns Haat into a monetizable BD Commerce-as-a-Service platform | M | 4 |
+| XF-23 | **Self-Serve Developer Portal & Interactive Scalar OpenAPI Docs** (`/developers`, `/developers/dashboard` — keys, live usage metering, BDT/USD calculator, copy-paste SDK snippets) | Stripe-grade developer experience & judge wow factor | M | 4 |
+| XF-24 | **API Subscriptions, Metering & Quota Enforcement** (Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999 via SSLCommerz Sandbox, Stripe Billing Test & Docker simulator; Postgres `UNLOGGED` RPM + monthly quota + `RateLimit-*` headers) | Complete SaaS API monetization on \$0 infra | S | 4 |
+| XF-25 | **Signed Outbound Webhooks with Anti-SSRF Guard** (`order.*`, `shipment.updated`, `inventory.low_stock` with HMAC-SHA256 signing, delivery inspector, test-event button, private-IP SSRF block) | Essential B2B/ERP integration feature | S | 4 |
 
 ## 4. Out of scope (explicit)
 

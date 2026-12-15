@@ -82,6 +82,11 @@ erDiagram
 | `dev_email_inbox` | `id`, `to_email`, `subject`, `html_body`, `created_at` | Used ONLY under `HAAT_DEMO_MODE=isolated` when `RESEND_API_KEY` is unset |
 | `bargain_sessions` | `id`, `user_id nullable`, `product_ids uuid[]`, `rounds jsonb`, `agreed_discount_paisa`, `issued_coupon_id nullable`, `expires_at` | Powers `XF-18` AI *Dor-Dam*; server clamps strictly above `min_negotiable_price_paisa` |
 | `tryon_jobs` | `id`, `user_id nullable`, `product_id`, `status ('queued','done','fallback','failed')`, `result_url`, `expires_at` | Powers `XF-17` AI Dress Trial; user upload & output auto-deleted after 1 hour |
+| `api_plans` | `id`, `slug ('sandbox','starter','growth','enterprise')`, `price_paisa`, `monthly_quota`, `rpm_limit`, `max_keys`, `max_webhooks`, `allowed_scopes[]` | Commercial API tiers (`docs/plan/25-api-monetization-platform.md`) |
+| `api_subscriptions` | `id`, `user_id`, `plan_id`, `status ('active','past_due','cancelled')`, `provider ('sslcommerz','stripe','sandbox')`, `provider_sub_id`, `current_period_start/end` | Tracks active developer API plans & BDT/USD invoices |
+| `api_keys` | `id`, `user_id`, `subscription_id`, `name`, `env ('test','live')`, `key_prefix`, `key_hash unique`, `scopes[]`, `status ('active','rotating','revoked')`, `expires_at nullable`, `last_used_at` | Raw key shown ONCE at creation; verified via prefix + timing-safe SHA-256 (`SEC-12`); supersedes basic `agent_clients` |
+| `api_usage_events` & `api_usage_monthly` | `event`: `id`, `api_key_id`, `endpoint`, `status_code`, `latency_ms`, `units`, `created_at`; `monthly`: `(user_id, period_ym)` atomic `units_used` | Powers live usage dashboard & quota enforcement (zero paid Redis) |
+| `webhook_endpoints` & `webhook_deliveries` | `endpoint`: `id`, `user_id`, `url`, `secret_hash`, `events[]`, `active`; `delivery`: `id`, `endpoint_id`, `event_id`, `status_code`, `attempts`, `next_retry_at`, `response_snippet` | Signed outbound customer webhooks with DNS/private-IP anti-SSRF validation |
 
 ## 3. Row-level security (summary)
 

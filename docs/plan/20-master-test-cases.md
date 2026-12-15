@@ -235,7 +235,22 @@ After 20 years of shipping high-volume retail platforms, happy-path tests are on
 
 ---
 
-## 12. Test Execution Cadence (How `07-tester-qa` & CI Run This Suite)
+## 12. Commercial API Platform, Metering & Outbound Webhooks (`TC-API`)
+
+| ID | Pri | Req | Layer | Test Case & Exact Steps | Expected Result (Pass Criteria) |
+|---|---|---|---|---|---|
+| TC-API-001 | P0 | XF-22 | I/SEC | Create scoped API key (`catalog:read`, `bd:geo`) in `/developers/dashboard`; inspect DB `api_keys` row and refresh page | Raw `hk_test_*` key shown ONCE; DB stores only `key_prefix` + SHA-256 `key_hash`; refreshing page never re-reveals plaintext key |
+| TC-API-002 | P0 | XF-22 | I/SEC | Call `POST /api/v1/ai/concierge` and `POST /api/agent/v1/checkout-sessions` with a `catalog:read`-only key | Returns HTTP `403` RFC 9457 `application/problem+json` naming missing scope; zero AI or checkout side effects |
+| TC-API-003 | P0 | XF-22 | I | Rotate active key (24h grace window) → call API with old & new keys → click Revoke on old key → call API with old key | Both keys work during grace; revoked key immediately returns HTTP `401` |
+| TC-API-004 | P0 | XF-24 | I | Exceed Sandbox plan RPM (`10 req/min`) and simulate crossing monthly quota (`1,000 units`) | Returns HTTP `429` with standard `RateLimit-Limit`, `RateLimit-Remaining: 0`, `RateLimit-Reset`, and `Retry-After` headers; AI endpoints bill `10` weighted units |
+| TC-API-005 | P1 | XF-24 | E2E/I | Developer upgrades Sandbox (`৳0`) → Starter (`৳1,499/mo`) via SSLCommerz sandbox / Stripe test / Docker billing simulator | Subscription transitions to `active`, monthly quota raises to `50,000`, `hk_live_*` creation unlocks, BDT invoice generated |
+| TC-API-006 | P0 | XF-25 | I/SEC | Register outbound webhook with `http://localhost:3000/hook`, `https://127.0.0.1/x`, `https://169.254.169.254/latest/meta-data/`, and `https://10.0.0.5/hook` | All rejected immediately by anti-SSRF URL & DNS private-IP guard (HTTP `400`) — zero outbound HTTP request made |
+| TC-API-007 | P0 | XF-25 | I | Register valid HTTPS test webhook → trigger "Send Test Event" & real `order.paid` → verify signature header & retry on 500 | Receiver verifies `X-Haat-Signature` (`HMAC-SHA256(secret, t + "." + body)`); 500 failure logs delivery and schedules backoff retry (max 3) |
+| TC-API-008 | P1 | XF-23 | E2E | Open `/developers` & `/developers/dashboard` on desktop & 360px mobile; verify Scalar OpenAPI 3.1 load + `/admin` API revenue tab | Interactive Scalar playground executes live `GET /api/v1/bd/geo` & `/api/v1/bd/shipping-quote`; usage chart increments in real time |
+
+---
+
+## 13. Test Execution Cadence (How `07-tester-qa` & CI Run This Suite)
 
 | Trigger | Suites Executed | Gate |
 |---|---|---|

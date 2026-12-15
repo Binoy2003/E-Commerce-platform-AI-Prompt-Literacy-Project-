@@ -27,7 +27,7 @@
 
 ---
 
-## Complete 24-Document Planning Suite (`docs/plan/`)
+## Complete 25-Document Planning Suite (`docs/plan/`)
 
 | # | Document | Focus |
 |---|---|---|
@@ -55,3 +55,4 @@
 | 22 | [Visual Media Research](./docs/plan/22-visual-media-market-research.md) | Real BD editorial research + Gemini photo / Google Flow (Veo) video pipeline |
 | 23 | [Plan Eval & Docker Guide](./docs/plan/23-plan-evaluation-and-docker-guide.md) | Council audit fixes + one-command `docker compose up` & `ghcr.io/shtasin/haat-demo:latest` |
 | 24 | [Mind-Bending 2026 Features](./docs/plan/24-mind-bending-features-research.md) | Zero-GPU / \$0 free-cloud AI Dress Trial, *Dor-Dam*, Voice, Dhaka Room Visualizer, Smart Fit |
+| 25 | [Commercial API Platform & Monetization](./docs/plan/25-api-monetization-platform.md) | Sellable BD Commerce & AI APIs (`/api/v1/*`), BDT/USD plans, Scalar OpenAPI docs, `/developers/dashboard`, Postgres metering & anti-SSRF signed webhooks |
