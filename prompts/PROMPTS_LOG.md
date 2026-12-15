@@ -119,3 +119,13 @@
 > This whole thing should be done for the Bangladesh market. And you also make an MD file for what is left to do. In that, we will track records of what things have not been done yet. 
 
 **Outcome:** Locked Haat specifically for the **Bangladesh market** in [`docs/21-bangladesh-market-spec.md`](../docs/21-bangladesh-market-spec.md) (BDT `৳` primary, COD + SSLCommerz bKash/Nagad/Rocket upgraded to Must in [`docs/03-requirements.md`](../docs/03-requirements.md), 8 Divisions / 64 Districts / 495 Upazilas static geo data, Banglish search & Concierge support, BD courier zones, Eid/Pohela Boishakh retail calendar, `Asia/Dhaka` timezone, Singapore low-latency hosting) and created [`REMAINING.md`](../REMAINING.md) tracking all 63 remaining unfinished tasks with burn-down summary; wired `REMAINING.md` into [`AGENTS.md`](../AGENTS.md), [`BOOT.md`](../BOOT.md), [`README.md`](../README.md), [`HANDOFF.md`](../HANDOFF.md), [`TODO.md`](../TODO.md), and [`.agents/hooks/session-start.py`](../.agents/hooks/session-start.py); verified links & hook, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-011 · 2026-12-15 14:28 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> I have another account signed in in my GitHub CLI. I want to switch to another account so that I can push my git to the GitHub. Can you help me on that? 
+
+**Outcome:** Verified `gh` CLI v2.102.0 supports multi-account login & `gh auth switch --user`, and provided exact terminal steps to add `SHTasin` alongside `hacksawn`, switch active accounts cleanly, and push `main` to GitHub.
