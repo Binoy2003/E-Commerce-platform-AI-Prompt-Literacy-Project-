@@ -4,41 +4,49 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import {
-  Fraunces,
-  Inter,
-  Noto_Serif_Bengali,
-  Hind_Siliguri,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { routing, type AppLocale } from "@/i18n/routing";
 import "../globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+// Self-hosted OFL Google Fonts (zero build/runtime dependency on fonts.googleapis.com; L-014)
+const fraunces = localFont({
+  src: "../fonts/fraunces-latin.woff2",
+  weight: "500 600",
+  style: "normal",
   variable: "--font-fraunces",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "../fonts/inter-latin.woff2",
+  weight: "400 600",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const notoSerifBengali = Noto_Serif_Bengali({
-  subsets: ["bengali"],
-  weight: ["500", "600"],
+const notoSerifBengali = localFont({
+  src: "../fonts/noto-serif-bengali.woff2",
+  weight: "500 600",
+  style: "normal",
   variable: "--font-noto-serif-bn",
   display: "swap",
+  preload: false,
+  fallback: ["Georgia", "serif"],
 });
 
-const hindSiliguri = Hind_Siliguri({
-  subsets: ["bengali"],
-  weight: ["400", "500", "600"],
+const hindSiliguri = localFont({
+  src: [
+    { path: "../fonts/hind-siliguri-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/hind-siliguri-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/hind-siliguri-600.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-hind-siliguri",
   display: "swap",
+  preload: false,
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
