@@ -2,7 +2,7 @@
 
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), and [`AGENTS.md`](../../AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 15:30 (+06:00)
+- **Last updated:** 2026-12-15 15:36 (+06:00)
 - **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
@@ -57,10 +57,10 @@ Per `AGENTS.md` Rule 3 (Zero-Guessing Policy), we are waiting on the human to co
    ```bash
    git push -u origin main
    ```
-2. **Once user approves Phase 0 plan & answers D1–D9 (or delegates any ambiguity to the Adversarial Council):**
-   - Update `docs/16-risks-and-open-decisions.md` with confirmed answers.
-   - Start **Phase 1 — Foundation** following [`docs/14-roadmap.md`](../plan/14-roadmap.md) and [`docs/17-multi-agent-orchestration.md`](../plan/17-multi-agent-orchestration.md):
-     - Gemini Neon orchestrates; divide Phase 1 into parallel branches (e.g. `feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-schema-auth`).
-     - Route mechanical scaffolding/token work to lower models (`flash_lite`/`flash`).
+2. **Once user approves Phase 0 plan & answers remaining open decisions (D1, D3–D5, D9):**
+   - Update [`docs/plan/16-risks-and-open-decisions.md`](../plan/16-risks-and-open-decisions.md) with confirmed answers.
+   - Start **Phase 1 — Foundation** inside `app/` following [`docs/plan/14-roadmap.md`](../plan/14-roadmap.md) and [`docs/plan/17-multi-agent-orchestration.md`](../plan/17-multi-agent-orchestration.md):
+     - Gemini Neon orchestrates; divide Phase 1 into parallel branches (`feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-auth`).
+     - Route easy/capability-fit scaffolding & boilerplate **FIRST** to free OpenCode DeepSeek (`opencode/deepseek-v4.1-flash-free` via `app/scripts/run-opencode-deepseek.sh`), automatically failing over to Antigravity `flash_lite`/`flash` once its free limit hits (`exit 42`). Keep all high-standard work & verification on Antigravity higher models.
      - Run Higher-Model Verifier (`pro`), Clean-Session Tester, and Clean-Session Bug Finder before merging each branch to `main`.
-3. **Never forget:** Log every new user prompt verbatim to `prompts/PROMPTS_LOG.md`, check off items in `TODO.md`, update `HANDOFF.md` + `STATUS.md`, and commit before stopping!
+3. **Never forget:** Log every new user prompt verbatim to `docs/prompts/PROMPTS_LOG.md`, update `docs/trackers/{REMAINING,TODO,HANDOFF,STATUS,LESSONS_LEARNED}.md`, keep all `.md` files in `docs/` and all code in `app/`, and commit before stopping!
