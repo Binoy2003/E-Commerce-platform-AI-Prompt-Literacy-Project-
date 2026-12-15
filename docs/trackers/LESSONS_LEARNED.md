@@ -84,3 +84,15 @@
 - **Root cause:** Shallow JSON traversal instead of recursive redaction across arbitrary nested dict/list structures.
 - **Fix applied:** Replaced shallow redaction in [`app/scripts/export_ai_session.py`](../../app/scripts/export_ai_session.py) with recursive `redact_recursive()` so every nested dict/list string in exported transcripts is guaranteed secret-free.
 - **Never-again rule (for all AI agents):** Always implement secret redaction recursively on nested JSON/object payloads, and rely on `.githooks/pre-commit` as a mandatory verification gate (never `--no-verify`).
+
+### L-012 · 2026-12-15 · Phase 1 · Category: Hooks / Sub-Agents
+- **What went wrong:** `.agents/hooks/stop-checkpoint.py` triggered `[HAAT HANDOFF GUARD]` on delegated `image-generator` subagents when the parent orchestrator had active uncommitted work in the workspace, even though `image-generator` has no shell/git tools.
+- **Root cause:** `stop-checkpoint.py` checked `fullyIdle` but did not skip delegated subagent sessions (`parentConversationId` / `isSubagent`).
+- **Fix applied:** Added a subagent guard in [`.agents/hooks/stop-checkpoint.py`](../../.agents/hooks/stop-checkpoint.py) so read-only / delegated subagents stop cleanly while the parent orchestrator retains strict end-of-turn commit enforcement.
+- **Never-again rule (for all AI agents):** Any workspace `Stop` hook that inspects git state MUST distinguish between the top-level orchestrator and delegated child subagents.
+
+### L-013 · 2026-12-15 · Phase 1 · Category: Docker / Tooling
+- **What went wrong:** `corepack prepare pnpm@12.28.0 --activate` inside `node:22.14-alpine3.21` crashed during `docker compose up --build` with `Cannot find module '.../pnpm/12.28.0/bin/pnpm.cjs'`. Also pnpm v12 removed `package.json`'s `pnpm.onlyBuiltDependencies` field in favor of `allowBuilds` in `pnpm-workspace.yaml`.
+- **Root cause:** Corepack bundled in Node 22.14 assumes pnpm's legacy `bin/pnpm.cjs` layout which changed in pnpm v12.
+- **Fix applied:** Switched `app/Dockerfile` and `app/Dockerfile.allinone` to `RUN npm install -g pnpm@12.28.0` and added `app/pnpm-workspace.yaml` with explicit `allowBuilds` copied into the Docker `deps` stage.
+- **Never-again rule (for all AI agents):** When pinning pnpm v12+ in Dockerfiles based on Node 22.x, install pnpm globally via `npm install -g pnpm@<version>` instead of Corepack, and always test `docker compose up --build` for real.

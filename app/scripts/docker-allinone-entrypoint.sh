@@ -6,7 +6,7 @@
 set -euo pipefail
 
 # Fail-closed guard: demo all-in-one image must NEVER run in production mode
-if [ "${VERCEL_ENV:-}" = "production" ] || [[ "${STRIPE_SECRET_KEY:-}" == sk_live_* ]]; then
+if [ "${VERCEL_ENV:-}" = "production" ] || [ "${VERCEL_ENV:-}" = "preview" ] || [[ "${STRIPE_SECRET_KEY:-}" == sk_live_* ]] || [ "${SSLCOMMERZ_SANDBOX:-true}" = "false" ]; then
   echo "[haat-demo] FATAL: All-in-one demo image cannot run with production credentials!" >&2
   exit 1
 fi
@@ -27,18 +27,28 @@ chown -R postgres:postgres /var/run/postgresql
 echo "[haat-demo] Starting embedded PostgreSQL 16 (pgvector)..."
 gosu postgres "$PG_BIN/pg_ctl" -D "$PGDATA" -o "-c listen_addresses='127.0.0.1' -c shared_buffers=64MB -c max_connections=40" -w start >/dev/null
 
+APP_PID=""
 cleanup() {
+  if [ -n "$APP_PID" ] && kill -0 "$APP_PID" 2>/dev/null; then
+    echo "[haat-demo] Stopping Next.js server gracefully..."
+    kill -TERM "$APP_PID" 2>/dev/null || true
+    wait "$APP_PID" 2>/dev/null || true
+  fi
   echo "[haat-demo] Shutting down embedded PostgreSQL..."
   gosu postgres "$PG_BIN/pg_ctl" -D "$PGDATA" -m fast -w stop >/dev/null 2>&1 || true
 }
 trap cleanup EXIT INT TERM
 
 # Create role, database, and extensions idempotently
+# Note: `haat` is the non-superuser DB owner with BYPASSRLS so migrations/auth/rate-limit work under FORCE RLS,
+# while every request query via db.asUser()/asAnon() drops privileges via `SET LOCAL ROLE haat_app`/`haat_anon` (NOBYPASSRLS).
 gosu postgres psql -v ON_ERROR_STOP=1 <<-SQL >/dev/null
   DO \$\$
   BEGIN
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'haat') THEN
-      CREATE ROLE haat LOGIN PASSWORD 'haat_demo_local';
+      CREATE ROLE haat LOGIN CREATEROLE BYPASSRLS PASSWORD 'haat_demo_local';
+    ELSE
+      ALTER ROLE haat WITH LOGIN CREATEROLE BYPASSRLS;
     END IF;
   END
   \$\$;
@@ -48,7 +58,7 @@ if ! gosu postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='haat'" | 
   gosu postgres createdb -O haat haat
 fi
 
-gosu postgres psql -d haat -v ON_ERROR_STOP=1 -c "CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS citext;" >/dev/null
+gosu postgres psql -d haat -v ON_ERROR_STOP=1 -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS citext;" >/dev/null
 
 if [ -f "./scripts/db-bootstrap.mjs" ]; then
   echo "[haat-demo] Running idempotent migrations & Bangladesh demo seed..."

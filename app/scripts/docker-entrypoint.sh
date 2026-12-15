@@ -21,7 +21,7 @@ if [ -n "${DATABASE_URL:-}" ]; then
   echo "[haat-boot] PostgreSQL is ready."
 
   # Create required extensions safely (ignore permission errors on managed DBs where pre-enabled)
-  psql "$DATABASE_URL" -v ON_ERROR_STOP=0 -c "CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS citext;" >/dev/null 2>&1 || true
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=0 -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS citext;" >/dev/null 2>&1 || true
 
   if [ "${AUTO_MIGRATE:-1}" = "1" ] && [ -f "./scripts/db-bootstrap.mjs" ]; then
     echo "[haat-boot] Running idempotent migrations & seed check..."

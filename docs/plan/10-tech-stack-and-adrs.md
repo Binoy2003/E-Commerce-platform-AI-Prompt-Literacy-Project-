@@ -1,6 +1,6 @@
 # 10 — Tech Stack & Architecture Decision Records (ADRs)
 
-> Pin exact versions at project initialization (Phase 1) with `pnpm create next-app@latest` and record them here. Versions move fast, so do not trust versions written in planning docs.
+> **Pinned Phase 1 versions (locked in `app/pnpm-lock.yaml`, 2026-12-15):** Next.js `15.5.29`, React `19.1.0`, Tailwind CSS `4.3.5`, TypeScript `5.9.3`, Drizzle ORM `0.41.0`, `postgres` `3.4.11`, Auth.js (`next-auth`) `5.0.0-beta.25`, `next-intl` `4.17.3`, Zod `3.25.76`, `bcryptjs` `3.0.3`, `lucide-react` `0.487.0`, Vitest `3.2.7`, ESLint `9.39.5`, pnpm `12.28.0`, Node `22.x`.
 
 ## 1. Stack overview
 

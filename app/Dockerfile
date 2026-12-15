@@ -5,11 +5,11 @@
 #   - Non-root `nextjs` user + auto-migrate/idempotent-seed entrypoint on container boot
 
 FROM node:22.14-alpine3.21 AS base
-RUN corepack enable && corepack prepare pnpm@10.6.5 --activate
+RUN npm install -g pnpm@12.28.0
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
@@ -37,7 +37,9 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/docker-entrypoint.sh ./scripts/docker-entrypoint.sh
-RUN chmod +x ./scripts/docker-entrypoint.sh
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/db-bootstrap.mjs ./scripts/db-bootstrap.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/src/db/migrations ./src/db/migrations
+RUN chmod +x ./scripts/docker-entrypoint.sh ./scripts/db-bootstrap.mjs
 
 USER nextjs
 EXPOSE 3000

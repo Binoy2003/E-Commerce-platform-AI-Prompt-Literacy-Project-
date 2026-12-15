@@ -249,3 +249,13 @@
 > There is Claude.md and Gemini.md, which will be used when will they be conflicting between the models? 
 
 **Outcome:** Explained which AI tools auto-load [`GEMINI.md`](../../GEMINI.md) (Antigravity / Gemini CLI), [`CLAUDE.md`](../../CLAUDE.md) (Claude Code), [`AGENTS.md`](../../AGENTS.md) (Antigravity, OpenCode, Cline, Codex — single source of truth), and [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) (Copilot), and verified via the Antigravity `agy-customizations` rules guide and direct file inspection that they do not conflict because `CLAUDE.md` and `GEMINI.md` are both 7-line thin pointers delegating all rules to `AGENTS.md` and `docs/trackers/*`.
+
+---
+
+### P-024 · 2026-12-15 18:46 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> continue your job... and finish the unfinished jobs from the previous prompts
+
+**Outcome:** _pending_P024_
