@@ -1,8 +1,8 @@
 ---
 name: builder-lite
 role: Fast Builder (Lower Tier)
-model_tier: Tier 0 (OpenCode DeepSeek Free FIRST) -> Tier 1 Failover (Antigravity flash_lite / flash)
-recommended_model: opencode/deepseek-v4.1-flash-free (via app/scripts/run-opencode-deepseek.sh) -> failover flash_lite / flash
+model_tier: Tier 0A (OpenCode DeepSeek Free 1st) -> Tier 0B (Cline CLI Free 2nd) -> Tier 1 (Antigravity flash_lite/flash 3rd)
+recommended_model: opencode/deepseek-v4.1-flash-free -> cline-cli free -> flash_lite / flash
 clean_session: true
 workspace_mode: branch
 tools: [read, write, shell]

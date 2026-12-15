@@ -209,3 +209,33 @@
 > You can also use "deepseek" model for doing the task. This will be a free model available in "open-code". At first, you will use this. After the limit has been crossed off, you will use your anti-gravities model. You don't have to use for the higher standard works from it. You will use it where the task fits the AI model's capability. 
 
 **Outcome:** Verified local OpenCode CLI (`v2.5.1` at `/home/tasin/.opencode/bin/opencode`) and confirmed exact free DeepSeek model ID `opencode/deepseek-v4.1-flash-free` with `--worktree` isolation; created executable Tier-0 worker wrapper [`app/scripts/run-opencode-deepseek.sh`](../../app/scripts/run-opencode-deepseek.sh) returning exit code `42` on quota/rate-limit exhaustion for automatic failover to Antigravity `flash_lite`/`flash`; updated [`17-multi-agent-orchestration.md`](../plan/17-multi-agent-orchestration.md), [`AGENTS.md`](../../AGENTS.md), [`01-orchestrator-gemini-neon.md`](../agents/01-orchestrator-gemini-neon.md), [`02-builder-lite.md`](../agents/02-builder-lite.md), [`.agents/skills/orchestrator-workflow/SKILL.md`](../../.agents/skills/orchestrator-workflow/SKILL.md), and [`BOOT.md`](../trackers/BOOT.md) so easy capability-fit tasks try free DeepSeek first while higher-standard work & verification strictly remain on Antigravity higher models; validated script/links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-020 · 2026-12-15 15:02 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> If you found any new task in the job, you will first look for the skills, and if there is any proper skill for that, you will use that. And now you install superpower skill. 
+
+**Outcome:** Locked the **Skill-First Mandate (`P-020`)** across [`AGENTS.md`](../../AGENTS.md), [`BOOT.md`](../trackers/BOOT.md), [`01-orchestrator-gemini-neon.md`](../agents/01-orchestrator-gemini-neon.md), [`15-ai-workflow-and-skills.md`](../plan/15-ai-workflow-and-skills.md), [`REMAINING.md`](../trackers/REMAINING.md), and [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py) so every agent checks installed skills and the Marketplace before starting any new task; located official Marketplace partner plugin **Superpowers** (`antigravity-plugins-partners/plugin/superpowers`) via `search_marketplace` and surfaced its 1-click `<plugin-card>` for the user to add (per Marketplace policy, agents surface the card rather than installing Marketplace plugins directly); verified hook & links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-021 · 2026-12-15 15:04 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> You can also use cline cli free AI model which are capable of the task you are delegating it to. At first, you will use DeepSeek AI model which are free, then you will use client's AI model which are free. You also keep the log of the prompt you have shared with that agents. But the evaluation of it will be done by the higher or the model that is ok for that. 
+
+**Outcome:** Verified local Cline CLI (`v3.0.76` at `/usr/bin/cline` with `--worktree`, `-P cline`, `--auto-approve`); created Tier-0B runner [`app/scripts/run-cline-free.sh`](../../app/scripts/run-cline-free.sh) and upgraded orchestration across [`17-multi-agent-orchestration.md`](../plan/17-multi-agent-orchestration.md), [`AGENTS.md`](../../AGENTS.md), [`01-orchestrator-gemini-neon.md`](../agents/01-orchestrator-gemini-neon.md), [`02-builder-lite.md`](../agents/02-builder-lite.md), [`docs/agents/README.md`](../agents/README.md), and `orchestrator-workflow` to a **5-tier failover ladder** (`1st OpenCode DeepSeek Free` → `2nd Cline CLI Free` → `3rd Antigravity Lower` → `Tier 2 Standard` → `Tier 3 Higher/Frontier for all evaluations & verification`).
+
+---
+
+### P-022 · 2026-12-15 15:07 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> The prompt you give to the sub-agents will also be saved in the prompt md files. 
+
+**Outcome:** Created [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (backfilled with `SA-001`–`SA-008` from Session 1's 4-seat Adversarial Council), built [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py) wired into both `run-opencode-deepseek.sh` and `run-cline-free.sh`, and installed Antigravity `PostToolUse` hook [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py) in [`.agents/hooks.json`](../../.agents/hooks.json) so EVERY prompt sent to Antigravity sub-agents (`invoke_subagent`/`send_message`) and external CLI agents is saved verbatim automatically with secret redaction.

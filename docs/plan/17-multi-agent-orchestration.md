@@ -47,19 +47,20 @@ flowchart TD
 
 ---
 
-## 2. Model Tiering Policy (Free OpenCode DeepSeek First → Antigravity Failover → Verify Strong)
+## 2. Model Tiering Policy (OpenCode DeepSeek Free → Cline CLI Free → Antigravity Failover → Verify Strong)
 
-To maximize quality per quota budget (`P-019`), **easy and capability-matched tasks run FIRST on the free OpenCode DeepSeek model** (`opencode/deepseek-v4.1-flash-free` via [`app/scripts/run-opencode-deepseek.sh`](../../app/scripts/run-opencode-deepseek.sh)). Once its free limit is exhausted (exit code `42` / HTTP `429`), the orchestrator **seamlessly fails over to Antigravity's lower models** (`flash_lite` / `flash`). **Higher-standard work and ALL verification/review passes** ALWAYS use Antigravity's higher models (`pro` / Gemini Neon XHigh / Claude Opus).
+To maximize quality per quota budget (`P-019`, `P-021`), **easy and capability-matched tasks run FIRST on free OpenCode DeepSeek** (`opencode/deepseek-v4.1-flash-free`), then **fail over SECOND to free Cline CLI** (`cline -P cline`), and **THIRD to Antigravity lower models** (`flash_lite`/`flash`). **Every delegated prompt is logged verbatim in [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../prompts/SUBAGENT_PROMPTS_LOG.md) (`P-022`).** **ALL higher-standard work and ALL evaluations/verifications** MUST use Antigravity's higher/capable models (`pro` / Gemini Neon XHigh / Claude Opus).
 
-| Tier | Execution Engine & Model | Assigned Work (Capability Fit) | Failover / Gate Rule |
+| Tier | Execution Engine & Model | Assigned Work (Capability Fit) | Failover & Logging Rule |
 |---|---|---|---|
-| **Tier 0 — Primary Free Worker (TRY FIRST)** | **OpenCode CLI (`v2.5.1`) → `opencode/deepseek-v4.1-flash-free`** (`--worktree <name>`) | Well-scoped, capability-fit tasks: scaffolding, Zod schemas, Drizzle boilerplate, pure `BRAND_ASSETS.md` token UI components, `en`/`bn` i18n JSON, seed fixtures, unit test boilerplate, mechanical refactors | On quota/rate-limit hit (`exit 42`), **immediately fail over to Tier 1 (Antigravity `flash_lite`/`flash`)**. **NEVER** assign security/RLS, payments, architecture, or verification here. |
-| **Tier 1 — Antigravity Lower / Fast (Failover)** | Antigravity `Model: "flash_lite"` or `"flash"` | Takes over Tier-0/Tier-1 builder tasks once OpenCode DeepSeek's free limit is reached | Mandatory Tier 3 verification before merge |
-| **Tier 2 — Antigravity Standard** | Antigravity `Model: "inherit"` (standard) | Multi-file commerce integration, server actions, Drizzle/RLS queries, checkout & webhooks, editorial UI polish (`03`, `04`, `05`) | Mandatory Tier 3 verification before merge |
-| **Tier 3 — Antigravity Higher / Frontier (High-Standard Work)** | **Gemini Neon (Orchestrator)** & `Model: "pro"` / Claude Opus | **ALL high-standard work & verification:** Orchestration, architecture, **every verification pass** (`06-verifier-senior`), RLS/security & payment audit, adversarial bug hunting (`08-bug-finder-security`), different-model feature scouting (`09`), Concierge safety, Adversarial Council (`12`), merge-gate sign-off | Final merge gate to `main` |
+| **Tier 0A — 1st Choice Free Worker** | **OpenCode CLI (`v2.5.1`) → `opencode/deepseek-v4.1-flash-free`** ([`app/scripts/run-opencode-deepseek.sh`](../../app/scripts/run-opencode-deepseek.sh)) | Well-scoped, capability-fit tasks: scaffolding, Zod schemas, Drizzle boilerplate, pure `BRAND_ASSETS.md` token UI, `en`/`bn` i18n JSON, seed fixtures, unit test boilerplate | Auto-logs every prompt to `SUBAGENT_PROMPTS_LOG.md`. On limit (`exit 42`), **fail over to Tier 0B (Cline CLI Free)**. Never used for high-standard work or evaluation. |
+| **Tier 0B — 2nd Choice Free Worker** | **Cline CLI (`v3.0.76`) → Free Cline AI Model** ([`app/scripts/run-cline-free.sh`](../../app/scripts/run-cline-free.sh)) | Takes over Tier-0 capability-fit tasks once OpenCode DeepSeek's free limit is crossed | Auto-logs every prompt to `SUBAGENT_PROMPTS_LOG.md`. On limit (`exit 42`), **fail over to Tier 1 (Antigravity `flash_lite`/`flash`)**. Never used for high-standard work or evaluation. |
+| **Tier 1 — 3rd Choice Antigravity Lower** | Antigravity `Model: "flash_lite"` or `"flash"` | Takes over once both OpenCode DeepSeek and Cline CLI free limits are exhausted | Auto-logged via `PostToolUse` hook; mandatory Tier 3 verification |
+| **Tier 2 — Antigravity Standard** | Antigravity `Model: "inherit"` (standard) | Multi-file commerce integration, server actions, Drizzle/RLS queries, checkout & webhooks, editorial UI polish (`03`, `04`, `05`) | Auto-logged via `PostToolUse` hook; mandatory Tier 3 verification |
+| **Tier 3 — Antigravity Higher / Frontier (Evaluation & High-Standard)** | **Gemini Neon (Orchestrator)** & `Model: "pro"` / Claude Opus | **ALL high-standard work & evaluations:** Architecture, **every evaluation/verification pass (`06-verifier-senior`)**, RLS/security & payment audit, adversarial bug hunting (`08-bug-finder-security`), different-model feature scouting (`09`), Concierge safety, Adversarial Council (`12`), merge-gate sign-off | Final merge gate to `main` |
 
 > [!IMPORTANT]
-> **Mandatory Rule:** No code written by Tier 0 (OpenCode DeepSeek) or Tier 1–2 builders may be merged to `main` without passing a Tier 3 Higher-Model Verifier (`06-verifier-senior`) **and** a brand-new clean-session Tester (`07-tester-qa`) + Bug Finder (`08-bug-finder-security`, 0 P0/P1).
+> **Mandatory Rule:** No code written by Tier 0A (OpenCode DeepSeek), Tier 0B (Cline CLI), or Tier 1–2 builders may be merged to `main` without passing a Tier 3 Higher-Model Verifier (`06-verifier-senior`) **and** a brand-new clean-session Tester (`07-tester-qa`) + Bug Finder (`08-bug-finder-security`, 0 P0/P1).
 
 ---
 

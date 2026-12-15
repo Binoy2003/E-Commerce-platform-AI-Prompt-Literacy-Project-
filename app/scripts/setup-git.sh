@@ -19,9 +19,10 @@ git config core.hooksPath .githooks
 
 chmod +x .githooks/pre-commit .githooks/post-commit app/scripts/setup-git.sh app/scripts/export_ai_session.py \
   app/scripts/docker-entrypoint.sh app/scripts/docker-allinone-entrypoint.sh app/scripts/security/check-headers.mjs \
-  app/scripts/run-opencode-deepseek.sh \
+  app/scripts/run-opencode-deepseek.sh app/scripts/run-cline-free.sh app/scripts/log-delegated-prompt.py \
   .agents/hooks/session-start.py .agents/hooks/prompt-log-guard.py \
-  .agents/hooks/session-limit-guard.py .agents/hooks/pre-tool-safety.py .agents/hooks/stop-checkpoint.py
+  .agents/hooks/session-limit-guard.py .agents/hooks/pre-tool-safety.py \
+  .agents/hooks/log-subagent-prompt.py .agents/hooks/stop-checkpoint.py
 
 if [ "${1:-}" != "" ]; then
   REMOTE_URL="$1"

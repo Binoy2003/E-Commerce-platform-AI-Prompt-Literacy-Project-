@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Append a delegated sub-agent or external CLI agent prompt verbatim to
+docs/prompts/SUBAGENT_PROMPTS_LOG.md (P-021 / P-022) with secret redaction."""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import re
+from pathlib import Path
+
+SECRET_PATTERNS = [
+    re.compile(r"sk_(?:live|test)_[A-Za-z0-9]{12,}"),
+    re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
+    re.compile(r"AIza[0-9A-Za-z\-_]{20,}"),
+    re.compile(r"sbp_[A-Za-z0-9]{20,}"),
+    re.compile(r"eyJhbGciOi[A-Za-z0-9_\-\.]{30,}"),
+]
+
+
+def redact(text: str) -> str:
+    for pat in SECRET_PATTERNS:
+        text = pat.sub("[REDACTED]", text)
+    return text
+
+
+def next_id(log_text: str) -> int:
+    nums = [int(m) for m in re.findall(r"^### SA-(\d+)", log_text, flags=re.M)]
+    return (max(nums) + 1) if nums else 1
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--engine", required=True, help="antigravity | opencode | cline")
+    p.add_argument("--model", required=True)
+    p.add_argument("--role", required=True)
+    p.add_argument("--target", default="", help="worktree / branch / recipient conversationId")
+    p.add_argument("--status", default="dispatched")
+    p.add_argument("--prompt", required=True)
+    p.add_argument("--repo-root", type=Path, default=None)
+    args = p.parse_args()
+
+    repo_root = args.repo_root or Path(__file__).resolve().parent.parent.parent
+    log_path = repo_root / "docs" / "prompts" / "SUBAGENT_PROMPTS_LOG.md"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if not log_path.is_file():
+        log_path.write_text("# Sub-Agent & External CLI Agent Prompts Log\n\n---\n", encoding="utf-8")
+
+    existing = log_path.read_text(encoding="utf-8")
+    sa_num = next_id(existing)
+    tz = datetime.timezone(datetime.timedelta(hours=6))
+    ts = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M (+06:00)")
+
+    clean_prompt = redact(args.prompt.strip())
+    quoted = "\n".join(f"> {line}" if line.strip() else ">" for line in clean_prompt.splitlines())
+    target_part = f" · Target: `{args.target}`" if args.target else ""
+
+    entry = (
+        f"\n---\n\n"
+        f"### SA-{sa_num:03d} · {ts} · Engine: `{args.engine}` · Model: `{args.model}` · Role: {args.role}{target_part}\n\n"
+        f"**Delegated Prompt (verbatim):**\n\n"
+        f"{quoted}\n\n"
+        f"**Dispatch Status:** `{args.status}`\n"
+    )
+    with log_path.open("a", encoding="utf-8") as f:
+        f.write(entry)
+    print(f"[subagent-log] Recorded SA-{sa_num:03d} in docs/prompts/SUBAGENT_PROMPTS_LOG.md")
+
+
+if __name__ == "__main__":
+    main()

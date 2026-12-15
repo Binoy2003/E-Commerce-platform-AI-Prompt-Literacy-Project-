@@ -78,9 +78,11 @@ def main() -> None:
         "Full startup guide: docs/trackers/BOOT.md & docs/agents/README.md. All code lives in app/."
     )
     parts.append(
-        "Mandatory reminders (AGENTS.md & docs/trackers/BRAND_ASSETS.md): log every user prompt verbatim in "
-        "docs/prompts/PROMPTS_LOG.md, follow docs/trackers/BRAND_ASSETS.md (strictly zero generic AI design; get human "
-        "approval on Pre-Frontend Visual Demo before full frontend), put ALL coding files in app/ and ALL .md files in docs/, "
+        "Mandatory reminders (AGENTS.md & docs/trackers/BRAND_ASSETS.md): "
+        "SKILL-FIRST RULE (P-020): before starting ANY new task, check available skills first (incl. Superpowers & .agents/skills/) and use any matching skill! "
+        "Log every user prompt verbatim in docs/prompts/PROMPTS_LOG.md, follow docs/trackers/BRAND_ASSETS.md "
+        "(strictly zero generic AI design; get human approval on Pre-Frontend Visual Demo before full frontend), "
+        "put ALL coding files in app/ and ALL .md files in docs/, "
         "never guess when uncertain (ask human first, Adversarial Council only if delegated), "
         "and commit + update docs/trackers/{HANDOFF,REMAINING,TODO,LESSONS_LEARNED}.md before stopping."
     )

@@ -21,18 +21,19 @@ fi
 
 WORKTREE_NAME="$1"
 TASK_PROMPT="$2"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MODEL="${HAAT_OPENCODE_MODEL:-opencode/deepseek-v4.1-flash-free}"
 OPENCODE_BIN="${OPENCODE_BIN:-$(command -v opencode || echo "$HOME/.opencode/bin/opencode")}"
 
 if [ ! -x "$OPENCODE_BIN" ]; then
-  echo "[opencode-deepseek] OpenCode binary not found at '$OPENCODE_BIN'. Fail over to Antigravity model." >&2
+  echo "[opencode-deepseek] OpenCode binary not found at '$OPENCODE_BIN'. Fail over to Cline CLI / Antigravity." >&2
   exit 42
 fi
 
 LOG_FILE="$(mktemp -t haat-opencode-XXXXXX.log)"
 trap 'rm -f "$LOG_FILE"' EXIT
 
-echo "[opencode-deepseek] Launching Tier-0 free worker ($MODEL) in worktree '$WORKTREE_NAME'..."
+echo "[opencode-deepseek] Launching Tier-0A free worker ($MODEL) in worktree '$WORKTREE_NAME'..."
 "$OPENCODE_BIN" run \
   --model "$MODEL" \
   --worktree "$WORKTREE_NAME" \
@@ -42,9 +43,23 @@ STATUS=$?
 
 cat "$LOG_FILE"
 
+DISPATCH_STATE="completed (exit $STATUS)"
 if [ "$STATUS" -ne 0 ] && grep -qiE '(429|rate[ _-]?limit|quota|limit exceeded|too many requests|credit|usage limit)' "$LOG_FILE"; then
-  echo "[opencode-deepseek] QUOTA_EXHAUSTED (exit 42) -> Fail over to Antigravity lower model (flash_lite/flash)." >&2
-  exit 42
+  DISPATCH_STATE="quota_exhausted (exit 42 -> failover to Cline CLI free)"
+  STATUS=42
+fi
+
+python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
+  --engine "opencode-cli" \
+  --model "$MODEL" \
+  --role "Tier-0A Builder ($WORKTREE_NAME)" \
+  --target "worktree:$WORKTREE_NAME" \
+  --status "$DISPATCH_STATE" \
+  --prompt "$TASK_PROMPT" \
+  --repo-root "$REPO_ROOT" || true
+
+if [ "$STATUS" -eq 42 ]; then
+  echo "[opencode-deepseek] QUOTA_EXHAUSTED (exit 42) -> Fail over to Tier-0B Cline CLI free (app/scripts/run-cline-free.sh)." >&2
 fi
 
 exit "$STATUS"

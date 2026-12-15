@@ -96,17 +96,18 @@ flowchart LR
 | `firecrawl` | Web research, competitor pages, QA |
 | `goshawk` / browser subagent | Visual checks of the running app |
 
-**Recommended marketplace plugins (you add them; agents cannot install plugins themselves):**
+**Recommended marketplace plugins (you add them from the Marketplace cards; agents never install Marketplace plugins directly):**
 
-| Plugin | Why | Priority |
-|---|---|---|
-| **Supabase** | Database, auth, RLS and storage management via MCP plus Postgres best-practice skills | Must |
-| **Stripe** | Products, test payments, webhooks and docs search via MCP | Must |
-| **Vercel** | Deployments, env vars, Next.js and AI SDK skills | Must |
-| **Chrome DevTools** | Performance traces, Lighthouse-style analysis, debugging (supports benchmarks and the perf track) | Should |
-| **Gemini API** | Skills for building on the Gemini API (Concierge, embeddings) | Should |
-| **Mobbin** | Real app screen references for design inspiration | Could |
-| **SonarQube** | Code quality and security scanning in the agent loop | Could |
+| Plugin | Catalog ID | Why | Priority |
+|---|---|---|---|
+| **Superpowers** | `antigravity-plugins-partners/plugin/superpowers` | Adds disciplined engineering skills (brainstorming, planning, TDD, systematic debugging, verification-before-completion, parallel agents, worktrees) for all tasks (`P-020`) | **Must** |
+| **Supabase** | `antigravity-plugins-partners/plugin/supabase` | Postgres, RLS, and storage tooling plus Postgres best-practice skills | Must |
+| **Stripe** | `antigravity-plugins-partners/plugin/stripe` | Products, test payments, subscriptions, webhooks and docs search via MCP | Must |
+| **Vercel** | `antigravity-plugins-partners/plugin/vercel-plugin` | Deployments, env vars, Next.js and AI SDK skills | Must |
+| **Chrome DevTools** | `antigravity-plugins-official/plugin/chrome-devtools-plugin` | Performance traces, Lighthouse-style analysis, debugging (supports benchmarks and perf track) | Should |
+| **Gemini API** | `antigravity-plugins-official/plugin/gemini-api` | Skills for building on the Gemini API (Concierge, embeddings) | Should |
+| **Mobbin** | `antigravity-plugins-partners/plugin/mobbin` | Real app screen references for design inspiration | Could |
+| **SonarQube** | `antigravity-plugins-partners/plugin/sonarqube` | Code quality and security scanning in the agent loop | Could |
 
 ## 6. Prompt-logging protocol (for faculty)
 

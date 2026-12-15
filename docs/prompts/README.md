@@ -7,6 +7,7 @@ This folder documents **every prompt given to AI agents** and **every exported A
 | Path | Contents |
 |---|---|
 | [`PROMPTS_LOG.md`](./PROMPTS_LOG.md) | Chronological, **verbatim** log of every human prompt (no edits or paraphrasing), with timestamps, session IDs, AI model names, and outcomes |
+| [`SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) | Chronological, **verbatim** log of every prompt delegated to Antigravity sub-agents (`invoke_subagent`/`send_message`), OpenCode DeepSeek, and Cline CLI free agents (auto-recorded by hooks & runners, `P-021`/`P-022`) |
 | [`templates.md`](./templates.md) | Reusable prompt templates engineered for Haat's multi-agent workflow (spec, clean-session QA, bug hunt, feature scouting, adversarial council, autoresearch, handoff) |
 | [`sessions/`](./sessions/) | Human-readable Markdown transcripts of every AI session (`<YYYY-MM-DD>_<conversation-id>.md`) |
 | [`sessions/raw/`](./sessions/raw/) | Untouched raw `.jsonl` session transcripts exported directly from the agent runtime for full authenticity |

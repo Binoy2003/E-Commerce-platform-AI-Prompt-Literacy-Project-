@@ -31,7 +31,7 @@
 - [ ] **H-03 — Confirm project name (*Haat* / *হাট*) & solo vs team (`D3`, `D5`):** Confirm whether keeping *Haat* and solo mode.
 - [ ] **H-04 — Confirm Headline Feature (`D4`):** Confirm **Haat Concierge + Visual Search + Agent-Ready Storefront** (or ask for changes).
 - [ ] **H-05 — Create free-tier service accounts (`D9`, \$0 only):** Supabase Free (Singapore), Vercel Hobby, Google AI Studio (Gemini Free), SSLCommerz Sandbox, Stripe Test Mode, Resend Free, Sentry Free, PostHog Free — see [`docs/19-free-tier-deployment.md`](../plan/19-free-tier-deployment.md).
-- [ ] **H-06 — Install recommended Marketplace plugins (optional one-click):** Supabase, Stripe, Vercel, Chrome DevTools, Gemini API.
+- [ ] **H-06 — Install recommended Marketplace plugins (one-click from cards):** **Superpowers** (`antigravity-plugins-partners/plugin/superpowers`, Must — `P-020`), Supabase, Stripe, Vercel, Chrome DevTools, Gemini API.
 
 ---
 

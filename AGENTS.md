@@ -2,18 +2,19 @@
 
 *(Thin root auto-loader required by Antigravity / Codex. All project Markdown docs live in [`docs/`](./docs/README.md); all coding & deployment files live in `app/`.)*
 
-## 0. Folder Discipline (`P-016`)
+## 0. Folder Discipline (`P-016`) & Skill-First Rule (`P-020`)
+- **Skill-First Mandate (`P-020`):** Whenever you pick up ANY new task, **FIRST check all available skills** (workspace `.agents/skills/`, global/installed skills, Marketplace plugins like **Superpowers** `antigravity-plugins-partners/plugin/superpowers`). If a proper skill exists for the task, read its `SKILL.md` and follow it instead of improvising.
 - Put **ALL Markdown documents** inside [`docs/`](./docs/README.md) (`plan/`, `trackers/`, `agents/`, `prompts/`, `autoresearch/`, `security/`, `decisions/`, `handoffs/`, `proposals/`, `benchmarks/`). Keep root clean (only `README.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md` stay at root for automatic tool discovery).
 - Put **ALL application code, scripts, Dockerfiles, and deployment configs** inside `app/` (zero `.md` files inside `app/`).
 
-## 1. Log Every Prompt Verbatim (Non-Negotiable)
-1. Append every user prompt **verbatim** to [`docs/prompts/PROMPTS_LOG.md`](./docs/prompts/PROMPTS_LOG.md) at turn start (never paraphrase; redact secrets as `[REDACTED]`).
-2. Fill in a 1–3 line **Outcome** at turn end using a unique placeholder/anchor (`L-001`).
+## 1. Log Every Human & Sub-Agent Prompt Verbatim (Non-Negotiable)
+1. Append every human prompt **verbatim** to [`docs/prompts/PROMPTS_LOG.md`](./docs/prompts/PROMPTS_LOG.md) at turn start and fill in its 1–3 line **Outcome** at turn end using a unique placeholder (`L-001`).
+2. Save **EVERY prompt delegated to ANY sub-agent or external CLI agent** (Antigravity `invoke_subagent`/`send_message`, OpenCode DeepSeek, Cline CLI) verbatim to [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](./docs/prompts/SUBAGENT_PROMPTS_LOG.md) (`P-021`, `P-022` — automated via `.agents/hooks/log-subagent-prompt.py` and `app/scripts/log-delegated-prompt.py`).
 3. Export full session transcripts via `python3 app/scripts/export_ai_session.py --latest` into `docs/prompts/sessions/`.
 
-## 2. Multi-Agent Orchestration & Model Tiering
+## 2. Multi-Agent Orchestration & 5-Tier Model Routing
 Full spec: [`docs/plan/17-multi-agent-orchestration.md`](./docs/plan/17-multi-agent-orchestration.md) · Roster: [`docs/agents/README.md`](./docs/agents/README.md) · Cold-start: [`docs/trackers/BOOT.md`](./docs/trackers/BOOT.md).
-- **Gemini Neon** is Main Orchestrator. For easy/capability-fit tasks, route **FIRST to free OpenCode DeepSeek** (`opencode/deepseek-v4.1-flash-free` via `app/scripts/run-opencode-deepseek.sh`); once its free limit is hit (`exit 42`), **fail over to Antigravity lower models** (`flash_lite`/`flash`). **ALL higher-standard work & checks/reviews** MUST use **Antigravity higher models** (`pro`/frontier).
+- **Gemini Neon** is Main Orchestrator. For easy/capability-fit tasks, route **1st → free OpenCode DeepSeek** (`opencode/deepseek-v4.1-flash-free` via `app/scripts/run-opencode-deepseek.sh`), **2nd → free Cline CLI** (`app/scripts/run-cline-free.sh`), and **3rd → Antigravity lower models** (`flash_lite`/`flash`) on `exit 42` limit failover. **ALL higher-standard work & evaluations/checks** MUST use **Antigravity higher/capable models** (`pro`/frontier).
 - **Clean-session sub-agents** (NEVER reuse builder context): **Tester** (`docs/agents/07-tester-qa.md`), **Bug Finder** (`docs/agents/08-bug-finder-security.md`), and **different-model New Feature Finder** (`docs/agents/09-feature-finder.md`).
 - **Parallel tasks = separate branches.** Merge to `main` ONLY after lint + typecheck + build + Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1).
 

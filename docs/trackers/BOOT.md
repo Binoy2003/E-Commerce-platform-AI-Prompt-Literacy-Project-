@@ -37,7 +37,8 @@
 
 ## 3. Non-Negotiable Operating Rules (Never Forget)
 
-1. **Log every prompt verbatim** in [`prompts/PROMPTS_LOG.md`](../prompts/PROMPTS_LOG.md) at turn start, record the outcome at turn end, and export sessions via `python3 scripts/export_ai_session.py --latest`.
+0. **Skill-First Rule (`P-020`):** Before starting ANY new task, ALWAYS look for an existing matching skill first (workspace `.agents/skills/`, installed skills, **Superpowers**, or Marketplace via `search_marketplace`). If a proper skill exists, read its `SKILL.md` and use it!
+1. **Log every prompt verbatim** in [`prompts/PROMPTS_LOG.md`](../prompts/PROMPTS_LOG.md) at turn start, record the outcome at turn end, and export sessions via `python3 app/scripts/export_ai_session.py --latest`.
 2. **Gemini Neon orchestrates; 4-tier quota-smart routing (`P-019`):**
    - Easy/capability-fit tasks → **FIRST** free OpenCode DeepSeek (`opencode/deepseek-v4.1-flash-free` via `app/scripts/run-opencode-deepseek.sh`) → once free limit hits (`exit 42`), fail over to Antigravity lower models (`flash_lite`/`flash`) via [`02-builder-lite.md`](../agents/02-builder-lite.md).
    - **ALL higher-standard work & verification/review** → Antigravity higher models (`pro`/frontier) via [`06-verifier-senior.md`](../agents/06-verifier-senior.md).

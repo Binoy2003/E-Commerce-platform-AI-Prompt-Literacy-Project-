@@ -11,9 +11,9 @@ Full architecture: `docs/17-multi-agent-orchestration.md`.
 
 Before writing code yourself, split the milestone into independent work units and classify each unit:
 
-| Task complexity | Model tier & failover (`P-019`) | Examples |
+| Task complexity | Model tier & failover (`P-019`, `P-021`) | Examples |
 |---|---|---|
-| **Easy / mechanical / capability-fit** | **Tier 0 FIRST:** OpenCode CLI `opencode/deepseek-v4.1-flash-free` (`./app/scripts/run-opencode-deepseek.sh <worktree> "<prompt>"`) → **on limit (`exit 42`), fail over to Tier 1:** Antigravity `flash_lite` or `flash` | Zod schemas, Drizzle table boilerplate, pure UI components from existing tokens, seed scripts, i18n JSON, unit test scaffolding |
+| **Easy / mechanical / capability-fit** | **1st — Tier 0A:** OpenCode `opencode/deepseek-v4.1-flash-free` (`./app/scripts/run-opencode-deepseek.sh`) → **2nd (`exit 42`) — Tier 0B:** Cline CLI Free (`./app/scripts/run-cline-free.sh`) → **3rd (`exit 42`) — Tier 1:** Antigravity `flash_lite` / `flash` *(all prompts auto-logged to `docs/prompts/SUBAGENT_PROMPTS_LOG.md`!)* | Zod schemas, Drizzle table boilerplate, pure UI components from existing tokens, seed scripts, i18n JSON, unit test scaffolding |
 | **Moderate / integration** | **Tier 2:** Antigravity `inherit` (standard mid-tier) | Multi-file server actions, checkout flows, Realtime cursor polling, complex filters |
 | **High-standard / verification** | **Tier 3:** Antigravity `pro` (or Gemini Neon XHigh / frontier) — NEVER routed to DeepSeek or Tier 1 | Code review of every Tier 0–2 branch, RLS policies, webhook security, AI tool safety, merge-gate sign-off |
 

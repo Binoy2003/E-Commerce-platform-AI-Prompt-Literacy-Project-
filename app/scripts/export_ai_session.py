@@ -76,22 +76,19 @@ def find_transcript(conversation_id: str | None) -> tuple[Path, str]:
     return best_path, best_conv
 
 
+def redact_recursive(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return redact_secrets(obj)
+    if isinstance(obj, list):
+        return [redact_recursive(item) for item in obj]
+    if isinstance(obj, dict):
+        return {k: redact_recursive(v) for k, v in obj.items() if k != "thinking"}
+    return obj
+
+
 def sanitize_record(rec: dict[str, Any]) -> dict[str, Any]:
-    """Remove internal reasoning traces and redact secrets from JSONL export."""
-    clean: dict[str, Any] = {}
-    for k, v in rec.items():
-        if k == "thinking":
-            continue
-        if isinstance(v, str):
-            clean[k] = redact_secrets(v)
-        elif isinstance(v, list):
-            clean[k] = [
-                redact_secrets(item) if isinstance(item, str) else item
-                for item in v
-            ]
-        else:
-            clean[k] = v
-    return clean
+    """Recursively remove internal reasoning traces and redact secrets from JSONL export."""
+    return redact_recursive(rec)
 
 
 def render_markdown(records: list[dict[str, Any]], conv_id: str, date_str: str) -> str:
