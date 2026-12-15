@@ -11,8 +11,9 @@
 
 - [!] **D10 — Authenticate `SHTasin` & push `main`:** Remote `origin` is already configured to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`, but `git push` returned HTTP 403 (`Permission denied to hacksawn`) because `gh` CLI is currently signed in only as `hacksawn`. Run `gh auth login` for `SHTasin` (or add `hacksawn` as collaborator), then run `git push -u origin main`.
 - [!] **D1 — Confirm submission deadline** (current roadmap assumes ~6 weeks; see [docs/14-roadmap.md](./docs/14-roadmap.md)).
-- [!] **D2–D4 — Confirm niche, name (*Haat*), and headline feature** (Haat Concierge + Agent-Ready Storefront; see [docs/16-risks-and-open-decisions.md](./docs/16-risks-and-open-decisions.md)).
-- [!] **D5–D6 — Confirm solo vs team & payment scope** (Stripe test + SSLCommerz sandbox + COD vs Stripe-only).
+- [x] **D2 & D6 — Target market & payments locked:** Bangladesh market (`BDT ৳`, COD + SSLCommerz bKash/Nagad/Rocket + Stripe test fallback; see [docs/21-bangladesh-market-spec.md](./docs/21-bangladesh-market-spec.md)).
+- [!] **D3–D4 — Confirm project name (*Haat*) & headline feature** (Haat Concierge + Agent-Ready Storefront; see [docs/16-risks-and-open-decisions.md](./docs/16-risks-and-open-decisions.md)).
+- [!] **D5 — Confirm solo vs team mode.**
 - [!] **D9 — Provision free-tier accounts & API keys** (Supabase, Vercel, Stripe test, SSLCommerz sandbox, Google AI Studio / Gemini, Resend, Sentry, PostHog).
 - [!] **Marketplace plugins (optional one-click installs by human):** Supabase, Stripe, Vercel, Chrome DevTools, Gemini API.
 
@@ -23,7 +24,8 @@
 - [x] Convert project brief PDF verbatim to Markdown ([E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md))
 - [x] Research Andrej Karpathy's `karpathy/autoresearch` (`README.md` + `program.md`) and adapt for CPU hardware ([docs/12-autoresearch-plan.md](./docs/12-autoresearch-plan.md))
 - [x] Research 2026 e-commerce trends, agentic commerce (UCP/ACP), conversion/abandonment & Core Web Vitals benchmarks ([docs/02-market-research.md](./docs/02-market-research.md))
-- [x] Write full 20-document planning suite ([docs/01](./docs/01-vision-and-concept.md) through [docs/20](./docs/20-master-test-cases.md))
+- [x] Write full 21-document planning suite ([docs/01](./docs/01-vision-and-concept.md) through [docs/21](./docs/21-bangladesh-market-spec.md)) incl. locked Bangladesh Market Spec (`docs/21`)
+- [x] Create live unfinished-backlog tracker ([REMAINING.md](./REMAINING.md) — 63 remaining tasks tracked with burn-down counts)
 - [x] Write 20-year Senior QA Master Website Test Case Suite ([docs/20-master-test-cases.md](./docs/20-master-test-cases.md): 126 `TC-*` cases wired directly into [`agents/07-tester-qa.md`](./agents/07-tester-qa.md))
 - [x] Add hard project guardrails & 11-suite cybersecurity test specs ([docs/18](./docs/18-guardrails-and-cybersecurity.md), [SECURITY.md](./SECURITY.md), [security/rls-matrix.md](./security/rls-matrix.md), [security/llm-redteam-cases.yaml](./security/llm-redteam-cases.yaml), [security/financial-security-cases.md](./security/financial-security-cases.md), [scripts/security/check-headers.mjs](./scripts/security/check-headers.mjs))
 - [x] Add 100% free-tier-only deployment & CI/security/backup files ([docs/19](./docs/19-free-tier-deployment.md), [.env.example](./.env.example), [vercel.json](./vercel.json), [render.yaml](./render.yaml), [Dockerfile](./Dockerfile), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, [.github/dependabot.yml](./.github/dependabot.yml))

@@ -5,11 +5,11 @@
 | # | Decision | Recommended default (used in the plan) | Alternatives |
 |---|---|---|---|
 | D1 | **Submission deadline** | ~6 weeks assumed | Tell us the date; the roadmap will be re-planned |
-| D2 | **Niche** | Multi-vendor marketplace for Bangladeshi makers and brands (fashion, home, crafts, beauty, specialty food) | Single-niche store (e.g. sneakers, books, electronics), digital goods, groceries |
+| D2 | **Target Market & Niche** | **LOCKED (P-010): Bangladesh market** — multi-vendor marketplace for Bangladeshi makers & brands (`docs/21-bangladesh-market-spec.md`) | Confirmed by user |
 | D3 | **Project name** | *Haat* (হাট) | Anything you like; the name only touches branding |
 | D4 | **Headline feature** | Haat Concierge (agentic AI + visual search) + agent-ready storefront | Only Concierge (simpler); AR try-on; live shopping; group buying |
 | D5 | **Solo or team?** | Solo | Team: split by module (commerce / seller+messaging / AI) |
-| D6 | **Payments** | Stripe test + SSLCommerz sandbox + COD | Stripe only (simpler) |
+| D6 | **Payments & Currency** | **LOCKED (P-010): BDT (`৳`) primary** + **COD (Must)** + **SSLCommerz sandbox (bKash/Nagad/BD cards, Must)** + Stripe test fallback | Confirmed for Bangladesh market (`docs/21-bangladesh-market-spec.md`) |
 | D7 | **AI provider** | Gemini (free tier, multimodal) through the AI SDK | OpenAI, Anthropic (swap by config) |
 | D8 | **Backend** | Custom on Supabase (ADR-002) | Medusa v2 to save time on commerce core |
 | D9 | **Accounts** | Supabase, Vercel, Stripe, SSLCommerz sandbox, Google AI Studio, Resend, Sentry, PostHog (all free tiers) | Need you to create or confirm these in Phase 1 |

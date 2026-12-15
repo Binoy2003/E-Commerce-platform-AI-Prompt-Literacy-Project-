@@ -45,12 +45,14 @@
 | 18 | [Guardrails & Cybersecurity Test Suite](./docs/18-guardrails-and-cybersecurity.md) | AI/OWASP/cost/dev guardrails (`G-*`) and 11-suite free cybersecurity test program (`SEC-01`–`SEC-11`) |
 | 19 | [Free-Tier-Only Deployment Guide](./docs/19-free-tier-deployment.md) | \$0 stack (Vercel Hobby, Supabase Free + 5-day keep-alive, Gemini Free, GitHub Actions CI/Security/Backups, Render/Docker fallback) |
 | 20 | [Master Website Test Case Suite (Senior QA)](./docs/20-master-test-cases.md) | 126 numbered end-to-end/edge-case/race/a11y/perf test cases (`TC-AUTH`–`TC-NFR`), paired with 20 LLM red-team + 10 financial + 14-table RLS security matrices |
+| 21 | [Bangladesh Market Specification](./docs/21-bangladesh-market-spec.md) | Locked BD-first localization: BDT (`৳`), COD + SSLCommerz (bKash/Nagad/Rocket), 8 divisions / 64 districts / 495 upazilas, Banglish search, BD couriers, Eid/Boishakh calendar |
 
 **Other folders & root files**
 
 - [`BOOT.md`](./BOOT.md) — 1-page zero-reminder cold-start guide for any new AI session or model (paired with auto-loaded [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md), and [`.github/copilot-instructions.md`](./.github/copilot-instructions.md))
 - [`agents/`](./agents/README.md) — **12 specialist AI agent blueprints** (Orchestrator, Builders, UI Craftsman, AI Concierge Engineer, Verifier, Clean-Session Tester, Bug Finder, Different-Model Feature Finder, Autoresearch, Benchmark, and Adversarial Council)
-- [`TODO.md`](./TODO.md) — master task & requirement checklist tracking every phase, blocker, QA gate, autoresearch track, benchmark, and submission deliverable
+- [`REMAINING.md`](./REMAINING.md) — **live "what is left to do" record** (contains ONLY unfinished tasks + burn-down count; remove items as you finish them)
+- [`TODO.md`](./TODO.md) — complete historical checklist (both done `[x]` and pending `[ ]`) across every phase, blocker, QA gate, autoresearch track, benchmark, and submission deliverable
 - [`HANDOFF.md`](./HANDOFF.md) & [`STATUS.md`](./STATUS.md) — live continuity state so any new AI agent or model can resume immediately
 - [`prompts/`](./prompts/) — verbatim prompt log, reusable prompt templates, and full AI session transcripts for faculty review
 - [`autoresearch/`](./autoresearch/) — `program.md` files for each autonomous optimization track

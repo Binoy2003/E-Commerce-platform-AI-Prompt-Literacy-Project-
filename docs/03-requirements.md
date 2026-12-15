@@ -23,9 +23,9 @@ IDs are referenced in commits, tests and PRs.
 | | FR-CART-03 | Totals: subtotal, shipping estimate, discount, tax/VAT, grand total, all shown **in the cart** | M | 2 |
 | | FR-CART-04 | Multi-seller cart split into per-seller shipments | M | 2 |
 | **Checkout & Payment**: shipping details, secure online payment | FR-PAY-01 | Address form with Bangladesh division/district/upazila picker; international address option | M | 2 |
-| | FR-PAY-02 | Stripe Checkout or Payment Element (test mode), cards in USD | M | 2 |
-| | FR-PAY-03 | SSLCommerz sandbox (bKash, Nagad, cards) in BDT | S | 2 |
-| | FR-PAY-04 | Cash on delivery (common in BD) | S | 2 |
+| | FR-PAY-02 | Stripe Checkout or Payment Element (test mode), international/diaspora card fallback | S | 2 |
+| | FR-PAY-03 | SSLCommerz sandbox (bKash, Nagad, Rocket, Upay, BD cards) in BDT (primary BD gateway; see [21](./21-bangladesh-market-spec.md)) | M | 2 |
+| | FR-PAY-04 | Cash on Delivery (COD — primary BD checkout rail with Dhaka/Outside-Dhaka zone fees & open-box check) | M | 2 |
 | | FR-PAY-05 | Webhook-verified payment confirmation; idempotent order creation | M | 2 |
 | **Order Tracking**: past orders, delivery status | FR-ORD-01 | Order history list with filters | M | 2 |
 | | FR-ORD-02 | Status timeline: `pending → paid → processing → shipped → out_for_delivery → delivered` (plus `cancelled`, `refunded`) | M | 2 |

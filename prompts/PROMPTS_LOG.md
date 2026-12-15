@@ -109,3 +109,13 @@
 > Write down all the test cases that will be checked for testing the websites. Think like you are the senior tester of a company which has experience about 20 years. 
 
 **Outcome:** Authored the 20-year Principal QA Master Website Test Case Suite at [`docs/20-master-test-cases.md`](../docs/20-master-test-cases.md) (126 numbered release-gated test cases `TC-AUTH-001` through `TC-NFR-011` across auth/RBAC, catalog/search/PDP, multi-tab/multi-seller cart, checkout/webhooks/races, order state machine, seller/admin portals, Realtime messaging, Haat Concierge/visual search/Agent API, reviews/wishlist, responsive/bilingual/a11y, and perf/load/scale/security, linked to the 20 LLM red-team + 10 financial + 14-table RLS security matrices); wired directly into [`agents/07-tester-qa.md`](../agents/07-tester-qa.md), [`README.md`](../README.md), [`BOOT.md`](../BOOT.md), [`HANDOFF.md`](../HANDOFF.md), and [`TODO.md`](../TODO.md); verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-010 · 2026-12-15 14:19 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> This whole thing should be done for the Bangladesh market. And you also make an MD file for what is left to do. In that, we will track records of what things have not been done yet. 
+
+**Outcome:** Locked Haat specifically for the **Bangladesh market** in [`docs/21-bangladesh-market-spec.md`](../docs/21-bangladesh-market-spec.md) (BDT `৳` primary, COD + SSLCommerz bKash/Nagad/Rocket upgraded to Must in [`docs/03-requirements.md`](../docs/03-requirements.md), 8 Divisions / 64 Districts / 495 Upazilas static geo data, Banglish search & Concierge support, BD courier zones, Eid/Pohela Boishakh retail calendar, `Asia/Dhaka` timezone, Singapore low-latency hosting) and created [`REMAINING.md`](../REMAINING.md) tracking all 63 remaining unfinished tasks with burn-down summary; wired `REMAINING.md` into [`AGENTS.md`](../AGENTS.md), [`BOOT.md`](../BOOT.md), [`README.md`](../README.md), [`HANDOFF.md`](../HANDOFF.md), [`TODO.md`](../TODO.md), and [`.agents/hooks/session-start.py`](../.agents/hooks/session-start.py); verified links & hook, exported Session 1, and committed cleanly to `main`.
