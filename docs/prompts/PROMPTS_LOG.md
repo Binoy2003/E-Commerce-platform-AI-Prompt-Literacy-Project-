@@ -289,3 +289,13 @@
 > give me the answers
 
 **Outcome:** Gave short direct answers to P-026. Running it locally: no (about 7 GB RAM, no GPU). Running it with Google AI Pro: no (no GPU compute included). Orchestration: yes, through the OpenCode/Cline CLI pointed at a hosted Qwen API or a rented GPU. Speed with a full context: roughly 30–150 tok/s depending on the host.
+
+---
+
+### P-028 · 2026-12-15 20:12 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+
+**Prompt (verbatim):**
+
+> i have google colab with a100 with it with 200 compute... i want to use the. my antigravity models will be the orchestrator and the colabs qwen models will be the works. antigravity models passes the work to the qwen models it do the works and antigravity models will verify them. is it doable?
+
+**Outcome:** Confirmed it's doable with this setup: vLLM serving Qwen3.5-35B-A3B on the Colab A100 (OpenAI-compatible, protected by an API key), a Cloudflare tunnel, OpenCode pointed at that endpoint, and Antigravity orchestrating and verifying. Explained what fits on a 40 GB vs 80 GB card, gave rough speeds, estimated the 200 units at roughly 15–18 A100 hours, and listed the Colab session and terms caveats. Offered to build the notebook and wrapper script once the user confirms the card size and model name.
