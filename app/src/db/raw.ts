@@ -9,7 +9,8 @@ function resolveDatabaseUrl(): string {
   if (
     env.HAAT_DEMO_MODE === "isolated" ||
     env.NODE_ENV !== "production" ||
-    process.env.SKIP_ENV_VALIDATION === "1"
+    process.env.SKIP_ENV_VALIDATION === "1" ||
+    process.env.SKIP_ENV_VALIDATION === "true"
   ) {
     return "postgresql://haat:haat_local_dev@localhost:5432/haat";
   }

@@ -1,5 +1,5 @@
 import createMiddleware from "next-intl/middleware";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
@@ -45,19 +45,12 @@ function buildCsp(nonce: string, isPrivateRoute: boolean): string {
   ].join("; ");
 }
 
-function applySecurityHeaders(
-  response: NextResponse,
-  pathname: string,
-  nonce: string
-): NextResponse {
-  const isPrivateRoute =
-    /^\/(?:(?:en|bn)\/)?(?:account|seller|admin|auth|checkout|developers)/.test(pathname);
-
+function applySecurityHeaders(response: NextResponse, csp: string): NextResponse {
   response.headers.set(
     "Strict-Transport-Security",
     "max-age=63072000; includeSubDomains; preload"
   );
-  response.headers.set("Content-Security-Policy", buildCsp(nonce, isPrivateRoute));
+  response.headers.set("Content-Security-Policy", csp);
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -73,14 +66,42 @@ function applySecurityHeaders(
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const nonce = generateNonce();
+  const isPrivateRoute =
+    /^\/(?:(?:en|bn)\/)?(?:account|seller|admin|auth|checkout|developers)/.test(pathname);
+  const csp = buildCsp(nonce, isPrivateRoute);
 
   if (pathname.startsWith("/api/")) {
-    return applySecurityHeaders(NextResponse.next(), pathname, nonce);
+    return applySecurityHeaders(NextResponse.next(), csp);
   }
 
-  const response = intlMiddleware(request);
-  response.headers.set("x-middleware-request-x-nonce", nonce);
-  return applySecurityHeaders(response, pathname, nonce);
+  // Propagate both `x-nonce` and `content-security-policy` onto request headers BEFORE
+  // invoking `intlMiddleware` so Next.js unpacks them into SSR `headers()` and auto-attaches
+  // the matching nonce to all framework hydration & chunk `<script>` tags without leaking
+  // internal `x-middleware-request-*` headers on HTTP responses.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("content-security-policy", csp);
+
+  const forwardedRequest = new NextRequest(request.url, {
+    headers: requestHeaders,
+    method: request.method,
+  });
+
+  const response = intlMiddleware(forwardedRequest);
+
+  // Ensure override headers include x-nonce & content-security-policy for non-redirect responses
+  if (!response.headers.has("location")) {
+    const existingOverrides = (response.headers.get("x-middleware-override-headers") ?? "")
+      .split(",")
+      .map((h) => h.trim().toLowerCase())
+      .filter(Boolean);
+    const merged = new Set([...existingOverrides, "x-nonce", "content-security-policy"]);
+    response.headers.set("x-middleware-override-headers", Array.from(merged).join(","));
+    response.headers.set("x-middleware-request-x-nonce", nonce);
+    response.headers.set("x-middleware-request-content-security-policy", csp);
+  }
+
+  return applySecurityHeaders(response, csp);
 }
 
 export const config = {

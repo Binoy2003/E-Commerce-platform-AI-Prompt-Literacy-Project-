@@ -40,11 +40,15 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 # Create role, database, and extensions idempotently
+# Note: `haat` is the non-superuser DB owner with BYPASSRLS so migrations/auth/rate-limit work under FORCE RLS,
+# while every request query via db.asUser()/asAnon() drops privileges via `SET LOCAL ROLE haat_app`/`haat_anon` (NOBYPASSRLS).
 gosu postgres psql -v ON_ERROR_STOP=1 <<-SQL >/dev/null
   DO \$\$
   BEGIN
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'haat') THEN
-      CREATE ROLE haat LOGIN CREATEROLE PASSWORD 'haat_demo_local';
+      CREATE ROLE haat LOGIN CREATEROLE BYPASSRLS PASSWORD 'haat_demo_local';
+    ELSE
+      ALTER ROLE haat WITH LOGIN CREATEROLE BYPASSRLS;
     END IF;
   END
   \$\$;

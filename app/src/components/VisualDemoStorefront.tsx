@@ -1112,7 +1112,7 @@ export function VisualDemoStorefront({
                   key={chip}
                   type="button"
                   onClick={() => handleConciergeAsk(chip)}
-                  className="min-h-[36px] rounded-full border border-border bg-surface-warm/70 px-3 py-1.5 text-[11px] font-medium text-ink transition-colors hover:border-primary"
+                  className="min-h-[44px] rounded-full border border-border bg-surface-warm/70 px-3.5 py-2 text-[11px] font-medium text-ink transition-colors hover:border-primary"
                 >
                   {chip}
                 </button>

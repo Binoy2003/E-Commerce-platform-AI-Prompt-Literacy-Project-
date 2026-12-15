@@ -107,6 +107,22 @@ describe.skipIf(!RUN_INTEGRATION)("SEC-05 PostgreSQL 16 Full Peer-Tenant RLS Mat
     expect((await asApp(CUST_B, (tx) => tx.unsafe(`SELECT id FROM public.carts WHERE user_id = '${CUST_A}'`))).length).toBe(0);
     expect((await asApp(CUST_B, (tx) => tx.unsafe(`SELECT * FROM public.wishlist_items WHERE user_id = '${CUST_A}'`))).length).toBe(0);
 
+    // custB cannot mutate or delete custA's addresses or wishlist (0 rows affected)
+    expect(
+      (
+        await asApp(CUST_B, (tx) =>
+          tx.unsafe(`DELETE FROM public.addresses WHERE user_id = '${CUST_A}' RETURNING id`)
+        )
+      ).length
+    ).toBe(0);
+    expect(
+      (
+        await asApp(CUST_B, (tx) =>
+          tx.unsafe(`UPDATE public.profiles SET full_name = 'Hijacked' WHERE id = '${CUST_A}' RETURNING id`)
+        )
+      ).length
+    ).toBe(0);
+
     // Admin can read custA's address, but DELETE deletes 0 rows (owner-only delete policy, P2-1)
     const adminDeleted = await asApp(ADMIN, (tx) =>
       tx.unsafe(`DELETE FROM public.addresses WHERE user_id = '${CUST_A}' RETURNING id`)
@@ -161,13 +177,22 @@ describe.skipIf(!RUN_INTEGRATION)("SEC-05 PostgreSQL 16 Full Peer-Tenant RLS Mat
       asApp(CUST_A, (tx) => tx.unsafe(`SELECT min_negotiable_price_paisa FROM public.products`))
     ).rejects.toThrow(/permission denied/i);
 
-    // Approved SellerA CAN update own variant price inside a rolled-back savepoint test
+    // Approved SellerA CAN update own variant (no-op label update verifying write policy)
     await asApp(SELLER_A, async (tx) => {
       const updated = await tx.unsafe(
         `UPDATE public.product_variants SET label_en = label_en WHERE product_id = '${KARIM_PRODUCT_ID}' RETURNING id`
       );
       expect(updated.length).toBeGreaterThanOrEqual(1);
     });
+
+    // custA cannot mutate inventory.on_hand (0 rows affected)
+    expect(
+      (
+        await asApp(CUST_A, (tx) =>
+          tx.unsafe(`UPDATE public.inventory SET on_hand = 999 RETURNING variant_id`)
+        )
+      ).length
+    ).toBe(0);
   });
 
   it("orders, shipments & payments_public: sellerA sees own shipment summary only (0 orders PII & 0 payments); sellerB sees 0 shipments; custA sees own payments_public without raw (P1-2, P2-1)", async () => {
@@ -201,9 +226,18 @@ describe.skipIf(!RUN_INTEGRATION)("SEC-05 PostgreSQL 16 Full Peer-Tenant RLS Mat
     ).rejects.toThrow(/permission denied|row-level security/i);
   });
 
-  it("admin_audit_logs & dev_email_inbox: non-admin sees 0 rows, admin sees seeded rows", async () => {
+  it("admin_audit_logs & dev_email_inbox: non-admin sees 0 rows and cannot insert, admin sees seeded rows", async () => {
     expect((await asApp(CUST_A, (tx) => tx.unsafe(`SELECT * FROM public.dev_email_inbox`))).length).toBe(0);
     expect((await asApp(SELLER_A, (tx) => tx.unsafe(`SELECT * FROM public.dev_email_inbox`))).length).toBe(0);
+    expect((await asApp(CUST_A, (tx) => tx.unsafe(`SELECT * FROM public.admin_audit_logs`))).length).toBe(0);
     expect((await asApp(ADMIN, (tx) => tx.unsafe(`SELECT * FROM public.dev_email_inbox`))).length).toBeGreaterThanOrEqual(1);
+
+    await expect(
+      asApp(CUST_A, (tx) =>
+        tx.unsafe(
+          `INSERT INTO public.admin_audit_logs (actor_id, action, target_type, target_id) VALUES ('${CUST_A}', 'fake', 'user', '1')`
+        )
+      )
+    ).rejects.toThrow(/row-level security/i);
   });
 });

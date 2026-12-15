@@ -13,15 +13,18 @@ if (!databaseUrl) {
   process.exit(1);
 }
 
-// Fail-closed runtime safety guard before touching the database
-if (process.env.HAAT_DEMO_MODE === "isolated") {
+const shouldSeedDemo =
+  process.env.HAAT_DEMO_MODE === "isolated" || process.env.HAAT_SEED_DEMO === "1";
+
+// Fail-closed runtime safety guard before touching the database or seeding demo credentials
+if (process.env.HAAT_DEMO_MODE === "isolated" || shouldSeedDemo) {
   if (
     process.env.VERCEL_ENV === "production" ||
     process.env.VERCEL_ENV === "preview" ||
     (process.env.STRIPE_SECRET_KEY && process.env.STRIPE_SECRET_KEY.startsWith("sk_live_")) ||
     process.env.SSLCOMMERZ_SANDBOX === "false"
   ) {
-    console.error("[db-bootstrap] FATAL: HAAT_DEMO_MODE=isolated cannot run with production/preview credentials.");
+    console.error("[db-bootstrap] FATAL: Demo mode / demo seeding cannot run with production/preview credentials.");
     process.exit(1);
   }
 }
@@ -45,9 +48,6 @@ function runPsqlVarQuery(sqlTemplate, fileName) {
     { input: `${sqlTemplate}\n`, encoding: "utf8" }
   ).trim();
 }
-
-const shouldSeedDemo =
-  process.env.HAAT_DEMO_MODE === "isolated" || process.env.HAAT_SEED_DEMO === "1";
 
 const files = fs
   .readdirSync(migrationsDir)

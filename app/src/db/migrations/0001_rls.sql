@@ -140,7 +140,7 @@ GRANT SELECT (
 -- Grants for haat_app (column-restricted least privilege)
 GRANT SELECT, UPDATE (full_name, avatar_url, phone, locale, currency) ON public.profiles TO haat_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.addresses, public.carts, public.cart_items, public.wishlist_items TO haat_app;
-GRANT SELECT, INSERT, UPDATE (name, name_bn, region_en, region_bn, logo_url, bio_en, bio_bn) ON public.sellers TO haat_app;
+GRANT SELECT, INSERT (owner_id, name, name_bn, slug, region_en, region_bn, logo_url, bio_en, bio_bn, status), UPDATE (name, name_bn, region_en, region_bn, logo_url, bio_en, bio_bn) ON public.sellers TO haat_app;
 GRANT SELECT ON public.categories, public.orders, public.shipments, public.payments_public, public.seller_order_summaries TO haat_app;
 -- Column-scoped SELECT on payments (NEVER exposes `raw` JSONB to haat_app)
 GRANT SELECT (id, order_id, provider, amount_paisa, status, created_at) ON public.payments TO haat_app;

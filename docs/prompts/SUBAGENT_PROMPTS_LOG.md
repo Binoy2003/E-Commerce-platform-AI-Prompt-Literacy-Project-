@@ -1105,3 +1105,229 @@
 > - **Curated `VisualDemoStorefront.tsx` & `AccountPortal.tsx` rendering:** User inputs (`heroPrompt`, `conciergeInput`, address fields) are rendered via React text nodes (no `dangerouslySetInnerHTML` on user data; only static `THEME_INIT_SCRIPT` in `layout.tsx:90`).
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-047 · 2026-12-15 19:37 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Verifier #2 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `06-verifier-senior` (Higher-Model Verifier) running in a brand-new clean session to re-verify branch `feat/p1-next-scaffold` at commit `641e6f2` after P0/P1/P2 remediation.
+> You are strictly read-only; do NOT edit files or commit.
+>
+> Verify all previously flagged architecture & security contracts:
+> 1. `app/src/lib/demo-guard.ts`, `app/src/lib/auth.ts`, `app/src/env.ts`, `app/src/db/raw.ts`: production `AUTH_SECRET` >= 32 non-placeholder enforcement, `HAAT_DEMO_MODE=isolated` fail-closed checks (production/preview/non-loopback/live keys/opt-in), Google OAuth DB provisioning & email_verified check, standard-mode emailVerifiedAt enforcement, periodic role refresh.
+> 2. `app/src/db/migrations/0001_rls.sql`, `0000_init.sql`, `0002_demo_seed.sql`, `app/src/db/index.ts`: all 21 public tables FORCE RLS, `REVOKE ALL FROM PUBLIC`, `haat_role()` SECURITY DEFINER lookup from `profiles`, `orders` buyer-only + `seller_order_summaries`, `payments_public` security_invoker + column-scoped grants, column-restricted `products` updates + approved-seller check + metric tamper trigger, owner-only write policies on `addresses`/`carts`/`wishlist_items`, seller write policies on variants/inventory/images.
+> 3. `app/src/lib/rate-limit.ts`, `app/src/app/api/auth/register/route.ts`, `app/src/app/api/account/addresses/route.ts`, `app/src/middleware.ts`, `app/vercel.json`, `app/src/app/[locale]/layout.tsx`, `app/src/app/global-error.tsx`: rate limiting, JSON parse 400s, upazila & international address handling, per-request CSP nonce without script `'unsafe-inline'`, `eslint.config.mjs` `@/db/raw` restriction.
+> 4. `app/src/modules/catalog/queries.ts`, `app/src/components/{VisualDemoStorefront,AccountPortal}.tsx`: scoped `inArray` queries, per-variant stock bounds, Tangail/Jessore maker Concierge branches, Escape key close, lazy macro hover mount, `htmlFor`/`id` form labels, 44px touch targets, 0 raw hex colors, 0 `.md` in `app/`.
+>
+> Return:
+> - Exact verdict: `VERIFIER: PASS` or `VERIFIER: BLOCKED`
+> - Any remaining P0/P1/P2 defects with exact `file:line`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-048 · 2026-12-15 19:37 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session QA Tester #2 · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `07-tester-qa` (Clean-Session QA Tester) running in a brand-new clean session to re-verify branch `feat/p1-next-scaffold` at commit `641e6f2`.
+> Do NOT edit files or commit. Execute read-only verification commands and report exact output:
+> 1. `pnpm --dir app run check:no-hex`
+> 2. `pnpm --dir app run typecheck`
+> 3. `pnpm --dir app run lint`
+> 4. `pnpm --dir app run test:run`
+> 5. Verify 0 `.md` files in `app/` (excluding `node_modules`/`.next`) and 0 broken relative Markdown links in `docs/`.
+> 6. Verify EVERY image/video under `app/public/assets/` against `docs/trackers/BRAND_ASSETS.md` Section 5 byte budgets (products <= 80,000 B decimal; editorial <= 140,000 B decimal; hero poster <= 120,000 B; hero webm <= 2,200,000 B).
+> 7. Inspect `app/src/db/__tests__/rls.integration.test.ts` and `app/src/lib/bd-geo.json` / `bd-geo.ts` / `bd-geo.test.ts` to verify peer-tenant RLS test completeness (`anon`, `custA`, `custB`, `sellerA`, `sellerB`, `pendingSeller`, `admin` — noting that live Postgres runs on host port 5433 outside sandbox where the orchestrator ran 7/7 pass, and inspect the test assertions carefully for any fake/vacuous assertions).
+>
+> Return exact verdict line `TESTER: PASS` or `TESTER: FAIL` with raw counts and any remaining defects.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-049 · 2026-12-15 19:37 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Security Hunter #2 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Bug Finder & Adversarial Security Auditor) running in a brand-new clean session on branch `feat/p1-next-scaffold` at commit `641e6f2` after P0/P1/P2 remediation.
+> You are strictly read-only; do NOT modify files.
+>
+> Re-audit `app/src/**`, `app/scripts/**`, `app/Dockerfile*`, `app/vercel.json`, `app/.env.example`, and `docker-compose.yml` aggressively for ANY remaining `P0` or `P1` bugs or security vulnerabilities (auth bypass, secret fallback, demo-mode escape, RLS leak/bypass, SQLi, XSS, CSP weakness, CSRF, race condition, stock oversell, DoS/unbounded query).
+>
+> Return:
+> - Exact line: `P0 count: <N>, P1 count: <M>`
+> - Severity-ranked table of ANY remaining findings (`file:line`, impact, fix)
+> - Clear verdict: `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: BLOCKED`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-050 · 2026-12-15 19:41 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: FAIL
+>
+> Clean-session QA verification on branch `feat/p1-next-scaffold` at commit `641e6f2` (unmodified by tester; pre-existing dirty file `docs/prompts/SUBAGENT_PROMPTS_LOG.md`).
+>
+> ### 1–4. Automated Checks (Exact Commands & Output)
+> 1. `pnpm --dir app run check:no-hex` -> exit `0`
+>    - `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> 2. `pnpm --dir app run typecheck` -> exit `0` (`tsc --noEmit`)
+> 3. `pnpm --dir app run lint` -> exit `0` (`eslint .`)
+> 4. `pnpm --dir app run test:run` -> exit `0`
+>    - `Test Files  3 passed | 1 skipped (4)`
+>    - `Tests       19 passed | 7 skipped (26)`
+>    - `src/lib/__tests__/demo-guard.test.ts`: 7 passed
+>    - `src/lib/__tests__/bd-geo.test.ts`: 3 passed
+>    - `src/lib/__tests__/format.test.ts`: 9 passed
+>    - `src/db/__tests__/rls.integration.test.ts`: 7 skipped (expected inside sandbox because `RUN_RLS_TESTS=1` and `DATABASE_URL` are unset; live Postgres runs on host port 5433 outside sandbox)
+>
+> ### 5. Repo Hygiene & Docs Links
+> - `.md` files in `app/` (excluding `node_modules` and `.next`): `0`
+> - Relative Markdown links in `docs/` (outside code fences): `446` checked, `0` broken
+>
+> ### 6. Asset Byte Budgets (`app/public/assets/` vs `docs/trackers/BRAND_ASSETS.md` Section 5)
+> All 16 files under `app/public/assets/` are within budget, and all 16 `/assets/...` references in `app/src/` resolve to existing files (`0` missing):
+> - Products (`<= 80,000 B`):
+>   - `dhamrai-brass-lamp.webp`: `47,762 B` (PASS)
+>   - `eid-panjabi-hero.webp`: `55,160 B` (PASS)
+>   - `eid-panjabi-macro.webp`: `70,686 B` (PASS)
+>   - `jamdani-saree-hero.webp`: `69,362 B` (PASS)
+>   - `jamdani-saree-macro.webp`: `75,502 B` (PASS)
+>   - `jessore-kantha-throw.webp`: `71,900 B` (PASS)
+>   - `sundarbans-honey-jar.webp`: `45,756 B` (PASS)
+>   - `sylhet-tea-terracotta.webp`: `75,154 B` (PASS)
+> - Editorial (`<= 140,000 B`):
+>   - `hero-eid-dhaka.webp`: `134,072 B` (PASS)
+>   - `maker-jessore-kantha.webp`: `108,776 B` (PASS)
+>   - `maker-tangail-loom.webp`: `111,444 B` (PASS)
+> - Video / Poster:
+>   - `hero-eid-poster.webp`: `115,464 B` (`<= 120,000 B`, PASS)
+>   - `hero-eid-desktop.webm`: `352,249 B` (`<= 2,200,000 B`, PASS)
+>   - `hero-eid-desktop.mp4`: `560,575 B` (H.264 fallback)
+> - Brand SVGs:
+>   - `favicon.svg`: `335 B`
+>   - `pattern-kantha.svg`: `718 B`
+>
+> ### 7. Inspection of `rls.integration.test.ts` and `bd-geo.*`
+> - `app/src/lib/bd-geo.json`, `bd-geo.ts`, `bd-geo.test.ts`:
+>   - Data integrity verified: 8 divisions (`Dhaka`: 13, `Chattogram`: 11, `Rajshahi`: 8, `Khulna`: 10, `Barishal`: 6, `Sylhet`: 4, `Rangpur`: 8, `Mymensingh`: 4), 64 unique districts, 486 upazilas total (minimum 3 per district, 0 empty arrays, 0 missing `name_bn`).
+>   - `bd-geo.test.ts` makes non-vacuous assertions on totals, uniqueness, district/upazila lookups, and invalid-input rejections.
+> - `app/src/db/__tests__/rls.integration.test.ts` + `0000_init.sql` + `0001_rls.sql` + `0002_demo_seed.sql`:
+>   - Assertions are genuine and non-vacuous against the seeded fixtures (`anon`, `custA`, `custB`, `sellerA`, `sellerB`, `pendingSeller`, `admin`):
+>     - Verifies `ENABLE` + `FORCE ROW LEVEL SECURITY` on every `public` table (all 21 tables in `0000_init.sql` have both in `0001_rls.sql`).
+>     - Verifies `haat_anon` sees 6 active approved products, 0 drafts, 0 non-approved sellers, and gets `permission denied` on `users`, `profiles`, `addresses`, `orders`, `payments`, `rate_limit_buckets`, and `min_negotiable_price_paisa`.
+>     - Verifies `haat_role()` ignores `app.current_user_role` GUC spoofing, `custA` cannot escalate `profiles.role`, `custB` sees 0 of `custA`'s `profiles`/`addresses`/`carts`/`wishlist_items`/`orders`/`payments_public`, `admin` `DELETE` on `custA` addresses affects 0 rows, `pendingSeller` cannot self-approve or publish active products, `sellerB` cannot read `sellerA` drafts or mutate `sellerA` products/shipments, `sellerA` cannot read `orders`/`payments_public` or tamper with `rating_avg`, `custA` cannot read `payments.raw` or insert `orders`, and non-admins see 0 rows in `dev_email_inbox`.
+>
+> ### Remaining Defects Found
+> 1. **[P1 / Blocking] Broken CSP `x-nonce` propagation in `app/src/middleware.ts` (lines 81–83) for `next-intl` routes:**
+>    - `middleware.ts` runs `const response = intlMiddleware(request);` and then calls `response.headers.set("x-middleware-request-x-nonce", nonce);` without adding `x-nonce` to `x-middleware-override-headers` (and without passing `x-nonce` on the request headers into `intlMiddleware`).
+>    - Verified in `app/node_modules/next-intl/dist/esm/production/middleware/middleware.js` (`k(r)`) and `app/node_modules/next/dist/esm/server/lib/router-utils/resolve-routes.js` (lines 363–415): `intlMiddleware` sets `x-middleware-override-headers` to the incoming request headers + `x-next-intl-locale` (excluding `x-nonce`). Next.js `resolve-routes.js` only unpacks `x-middleware-request-<key>` into `req.headers[key]` for keys listed in `x-middleware-override-headers`.
+>    - Impact: `(await headers()).get("x-nonce")` in `app/src/app/[locale]/layout.tsx` (line 81) receives `null` (`nonce={undefined}` on `<script>` at line 92), `x-middleware-request-x-nonce` leaks in the HTTP response headers, and `Content-Security-Policy: script-src 'self' 'nonce-...' 'strict-dynamic'` blocks inline scripts (including `THEME_INIT_SCRIPT` and Next.js inline hydration scripts lacking the matching nonce).
+>    - Fix direction: set `x-nonce` on a cloned `NextRequest`/headers object before passing it to `intlMiddleware` (or append `x-nonce` to `x-middleware-override-headers` on `response`) and add an automated test / live header check verifying `x-nonce` reaches `LocaleLayout` and `x-middleware-request-x-nonce` is not exposed in response headers.
+>
+> 2. **[Minor / Test Coverage] Gaps in `app/src/db/__tests__/rls.integration.test.ts` (and sandbox skip):**
+>    - Test 7 is titled `"admin_audit_logs & dev_email_inbox: non-admin sees 0 rows, admin sees seeded rows"`, yet it only queries `dev_email_inbox` and has no assertion on `admin_audit_logs` (nor does it assert `custA`/`sellerA` cannot `INSERT` into `admin_audit_logs` or `dev_email_inbox`).
+>    - Cross-tenant negative write tests (`custB` attempting `UPDATE`/`DELETE` on `custA` `profiles`/`addresses`/`carts`/`wishlist_items`, and `custA`/`sellerB` attempting mutations on `product_variants`/`inventory`) are enforced in `0001_rls.sql` but not explicitly asserted in `rls.integration.test.ts`.
+>    - Line 164 comment says `"inside a rolled-back savepoint test"`, though `asApp` commits the no-op `SET label_en = label_en`.
+>    - Note: `rls.integration.test.ts` could not be executed inside this sandbox (7 skipped) due to Postgres running on host port 5433 outside sandbox.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-051 · 2026-12-15 19:42 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: BLOCKED
+>
+> Clean-session verification of branch `feat/p1-next-scaffold` at commit `641e6f2` (`641e6f25f5e73193125f34547cd01b491eee44cc`).
+>
+> ### Static Checks Run (Read-Only Sandbox)
+> - `pnpm lint` -> PASS (exit 0)
+> - `pnpm exec tsc --noEmit --incremental false` -> PASS (exit 0)
+> - `pnpm check:no-hex` -> PASS (exit 0; 0 raw `#hex` colors across `app/src/**/*.{ts,tsx}`)
+> - `find app -path 'app/node_modules' -prune -o -path 'app/.next' -prune -o -name '*.md' -print` -> PASS (0 `.md` files in `app/`)
+> - `bd-geo.json` verification -> PASS (8 divisions, 64 districts, 0 empty upazila arrays)
+> - `pnpm test:run` -> NOT COMPLETED in this read-only sandbox (`EROFS` writing `app/node_modules/.vite-temp/...`; `--configLoader native` also fails because `app/vitest.config.ts:12` uses `__dirname` under `"type": "module"`).
+> - `pnpm build` & `pnpm test:rls` -> NOT RUN (read-only sandbox; note `app/.next/BUILD_ID` timestamp `19:09:03` predates commit `641e6f2` at `19:37:33`).
+>
+> ---
+>
+> ### Defects Found
+>
+> | Severity | Location | Rule / Contract Violated | Required Fix |
+> |---|---|---|---|
+> | **P0** | `app/src/middleware.ts:81-83`, `app/src/app/[locale]/layout.tsx:81,92` | **CSP Nonce Plumbing Broken (Blocks All Client JS Hydration & Leaks Internal Header).** Verified against `app/node_modules/next-intl/dist/esm/production/middleware/middleware.js` + `app/node_modules/next/dist/server/web/spec-extension/response.js:34-39` + `app/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:378-430` + `app/node_modules/next/dist/server/app-render/app-render.js:108-109,1157`: (1) `intlMiddleware(request)` already calls `NextResponse.next({ request: { headers } })`, setting `x-middleware-override-headers` *without* `x-nonce` or `content-security-policy`. Appending `response.headers.set("x-middleware-request-x-nonce", nonce)` afterwards is ignored by `resolve-routes.js:395`, leaving `(await headers()).get("x-nonce")` as `null` in `[locale]/layout.tsx:81` AND leaking `x-middleware-request-x-nonce` in HTTP response headers (`resolve-routes.js:427`). (2) `middleware.ts` never sets `content-security-policy` on the *request* headers (`x-middleware-request-content-security-policy` + `x-middleware-override-headers`), which Next.js `app-render.js:108-109` (`getScriptNonceFromHeader`) uses to attach `nonce` to all Next.js RSC/hydration `<script>` tags. Under `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'` (where `'strict-dynamic'` ignores `'self'` and `'unsafe-inline'` is absent), browsers block `THEME_INIT_SCRIPT` AND all Next.js hydration/bundle scripts on `/en`, `/bn`, and `/en/account`. | Compute `csp` first and inject both `x-nonce` and `content-security-policy` onto the request headers BEFORE invoking `intlMiddleware` (e.g., pass `new NextRequest(request, { headers: reqHeaders })` where `reqHeaders` sets `x-nonce` and `content-security-policy`, or on non-redirect `intlMiddleware` responses merge `x-nonce` and `content-security-policy` into `x-middleware-override-headers` and set `x-middleware-request-x-nonce` + `x-middleware-request-content-security-policy`), and also apply `Content-Security-Policy` to the response. Do not attach `x-middleware-request-*` on redirect responses (`location`). |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:1115` | **Touch Target < 44px (`NFR-UX` / WCAG 2.2 AA).** Concierge quick-prompt chip buttons (`chip1`, `chip2`, `chip3`) use `min-h-[36px]`, below the 44px minimum target size enforced across the rest of the UI. (Also consider `min-h-[44px] inline-flex items-center` on desktop header nav links at lines `387,390,401` for consistency.) | Change `min-h-[36px]` to `min-h-[44px]` on `VisualDemoStorefront.tsx:1115`. |
+> | **P2** | `app/src/app/global-error.tsx:1-28` | **Unstyled Root Fallback.** `app/src/app/layout.tsx` does not import `./globals.css` (only `[locale]/layout.tsx` imports `../globals.css`). When `global-error.tsx` replaces the root layout, `bg-bg`, `text-ink`, `bg-primary`, `text-primary-fg`, and `font-display` have no CSS tokens/Tailwind utilities loaded. | Add `import "./globals.css";` at top of `app/src/app/global-error.tsx` (or include semantic fallback inline styles using the CSS variables). |
+> | **P3** | `app/src/lib/demo-guard.ts:145`, `app/src/db/raw.ts:12`, `app/vitest.config.ts:12` | **Minor Consistency Issues.** (1) `env.ts:62-63` and `demo-guard.ts:47` accept `SKIP_ENV_VALIDATION` as `"1"` or `"true"`, whereas `demo-guard.ts:145` and `raw.ts:12` only check `=== "1"`. (2) `vitest.config.ts:12` uses CommonJS `__dirname` inside `"type": "module"`, breaking `--configLoader native` (standard `bundle` loader works in writable environments). | Normalize `SKIP_ENV_VALIDATION === "1" \|\| SKIP_ENV_VALIDATION === "true"` in `demo-guard.ts:145` and `raw.ts:12`; optionally replace `__dirname` with `fileURLToPath(import.meta.url)` in `vitest.config.ts`. |
+>
+> ---
+>
+> ### Verified Passing Areas (No Defects Found)
+> 1. **Production Secret & Isolated Demo Fail-Closed Guards (`demo-guard.ts`, `auth.ts`, `env.ts`, `db/raw.ts`)**:
+>    - Standard production mode rejects missing, `< 32`-char, or known-placeholder `AUTH_SECRET` values.
+>    - `HAAT_DEMO_MODE=isolated` fails closed on `VERCEL_ENV=production|preview`, `sk_live_*`, `SSLCOMMERZ_SANDBOX=false`, non-loopback `NEXT_PUBLIC_APP_URL`, or `NODE_ENV=production` without `HAAT_ALLOW_LOCAL_DEMO=true`.
+>    - `auth.ts` enforces `emailVerifiedAt` in standard mode, checks `profile.email_verified` + provisions DB `users`+`profiles` transactionally on Google OAuth (`upsertGoogleUser`), disables `demo-persona` outside isolated mode, applies dummy bcrypt compare + per-email rate limit on login, and refreshes `profiles.role` every 5 minutes in `jwt()`.
+>    - `db/raw.ts` requires `DATABASE_URL` in standard production; `eslint.config.mjs` blocks `@/db/raw` imports in `src/app`, `src/modules`, and `src/components` (except `api/health` and `api/auth/**`).
+> 2. **21-Table Force-RLS & Least-Privilege Matrix (`0000_init.sql`, `0001_rls.sql`, `0002_demo_seed.sql`, `db/index.ts`)**:
+>    - All 21 public tables have both `ENABLE` and `FORCE ROW LEVEL SECURITY` plus `REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, haat_anon, haat_app` (and `anon`/`authenticated`).
+>    - `haat_role()` is `SECURITY DEFINER SET search_path = public` reading authoritative `profiles.role` (`app.current_user_role` GUC cannot be spoofed).
+>    - `orders` is buyer/admin SELECT-only (zero seller access); `seller_order_summaries` is `security_invoker = true` over `shipments`; `payments_public` is `security_invoker = true` + column-scoped `payments` SELECT excluding `raw` and `provider_ref`; `products` excludes `min_negotiable_price_paisa` from SELECT and blocks non-admin writes to `rating_avg`/`rating_count`/`is_featured` via column grants + `trg_products_no_metric_tampering` + approved-seller policy checks; `addresses`, `carts`, `cart_items`, and `wishlist_items` enforce owner-only writes; `product_variants`, `inventory`, and `product_images` restrict writes (`USING` & `WITH CHECK`) to owning approved sellers or admin.
+> 3. **API Routes & Catalog/UI (`rate-limit.ts`, `register/route.ts`, `addresses/route.ts`, `queries.ts`, `VisualDemoStorefront.tsx`, `AccountPortal.tsx`)**:
+>    - Rate limiter is atomic UNLOGGED Postgres and fails closed; `register` and `addresses` return 400 on malformed JSON, validate BD Geo hierarchy including upazilas (`isValidBdLocation`, `isValidBdUpazila`), and handle international phones/addresses.
+>    - `queries.ts` uses `asAnon()`, `inArray()` scoped queries, and per-variant `Math.max(0, onHand - reserved)` stock bounds; `VisualDemoStorefront.tsx` enforces per-variant `maxStock`, Tangail/Jessore Concierge maker branches, Escape-key modal/drawer close, and lazy hover/focus macro-image mounting; `AccountPortal.tsx` binds `htmlFor`/`id` on all form fields.
+>
+> Once the P0 CSP nonce middleware fix (and P2 `min-h-[44px]` + `global-error.tsx` CSS import) are applied, re-run `pnpm lint && pnpm typecheck && pnpm build && pnpm test:run`, re-run `pnpm test:rls` against Postgres 16, and verify in a real browser that `THEME_INIT_SCRIPT` and Next.js client hydration scripts execute with zero CSP console violations.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-052 · 2026-12-15 19:43 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> P0 count: 1, P1 count: 2
+>
+> Verdict: **BUG_FINDER: BLOCKED**
+>
+> Clean-session read-only security & bug audit on `feat/p1-next-scaffold` @ `641e6f2` (`app/src/**`, `app/scripts/**`, `app/Dockerfile*`, `app/vercel.json`, `app/.env.example`, `docker-compose.yml`).
+>
+> ---
+>
+> ### Severity-Ranked Findings (P0 / P1)
+>
+> | Sev | Location | Issue & Impact | Minimal Fix |
+> |---|---|---|---|
+> | **P0** | `app/scripts/docker-allinone-entrypoint.sh:47`, `app/src/db/migrations/0001_rls.sql:30-36,169-210`, `app/scripts/db-bootstrap.mjs:80-84` | **`FORCE ROW LEVEL SECURITY` on `haat` role without `BYPASSRLS` crashes `Dockerfile.allinone` boot & breaks all auth/rate-limiting on non-superuser DBs.** `641e6f2` enabled `FORCE ROW LEVEL SECURITY` on all 21 tables including `_haat_migrations`, `users`, `profiles`, and `rate_limit_buckets` (zero policies on `_haat_migrations`, `users`, `rate_limit_buckets`). In `docker-allinone-entrypoint.sh:47`, role `haat` is created via `CREATE ROLE haat LOGIN CREATEROLE` **without** `BYPASSRLS` or `SUPERUSER` (unlike `docker-compose.yml` where `POSTGRES_USER: haat` is superuser). Consequently: (1) `db-bootstrap.mjs:81` immediately fails after `0001_rls.sql` with SQLSTATE `42501` inserting into `_haat_migrations`, crashing container startup; (2) even if seeded, `rawDb` in `auth.ts`, `register/route.ts`, and `rate-limit.ts` connects as `haat` and is denied access to `users` (all logins fail) and `rate_limit_buckets` (`consumeRateLimit` fails closed on every request); (3) `public.haat_role()` (`SECURITY DEFINER` owned by `haat`) querying `profiles` hits `profiles_select_own` (`OR public.haat_role() = 'admin'`) causing infinite recursion (`stack depth limit exceeded`). | In `app/scripts/docker-allinone-entrypoint.sh:43-51`, create/alter role `haat` with `BYPASSRLS` (not `SUPERUSER`): `CREATE ROLE haat LOGIN CREATEROLE BYPASSRLS PASSWORD 'haat_demo_local';` plus idempotent `ALTER ROLE haat WITH LOGIN CREATEROLE BYPASSRLS;` for persisted volumes. `asUser()`/`asAnon()` still drop privileges via `SET LOCAL ROLE haat_app`/`haat_anon` (`NOBYPASSRLS`), preserving full 21-table RLS. Also ensure external DB provisioning docs require `BYPASSRLS` on the `DATABASE_URL` owner role. |
+> | **P1** | `app/src/middleware.ts:19,34,81-83`, `app/src/app/[locale]/layout.tsx:81,92` | **Broken CSP nonce propagation blocks ALL Next.js JS chunks & React hydration in browsers.** Verified directly against `next@15.5.7` internals (`node_modules/next/dist/server/app-render/app-render.js:108-109` & `server/lib/router-utils/resolve-routes.js:378-430`): (1) `buildCsp` emits `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`, under which CSP3 browsers **ignore `'self'`** and require every `<script>` to have the valid `nonce`; (2) Next.js ONLY extracts a nonce for its framework hydration/chunk `<script>` tags from the **request** `content-security-policy` header (`getScriptNonceFromHeader`), NEVER from `x-nonce` or the response CSP header; (3) `middleware.ts:82` sets `response.headers.set("x-middleware-request-x-nonce", nonce)` after `intlMiddleware(request)` **without** adding `x-nonce` or `content-security-policy` to `x-middleware-override-headers`, so `resolve-routes.js` never copies `x-nonce` into `req.headers` (making `headers().get("x-nonce")` `null` in `LocaleLayout`, stripping nonce from `THEME_INIT_SCRIPT` too, and leaking `x-middleware-request-x-nonce` on response headers). Result: 100% of client JS (`VisualDemoStorefront`, `AccountPortal`, bag/concierge drawers, sign-in/register, BD address form) is CSP-blocked in real browsers. | In `app/src/middleware.ts`, build `csp = buildCsp(nonce, isPrivateRoute)` before calling `intlMiddleware`, clone `request.headers` with `x-nonce` and `content-security-policy` set, pass `new NextRequest(request, { headers: requestHeaders })` into `intlMiddleware` (and verify `x-middleware-override-headers` / `x-middleware-request-*` are preserved across `intlMiddleware` rewrite/next responses). Verify rendered HTML `<script>` tags carry matching `nonce` in a live browser/curl check. |
+> | **P1** | `app/src/lib/rate-limit.ts:15-40,62-69`, `app/src/app/api/auth/register/route.ts:31-38,107` | **Spoofable `X-Forwarded-For` header bypasses `/api/auth/register` IP rate limit & enables bcrypt CPU DoS / unbounded `rate_limit_buckets` growth.** `extractClientIp()` unconditionally trusts the leftmost `x-forwarded-for` entry (`forwarded.split(",")[0]`). On standalone Docker, Render, or reverse proxies using `proxy_add_x_forwarded_for` (which append real IP to the right), an unauthenticated attacker rotating arbitrary `X-Forwarded-For: <random>` strings bypasses the `10/900s` IP limit (`auth:register:ip:${ip}`), triggering unlimited 12-round `bcrypt.hash` calls (CPU DoS) and inserting unbounded uncleaned rows into `public.rate_limit_buckets` (`TEXT PRIMARY KEY` with no TTL eviction). | Prefer trusted platform headers (`x-vercel-forwarded-for`, `cf-connecting-ip`, `x-real-ip`) or right-most untrusted-proxy hop when configured, validate IP syntax with `net.isIP()` (falling back to `"unknown"` on invalid/oversized values), add IP rate limiting on login where request context is available, and prune expired `rate_limit_buckets` rows periodically. |
+>
+> ---
+>
+> ### Additional Non-Blocking Findings (P2, Not Counted Above)
+>
+> - **P2 — `app/src/db/migrations/0001_rls.sql:143`:** `GRANT SELECT, INSERT, UPDATE (...) ON public.sellers TO haat_app` does not column-restrict `INSERT` (unlike `products`), allowing an authenticated user creating a `pending` seller row to set a forged `rating_avg` (e.g. `5.00`) instead of `0.00`. Fix: column-scope `GRANT INSERT` on `sellers` (excluding `rating_avg`, `id`, `created_at`) or enforce `rating_avg = 0.00` in a `BEFORE INSERT` trigger.
+> - **P2 — `app/src/app/api/auth/register/route.ts:95-104,142-150`:** In `standard` mode, existing emails return HTTP `202` while newly created unverified emails return HTTP `201` with user metadata, leaking whether an email is registered despite the generic `202` message. Fix: return uniform `202` + generic body in `standard` mode.
+> - **P2 — `app/scripts/db-bootstrap.mjs:17-27,50`:** The production/preview safety check on lines 17–27 only runs when `HAAT_DEMO_MODE === "isolated"`, whereas line 50 also enables demo seeding (`admin@haat.demo` / `HaatDemo2026!`) if `HAAT_SEED_DEMO=1` is set in `standard` mode. Fix: extend the `VERCEL_ENV` / `sk_live_` / `SSLCOMMERZ_SANDBOX=false` guard to `shouldSeedDemo`.
+>
+> ---
+>
+> ### Vectors Probed & Verified Safe
+> - **Demo-mode escape & `AUTH_SECRET` fallback (`demo-guard.ts`, `auth.ts`, `docker-entrypoint.sh`, `env.ts`):** `HAAT_DEMO_MODE=isolated` fails closed on `VERCEL_ENV=production|preview`, `sk_live_*`, `SSLCOMMERZ_SANDBOX=false`, non-loopback `NEXT_PUBLIC_APP_URL`, and `NODE_ENV=production` without `HAAT_ALLOW_LOCAL_DEMO=true`. Standard production enforces `AUTH_SECRET.length >= 32` and rejects known placeholder secrets. `demo-persona` provider and `/api/admin/dev-inbox` strictly reject non-isolated mode.
+> - **SQL injection (`db/index.ts`, `rate-limit.ts`, `queries.ts`, `addresses/route.ts`, `register/route.ts`, `db-bootstrap.mjs`):** All Drizzle queries and `db-bootstrap.mjs` (`psql -v fname=...` with `:'fname'`) are parameterized.
+> - **XSS (`[locale]/layout.tsx`, `VisualDemoStorefront.tsx`, `AccountPortal.tsx`, `register/route.ts`):** Static theme bootstrap script; zero `dangerouslySetInnerHTML` on dynamic data; HTML metacharacters stripped before storing `devEmailInbox` body.
+> - **CSRF (`rate-limit.ts`, `addresses/route.ts`, `register/route.ts`):** `assertSameOriginJson` enforces `application/json` on `POST`/`PUT`/`PATCH` and validates `Origin` against `NEXT_PUBLIC_APP_URL` / `Host` on all state-changing routes including `DELETE`.
+> - **RLS policies & column guards (`0001_rls.sql`, `queries.ts`):** When run under a `BYPASSRLS` connection role, `haat_anon` and `haat_app` (`NOBYPASSRLS`) are enforced across all 21 tables (`FORCE ROW LEVEL SECURITY`); `haat_role()` reads `public.profiles` via `SECURITY DEFINER` (blocks GUC/JWT spoofing); triggers guard `profiles.role`, `sellers.status`, and `products.{rating_avg,rating_count,is_featured}`; `min_negotiable_price_paisa` and `payments.raw` are excluded from grants; views use `security_invoker = true`; storefront catalog uses `asAnon()` with `.limit(12)` and `inArray()`.
+> - **Bounded queries & cart stock (`addresses/route.ts`, `dev-inbox/route.ts`, `VisualDemoStorefront.tsx`):** Endpoints cap results (`.limit(50)`, `.limit(30)`, `.limit(12)`); `addresses` enforces `MAX_ADDRESSES_PER_USER = 25` and handles `23505` default-address race with `409`; storefront tracks and clamps per-variant `onHand - reserved` stock.
+
+**Dispatch Status:** `dispatched`

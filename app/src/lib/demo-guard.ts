@@ -142,7 +142,8 @@ export function getValidatedAuthSecret(e: RuntimeSafetyEnv = process.env): strin
   if (
     isIsolatedDemo ||
     e.NODE_ENV !== "production" ||
-    e.SKIP_ENV_VALIDATION === "1"
+    e.SKIP_ENV_VALIDATION === "1" ||
+    e.SKIP_ENV_VALIDATION === "true"
   ) {
     return configured || "haat-isolated-demo-ephemeral-secret-32b-local";
   }

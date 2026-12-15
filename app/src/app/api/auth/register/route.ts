@@ -139,12 +139,24 @@ export async function POST(request: Request) {
       return newUser;
     });
 
+    if (!isIsolatedDemo) {
+      return NextResponse.json(
+        {
+          type: "https://haat.bd/errors/registration-accepted",
+          title: "If this email is new, a verification message has been queued",
+          status: 202,
+          emailVerified: false,
+        },
+        { status: 202 }
+      );
+    }
+
     return NextResponse.json(
       {
         id: created.id,
         email: created.email,
         role: "customer",
-        emailVerified: isIsolatedDemo,
+        emailVerified: true,
       },
       { status: 201 }
     );
