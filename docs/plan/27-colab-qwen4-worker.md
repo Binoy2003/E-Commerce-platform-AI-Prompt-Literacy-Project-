@@ -15,7 +15,7 @@ flowchart LR
 ## Files
 | File | Purpose |
 |---|---|
-| `app/scripts/colab/qwen4_vllm_server.py` | Paste into one Colab cell. Installs vLLM and cloudflared, caches weights in Drive, steps down the context ladder (1M → 512K → 256K → 128K) and the KV-cache ladder (fp8 → auto), turns on MTP speculative decoding, then prints the URL and key |
+| `app/scripts/colab/qwen4_vllm_server.py` | Paste into one Colab cell. Installs vLLM and cloudflared, keeps a one-time weight copy in Drive (`MyDrive/haat-models/`, loaded via local SSD), steps down the context ladder (1M → 512K → 256K → 128K) and the KV-cache ladder (fp8 → auto), turns on MTP speculative decoding, then prints the URL and key |
 | `app/scripts/run-opencode-qwen-colab.sh` | Tier-0 runner (same interface as `run-opencode-deepseek.sh`). Returns **exit 42** when the Colab worker is down, which fails over to DeepSeek, then Cline, then Antigravity flash |
 | `app/scripts/qwen-colab-check.py` | Speed and quality harness: decode tok/s, TTFT, long-context needle and prefill, tool-call validity, 6 coding tasks with hidden tests. Writes `docs/benchmarks/qwen-colab/<label>.json` |
 | `app/.env.qwen-colab` | **Git-ignored.** Holds the 4 lines printed by the Colab cell. The URL changes on every Colab restart |

@@ -62,15 +62,15 @@ model = MODEL_REPOS.get(QUANT)
 if not model:
     raise SystemExit(f"QWEN_QUANT={QUANT!r} has no repo. Set QWEN_INT4_REPO or use QWEN_QUANT=fp8.")
 
-# 2. Weight cache on Google Drive (survives Colab disconnects) ----------------
+# 2. Mount Google Drive (persistent model store) -----------------------------
+drive_ok = False
 if USE_DRIVE_CACHE:
     try:
         from google.colab import drive  # type: ignore
         drive.mount("/content/drive")
-        os.environ["HF_HOME"] = "/content/drive/MyDrive/hf-cache"
-        os.makedirs(os.environ["HF_HOME"], exist_ok=True)
+        drive_ok = True
     except Exception as e:
-        print("Drive cache unavailable, using local disk:", e)
+        print("Drive unavailable, will download from Hugging Face every session:", e)
 hf_token = cfg("HF_TOKEN", "")
 if hf_token:
     os.environ["HF_TOKEN"] = hf_token
@@ -81,6 +81,29 @@ if not os.path.exists("/content/cloudflared"):
     sh("wget -q -O /content/cloudflared "
        "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"
        " && chmod +x /content/cloudflared")
+
+# 3b. Get the weights: Drive copy if present, else download once and save to Drive.
+#     vLLM always loads from the fast local SSD (/content/models), never over the Drive mount.
+#     Plain --local-dir layout (no HF cache symlinks, which the Drive mount handles poorly).
+repo_name = model.rstrip("/").split("/")[-1]
+LOCAL_DIR = f"/content/models/{repo_name}"
+DRIVE_DIR = f"/content/drive/MyDrive/haat-models/{repo_name}"
+DRIVE_MARK = os.path.join(DRIVE_DIR, ".haat-complete")
+save_to_drive = False
+if os.path.exists(os.path.join(LOCAL_DIR, ".haat-complete")):
+    print("Weights already on local SSD.")
+elif drive_ok and os.path.exists(DRIVE_MARK):
+    t0 = time.time()
+    sh(f'mkdir -p "{LOCAL_DIR}" && cp -r "{DRIVE_DIR}/." "{LOCAL_DIR}/"')
+    print(f"Copied weights from Drive in {time.time() - t0:.0f}s (no re-download).")
+else:
+    from huggingface_hub import snapshot_download
+    t0 = time.time()
+    snapshot_download(repo_id=model, local_dir=LOCAL_DIR)
+    open(os.path.join(LOCAL_DIR, ".haat-complete"), "w").close()
+    print(f"Downloaded {model} in {time.time() - t0:.0f}s.")
+    save_to_drive = drive_ok
+model = LOCAL_DIR
 
 help_text = sh("vllm serve --help=all 2>/dev/null || vllm serve --help", check=False, capture=True).stdout
 
@@ -147,6 +170,15 @@ for ctx in CTX_LADDER:
 if not chosen:
     raise SystemExit("vLLM did not start with any ladder setting. See /content/vllm.log.")
 print(f"\nvLLM READY: model={model} ctx={chosen[0]:,} kv={chosen[1]} mtp={MTP_TOKENS}", flush=True)
+
+# First session only: back up the weights to Drive in the background while serving.
+# The completion marker is written last, so an interrupted copy is never treated as valid.
+if save_to_drive:
+    print(f"Saving weights to Drive in background -> {DRIVE_DIR} (next sessions skip the download).")
+    subprocess.Popen(
+        f'rm -rf "{DRIVE_DIR}" && mkdir -p "{DRIVE_DIR}" && cp -r "{LOCAL_DIR}/." "{DRIVE_DIR}/" '
+        f'&& touch "{DRIVE_MARK}" && echo DRIVE_SAVE_DONE >> /content/drive_save.log',
+        shell=True)
 
 # 5. Public HTTPS tunnel (protected by the vLLM --api-key) --------------------
 tunnel = subprocess.Popen(

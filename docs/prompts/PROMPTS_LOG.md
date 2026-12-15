@@ -319,3 +319,13 @@
 > put all the assests on the project
 
 **Outcome:** _pending_P025_
+
+---
+
+### P-030 · 2026-12-15 20:21 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+
+**Prompt (verbatim):**
+
+> will the model will be downloaded to the drive and colab will be using it so that i dont have to download it again and again?
+
+**Outcome:** Yes. Reworked the weight caching in `app/scripts/colab/qwen4_vllm_server.py`. The first session downloads from Hugging Face to the local SSD and starts serving, then copies the weights to `MyDrive/haat-models/<repo>/` in the background, writing a `.haat-complete` marker last. Later sessions copy from Drive to the local SSD with no re-download, and vLLM always loads from the local SSD rather than reading through the Drive mount. This replaces the earlier HF_HOME-on-Drive approach, which depended on symlinks.
