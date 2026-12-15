@@ -44,6 +44,7 @@
 | 17 | [Multi-Agent Orchestration, Hooks & Handoffs](./docs/17-multi-agent-orchestration.md) | Gemini Neon orchestrator, model tiering, clean-session QA/bug/feature sub-agents, adversarial council ("no yes guys"), Git & Antigravity hooks, handoff continuity |
 | 18 | [Guardrails & Cybersecurity Test Suite](./docs/18-guardrails-and-cybersecurity.md) | AI/OWASP/cost/dev guardrails (`G-*`) and 11-suite free cybersecurity test program (`SEC-01`–`SEC-11`) |
 | 19 | [Free-Tier-Only Deployment Guide](./docs/19-free-tier-deployment.md) | \$0 stack (Vercel Hobby, Supabase Free + 5-day keep-alive, Gemini Free, GitHub Actions CI/Security/Backups, Render/Docker fallback) |
+| 20 | [Master Website Test Case Suite (Senior QA)](./docs/20-master-test-cases.md) | 126 numbered end-to-end/edge-case/race/a11y/perf test cases (`TC-AUTH`–`TC-NFR`), paired with 20 LLM red-team + 10 financial + 14-table RLS security matrices |
 
 **Other folders & root files**
 

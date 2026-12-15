@@ -99,3 +99,13 @@
 > Also add the guardrails for the project, all the cybersecurity tests, and also make Files for deployment. The guidelines for deployment: it will be deployed using only the free version of services. 
 
 **Outcome:** Created hard guardrails and 11-suite cybersecurity test architecture ([`docs/18-guardrails-and-cybersecurity.md`](../docs/18-guardrails-and-cybersecurity.md), [`SECURITY.md`](../SECURITY.md), [`security/rls-matrix.md`](../security/rls-matrix.md), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml), [`security/financial-security-cases.md`](../security/financial-security-cases.md), [`scripts/security/check-headers.mjs`](../scripts/security/check-headers.mjs)) and complete 100% free-tier-only deployment & CI/CD files ([`docs/19-free-tier-deployment.md`](../docs/19-free-tier-deployment.md), [`.env.example`](../.env.example), [`vercel.json`](../vercel.json), [`render.yaml`](../render.yaml), [`Dockerfile`](../Dockerfile), [`.dockerignore`](../.dockerignore), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, [`.github/dependabot.yml`](../.github/dependabot.yml)); validated all configs, verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-009 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Write down all the test cases that will be checked for testing the websites. Think like you are the senior tester of a company which has experience about 20 years. 
+
+**Outcome:** Authored the 20-year Principal QA Master Website Test Case Suite at [`docs/20-master-test-cases.md`](../docs/20-master-test-cases.md) (126 numbered release-gated test cases `TC-AUTH-001` through `TC-NFR-011` across auth/RBAC, catalog/search/PDP, multi-tab/multi-seller cart, checkout/webhooks/races, order state machine, seller/admin portals, Realtime messaging, Haat Concierge/visual search/Agent API, reviews/wishlist, responsive/bilingual/a11y, and perf/load/scale/security, linked to the 20 LLM red-team + 10 financial + 14-table RLS security matrices); wired directly into [`agents/07-tester-qa.md`](../agents/07-tester-qa.md), [`README.md`](../README.md), [`BOOT.md`](../BOOT.md), [`HANDOFF.md`](../HANDOFF.md), and [`TODO.md`](../TODO.md); verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
