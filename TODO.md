@@ -1,0 +1,130 @@
+# TODO.md — Master Project Tracker (Haat)
+
+> **Single source of truth for tracking every planning, engineering, multi-agent QA, benchmarking, autoresearch, and submission task.**
+> Updated by the orchestrator (Gemini Neon) and every sub-agent as tasks move from `[ ]` → `[/]` (in progress) → `[x]` (done) or `[!]` (blocked on human).
+
+**Legend:** `[x]` Done · `[/]` In Progress · `[ ]` Pending · `[!]` Blocked / Needs Human Input
+
+---
+
+## 🔴 Immediate Blockers (Human Input Required — Zero-Guessing Policy)
+
+- [!] **D10 — Attach GitHub remote & push `main`:** Provide exact GitHub repo URL and authenticate (`gh auth login` or credentials for `ShahriarHasan <shahriarhasantasin85@gmail.com>`), then run `./scripts/setup-git.sh <URL> && git push -u origin main`.
+- [!] **D1 — Confirm submission deadline** (current roadmap assumes ~6 weeks; see [docs/14-roadmap.md](./docs/14-roadmap.md)).
+- [!] **D2–D4 — Confirm niche, name (*Haat*), and headline feature** (Haat Concierge + Agent-Ready Storefront; see [docs/16-risks-and-open-decisions.md](./docs/16-risks-and-open-decisions.md)).
+- [!] **D5–D6 — Confirm solo vs team & payment scope** (Stripe test + SSLCommerz sandbox + COD vs Stripe-only).
+- [!] **D9 — Provision free-tier accounts & API keys** (Supabase, Vercel, Stripe test, SSLCommerz sandbox, Google AI Studio / Gemini, Resend, Sentry, PostHog).
+- [!] **Marketplace plugins (optional one-click installs by human):** Supabase, Stripe, Vercel, Chrome DevTools, Gemini API.
+
+---
+
+## ✅ Phase 0 — Planning, Architecture, Skills, Hooks & Prompts Setup
+
+- [x] Convert project brief PDF verbatim to Markdown ([E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md))
+- [x] Research Andrej Karpathy's `karpathy/autoresearch` (`README.md` + `program.md`) and adapt for CPU hardware ([docs/12-autoresearch-plan.md](./docs/12-autoresearch-plan.md))
+- [x] Research 2026 e-commerce trends, agentic commerce (UCP/ACP), conversion/abandonment & Core Web Vitals benchmarks ([docs/02-market-research.md](./docs/02-market-research.md))
+- [x] Write full 17-document planning suite ([docs/01](./docs/01-vision-and-concept.md) through [docs/17](./docs/17-multi-agent-orchestration.md))
+- [x] Create 3 Karpathy-style autoresearch tracks ([autoresearch/README.md](./autoresearch/README.md))
+- [x] Install 7 workspace skills in [`.agents/skills/`](./.agents/skills/) (`log-ai-session`, `orchestrator-workflow`, `adversarial-council`, `session-handoff`, `autoresearch-loop`, `benchmark-runner`, `design-review`)
+- [x] Configure multi-agent orchestration rules in [AGENTS.md](./AGENTS.md) (Gemini Neon orchestrator, lower-model builders / higher-model verifiers, clean-session Tester / Bug Finder / different-model Feature Finder, parallel branches + merge gate, zero-guessing + "no yes guys" Adversarial Council)
+- [x] Implement Git auto-push hook ([.githooks/post-commit](./.githooks/post-commit)) and setup script ([scripts/setup-git.sh](./scripts/setup-git.sh))
+- [x] Implement & smoke-test Antigravity lifecycle hooks ([.agents/hooks.json](./.agents/hooks.json): `SessionStart`, `PreInvocation` session-limit guard, `Stop` checkpoint guard)
+- [x] Create faculty prompt archive ([prompts/PROMPTS_LOG.md](./prompts/PROMPTS_LOG.md), [prompts/templates.md](./prompts/templates.md), [scripts/export_ai_session.py](./scripts/export_ai_session.py)) and export Session 1 transcript
+- [x] Create continuity trackers ([HANDOFF.md](./HANDOFF.md), [STATUS.md](./STATUS.md), `TODO.md`, [docs/handoffs/](./docs/handoffs/))
+- [x] Initialize local Git repo on `main` as `ShahriarHasan <shahriarhasantasin85@gmail.com>` and commit Phase 0 cleanly
+- [ ] Push Phase 0 to GitHub remote `origin` *(blocked on D10)*
+
+---
+
+## ⬜ Phase 1 — Foundation (Week 1)
+
+*Recommended parallel branches: `feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-auth`*
+
+- [ ] Initialize Next.js (App Router, TypeScript strict, pnpm) and record exact dependency versions in [docs/10-tech-stack-and-adrs.md](./docs/10-tech-stack-and-adrs.md) *(Tier 1 builder → Tier 3 verifier)*
+- [ ] Configure Tailwind CSS + shadcn/ui + "Modern Haat" design tokens (`--bg`, `--surface`, `--primary`, `--accent`, `--marigold`, light/dark, Fraunces/Noto Serif Bengali/Inter/Hind Siliguri) `[XF-10]`
+- [ ] Set up `next-intl` bilingual routing (`/en/...`, `/bn/...`) `[NFR-UX-03]`
+- [ ] Provision Supabase Postgres (`pgvector`, `pg_trgm`, `citext`), Drizzle ORM schema & initial migrations ([docs/06-data-model.md](./docs/06-data-model.md))
+- [ ] Enable RLS policies on all core tables + write automated RLS integration tests `[NFR-SEC-03]`
+- [ ] Implement Auth: email/password signup + verification `[FR-AUTH-01]`, Google OAuth `[FR-AUTH-02]`, role middleware (`customer`/`seller`/`admin`) `[FR-AUTH-03]`, password reset `[FR-AUTH-06]`
+- [ ] Implement Profile & multi-address management (BD division/district/upazila + international) `[FR-AUTH-04]`
+- [ ] Build global layouts (desktop header, mobile bottom bar, footer, error boundaries, `/api/health`) `[NFR-UX-01, NFR-REL-01, NFR-REL-04]`
+- [ ] Set up GitHub Actions CI (`lint`, `typecheck`, `unit`, `build`, Lighthouse CI budgets), Vercel deploy, Sentry, and `@t3-oss/env-nextjs`
+- [ ] Re-verify all ⚠️-marked statistics in [docs/02-market-research.md](./docs/02-market-research.md) against primary sources & run initial competitor design scan (Daraz, Aarong, Etsy)
+- [ ] **Phase 1 Gates:** Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1) + Different-Model Feature Finder scout #1
+
+---
+
+## ⬜ Phase 2 — Core Commerce (Weeks 2–3)
+
+*Recommended parallel branches: `feat/p2-catalog-search`, `feat/p2-cart-checkout`, `feat/p2-orders-reviews`*
+
+- [ ] Seed database: 5 categories, ~25 subcategories (en/bn), 12 demo sellers, ~300 products with variants, stock, and studio demo imagery
+- [ ] Build Category tree pages (SSR/ISR) `[FR-CAT-01]` and multi-facet filtering/sorting (category, price, rating, seller, in-stock) `[FR-CAT-02]`
+- [ ] Implement keyword search with typo tolerance (Postgres FTS + `pg_trgm`) & typeahead `/api/search/suggest` `[FR-CAT-03]`
+- [ ] Build Product Detail Page (gallery, variants, stock indicator, seller card, reviews, JSON-LD `Product`/`Offer`/`AggregateRating`) `[FR-CAT-05]`
+- [ ] Build Shopping Cart: guest cookie cart + login merge `[FR-CART-01]`, stock-bounded optimistic quantity stepper `[FR-CART-02]`, upfront totals incl. shipping/tax/discounts `[FR-CART-03]`, per-seller shipment split `[FR-CART-04]`
+- [ ] Build 3-step single-page Checkout + guest checkout `[FR-PAY-01, NFR-UX-04]`
+- [ ] Integrate Payments behind `PaymentProvider` interface: Stripe test mode `[FR-PAY-02]`, SSLCommerz sandbox (bKash/Nagad/cards) `[FR-PAY-03]`, COD `[FR-PAY-04]`, webhook signature verification + idempotent order creation + 15-min stock reservation TTL `[FR-PAY-05, NFR-SEC-04]`
+- [ ] Build Order history `[FR-ORD-01]` & Order status timeline `[FR-ORD-02]`
+- [ ] Build Verified Reviews with photo uploads `[XF-04]` and Wishlist + back-in-stock alerts `[XF-05]`
+- [ ] **Phase 2 Gates:** E2E journeys 1–2 passing + Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1)
+
+---
+
+## ⬜ Phase 3 — Messaging, Seller Dashboard & Admin Console (Weeks 3–4)
+
+*Recommended parallel branches: `feat/p3-seller-portal`, `feat/p3-realtime-messaging`, `feat/p3-admin-console`*
+
+- [ ] Build "Become a seller" landing & onboarding flow with admin approval `[FR-AUTH-05]`
+- [ ] Build Seller Product & Variant CRUD + drag-and-drop Supabase Storage image uploads `[FR-PM-01]`
+- [ ] Build Seller Inventory management, low-stock alerts, and `stock_movements` audit log `[FR-PM-02]`
+- [ ] Build Seller Order Queue (accept, mark shipped with tracking number) `[FR-PM-03]` and live buyer Realtime order updates + Resend emails `[FR-ORD-03]`
+- [ ] Support pre-ship cancellation & post-delivery return request `[FR-ORD-04]`
+- [ ] Build Real-Time Messaging (Supabase Realtime): buyer ↔ seller conversations `[FR-MSG-01]`, typing indicators & read receipts `[FR-MSG-02]`, product/order/image attachments `[FR-MSG-03]`, unread badges + 10-min email fallback `[FR-MSG-05]`
+- [ ] Build Coupons & seller discounts `[XF-06]` and Seller analytics dashboard `[XF-08]`
+- [ ] Build Admin Console: seller approvals, product moderation, featuring `[FR-PM-04]`, support inbox, and order refunds
+- [ ] **Phase 3 Gates:** All 7 required FRs 100% complete; E2E journeys 3, 5, 7 passing + Verifier + Clean-Session Tester + Clean-Session Bug Finder + Different-Model Feature Finder scout #2
+
+---
+
+## ⬜ Phase 4 — Headline Feature: Haat Concierge + Agent-Ready Storefront (Weeks 4–5)
+
+*Recommended parallel branches: `feat/p4-embeddings-visual`, `feat/p4-concierge`, `feat/p4-agent-api`*
+
+- [ ] Build embedding pipeline (`product_embeddings` text + image vectors via Gemini embeddings, HNSW indexes) and hybrid ranker (`src/modules/catalog/ranker.ts` + `ranker.config.ts`) `[FR-CAT-04]`
+- [ ] Build Visual (Photo) Search `/search/visual` + `/api/search/visual` `[XF-02]`
+- [ ] Build **Haat Concierge** streaming route (`/api/concierge`, Vercel AI SDK + Gemini) with all 8 tool contracts, generative UI cards, human-approved cart diffs (`applyProposedCartDiff`), prompt-injection delimiters, bilingual support, and per-user token/rate limits `[XF-01]`
+- [ ] Wire Concierge human handoff to Seller/Support inbox `[FR-MSG-04]`
+- [ ] Build AI-assisted seller listing generator from product photo `[FR-PM-05]`, AI review summary `[XF-04]`, recommendations `[XF-07]`, and district delivery estimator `[XF-14]`
+- [ ] Build **Agent-Ready Storefront**: `/.well-known/ucp`-style manifest, `/llms.txt`, `/api/agent/v1/feed.json`, `/api/agent/v1/products`, `/api/agent/v1/checkout-sessions/*` (Bearer API keys, scopes, RFC 9457 errors, idempotency keys, mandatory buyer approval link), OpenAPI 3.1 + `/developers` docs page, and `pnpm agent:demo` CLI showcase `[XF-03]`
+- [ ] Build frozen evaluation harnesses (`evals/search/`, `evals/concierge/`, `evals/visual/`) with 20% held-out splits `[B7, B8, B9]`
+- [ ] **Phase 4 Gates:** E2E journeys 4, 6, 8 passing; pre-autoresearch Concierge eval ≥ 75 % with 0 price hallucinations + Verifier + Clean-Session Tester + Clean-Session Bug Finder (incl. prompt-injection red-team)
+
+---
+
+## ⬜ Phase 5 — Autoresearch & Comprehensive Benchmarking (Weeks 5–6)
+
+- [ ] Record all initial baselines in `docs/benchmarks/BASELINES.md` (B1–B11)
+- [ ] Run Karpathy-style **Track A (`search-relevance`)** on `autoresearch/search-<tag>` → verify held-out split → summarize in `docs/benchmarks/` → PR review & merge
+- [ ] Run Karpathy-style **Track B (`concierge-prompt`)** (budget-capped) on `autoresearch/concierge-<tag>` → verify held-out split → summarize → PR review & merge
+- [ ] Run Karpathy-style **Track C (`storefront-perf`)** on `autoresearch/perf-<tag>` → verify visual & a11y gates → summarize → PR review & merge
+- [ ] *(Optional appendix)* Run original `karpathy/autoresearch` on Kaggle/Colab GPU and archive `results.tsv`
+- [ ] Run competitor benchmark protocol (PageSpeed Insights + Lighthouse median of 5 on public pages of Daraz, Aarong, Etsy, Shopify Dawn vs Haat) `[B1, B5, B10]`
+- [ ] Run k6 load tests (25/50/100 VUs) & 10,000-product scale test `[B3, B4, NFR-PERF-03, NFR-SCALE-03]`
+- [ ] Run security verification (securityheaders.com grade A, OWASP ZAP baseline on Haat preview, `pnpm audit`, Supabase security advisor) `[B6, NFR-SEC-*]`
+- [ ] Perform and document database backup restore drill (`docs/runbooks/restore.md`) `[NFR-REL-02]`
+- [ ] Build `/how-we-built-it` showcase page (interactive prompt stats, autoresearch progress charts, competitor benchmark table) & Admin analytics funnel `[XF-09]`
+- [ ] *(Stretch if on schedule)* CSV bulk import `[FR-PM-06]`, PWA `[XF-11]`, abandoned-cart email `[XF-12]`, 3D/AR `<model-viewer>` `[XF-13]`, command palette `⌘K` `[XF-15]`
+
+---
+
+## ⬜ Phase 6 — Polish, Demo & Final Submission (Week 6)
+
+- [ ] Full `design-review` sweep across all screens (360/768/1024/1440 px, light/dark, en/bn, motion, reduced-motion, empty/error states)
+- [ ] Run `firecrawl-qa` and `firecrawl-seo-audit` on live production deployment
+- [ ] Run usability checkout timing test (5 testers, ≤ 3 steps, < 90 s) `[B11]`
+- [ ] Generate final `docs/benchmarks/REPORT.md` (baseline vs final vs competitors)
+- [ ] Polish final [README.md](./README.md) (setup instructions, headline feature, architecture, benchmark summary, live demo link, judge demo accounts for customer/seller/admin)
+- [ ] Record 2–3 minute demo video (incl. 60-sec Concierge + external agent live demo) & presentation slides
+- [ ] Verify all secrets are test-mode only / rotated; export final AI session transcripts (`python3 scripts/export_ai_session.py --latest`); verify `prompts/PROMPTS_LOG.md` is 100% complete
+- [ ] Final tag, push to GitHub, and verify clean clone + setup from scratch

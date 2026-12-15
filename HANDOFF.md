@@ -1,8 +1,8 @@
 # HANDOFF.md — Live Session Continuity State
 
-> **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`STATUS.md`](./STATUS.md) and [`AGENTS.md`](./AGENTS.md). Do NOT redo completed work.
+> **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), and [`AGENTS.md`](./AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 14:15 (+06:00)
+- **Last updated:** 2026-12-15 14:18 (+06:00)
 - **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
@@ -26,8 +26,9 @@
    - Git auto-push hook: `.githooks/post-commit` (pushes every 3 commits or immediately on `[push]` / `handoff` / `checkpoint`, skips `autoresearch/*`).
    - Antigravity lifecycle hooks: `.agents/hooks.json` + `.agents/hooks/{session-start,session-limit-guard,stop-checkpoint}.py`.
    - Scripts: `scripts/setup-git.sh`, `scripts/export_ai_session.py`.
-6. **Faculty Prompt & Session Archive (`prompts/`):**
-   - `prompts/README.md`, `prompts/PROMPTS_LOG.md` (all 4 prompts verbatim), `prompts/templates.md`, and exported Session 1 transcript in `prompts/sessions/`.
+6. **Faculty Prompt & Session Archive (`prompts/`) + Master Tracker (`TODO.md`):**
+   - [`TODO.md`](./TODO.md) — master checklist across Phases 0–6, all `FR-*`/`NFR-*`/`XF-*` IDs, open blockers, benchmarks, autoresearch tracks, and submission items.
+   - `prompts/README.md`, `prompts/PROMPTS_LOG.md` (all 5 prompts verbatim), `prompts/templates.md`, and exported Session 1 transcript in `prompts/sessions/`.
 7. **Git repository initialized locally on `main`** with `core.hooksPath = .githooks` and clean initial commits.
 
 ---
@@ -57,4 +58,4 @@ Per `AGENTS.md` Rule 3 (Zero-Guessing Policy), we are waiting on the human to co
      - Gemini Neon orchestrates; divide Phase 1 into parallel branches (e.g. `feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-schema-auth`).
      - Route mechanical scaffolding/token work to lower models (`flash_lite`/`flash`).
      - Run Higher-Model Verifier (`pro`), Clean-Session Tester, and Clean-Session Bug Finder before merging each branch to `main`.
-3. **Never forget:** Log every new user prompt verbatim to `prompts/PROMPTS_LOG.md`, update `HANDOFF.md` + `STATUS.md`, and commit before stopping!
+3. **Never forget:** Log every new user prompt verbatim to `prompts/PROMPTS_LOG.md`, check off items in `TODO.md`, update `HANDOFF.md` + `STATUS.md`, and commit before stopping!

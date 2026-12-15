@@ -1,6 +1,6 @@
 # STATUS.md — Haat Project Dashboard
 
-> Single glance view of phases, active parallel branches, sub-agent assignments, and merge-gate health.
+> Single glance view of phases, active parallel branches, sub-agent assignments, and merge-gate health. Granular checklist: [`TODO.md`](./TODO.md).
 
 ## Phase Progress
 

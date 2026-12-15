@@ -45,6 +45,7 @@
 
 **Other folders & root files**
 
+- [`TODO.md`](./TODO.md) — master task & requirement checklist tracking every phase, blocker, QA gate, autoresearch track, benchmark, and submission deliverable
 - [`HANDOFF.md`](./HANDOFF.md) & [`STATUS.md`](./STATUS.md) — live continuity state so any new AI agent or model can resume immediately
 - [`prompts/`](./prompts/) — verbatim prompt log, reusable prompt templates, and full AI session transcripts for faculty review
 - [`autoresearch/`](./autoresearch/) — `program.md` files for each autonomous optimization track

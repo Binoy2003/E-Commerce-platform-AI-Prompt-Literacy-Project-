@@ -31,9 +31,10 @@ flowchart LR
 | `search_web` | Agentic-commerce trends, UCP/ACP protocols, CWV thresholds, conversion and abandonment benchmarks, feature demand, headless-commerce comparison |
 | Firecrawl MCP (`firecrawl_scrape`) | Reading the karpathy/autoresearch README and `program.md` directly from GitHub |
 | `search_marketplace` | Finding plugins needed for the build (section 5) |
-| `agy-customizations` skill (reference) | Confirming that `AGENTS.md` and `.agents/skills/` are picked up as workspace rules and skills |
-| `run_command` | Checking the local environment (Node 22, pnpm, Docker, Python, no NVIDIA GPU, ~7 GB RAM) and transcript format |
-| Subagents | None in this session |
+| `agy-customizations` skill & `docs/hooks.md` | Confirming `AGENTS.md` / `.agents/skills/` discovery and implementing protojson-compliant Antigravity lifecycle hooks in `.agents/hooks.json` |
+| GitHub MCP (`get_me`, `search_repositories`) | Verifying connected GitHub account (`hacksawn` vs `ShahriarHasan`) before configuring remote so we never push to the wrong account |
+| `run_command` | Checking local dev specs (Node 22, pnpm, Docker, Python, no NVIDIA GPU, ~7 GB RAM), initializing Git + `.githooks/post-commit`, smoke-testing all hooks and `export_ai_session.py`, and checking 0 broken internal Markdown links |
+| Subagents | None in Phase 0 planning (multi-agent pool begins in Phase 1 per [17-multi-agent-orchestration.md](./17-multi-agent-orchestration.md)) |
 
 ## 3. Skills needed for the build (already installed globally ✅)
 

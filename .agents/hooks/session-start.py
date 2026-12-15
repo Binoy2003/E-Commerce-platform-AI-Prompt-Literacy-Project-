@@ -49,6 +49,7 @@ def main() -> None:
 
     handoff = read_snippet(root / "HANDOFF.md", 2600)
     status = read_snippet(root / "STATUS.md", 1200)
+    todo = read_snippet(root / "TODO.md", 1600)
 
     parts = [
         "[HAAT CONTINUITY CONTEXT — injected on SessionStart]",
@@ -62,6 +63,8 @@ def main() -> None:
         parts.append("--- HANDOFF.md ---\n" + handoff)
     if status:
         parts.append("--- STATUS.md ---\n" + status)
+    if todo:
+        parts.append("--- TODO.md (top excerpt) ---\n" + todo)
     parts.append(
         "Mandatory reminders (AGENTS.md): log every user prompt verbatim in prompts/PROMPTS_LOG.md, "
         "never guess when uncertain (ask human first, Adversarial Council only if delegated), "
