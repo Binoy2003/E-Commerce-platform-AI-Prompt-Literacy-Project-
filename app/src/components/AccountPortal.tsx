@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { signIn, signOut } from "next-auth/react";
 import { MapPin, ShieldCheck, Trash2, UserCheck } from "lucide-react";
@@ -445,7 +446,15 @@ export function AccountPortal({
                   </li>
                 ))}
                 {addresses.length === 0 && (
-                  <li className="text-xs text-ink-muted">
+                  <li className="flex flex-col items-center rounded-xl border border-border bg-bg p-6 text-center text-xs text-ink-muted">
+                    <Image
+                      src="/assets/empty-states/empty-orders.svg"
+                      alt=""
+                      width={64}
+                      height={64}
+                      unoptimized
+                      className="mb-3"
+                    />
                     {locale === "bn"
                       ? "এখনো কোনো ডেলিভারি ঠিকানা সংরক্ষিত নেই।"
                       : "No saved Bangladesh delivery addresses yet."}

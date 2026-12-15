@@ -112,6 +112,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     reviewCount: 37,
     stockCount: 4,
     heroImage: "/assets/products/jessore-kantha-throw.webp",
+    macroImage: "/assets/products/jessore-kantha-throw-macro.webp",
     altEn: "Jessore Nakshi Kantha cotton throw draped on a cane chair",
     altBn: "বেতের চেয়ারে রাখা যশোরের নকশী কাঁথা থ্রো",
     variants: [
@@ -143,6 +144,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     reviewCount: 19,
     stockCount: 18,
     heroImage: "/assets/products/sylhet-tea-terracotta.webp",
+    macroImage: "/assets/products/sylhet-tea-terracotta-macro.webp",
     altEn: "Dhamrai terracotta teapot and cup with steaming Sylhet tea",
     altBn: "ধামরাইয়ের পোড়ামাটির কেটলি ও কাপে সিলেটের চা",
     variants: [
@@ -174,6 +176,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     reviewCount: 14,
     stockCount: 3,
     heroImage: "/assets/products/dhamrai-brass-lamp.webp",
+    macroImage: "/assets/products/dhamrai-brass-lamp-macro.webp",
     altEn: "Hand-beaten Dhamrai antique brass oil lamp on warm sand ledge",
     altBn: "ধামরাইয়ের হাতে পেটানো পিতলের প্রদীপ",
     variants: [
@@ -205,6 +208,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     reviewCount: 63,
     stockCount: 25,
     heroImage: "/assets/products/sundarbans-honey-jar.webp",
+    macroImage: "/assets/products/sundarbans-honey-jar-macro.webp",
     altEn: "Raw golden Sundarbans Kholisha honey jar with wooden dipper",
     altBn: "সুন্দরবনের খাঁটি খলিশা মধুর কাঁচের জার",
     variants: [

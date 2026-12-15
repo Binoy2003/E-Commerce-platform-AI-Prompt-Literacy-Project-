@@ -1594,3 +1594,273 @@
 > - Workspace left untouched (strictly read-only).
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-061 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Maker Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 documentary editorial photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Intimate close-up of a master Dhamrai Bangladeshi metalworker's weathered hands carefully hand-hammering a warm antique brass oil lamp and vessel over a wooden anvil inside a sunlit heritage workshop in Dhamrai, Dhaka.
+> - Soft warm afternoon daylight through open wooden shutters, fine warm brass shavings and authentic hammer marks, warm terracotta and deep earth palette.
+> - STRICTLY NO text, NO logos, NO neon glow, NO synthetic CGI sheen.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-062 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Category Photographer - Handloom · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Handloom & Jamdani category:
+> - Neatly folded artisan stack of unbleached kora cream cotton, deep Bengal indigo, and warm fired terracotta Bangladeshi Tangail Jamdani and Monipuri handloom sarees resting on a carved Burmese teak bench against a warm sunlit sand plaster wall.
+> - Visible fine woven cotton threads and geometric Jamdani border motifs, soft afternoon window shadows.
+> - STRICTLY NO text, NO logos, NO neon colors, NO sterile white studio cutout.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-063 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Category Photographer - Living · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Kantha & Living category:
+> - Sunlit Dhaka heritage home corner featuring folded Jessore Nakshi Kantha cotton quilts in kora cream, Bengal indigo, and fired terracotta neatly stacked beside a handcrafted cane stool and handwoven jute floor mat on warm terrazzo flooring.
+> - Calm Aarong/Aranya editorial serenity, soft directional afternoon sunlight.
+> - STRICTLY NO text, NO logos, NO neon colors, NO plastic CGI render.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-064 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Category Photographer - Metal & Clay · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Dhamrai Metal & Clay category:
+> - Curated arrangement of unglazed Bangladeshi fired terracotta pitchers, small clay bowls, and hand-beaten antique Dhamrai brass vessels resting on a warm sunlit limestone alcove ledge with soft afternoon window shadows.
+> - Authentic matte clay grain and subtle hammered brass patina.
+> - STRICTLY NO text, NO logos, NO neon lighting, NO glossy CGI.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-065 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Category Photographer - Regional Pantry · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Regional Pantry category:
+> - Artisanal Bangladeshi culinary still-life on a weathered teak table: open woven jute pouch of Sreemangal whole loose-leaf tea, glass apothecary jar of golden Sundarbans wildflower honey with wooden dipper, and a warm terracotta cup of steaming amber tea beside kora cotton linen.
+> - Soft golden afternoon window light, earthy natural tones.
+> - STRICTLY NO text, NO labels, NO logos, NO CGI gloss.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-066 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Category Photographer - Festival Gifting · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Festival Gifting category:
+> - Handcrafted Bangladeshi Eid and Pohela Boishakh gift box wrapped neatly in unbleached kora handloom cotton cloth, tied with natural braided jute twine and a small sprig of golden marigold flower resting on a warm sand linen table beside a tiny terracotta diya lamp.
+> - Warm late-afternoon sunlight, understated tactile editorial elegance.
+> - STRICTLY NO text, NO printed words, NO logos, NO neon colors.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-067 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Festival Gifting 3:4 editorial category image (`cat-festival-gifting`) because `generate_image` returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m41s."). Per instructions, did not retry quota errors.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-068 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Kantha & Living editorial photograph (`haat-cat-kantha-living`) due to a model capacity/quota error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m41s."). Per instructions, did not retry the quota error. No image file was produced.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-069 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Handloom & Jamdani editorial category image (`haat-handloom-jamdani-category`, 3:4) because `generate_image` returned a quota/capacity error:
+>
+> `RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 3h49m41s.`
+>
+> No image file was created. Per instructions, I did not retry the quota error.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-070 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Regional Pantry editorial category photograph (`haat-category-regional-pantry`) because the image generation tool returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m41s."). Per instructions, did not retry. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-071 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Macro Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of hand-stitched Bangladeshi Jessore Nakshi Kantha botanical running-stitch embroidery in deep Bengal indigo and fired terracotta cotton thread across three-layer unbleached kora cream handloom cotton.
+> - Raking warm golden window light showing individual cotton fibers, soft quilt ripples, and tactile human hand-stitching.
+> - STRICTLY NO text, NO logos, NO neon colors, NO plastic sheen.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-072 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Macro Photographer - Terracotta & Tea · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of unglazed kiln-fired Bangladeshi Dhamrai terracotta clay surface grain alongside dark twisted whole Sreemangal loose-leaf tea leaves resting on coarse natural jute weave.
+> - Warm directional afternoon window light emphasizing earthy clay pores, organic matte texture, and rich tea leaves.
+> - STRICTLY NO text, NO logos, NO glossy CGI sheen.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-073 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Macro Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of traditional Bangladeshi Dhamrai lost-wax cast and hand-beaten antique brass surface showing subtle organic artisan hammer dimples, delicate engraved folk border lines, and warm aged bronze-gold patina.
+> - Soft warm afternoon window light with shallow depth of field.
+> - STRICTLY NO text, NO logos, NO neon glow, NO synthetic mirror chrome.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-074 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Macro Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of raw golden-amber Sundarbans Kholisha wildflower honey slowly ribbons-dripping off a hand-carved neem wood honey dipper in warm backlit late-afternoon window sunlight over natural unbleached linen.
+> - Warm rich honey translucence, authentic natural grain, subtle 35mm film texture.
+> - STRICTLY NO text, NO labels, NO logos, NO artificial studio neon.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-075 · 2026-12-15 20:00 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The workspace Stop hook (`[HAAT HANDOFF GUARD]`) blocked my turn termination due to pre-existing uncommitted files on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`, `app/public/assets/...`). As an image-generation subagent, I have no shell or file-editing tools to update trackers or run `git commit`; please handle the commit on the parent side.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-076 · 2026-12-15 20:01 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> /home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/dhamrai_metal_clay_category_1797343259645.jpg
+> Vertical 3:4 Kodak Portra 400-style editorial photograph showing unglazed matte Bangladeshi terracotta pitchers and small clay bowls alongside hand-beaten antique Dhamrai brass vessels and bowls on a sunlit limestone alcove ledge with soft afternoon window shadows, with zero text or logos.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-077 · 2026-12-15 20:01 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Unable to generate the Sundarbans Kholisha wildflower honey macro photograph due to an image generation quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m23s."). No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-078 · 2026-12-15 20:01 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the requested image (`haat_dhamrai_brass_macro`, 3:4 extreme macro Dhamrai brass texture): `generate_image` returned a quota/capacity error (`ResourceExhausted`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m23s."). Per instructions, did not retry quota error.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-079 · 2026-12-15 20:01 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the requested 3:4 macro texture photograph (`terracotta-tea-jute-macro`) due to a quota/capacity error from `generate_image`:
+>
+> `ResourceExhausted (HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 3h49m22s.`
+>
+> Per instructions, I did not retry the quota error. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-080 · 2026-12-15 20:01 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Unable to generate the requested 3:4 Jessore Nakshi Kantha macro texture photograph (`jessore-nakshi-kantha-macro`): `generate_image` returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429 — model image generation capacity exhausted; quota resets in 3h49m25s). Per instructions, I did not retry the quota error. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-081 · 2026-12-15 20:01 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/dhamrai_brass_artisan_1797343256070.jpg` — Vertical 3:4 Kodak Portra 400-style documentary close-up of a master metalworker's weathered hands hand-hammering an antique brass vessel over a wooden anvil in warm afternoon window light beside terracotta walls and brass shavings, with no text, logos, neon, or CGI sheen.
+> - Note: A follow-up edit attempt to add a separate antique brass oil lamp alongside the brass vessel hit a model quota limit (`RESOURCE_EXHAUSTED`, HTTP 429, resets in ~3h49m), so only the hammered brass vessel (plus background brassware) appears in the final image.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-082 · 2026-12-15 20:01 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Stop hook blocked my subagent termination due to existing uncommitted files on `feat/p1-5-complete-assets` (`PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `app/public/assets/...`). As an image-generation subagent, I have no file-edit or shell/git tools to update trackers or commit.
+
+**Dispatch Status:** `dispatched`

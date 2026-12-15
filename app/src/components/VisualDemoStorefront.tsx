@@ -141,10 +141,18 @@ export function VisualDemoStorefront({
   const flashTimerRef = useRef<number | null>(null);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const makersSectionRef = useRef<HTMLElement | null>(null);
   const [allowVideo, setAllowVideo] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [makersVisible, setMakersVisible] = useState(false);
 
   useEffect(() => {
+    const mobileMq = window.matchMedia("(max-width: 767px)");
+    setIsMobileViewport(mobileMq.matches);
+    const onMqChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    mobileMq.addEventListener("change", onMqChange);
+
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const navConn = (
       navigator as Navigator & {
@@ -157,7 +165,26 @@ export function VisualDemoStorefront({
       setAllowVideo(true);
       setVideoPlaying(true);
     }
+
+    return () => mobileMq.removeEventListener("change", onMqChange);
   }, []);
+
+  // Lazy below-the-fold Maker documentary loops via IntersectionObserver (docs/plan/22 Section 5)
+  useEffect(() => {
+    const el = makersSectionRef.current;
+    if (!el || !allowVideo) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMakersVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "150px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [allowVideo]);
 
   // Keyboard Escape closes open dialogs cleanly (WCAG 2.2 AA)
   useEffect(() => {
@@ -293,6 +320,20 @@ export function VisualDemoStorefront({
         locale === "bn"
           ? `পদ্মা নকশী কাঁথা সংঘের ১৪ জন নারী শিল্পীর হাতে তৈরি "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "bn")}) এখন স্টকে আছে এবং এতে ফ্রি ডেলিভারি প্রযোজ্য।`
           : `Crafted by 14 women artisans at Padma Kantha Guild in Jhikargacha, "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "en")}) ships with free maker delivery and open-box COD.`;
+    } else if (
+      q.includes("banik") ||
+      q.includes("brass") ||
+      q.includes("lamp") ||
+      q.includes("dhamrai") ||
+      q.includes("পিতল") ||
+      q.includes("প্রদীপ") ||
+      q.includes("ধামরাই")
+    ) {
+      match = products.find((p) => p.slug.includes("brass-lamp")) ?? products[4];
+      reply =
+        locale === "bn"
+          ? `ধামরাইয়ের বণিক কাঁসা-পিতল কর্মশালার "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 285_000, "bn")}) হাতে পেটানো ঐতিহ্যবাহী পিতলের তৈরি এবং ফ্রি ডেলিভারি প্রযোজ্য।`
+          : `Cast and hand-hammered by Banik Brass Workshop in Dhamrai, "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 285_000, "en")}) ships with free delivery and open-box COD.`;
     } else if (
       q.includes("karim") ||
       q.includes("tangail") ||
@@ -437,7 +478,11 @@ export function VisualDemoStorefront({
           <div className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[640px] flex items-center">
             <div className="absolute inset-0">
               <Image
-                src="/assets/videos/hero-eid-poster.webp"
+                src={
+                  isMobileViewport
+                    ? "/assets/videos/hero-eid-mobile-poster.webp"
+                    : "/assets/videos/hero-eid-poster.webp"
+                }
                 alt={
                   locale === "bn"
                     ? "ঢাকার ঐতিহ্যবাহী বারান্দায় টাঙ্গাইল জামদানি শাড়ি পরিহিতা নারী"
@@ -450,17 +495,36 @@ export function VisualDemoStorefront({
               />
               {allowVideo && (
                 <video
+                  key={isMobileViewport ? "mobile-hero" : "desktop-hero"}
                   ref={videoRef}
                   autoPlay
                   muted
                   loop
                   playsInline
-                  poster="/assets/videos/hero-eid-poster.webp"
+                  poster={
+                    isMobileViewport
+                      ? "/assets/videos/hero-eid-mobile-poster.webp"
+                      : "/assets/videos/hero-eid-poster.webp"
+                  }
                   aria-hidden="true"
                   className="absolute inset-0 h-full w-full object-cover object-right md:object-center"
                 >
-                  <source src="/assets/videos/hero-eid-desktop.webm" type="video/webm" />
-                  <source src="/assets/videos/hero-eid-desktop.mp4" type="video/mp4" />
+                  <source
+                    src={
+                      isMobileViewport
+                        ? "/assets/videos/hero-eid-mobile.webm"
+                        : "/assets/videos/hero-eid-desktop.webm"
+                    }
+                    type="video/webm"
+                  />
+                  <source
+                    src={
+                      isMobileViewport
+                        ? "/assets/videos/hero-eid-mobile.mp4"
+                        : "/assets/videos/hero-eid-desktop.mp4"
+                    }
+                    type="video/mp4"
+                  />
                 </video>
               )}
               <div className="hero-editorial-scrim absolute inset-0" />
@@ -568,14 +632,14 @@ export function VisualDemoStorefront({
             </h2>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {(
               [
-                { key: "fashion", title: tCat("fashion"), sub: tCat("fashionSub"), filter: "fashion" as const },
-                { key: "home", title: tCat("home"), sub: tCat("homeSub"), filter: "home" as const },
-                { key: "handicrafts", title: tCat("handicrafts"), sub: tCat("handicraftsSub"), filter: "craft" as const },
-                { key: "food", title: tCat("food"), sub: tCat("foodSub"), filter: "craft" as const },
-                { key: "gifting", title: tCat("gifting"), sub: tCat("giftingSub"), filter: "all" as const },
+                { key: "fashion", title: tCat("fashion"), sub: tCat("fashionSub"), filter: "fashion" as const, img: "/assets/editorial/cat-fashion.webp" },
+                { key: "home", title: tCat("home"), sub: tCat("homeSub"), filter: "home" as const, img: "/assets/editorial/cat-home.webp" },
+                { key: "handicrafts", title: tCat("handicrafts"), sub: tCat("handicraftsSub"), filter: "craft" as const, img: "/assets/editorial/cat-handicrafts.webp" },
+                { key: "food", title: tCat("food"), sub: tCat("foodSub"), filter: "craft" as const, img: "/assets/editorial/cat-food.webp" },
+                { key: "gifting", title: tCat("gifting"), sub: tCat("giftingSub"), filter: "all" as const, img: "/assets/editorial/cat-gifting.webp" },
               ] as const
             ).map((cat) => (
               <button
@@ -585,12 +649,23 @@ export function VisualDemoStorefront({
                   setCategoryFilter(cat.filter);
                   document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="group flex min-h-[84px] flex-col items-start rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-primary/40 hover:bg-surface-warm/60"
+                className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-left transition-colors hover:border-primary/40"
               >
-                <span className="font-display text-base font-medium text-ink group-hover:text-primary transition-colors">
-                  {cat.title}
-                </span>
-                <span className="mt-1 text-xs text-ink-muted">{cat.sub}</span>
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-warm">
+                  <Image
+                    src={cat.img}
+                    alt={cat.title}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-3.5">
+                  <span className="block font-display text-sm font-medium text-ink group-hover:text-primary transition-colors">
+                    {cat.title}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">{cat.sub}</span>
+                </div>
               </button>
             ))}
           </div>
@@ -795,9 +870,10 @@ export function VisualDemoStorefront({
           </div>
         </section>
 
-        {/* Meet the Makers — Human Documentary Editorial Strip */}
+        {/* Meet the Makers — 3 Human Documentary Reels with Lazy IntersectionObserver Video */}
         <section
           id="makers"
+          ref={makersSectionRef}
           className="kantha-texture mt-20 border-y border-border bg-surface-warm/80 py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -813,10 +889,13 @@ export function VisualDemoStorefront({
               </p>
             </div>
 
-            <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
               {[
                 {
                   img: "/assets/editorial/maker-tangail-loom.webp",
+                  poster: "/assets/videos/makers/tangail-loom-poster.webp",
+                  webm: "/assets/videos/makers/tangail-loom.webm",
+                  mp4: "/assets/videos/makers/tangail-loom.mp4",
                   name: tMakers("tangailName"),
                   region: tMakers("tangailRegion"),
                   story: tMakers("tangailStory"),
@@ -831,6 +910,9 @@ export function VisualDemoStorefront({
                 },
                 {
                   img: "/assets/editorial/maker-jessore-kantha.webp",
+                  poster: "/assets/videos/makers/jessore-kantha-poster.webp",
+                  webm: "/assets/videos/makers/jessore-kantha.webm",
+                  mp4: "/assets/videos/makers/jessore-kantha.mp4",
                   name: tMakers("jessoreName"),
                   region: tMakers("jessoreRegion"),
                   story: tMakers("jessoreStory"),
@@ -843,34 +925,66 @@ export function VisualDemoStorefront({
                       ? "যশোরের নারী শিল্পী রোদেলা বারান্দায় নকশী কাঁথা সেলাই করছেন"
                       : "Jessore woman artisan hand-stitching Nakshi Kantha embroidery in sunlit verandah",
                 },
+                {
+                  img: "/assets/editorial/maker-dhamrai-brass.webp",
+                  poster: "/assets/videos/makers/dhamrai-brass-poster.webp",
+                  webm: "/assets/videos/makers/dhamrai-brass.webm",
+                  mp4: "/assets/videos/makers/dhamrai-brass.mp4",
+                  name: tMakers("dhamraiName"),
+                  region: tMakers("dhamraiRegion"),
+                  story: tMakers("dhamraiStory"),
+                  prompt:
+                    locale === "bn"
+                      ? "ধামরাইয়ের বণিক কাঁসা-পিতল কর্মশালা সম্পর্কে বলুন"
+                      : "Tell me about Banik Brass Workshop Dhamrai brass",
+                  alt:
+                    locale === "bn"
+                      ? "ধামরাইয়ের কারিগর হাতে পেটানো পিতলের পাত্র তৈরি করছেন"
+                      : "Master Dhamrai artisan hand-hammering an antique brass vessel over wooden anvil",
+                },
               ].map((maker) => (
                 <article
                   key={maker.name}
-                  className="grid overflow-hidden rounded-2xl border border-border bg-surface sm:grid-cols-12"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
                 >
-                  <div className="relative aspect-[4/5] sm:col-span-5 sm:aspect-auto sm:min-h-[300px]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-warm">
                     <Image
                       src={maker.img}
                       alt={maker.alt}
                       fill
-                      sizes="(max-width: 640px) 100vw, 280px"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover"
                     />
+                    {allowVideo && makersVisible && (
+                      <video
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        poster={maker.poster}
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      >
+                        <source src={maker.webm} type="video/webm" />
+                        <source src={maker.mp4} type="video/mp4" />
+                      </video>
+                    )}
                   </div>
-                  <div className="flex flex-col justify-between p-6 sm:col-span-7">
+                  <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-warm px-3 py-1 text-[11px] font-medium text-success">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         {tMakers("verifiedMaker")}
                       </span>
-                      <h3 className="mt-4 font-display text-2xl font-medium text-ink">
+                      <h3 className="mt-4 font-display text-xl font-medium text-ink">
                         {maker.name}
                       </h3>
                       <p className="mt-1 inline-flex items-center gap-1 text-xs text-ink-muted">
                         <MapPin className="h-3.5 w-3.5 text-accent" />
                         {maker.region}
                       </p>
-                      <p className="mt-4 text-sm text-ink-muted leading-relaxed">
+                      <p className="mt-3 text-sm text-ink-muted leading-relaxed">
                         {maker.story}
                       </p>
                     </div>
@@ -1120,6 +1234,17 @@ export function VisualDemoStorefront({
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
+              {messages.length === 1 && (
+                <div className="flex justify-center pt-2">
+                  <Image
+                    src="/assets/empty-states/empty-messages.svg"
+                    alt=""
+                    width={72}
+                    height={72}
+                    unoptimized
+                  />
+                </div>
+              )}
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -1273,7 +1398,13 @@ export function VisualDemoStorefront({
             <div className="flex-1 overflow-y-auto p-5">
               {bag.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <ShoppingBag className="h-10 w-10 text-ink-muted/60" />
+                  <Image
+                    src="/assets/empty-states/empty-cart.svg"
+                    alt=""
+                    width={96}
+                    height={96}
+                    unoptimized
+                  />
                   <p className="mt-4 font-display text-lg font-medium text-ink">
                     {tBag("emptyTitle")}
                   </p>

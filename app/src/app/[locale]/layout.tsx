@@ -48,6 +48,23 @@ export const metadata: Metadata = {
   },
   description:
     "Bangladesh multi-vendor marketplace connecting Dhaka & nationwide buyers directly with Tangail weavers, Jessore kantha artisans, Dhamrai brasswork, and Sylhet tea makers.",
+  openGraph: {
+    title: "Haat (হাট) — Handpicked from Bangladesh's finest makers",
+    description:
+      "Direct from Tangail handlooms, Jessore kantha guilds, Dhamrai brass workshops, and Sylhet tea gardens.",
+    images: [
+      {
+        url: "/assets/brand/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Haat Bangladesh artisan marketplace editorial hero",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/assets/brand/og-image.webp"],
+  },
   icons: {
     icon: "/assets/brand/favicon.svg",
   },

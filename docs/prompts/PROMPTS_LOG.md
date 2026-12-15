@@ -259,3 +259,23 @@
 > continue your job... and finish the unfinished jobs from the previous prompts
 
 **Outcome:** Fixed Phase 0 tracker drift and re-verified primary market stats (`P1-11`: Baymard 70.22%/39–40%, Worldpay 56% wallets, Adobe Analytics +42%→+60% AI conversion), then executed **Phase 1 Core Foundation** and **Phase 1.5 Pre-Frontend Visual Demo** on `feat/p1-next-scaffold`: built Next.js 15.5.29 + strict TS + `BRAND_ASSETS.md` tokens (0 raw hex) + `next-intl` en/bn + 8-division/64-district/486-upazila BD geo + Drizzle Postgres 16 with **21/21 tables Force-RLS** + Auth.js v5 with Postgres IP/email rate limiting & strict per-request CSP nonces (`25/25` scripts matched, 0 leaked headers) + 11 bespoke 35mm Bangladeshi WebP editorial/product photos (all under 80/140 KB budgets) + ambient WebM/MP4 hero film + interactive Demo live on Docker Compose (`http://localhost:3005`, ~105 MiB RAM); passed all 3 clean-session gates (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), saved Scout #1 proposal ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md)), merged cleanly to `main`, and updated all trackers/transcripts awaiting human visual sign-off (`P1.5-03`).
+
+---
+
+### P-025 · 2026-12-15 18:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> put all the assests on the project
+
+**Outcome:** _pending_P025_
+
+---
+
+### P-026 · 2026-12-15 20:08 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+
+**Prompt (verbatim):**
+
+> im having token shortage issue here. i have have google ai pro subscription... so can i run qwen4 35b a3b with full context in it and make the best ai models in antigravity to work as a orchestration and the qwen model will do the jobs. only verfications will be done by the antigravity models. is it possible? if yes how much token per second will i get with the full context of the model... i need the best output of the model with the best thourghput... 
+
+**Outcome:** Advisory only, no code changed. Checked the hardware: Ryzen 5 PRO 4650U, about 7 GB RAM, no discrete GPU, so a 35B-A3B model can't run locally, and Google AI Pro doesn't include GPU compute for self-hosting. Laid out the workable setups: a hosted Qwen API or a rented 24–48 GB GPU, called through the existing OpenCode/Cline CLI routing, with Antigravity used only to orchestrate and verify. Gave rough, unbenchmarked tok/s estimates.
