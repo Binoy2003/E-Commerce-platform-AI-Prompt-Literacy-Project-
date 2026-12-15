@@ -4,15 +4,11 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-    DATABASE_URL: z
-      .string()
-      .min(1)
-      .default("postgresql://haat:haat_local_dev@localhost:5432/haat"),
+    DATABASE_URL: z.string().min(1).optional(),
     HAAT_DEMO_MODE: z.enum(["standard", "isolated"]).default("standard"),
-    AUTH_SECRET: z
-      .string()
-      .min(16)
-      .default("haat-local-dev-secret-change-in-production-32b"),
+    HAAT_ALLOW_LOCAL_DEMO: z.string().optional(),
+    AUTH_SECRET: z.string().min(32).optional(),
+    AUTH_URL: z.string().url().optional(),
     AUTH_GOOGLE_ID: z.string().optional(),
     AUTH_GOOGLE_SECRET: z.string().optional(),
     UPLOAD_DIR: z.string().default("/data/uploads"),
@@ -39,7 +35,9 @@ export const env = createEnv({
     NODE_ENV: process.env.NODE_ENV,
     DATABASE_URL: process.env.DATABASE_URL,
     HAAT_DEMO_MODE: process.env.HAAT_DEMO_MODE,
+    HAAT_ALLOW_LOCAL_DEMO: process.env.HAAT_ALLOW_LOCAL_DEMO,
     AUTH_SECRET: process.env.AUTH_SECRET,
+    AUTH_URL: process.env.AUTH_URL,
     AUTH_GOOGLE_ID: process.env.AUTH_GOOGLE_ID,
     AUTH_GOOGLE_SECRET: process.env.AUTH_GOOGLE_SECRET,
     UPLOAD_DIR: process.env.UPLOAD_DIR,

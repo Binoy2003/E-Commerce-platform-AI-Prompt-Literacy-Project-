@@ -38,6 +38,7 @@ interface BagItem {
   sku: string;
   variantLabel: string;
   unitPricePaisa: number;
+  maxStock: number;
   qty: number;
 }
 
@@ -49,14 +50,59 @@ interface ConciergeMessage {
   approved?: boolean;
 }
 
-const DEMO_BD_DISTRICTS: Array<{ division: string; district: string; labelEn: string; labelBn: string }> = [
-  { division: "Dhaka", district: "Dhaka", labelEn: "Dhaka Metro (Dhanmondi / Gulshan / Uttara)", labelBn: "ঢাকা মেট্রো (ধানমন্ডি / গুলশান / উত্তরা)" },
-  { division: "Dhaka", district: "Gazipur", labelEn: "Gazipur / Savar (Dhaka Suburb)", labelBn: "গাজীপুর / সাভার (ঢাকা উপশহর)" },
-  { division: "Chattogram", district: "Chattogram", labelEn: "Chattogram City", labelBn: "চট্টগ্রাম শহর" },
-  { division: "Sylhet", district: "Sylhet", labelEn: "Sylhet City", labelBn: "সিলেট শহর" },
-  { division: "Rajshahi", district: "Rajshahi", labelEn: "Rajshahi", labelBn: "রাজশাহী" },
-  { division: "Khulna", district: "Khulna", labelEn: "Khulna / Jessore", labelBn: "খুলনা / যশোর" },
+const DEMO_BD_DISTRICTS: Array<{
+  division: string;
+  district: string;
+  upazila?: string;
+  labelEn: string;
+  labelBn: string;
+}> = [
+  {
+    division: "Dhaka",
+    district: "Dhaka",
+    upazila: "Dhanmondi",
+    labelEn: "Dhaka Metro (Dhanmondi / Gulshan / Uttara)",
+    labelBn: "ঢাকা মেট্রো (ধানমন্ডি / গুলশান / উত্তরা)",
+  },
+  {
+    division: "Dhaka",
+    district: "Dhaka",
+    upazila: "Savar",
+    labelEn: "Savar / Gazipur (Dhaka Suburb)",
+    labelBn: "সাভার / গাজীপুর (ঢাকা উপশহর)",
+  },
+  {
+    division: "Chattogram",
+    district: "Chattogram",
+    labelEn: "Chattogram City",
+    labelBn: "চট্টগ্রাম শহর",
+  },
+  {
+    division: "Sylhet",
+    district: "Sylhet",
+    labelEn: "Sylhet City",
+    labelBn: "সিলেট শহর",
+  },
+  {
+    division: "Rajshahi",
+    district: "Rajshahi",
+    labelEn: "Rajshahi",
+    labelBn: "রাজশাহী",
+  },
+  {
+    division: "Khulna",
+    district: "Jashore",
+    labelEn: "Khulna / Jashore",
+    labelBn: "খুলনা / যশোর",
+  },
 ];
+
+function makeId(prefix: string): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
 
 export function VisualDemoStorefront({
   locale,
@@ -90,21 +136,47 @@ export function VisualDemoStorefront({
   const [showMacroInModal, setShowMacroInModal] = useState(false);
   const [deliveryIdx, setDeliveryIdx] = useState(0);
   const [addedFlashId, setAddedFlashId] = useState<string | null>(null);
+  // Lazy-mount macro weave images ONLY when hovered/focused (docs/plan/26)
+  const [loadedMacroIds, setLoadedMacroIds] = useState<Record<string, boolean>>({});
+  const flashTimerRef = useRef<number | null>(null);
 
-  // Respect prefers-reduced-motion & Save-Data for the ambient Hero film (docs/plan/22)
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [allowVideo, setAllowVideo] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const navConn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
     const saveData = Boolean(navConn?.saveData);
     const slowNet = ["slow-2g", "2g", "3g"].includes(navConn?.effectiveType ?? "");
     if (!prefersReduced && !saveData && !slowNet) {
       setAllowVideo(true);
       setVideoPlaying(true);
     }
+  }, []);
+
+  // Keyboard Escape closes open dialogs cleanly (WCAG 2.2 AA)
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      if (selectedProduct) setSelectedProduct(null);
+      else if (conciergeOpen) setConciergeOpen(false);
+      else if (bagOpen) setBagOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedProduct, conciergeOpen, bagOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (flashTimerRef.current !== null) {
+        window.clearTimeout(flashTimerRef.current);
+      }
+    };
   }, []);
 
   function toggleHeroVideo() {
@@ -135,15 +207,24 @@ export function VisualDemoStorefront({
     return products.filter((p) => p.categoryKey === categoryFilter);
   }, [categoryFilter, products]);
 
+  const activeDelivery = DEMO_BD_DISTRICTS[deliveryIdx] ?? DEMO_BD_DISTRICTS[0]!;
+  const deliveryEstimate = estimateBdShippingPaisa(
+    activeDelivery.division,
+    activeDelivery.district,
+    activeDelivery.upazila
+  );
+
   const bagCount = bag.reduce((sum, item) => sum + item.qty, 0);
   const bagSubtotal = bag.reduce((sum, item) => sum + item.unitPricePaisa * item.qty, 0);
   const bagShipping =
-    bagSubtotal === 0 || bagSubtotal >= BD_FREE_SHIPPING_THRESHOLD_PAISA ? 0 : 6_000;
+    bagSubtotal === 0 || bagSubtotal >= BD_FREE_SHIPPING_THRESHOLD_PAISA
+      ? 0
+      : deliveryEstimate.feePaisa;
   const freeShippingRemaining = Math.max(0, BD_FREE_SHIPPING_THRESHOLD_PAISA - bagSubtotal);
 
   function addToBag(product: DemoProduct, variantIdx = 0) {
     const variant = product.variants[variantIdx] ?? product.variants[0];
-    if (!variant) return;
+    if (!variant || variant.stockCount <= 0) return;
     const variantLabel = locale === "bn" ? variant.labelBn : variant.labelEn;
 
     setBag((prev) => {
@@ -151,7 +232,7 @@ export function VisualDemoStorefront({
       if (existing) {
         return prev.map((i) =>
           i.sku === variant.sku
-            ? { ...i, qty: Math.min(product.stockCount, i.qty + 1) }
+            ? { ...i, qty: Math.min(i.maxStock, i.qty + 1) }
             : i
         );
       }
@@ -162,25 +243,25 @@ export function VisualDemoStorefront({
           sku: variant.sku,
           variantLabel,
           unitPricePaisa: variant.pricePaisa,
+          maxStock: variant.stockCount,
           qty: 1,
         },
       ];
     });
+
     setAddedFlashId(product.id);
-    window.setTimeout(() => setAddedFlashId(null), 1400);
+    if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+    flashTimerRef.current = window.setTimeout(() => setAddedFlashId(null), 1400);
   }
 
   function updateBagQty(sku: string, delta: number) {
     setBag((prev) =>
       prev
-        .map((item) =>
-          item.sku === sku
-            ? {
-                ...item,
-                qty: Math.min(item.product.stockCount, item.qty + delta),
-              }
-            : item
-        )
+        .map((item) => {
+          const nextQty = item.qty + delta;
+          if (nextQty <= 0) return { ...item, qty: 0 };
+          return { ...item, qty: Math.min(Math.max(1, item.maxStock), nextQty) };
+        })
         .filter((item) => item.qty > 0)
     );
   }
@@ -199,12 +280,36 @@ export function VisualDemoStorefront({
         locale === "bn"
           ? `ঢাকার গরমের জন্য "${match?.titleBn}" দারুণ মানাবে — প্রাকৃতিক নীল রঙে হাতে বোনা সুতি, দাম ${formatPaisaToBdt(match?.pricePaisa ?? 245_000, "bn")}। নিচে অনুমোদন দিলে আপনার ব্যাগে যোগ করে দিচ্ছি।`
           : `For humid Dhaka weather, "${match?.titleEn}" is woven in breathable natural-dyed indigo cotton at ${formatPaisaToBdt(match?.pricePaisa ?? 245_000, "en")} (open-box COD eligible). Approve below to add it to your bag.`;
-    } else if (q.includes("sylhet") || q.includes("সিলেট") || q.includes("delivery") || q.includes("koto din") || q.includes("কত দিন")) {
+    } else if (
+      q.includes("padma") ||
+      q.includes("jessore") ||
+      q.includes("jashore") ||
+      q.includes("kantha") ||
+      q.includes("পদ্মা") ||
+      q.includes("কাঁথা")
+    ) {
+      match = products.find((p) => p.slug.includes("kantha-cotton-throw")) ?? products[2];
+      reply =
+        locale === "bn"
+          ? `পদ্মা নকশী কাঁথা সংঘের ১৪ জন নারী শিল্পীর হাতে তৈরি "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "bn")}) এখন স্টকে আছে এবং এতে ফ্রি ডেলিভারি প্রযোজ্য।`
+          : `Crafted by 14 women artisans at Padma Kantha Guild in Jhikargacha, "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "en")}) ships with free maker delivery and open-box COD.`;
+    } else if (
+      q.includes("karim") ||
+      q.includes("tangail") ||
+      q.includes("jamdani") ||
+      q.includes("করিম") ||
+      q.includes("টাঙ্গাইল") ||
+      q.includes("sylhet") ||
+      q.includes("সিলেট") ||
+      q.includes("delivery") ||
+      q.includes("koto din") ||
+      q.includes("কত দিন")
+    ) {
       match = products.find((p) => p.slug.includes("jamdani")) ?? products[0];
       reply =
         locale === "bn"
-          ? `টাঙ্গাইল জামদানি শাড়ি (${formatPaisaToBdt(match?.pricePaisa ?? 420_000, "bn")}) সিলেটে পৌঁছাতে ৩–৫ কর্মদিবস লাগে। যেহেতু অর্ডার ৳২,৫০০-এর বেশি, এই কারিগরের পণ্যে ডেলিভারি সম্পূর্ণ ফ্রি!`
-          : `Delivery to Sylhet takes 3–5 working days via Pathao/Steadfast. Because the Tangail Jamdani Saree (${formatPaisaToBdt(match?.pricePaisa ?? 420_000, "en")}) exceeds ৳2,500, maker shipping is free — with open-box COD.`;
+          ? `করিম হ্যান্ডলুম কালেক্টিভের "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 420_000, "bn")}) সিলেটে পৌঁছাতে ৩–৫ কর্মদিবস লাগে। যেহেতু মূল্য ৳২,৫০০-এর বেশি, ডেলিভারি সম্পূর্ণ ফ্রি!`
+          : `Karim Handloom Collective's "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 420_000, "en")}) arrives in Sylhet in 3–5 working days (1–2 days in Dhaka) with free maker shipping and open-box COD.`;
     } else {
       match = products.find((p) => p.slug.includes("tea")) ?? products[3];
       reply =
@@ -215,9 +320,9 @@ export function VisualDemoStorefront({
 
     setMessages((prev) => [
       ...prev,
-      { id: `u-${Date.now()}`, role: "user", text: query },
+      { id: makeId("u"), role: "user", text: query },
       {
-        id: `a-${Date.now() + 1}`,
+        id: makeId("a"),
         role: "assistant",
         text: reply,
         suggestedProduct: match,
@@ -234,11 +339,8 @@ export function VisualDemoStorefront({
     );
   }
 
-  const activeDelivery = DEMO_BD_DISTRICTS[deliveryIdx] ?? DEMO_BD_DISTRICTS[0]!;
-  const deliveryEstimate = estimateBdShippingPaisa(
-    activeDelivery.division,
-    activeDelivery.district
-  );
+  const activeVariant =
+    selectedProduct?.variants[selectedVariantIdx] ?? selectedProduct?.variants[0];
 
   return (
     <div className="min-h-screen bg-bg text-ink pb-20 md:pb-0">
@@ -253,14 +355,20 @@ export function VisualDemoStorefront({
           </div>
           <div className="flex items-center gap-3 text-[11px]">
             <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-medium text-ink">
-              {catalogSource === "postgres_rls" ? "Postgres 16 RLS Live" : "Static Preview"}
+              {catalogSource === "postgres_rls"
+                ? locale === "bn"
+                  ? "PostgreSQL 16 RLS লাইভ"
+                  : "Postgres 16 RLS Live"
+                : locale === "bn"
+                  ? "স্ট্যাটিক প্রিভিউ"
+                  : "Static Preview"}
             </span>
             {isIsolatedDemo && (
               <Link
                 href="/account"
                 className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover"
               >
-                Demo Personas &rarr;
+                {locale === "bn" ? "ডেমো প্রোফাইল →" : "Demo Personas →"}
               </Link>
             )}
           </div>
@@ -272,7 +380,10 @@ export function VisualDemoStorefront({
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-8">
             <BrandWordmark locale={locale} />
-            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 text-sm text-ink-muted">
+            <nav
+              aria-label={locale === "bn" ? "মূল নেভিগেশন" : "Main navigation"}
+              className="hidden md:flex items-center gap-6 text-sm text-ink-muted"
+            >
               <a href="#collections" className="hover:text-ink transition-colors">
                 {tNav("collections")}
               </a>
@@ -282,7 +393,7 @@ export function VisualDemoStorefront({
               <button
                 type="button"
                 onClick={() => setConciergeOpen(true)}
-                className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 hover:text-ink transition-colors"
               >
                 <span className="h-2 w-2 rounded-full bg-marigold concierge-dot" />
                 {tNav("concierge")}
@@ -299,7 +410,7 @@ export function VisualDemoStorefront({
             <button
               type="button"
               onClick={() => setConciergeOpen(true)}
-              className="hidden sm:inline-flex min-h-[40px] items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink transition-colors hover:bg-surface-warm"
+              className="hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink transition-colors hover:bg-surface-warm"
             >
               <span className="h-2 w-2 rounded-full bg-marigold" />
               {tNav("openConcierge")}
@@ -308,7 +419,7 @@ export function VisualDemoStorefront({
               type="button"
               onClick={() => setBagOpen(true)}
               aria-label={tNav("cart")}
-              className="relative inline-flex min-h-[40px] items-center gap-2 rounded-full bg-primary px-4 text-xs font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+              className="relative inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-4 text-xs font-medium text-primary-fg transition-colors hover:bg-primary-hover"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="hidden sm:inline">{tNav("cart")}</span>
@@ -324,7 +435,6 @@ export function VisualDemoStorefront({
         {/* Full-Bleed Dhaka Golden-Hour Editorial Hero */}
         <section className="relative overflow-hidden border-b border-border bg-surface-warm">
           <div className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[640px] flex items-center">
-            {/* Instant LCP Poster + Optional Ambient Video Loop */}
             <div className="absolute inset-0">
               <Image
                 src="/assets/videos/hero-eid-poster.webp"
@@ -356,7 +466,6 @@ export function VisualDemoStorefront({
               <div className="hero-editorial-scrim absolute inset-0" />
             </div>
 
-            {/* Editorial Left Content Column */}
             <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
               <div className="max-w-xl">
                 <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-accent">
@@ -372,7 +481,6 @@ export function VisualDemoStorefront({
                   {tHero("subtitle")}
                 </p>
 
-                {/* Primary & Secondary Actions */}
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a
                     href="#collections"
@@ -391,7 +499,6 @@ export function VisualDemoStorefront({
                   </button>
                 </div>
 
-                {/* Calm In-Hero Concierge Prompt Box */}
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -409,18 +516,17 @@ export function VisualDemoStorefront({
                     onChange={(e) => setHeroPrompt(e.target.value)}
                     placeholder={tHero("conciergePrompt")}
                     aria-label={tNav("openConcierge")}
-                    className="min-h-[40px] flex-1 bg-transparent px-3 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+                    className="min-h-[44px] flex-1 bg-transparent px-3 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-surface-warm px-3.5 text-xs font-medium text-ink transition-colors hover:bg-border/60"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-surface-warm px-4 text-xs font-medium text-ink transition-colors hover:bg-border/60"
                   >
                     <Send className="h-3.5 w-3.5 text-primary" />
                     {tCon("send")}
                   </button>
                 </form>
 
-                {/* Quiet Trust Bar */}
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="h-4 w-4 text-success" />
@@ -438,13 +544,12 @@ export function VisualDemoStorefront({
               </div>
             </div>
 
-            {/* Accessible Ambient Film Play/Pause Toggle */}
             {allowVideo && (
               <button
                 type="button"
                 onClick={toggleHeroVideo}
                 aria-label={videoPlaying ? tHero("pauseFilm") : tHero("playFilm")}
-                className="absolute bottom-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/90 text-ink transition-colors hover:bg-surface"
+                className="absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/90 text-ink transition-colors hover:bg-surface"
               >
                 {videoPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </button>
@@ -454,15 +559,13 @@ export function VisualDemoStorefront({
 
         {/* Quiet 5-Pillar Category Strip */}
         <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
-                {tCat("eyebrow")}
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-medium text-ink sm:text-3xl">
-                {tCat("title")}
-              </h2>
-            </div>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+              {tCat("eyebrow")}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-medium text-ink sm:text-3xl">
+              {tCat("title")}
+            </h2>
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -482,7 +585,7 @@ export function VisualDemoStorefront({
                   setCategoryFilter(cat.filter);
                   document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="group flex flex-col items-start rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-primary/40 hover:bg-surface-warm/60"
+                className="group flex min-h-[84px] flex-col items-start rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-primary/40 hover:bg-surface-warm/60"
               >
                 <span className="font-display text-base font-medium text-ink group-hover:text-primary transition-colors">
                   {cat.title}
@@ -493,7 +596,7 @@ export function VisualDemoStorefront({
           </div>
         </section>
 
-        {/* Curated Editorial Product Grid with Macro-Weave Hover */}
+        {/* Curated Editorial Product Grid with Lazy Macro-Weave Hover */}
         <section id="collections" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
@@ -506,7 +609,7 @@ export function VisualDemoStorefront({
               <p className="mt-2 text-sm text-ink-muted">{tCatalog("subtitle")}</p>
             </div>
 
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter crafts">
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label={tCatalog("eyebrow")}>
               {(
                 [
                   { id: "all", label: tCatalog("filterAll") },
@@ -523,7 +626,7 @@ export function VisualDemoStorefront({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCategoryFilter(tab.id)}
-                    className={`min-h-[40px] rounded-full px-4 text-xs font-medium transition-colors ${
+                    className={`min-h-[44px] rounded-full px-4 text-xs font-medium transition-colors ${
                       active
                         ? "bg-primary text-primary-fg"
                         : "border border-border bg-surface text-ink-muted hover:text-ink"
@@ -543,13 +646,24 @@ export function VisualDemoStorefront({
               const maker = locale === "bn" ? product.makerBn : product.makerEn;
               const alt = locale === "bn" ? product.altBn : product.altEn;
               const isJustAdded = addedFlashId === product.id;
+              const firstVariantStock = product.variants[0]?.stockCount ?? 0;
+              const outOfStock = firstVariantStock <= 0;
 
               return (
                 <article
                   key={product.id}
+                  onMouseEnter={() => {
+                    if (product.macroImage && !loadedMacroIds[product.id]) {
+                      setLoadedMacroIds((prev) => ({ ...prev, [product.id]: true }));
+                    }
+                  }}
+                  onFocus={() => {
+                    if (product.macroImage && !loadedMacroIds[product.id]) {
+                      setLoadedMacroIds((prev) => ({ ...prev, [product.id]: true }));
+                    }
+                  }}
                   className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
                 >
-                  {/* 4:5 Editorial Photo with Lazy Hover Macro-Weave Swap */}
                   <button
                     type="button"
                     onClick={() => {
@@ -568,17 +682,16 @@ export function VisualDemoStorefront({
                         product.macroImage ? "group-hover:opacity-0" : "group-hover:scale-[1.02] transition-transform"
                       }`}
                     />
-                    {product.macroImage && (
+                    {product.macroImage && loadedMacroIds[product.id] && (
                       <Image
                         src={product.macroImage}
-                        alt={`${alt} — macro texture`}
+                        alt={locale === "bn" ? `${alt} — সূক্ষ্ম বুনন` : `${alt} — macro weave`}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       />
                     )}
 
-                    {/* Subtle Craft Origin & Macro Indicators (Zero Loud Stickers!) */}
                     <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                       <span className="rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
                         {origin}
@@ -598,7 +711,6 @@ export function VisualDemoStorefront({
                     )}
                   </button>
 
-                  {/* Card Details */}
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                       <span>{maker}</span>
@@ -637,14 +749,20 @@ export function VisualDemoStorefront({
                     <div className="mt-2 flex items-center justify-between text-xs">
                       <span
                         className={
-                          product.stockCount <= 3
-                            ? "font-medium text-warning"
-                            : "text-success"
+                          product.stockCount <= 0
+                            ? "font-medium text-danger"
+                            : product.stockCount <= 3
+                              ? "font-medium text-warning"
+                              : "text-success"
                         }
                       >
-                        {product.stockCount <= 3
-                          ? tCatalog("lowStock", { count: product.stockCount })
-                          : tCatalog("inStock")}
+                        {product.stockCount <= 0
+                          ? locale === "bn"
+                            ? "স্টক শেষ"
+                            : "Out of stock"
+                          : product.stockCount <= 3
+                            ? tCatalog("lowStock", { count: product.stockCount })
+                            : tCatalog("inStock")}
                       </span>
                       <span className="text-ink-muted">{tCatalog("openBoxCod")}</span>
                     </div>
@@ -652,8 +770,9 @@ export function VisualDemoStorefront({
                     <div className="mt-5 flex items-center gap-2 pt-3 border-t border-border">
                       <button
                         type="button"
+                        disabled={outOfStock}
                         onClick={() => addToBag(product, 0)}
-                        className="flex-1 min-h-[44px] rounded-md bg-primary px-4 text-xs font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+                        className="flex-1 min-h-[44px] rounded-md bg-primary px-4 text-xs font-medium text-primary-fg transition-colors hover:bg-primary-hover disabled:opacity-50"
                       >
                         {isJustAdded ? tPdp("addedToBag") : tCatalog("addToBag")}
                       </button>
@@ -701,14 +820,28 @@ export function VisualDemoStorefront({
                   name: tMakers("tangailName"),
                   region: tMakers("tangailRegion"),
                   story: tMakers("tangailStory"),
-                  alt: "Master Bangladeshi weaver guiding a wooden shuttle across a Tangail handloom",
+                  prompt:
+                    locale === "bn"
+                      ? "করিম হ্যান্ডলুম টাঙ্গাইল জামদানি সম্পর্কে বলুন"
+                      : "Tell me about Karim Handloom Collective Tangail Jamdani",
+                  alt:
+                    locale === "bn"
+                      ? "টাঙ্গাইলের তাঁতি হাতে মাকু চালিয়ে জামদানি বুনছেন"
+                      : "Master Bangladeshi weaver guiding a wooden shuttle across a Tangail handloom",
                 },
                 {
                   img: "/assets/editorial/maker-jessore-kantha.webp",
                   name: tMakers("jessoreName"),
                   region: tMakers("jessoreRegion"),
                   story: tMakers("jessoreStory"),
-                  alt: "Jessore woman artisan hand-stitching Nakshi Kantha embroidery in sunlit verandah",
+                  prompt:
+                    locale === "bn"
+                      ? "পদ্মা নকশী কাঁথা সংঘ সম্পর্কে বলুন"
+                      : "Tell me about Padma Kantha Guild Jessore Nakshi Kantha",
+                  alt:
+                    locale === "bn"
+                      ? "যশোরের নারী শিল্পী রোদেলা বারান্দায় নকশী কাঁথা সেলাই করছেন"
+                      : "Jessore woman artisan hand-stitching Nakshi Kantha embroidery in sunlit verandah",
                 },
               ].map((maker) => (
                 <article
@@ -746,7 +879,7 @@ export function VisualDemoStorefront({
                       type="button"
                       onClick={() => {
                         setConciergeOpen(true);
-                        handleConciergeAsk(`Tell me about ${maker.name}`);
+                        handleConciergeAsk(maker.prompt);
                       }}
                       className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-md border border-border px-4 text-xs font-medium text-ink transition-colors hover:bg-surface-warm"
                     >
@@ -761,7 +894,7 @@ export function VisualDemoStorefront({
         </section>
       </main>
 
-      {/* PDP Quick-Inspect Modal with BD District Delivery Estimator & Macro Toggle */}
+      {/* PDP Quick-Inspect Modal */}
       {selectedProduct && (
         <div
           role="dialog"
@@ -779,12 +912,11 @@ export function VisualDemoStorefront({
               type="button"
               onClick={() => setSelectedProduct(null)}
               aria-label={tPdp("close")}
-              className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-surface-warm"
+              className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-surface-warm"
             >
               <X className="h-4 w-4" />
             </button>
 
-            {/* Photo / Macro Toggle Column */}
             <div className="relative min-h-[360px] bg-surface-warm md:col-span-6 md:min-h-[480px]">
               <Image
                 src={
@@ -802,7 +934,7 @@ export function VisualDemoStorefront({
                   <button
                     type="button"
                     onClick={() => setShowMacroInModal(false)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+                    className={`min-h-[44px] rounded-full px-4 text-xs font-medium ${
                       !showMacroInModal
                         ? "bg-primary text-primary-fg"
                         : "bg-surface/90 text-ink"
@@ -813,7 +945,7 @@ export function VisualDemoStorefront({
                   <button
                     type="button"
                     onClick={() => setShowMacroInModal(true)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+                    className={`min-h-[44px] rounded-full px-4 text-xs font-medium ${
                       showMacroInModal
                         ? "bg-primary text-primary-fg"
                         : "bg-surface/90 text-ink"
@@ -825,7 +957,6 @@ export function VisualDemoStorefront({
               )}
             </div>
 
-            {/* Product Details & BD Delivery Calculator */}
             <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-6">
               <div>
                 <p className="text-xs font-medium text-accent">
@@ -844,8 +975,7 @@ export function VisualDemoStorefront({
                 <div className="mt-4 flex items-baseline gap-3">
                   <span className="tabular-price text-2xl font-semibold text-ink">
                     {formatPaisaToBdt(
-                      selectedProduct.variants[selectedVariantIdx]?.pricePaisa ??
-                        selectedProduct.pricePaisa,
+                      activeVariant?.pricePaisa ?? selectedProduct.pricePaisa,
                       locale
                     )}
                   </span>
@@ -856,7 +986,6 @@ export function VisualDemoStorefront({
                   )}
                 </div>
 
-                {/* Variant Picker */}
                 <div className="mt-5">
                   <p className="text-xs font-medium text-ink">{tPdp("selectSize")}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -864,8 +993,9 @@ export function VisualDemoStorefront({
                       <button
                         key={v.sku}
                         type="button"
+                        disabled={v.stockCount <= 0}
                         onClick={() => setSelectedVariantIdx(idx)}
-                        className={`min-h-[40px] rounded-md border px-3.5 text-xs font-medium transition-colors ${
+                        className={`min-h-[44px] rounded-md border px-3.5 text-xs font-medium transition-colors disabled:opacity-45 ${
                           selectedVariantIdx === idx
                             ? "border-primary bg-primary text-primary-fg"
                             : "border-border bg-surface text-ink hover:bg-surface-warm"
@@ -875,9 +1005,15 @@ export function VisualDemoStorefront({
                       </button>
                     ))}
                   </div>
+                  {activeVariant && (
+                    <p className="mt-2 text-xs text-ink-muted">
+                      {activeVariant.stockCount <= 3
+                        ? tCatalog("lowStock", { count: activeVariant.stockCount })
+                        : tCatalog("inStock")}
+                    </p>
+                  )}
                 </div>
 
-                {/* Live BD Delivery Zone Estimator */}
                 <div className="mt-6 rounded-xl border border-border bg-surface-warm/70 p-4">
                   <label
                     htmlFor="bd-delivery-zone"
@@ -890,10 +1026,10 @@ export function VisualDemoStorefront({
                     id="bd-delivery-zone"
                     value={deliveryIdx}
                     onChange={(e) => setDeliveryIdx(Number(e.target.value))}
-                    className="mt-2 min-h-[40px] w-full rounded-md border border-border bg-surface px-3 text-xs text-ink"
+                    className="mt-2 min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-xs text-ink"
                   >
                     {DEMO_BD_DISTRICTS.map((d, i) => (
-                      <option key={d.district} value={i}>
+                      <option key={`${d.district}-${d.upazila ?? "all"}`} value={i}>
                         {locale === "bn" ? d.labelBn : d.labelEn}
                       </option>
                     ))}
@@ -902,7 +1038,8 @@ export function VisualDemoStorefront({
                     <span className="text-ink-muted">
                       {tPdp("eta", { days: deliveryEstimate.etaDays })}
                     </span>
-                    {selectedProduct.pricePaisa >= BD_FREE_SHIPPING_THRESHOLD_PAISA ? (
+                    {(activeVariant?.pricePaisa ?? selectedProduct.pricePaisa) >=
+                    BD_FREE_SHIPPING_THRESHOLD_PAISA ? (
                       <span className="font-medium text-success">
                         {tPdp("freeShippingUnlocked")}
                       </span>
@@ -919,12 +1056,13 @@ export function VisualDemoStorefront({
               <div className="mt-6 flex gap-3 pt-4 border-t border-border">
                 <button
                   type="button"
+                  disabled={!activeVariant || activeVariant.stockCount <= 0}
                   onClick={() => {
                     addToBag(selectedProduct, selectedVariantIdx);
                     setSelectedProduct(null);
                     setBagOpen(true);
                   }}
-                  className="flex-1 min-h-[46px] rounded-md bg-primary px-5 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+                  className="flex-1 min-h-[46px] rounded-md bg-primary px-5 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover disabled:opacity-50"
                 >
                   {tPdp("addToBag")}
                 </button>
@@ -934,7 +1072,7 @@ export function VisualDemoStorefront({
         </div>
       )}
 
-      {/* Calm Editorial Haat Concierge Side Drawer (Zero Robot Cartoon, Human-in-the-Loop Approve Card) */}
+      {/* Calm Editorial Haat Concierge Side Drawer */}
       {conciergeOpen && (
         <div
           role="dialog"
@@ -962,27 +1100,25 @@ export function VisualDemoStorefront({
                 type="button"
                 onClick={() => setConciergeOpen(false)}
                 aria-label={tCon("close")}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-ink"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Suggested Bilingual / Banglish Prompt Chips */}
             <div className="flex flex-wrap gap-1.5 border-b border-border bg-surface px-5 py-3">
               {[tCon("chip1"), tCon("chip2"), tCon("chip3")].map((chip) => (
                 <button
                   key={chip}
                   type="button"
                   onClick={() => handleConciergeAsk(chip)}
-                  className="rounded-full border border-border bg-surface-warm/70 px-3 py-1.5 text-[11px] font-medium text-ink transition-colors hover:border-primary"
+                  className="min-h-[36px] rounded-full border border-border bg-surface-warm/70 px-3 py-1.5 text-[11px] font-medium text-ink transition-colors hover:border-primary"
                 >
                   {chip}
                 </button>
               ))}
             </div>
 
-            {/* Conversation Messages */}
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               {messages.map((msg) => (
                 <div
@@ -1001,7 +1137,6 @@ export function VisualDemoStorefront({
                     {msg.text}
                   </div>
 
-                  {/* ADR-006 Explicit Human-Approved CartDiffCard */}
                   {msg.suggestedProduct && (
                     <div className="mt-2.5 w-full max-w-[92%] rounded-xl border border-border bg-surface p-3.5 shadow-sm">
                       <p className="text-[11px] font-medium uppercase tracking-wider text-accent">
@@ -1011,7 +1146,11 @@ export function VisualDemoStorefront({
                         <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
                           <Image
                             src={msg.suggestedProduct.heroImage}
-                            alt={msg.suggestedProduct.altEn}
+                            alt={
+                              locale === "bn"
+                                ? msg.suggestedProduct.altBn
+                                : msg.suggestedProduct.altEn
+                            }
                             fill
                             sizes="56px"
                             className="object-cover"
@@ -1035,7 +1174,7 @@ export function VisualDemoStorefront({
                         onClick={() =>
                           approveConciergeProposal(msg.id, msg.suggestedProduct!)
                         }
-                        className={`mt-3 min-h-[40px] w-full rounded-md px-4 text-xs font-medium transition-colors ${
+                        className={`mt-3 min-h-[44px] w-full rounded-md px-4 text-xs font-medium transition-colors ${
                           msg.approved
                             ? "bg-success/15 text-success cursor-default"
                             : "bg-primary text-primary-fg hover:bg-primary-hover"
@@ -1049,7 +1188,6 @@ export function VisualDemoStorefront({
               ))}
             </div>
 
-            {/* Composer */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -1062,6 +1200,7 @@ export function VisualDemoStorefront({
                 value={conciergeInput}
                 onChange={(e) => setConciergeInput(e.target.value)}
                 placeholder={tCon("placeholder")}
+                aria-label={tCon("placeholder")}
                 className="min-h-[44px] flex-1 rounded-md border border-border bg-bg px-3.5 text-sm text-ink placeholder:text-ink-muted"
               />
               <button
@@ -1076,7 +1215,7 @@ export function VisualDemoStorefront({
         </div>
       )}
 
-      {/* Slide-Over Bag Drawer with Transparent BDT Free-Shipping Progress */}
+      {/* Slide-Over Bag Drawer */}
       {bagOpen && (
         <div
           role="dialog"
@@ -1097,14 +1236,13 @@ export function VisualDemoStorefront({
               <button
                 type="button"
                 onClick={() => setBagOpen(false)}
-                aria-label="Close bag"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-ink"
+                aria-label={tPdp("close")}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Free Shipping Progress Bar (৳2,500 threshold per DEC-001) */}
             {bag.length > 0 && (
               <div className="border-b border-border bg-surface-warm/70 px-5 py-3 text-xs">
                 {freeShippingRemaining === 0 ? (
@@ -1153,7 +1291,7 @@ export function VisualDemoStorefront({
                       <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
                         <Image
                           src={item.product.heroImage}
-                          alt={item.product.altEn}
+                          alt={locale === "bn" ? item.product.altBn : item.product.altEn}
                           fill
                           sizes="64px"
                           className="object-cover"
@@ -1170,9 +1308,9 @@ export function VisualDemoStorefront({
                           <div className="inline-flex items-center rounded-md border border-border">
                             <button
                               type="button"
-                              aria-label="Decrease quantity"
+                              aria-label={locale === "bn" ? "পরিমাণ কমান" : "Decrease quantity"}
                               onClick={() => updateBagQty(item.sku, -1)}
-                              className="inline-flex h-8 w-8 items-center justify-center text-ink hover:bg-surface-warm"
+                              className="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-surface-warm"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
@@ -1181,9 +1319,10 @@ export function VisualDemoStorefront({
                             </span>
                             <button
                               type="button"
-                              aria-label="Increase quantity"
+                              disabled={item.qty >= item.maxStock}
+                              aria-label={locale === "bn" ? "পরিমাণ বাড়ান" : "Increase quantity"}
                               onClick={() => updateBagQty(item.sku, 1)}
-                              className="inline-flex h-8 w-8 items-center justify-center text-ink hover:bg-surface-warm"
+                              className="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-surface-warm disabled:opacity-40"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -1209,7 +1348,10 @@ export function VisualDemoStorefront({
                     </span>
                   </div>
                   <div className="flex justify-between text-ink-muted">
-                    <span>{tBag("shipping")}</span>
+                    <span>
+                      {tBag("shipping")} (
+                      {locale === "bn" ? activeDelivery.labelBn : activeDelivery.district})
+                    </span>
                     <span className="tabular-price font-medium text-success">
                       {bagShipping === 0
                         ? tBag("freeLabel")
@@ -1236,9 +1378,9 @@ export function VisualDemoStorefront({
         </div>
       )}
 
-      {/* Mobile Bottom Navigation Bar (44px+ Touch Targets incl. Bag per DEC-001) */}
+      {/* Mobile Bottom Navigation Bar */}
       <nav
-        aria-label="Mobile quick actions"
+        aria-label={locale === "bn" ? "মোবাইল নেভিগেশন" : "Mobile quick actions"}
         className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-4 border-t border-border bg-surface/95 backdrop-blur-sm md:hidden"
       >
         <a

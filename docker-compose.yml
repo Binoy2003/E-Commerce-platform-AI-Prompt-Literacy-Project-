@@ -32,7 +32,7 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "${PORT:-3000}:3000"
+      - "127.0.0.1:${PORT:-3000}:3000"
     environment:
       NODE_ENV: production
       PORT: 3000
@@ -40,6 +40,7 @@ services:
       NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
       DATABASE_URL: postgresql://${POSTGRES_USER:-haat}:${POSTGRES_PASSWORD:-haat_local_dev}@postgres:5432/${POSTGRES_DB:-haat}
       HAAT_DEMO_MODE: ${HAAT_DEMO_MODE:-isolated}
+      HAAT_ALLOW_LOCAL_DEMO: ${HAAT_ALLOW_LOCAL_DEMO:-true}
       AUTH_SECRET: ${AUTH_SECRET:-haat-local-dev-secret-change-in-prod}
       CRON_SECRET: ${CRON_SECRET:-haat-local-cron-secret}
       UPLOAD_DIR: /data/uploads

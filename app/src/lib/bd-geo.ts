@@ -46,3 +46,13 @@ export function isValidBdLocation(
     (d) => d.name_en.toLowerCase() === districtEn.trim().toLowerCase()
   );
 }
+
+export function isValidBdUpazila(
+  divisionEn: string,
+  districtEn: string,
+  upazila: string
+): boolean {
+  const upazilas = getUpazilasByDistrict(divisionEn, districtEn);
+  const needle = upazila.trim().toLowerCase();
+  return upazilas.some((u) => u.toLowerCase() === needle);
+}

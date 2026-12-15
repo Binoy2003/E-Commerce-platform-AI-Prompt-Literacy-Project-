@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS public.addresses (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_addresses_user_id ON public.addresses(user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_addresses_one_default ON public.addresses(user_id) WHERE is_default = true;
 
 CREATE TABLE IF NOT EXISTS public.sellers (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

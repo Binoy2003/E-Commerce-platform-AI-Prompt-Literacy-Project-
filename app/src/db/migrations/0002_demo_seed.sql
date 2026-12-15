@@ -1,29 +1,33 @@
 -- =============================================================================
 -- Haat Migration 0002: Idempotent Bangladesh Demo Seed (ADR-008)
--- Demo credentials (isolated local demo ONLY):
---   Customer: ayesha@haat.demo / HaatDemo2026!
---   Seller:   karim@haat.demo  / HaatDemo2026!
---   Admin:    admin@haat.demo  / HaatDemo2026!
+-- Includes peer tenants (custA/custB, sellerA/sellerB, pendingSeller, admin)
+-- so automated SEC-05 RLS peer-isolation tests cover every actor cleanly.
 -- =============================================================================
 
--- Bcrypt ($2b$10) hash of 'HaatDemo2026!' generated offline using pgcrypto crypt()
 INSERT INTO public.users (id, email, password_hash, email_verified_at)
 VALUES
   ('11111111-1111-4111-8111-111111111111', 'ayesha@haat.demo', crypt('HaatDemo2026!', gen_salt('bf', 10)), now()),
+  ('11111111-1111-4111-8111-111111111112', 'rafiq@haat.demo',  crypt('HaatDemo2026!', gen_salt('bf', 10)), now()),
   ('22222222-2222-4222-8222-222222222222', 'karim@haat.demo',  crypt('HaatDemo2026!', gen_salt('bf', 10)), now()),
+  ('22222222-2222-4222-8222-222222222223', 'padma@haat.demo',  crypt('HaatDemo2026!', gen_salt('bf', 10)), now()),
+  ('22222222-2222-4222-8222-222222222224', 'pending@haat.demo', crypt('HaatDemo2026!', gen_salt('bf', 10)), now()),
   ('33333333-3333-4333-8333-333333333333', 'admin@haat.demo',  crypt('HaatDemo2026!', gen_salt('bf', 10)), now())
 ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO public.profiles (id, full_name, phone, role, locale, currency)
 VALUES
   ('11111111-1111-4111-8111-111111111111', 'Ayesha Rahman', '+8801711223344', 'customer', 'en', 'BDT'),
+  ('11111111-1111-4111-8111-111111111112', 'Rafiqul Islam', '+8801711998877', 'customer', 'bn', 'BDT'),
   ('22222222-2222-4222-8222-222222222222', 'Karim Mia (Tangail Loom)', '+8801819334455', 'seller', 'bn', 'BDT'),
+  ('22222222-2222-4222-8222-222222222223', 'Salma Begum (Padma Kantha)', '+8801919445566', 'seller', 'bn', 'BDT'),
+  ('22222222-2222-4222-8222-222222222224', 'Pending Artisan', '+8801611223344', 'seller', 'en', 'BDT'),
   ('33333333-3333-4333-8333-333333333333', 'Dhaka Operations Admin', '+8801911000001', 'admin', 'en', 'BDT')
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.addresses (id, user_id, label, recipient_name, phone, line1, division, district, upazila, postcode, country, is_default)
 VALUES
-  ('a1111111-1111-4111-8111-111111111111', '11111111-1111-4111-8111-111111111111', 'Home', 'Ayesha Rahman', '+8801711223344', 'House 18, Road 9/A, Dhanmondi', 'Dhaka', 'Dhaka', 'Dhanmondi', '1209', 'BD', true)
+  ('a1111111-1111-4111-8111-111111111111', '11111111-1111-4111-8111-111111111111', 'Home', 'Ayesha Rahman', '+8801711223344', 'House 18, Road 9/A, Dhanmondi', 'Dhaka', 'Dhaka', 'Dhanmondi', '1209', 'BD', true),
+  ('a1111111-1111-4111-8111-111111111112', '11111111-1111-4111-8111-111111111112', 'Home', 'Rafiqul Islam', '+8801711998877', 'House 4, Zindabazar Main Road', 'Sylhet', 'Sylhet', 'Sylhet Sadar', '3100', 'BD', true)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.sellers (id, owner_id, name, name_bn, slug, region_en, region_bn, bio_en, bio_bn, status, rating_avg)
@@ -40,6 +44,32 @@ VALUES
     'তিন প্রজন্মের জামদানি ও কোরা সুতির তাঁতি — প্রাকৃতিক নীল ও মঞ্জিষ্ঠা রঙে হাতে বোনা।',
     'approved',
     4.92
+  ),
+  (
+    '52222222-2222-4222-8222-222222222222',
+    '22222222-2222-4222-8222-222222222223',
+    'Padma Kantha Guild',
+    'পদ্মা নকশী কাঁথা সংঘ',
+    'padma-kantha-jessore',
+    'Jhikargacha, Jashore',
+    'ঝিকরগাছা, যশোর',
+    '14 women artisans hand-stitching heirloom Nakshi Kantha throws, clayware pairings, and regional gifts.',
+    'ঝিকরগাছার ১৪ জন নারী শিল্পীর হাতে সেলাই করা নকশী কাঁথা ও ঐতিহ্যবাহী কারুশিল্প।',
+    'approved',
+    4.95
+  ),
+  (
+    '53333333-3333-4333-8333-333333333333',
+    '22222222-2222-4222-8222-222222222224',
+    'Unapproved Workshop',
+    'অযাচাইকৃত কর্মশালা',
+    'unapproved-workshop-demo',
+    'Bogura',
+    'বগুড়া',
+    'Pending verification workshop used to test seller approval RLS boundaries.',
+    'ভেরিফিকেশন অপেক্ষমাণ কর্মশালা।',
+    'pending',
+    0.00
   )
 ON CONFLICT (slug) DO NOTHING;
 
@@ -80,26 +110,26 @@ VALUES
     'বেঙ্গল ইন্ডিগো নকশী কাঁথা ঈদ পাঞ্জাবি',
     'Breathable natural-dyed indigo handloom cotton Panjabi finished with terracotta and cream Nakshi Kantha running stitches along the collar and placket.',
     'প্রাকৃতিক নীল রঙের হাতে বোনা সুতি পাঞ্জাবি — গলা ও প্লেটে টেরাকোটা ও কোরা সুতার নিখুঁত নকশী কাঁথা কাজ।',
-    'Tangail & Jessore',
+    'Tangail & Jashore',
     'টাঙ্গাইল ও যশোর',
     245000, NULL, 220000, 'active', 4.85, 29, true
   ),
   (
     '93333333-3333-4333-8333-333333333333',
-    '51111111-1111-4111-8111-111111111111',
+    '52222222-2222-4222-8222-222222222222',
     'c2222222-2222-4222-8222-222222222222',
     'jessore-nakshi-kantha-cotton-throw',
     'Jessore Hand-Stitched Nakshi Kantha Throw',
     'যশোরের হাতে সেলাই নকশী কাঁথা থ্রো',
     'Three layers of soft washed kora cotton hand-quilted by 14 women artisans in Jhikargacha with indigo and terracotta botanical motifs.',
     'ঝিকরগাছার ১৪ জন নারী শিল্পীর হাতে সেলাই করা তিন স্তরের নরম কোরা সুতির নকশী কাঁথা।',
-    'Jhikargacha, Jessore',
+    'Jhikargacha, Jashore',
     'ঝিকরগাছা, যশোর',
     360000, 410000, 330000, 'active', 4.95, 37, true
   ),
   (
     '94444444-4444-4444-8444-444444444444',
-    '51111111-1111-4111-8111-111111111111',
+    '52222222-2222-4222-8222-222222222222',
     'c3333333-3333-4333-8333-333333333333',
     'dhamrai-terracotta-sylhet-tea-set',
     'Dhamrai Terracotta Kettle & Sylhet Tea Pairing',
@@ -112,7 +142,7 @@ VALUES
   ),
   (
     '95555555-5555-4555-8555-555555555555',
-    '51111111-1111-4111-8111-111111111111',
+    '52222222-2222-4222-8222-222222222222',
     'c3333333-3333-4333-8333-333333333333',
     'dhamrai-lost-wax-brass-lamp',
     'Dhamrai Hand-Beaten Brass Table Lamp',
@@ -135,18 +165,33 @@ VALUES
     'Shyamnagar, Satkhira',
     'শ্যামনগর, সাতক্ষীরা',
     115000, NULL, 105000, 'active', 4.96, 63, true
+  ),
+  (
+    '97777777-7777-4777-8777-777777777777',
+    '51111111-1111-4111-8111-111111111111',
+    'c1111111-1111-4111-8111-111111111111',
+    'karim-private-draft-muslin',
+    'Unreleased Draft Muslin Sample',
+    'অপ্রকাশিত খসড়া মসলিন নমুনা',
+    'Draft product visible ONLY to owning seller Karim and Admin.',
+    'শুধুমাত্র বিক্রেতা ও অ্যাডমিনের জন্য খসড়া।',
+    'Delduar, Tangail',
+    'দেলদুয়ার, টাঙ্গাইল',
+    950000, NULL, 850000, 'draft', 0.00, 0, false
   )
 ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO public.product_variants (id, product_id, sku, label_en, label_bn, options, price_paisa, compare_at_paisa)
 VALUES
-  ('71111111-1111-4111-8111-111111111111', '91111111-1111-4111-8111-111111111111', 'HAAT-JAM-01', 'Standard (12 Haat + Blouse Piece)', 'স্ট্যান্ডার্ড (১২ হাত + ব্লাউজ পিস)', '{"weave":"84-count cotton"}', 420000, 480000),
+  ('71111111-1111-4111-8111-111111111111', '91111111-1111-4111-8111-111111111111', 'HAAT-JAM-01', '12 Haat + Unstitched Blouse Piece', '১২ হাত + ব্লাউজ পিস', '{"weave":"84-count cotton"}', 420000, 480000),
   ('72222222-2222-4222-8222-222222222222', '92222222-2222-4222-8222-222222222222', 'HAAT-PAN-M',  'Size 40 (M)', 'সাইজ ৪০ (এম)', '{"size":"40"}', 245000, NULL),
   ('72222222-2222-4222-8222-222222222223', '92222222-2222-4222-8222-222222222222', 'HAAT-PAN-L',  'Size 42 (L)', 'সাইজ ৪২ (এল)', '{"size":"42"}', 245000, NULL),
+  ('72222222-2222-4222-8222-222222222224', '92222222-2222-4222-8222-222222222222', 'HAAT-PAN-XL', 'Size 44 (XL)', 'সাইজ ৪৪ (এক্সএল)', '{"size":"44"}', 255000, NULL),
   ('73333333-3333-4333-8333-333333333333', '93333333-3333-4333-8333-333333333333', 'HAAT-KAN-01', 'Throw (150 × 210 cm)', 'থ্রো (১৫০ × ২১০ সেমি)', '{"size":"Throw"}', 360000, 410000),
   ('74444444-4444-4444-8444-444444444444', '94444444-4444-4444-8444-444444444444', 'HAAT-TEA-01', 'Kettle + 2 Cups + 250g Tea', 'কেটলি + ২ কাপ + ২৫০ গ্রাম চা', '{"set":"3-piece"}', 165000, NULL),
   ('75555555-5555-4555-8555-555555555555', '95555555-5555-4555-8555-555555555555', 'HAAT-BRS-01', 'Table Size (22 cm)', 'টেবিল সাইজ (২২ সেমি)', '{"finish":"Antique Brass"}', 285000, NULL),
-  ('76666666-6666-4666-8666-666666666666', '96666666-6666-4666-8666-666666666666', 'HAAT-HNY-500', '500g Glass Jar + Dipper', '৫০০ গ্রাম জার + ডিপার', '{"weight":"500g"}', 115000, NULL)
+  ('76666666-6666-4666-8666-666666666666', '96666666-6666-4666-8666-666666666666', 'HAAT-HNY-500', '500g Glass Jar + Neem Dipper', '৫০০ গ্রাম জার + নিম ডিপার', '{"weight":"500g"}', 115000, NULL),
+  ('77777777-7777-4777-8777-777777777777', '97777777-7777-4777-8777-777777777777', 'HAAT-DRF-01', 'Draft Sample', 'খসড়া নমুনা', '{"status":"draft"}', 950000, NULL)
 ON CONFLICT (sku) DO NOTHING;
 
 INSERT INTO public.inventory (variant_id, on_hand, reserved, low_stock_threshold)
@@ -154,10 +199,12 @@ VALUES
   ('71111111-1111-4111-8111-111111111111', 6, 0, 2),
   ('72222222-2222-4222-8222-222222222222', 11, 0, 3),
   ('72222222-2222-4222-8222-222222222223', 2, 0, 3),
+  ('72222222-2222-4222-8222-222222222224', 5, 0, 3),
   ('73333333-3333-4333-8333-333333333333', 4, 0, 2),
   ('74444444-4444-4444-8444-444444444444', 18, 0, 4),
   ('75555555-5555-4555-8555-555555555555', 3, 0, 2),
-  ('76666666-6666-4666-8666-666666666666', 25, 0, 5)
+  ('76666666-6666-4666-8666-666666666666', 25, 0, 5),
+  ('77777777-7777-4777-8777-777777777777', 1, 0, 1)
 ON CONFLICT (variant_id) DO NOTHING;
 
 INSERT INTO public.product_images (id, product_id, url, kind, alt_en, alt_bn, position)
@@ -172,12 +219,66 @@ VALUES
   ('86666666-6666-4666-8666-666666666661', '96666666-6666-4666-8666-666666666666', '/assets/products/sundarbans-honey-jar.webp', 'hero', 'Raw golden Sundarbans Kholisha honey jar with wooden dipper', 'সুন্দরবনের খাঁটি খলিশা মধুর কাঁচের জার', 0)
 ON CONFLICT (id) DO NOTHING;
 
+-- Seed sample cart, wishlist, order, shipment & payment for Ayesha (custA) to test peer RLS isolation
+INSERT INTO public.carts (id, user_id)
+VALUES ('f1111111-1111-4111-8111-111111111111', '11111111-1111-4111-8111-111111111111')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.wishlist_items (user_id, product_id)
+VALUES ('11111111-1111-4111-8111-111111111111', '91111111-1111-4111-8111-111111111111')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO public.orders (
+  id, number, user_id, status, currency, subtotal_paisa, shipping_paisa, discount_paisa, tax_paisa, total_paisa,
+  address_snapshot, cod_refund_wallet, source
+)
+VALUES (
+  '01111111-1111-4111-8111-111111111111',
+  'HAAT-2026-0001',
+  '11111111-1111-4111-8111-111111111111',
+  'paid',
+  'BDT',
+  420000,
+  0,
+  0,
+  0,
+  420000,
+  '{"division":"Dhaka","district":"Dhaka","upazila":"Dhanmondi"}'::jsonb,
+  '{"provider":"bkash","number":"+8801711223344"}'::jsonb,
+  'web'
+)
+ON CONFLICT (number) DO NOTHING;
+
+INSERT INTO public.shipments (id, order_id, seller_id, status, courier, tracking_no, shipping_paisa)
+VALUES (
+  'd1111111-1111-4111-8111-111111111111',
+  '01111111-1111-4111-8111-111111111111',
+  '51111111-1111-4111-8111-111111111111',
+  'processing',
+  'Pathao',
+  'PTH-BD-2026001',
+  0
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.payments (id, order_id, provider, provider_ref, amount_paisa, status, raw)
+VALUES (
+  'b1111111-1111-4111-8111-111111111111',
+  '01111111-1111-4111-8111-111111111111',
+  'sslcommerz',
+  'SSLCZ-DEMO-0001',
+  420000,
+  'succeeded',
+  '{"secret_val_id":"internal_only_raw_payload"}'::jsonb
+)
+ON CONFLICT (provider, provider_ref) DO NOTHING;
+
 INSERT INTO public.dev_email_inbox (id, to_email, subject, html_body)
 VALUES
   (
     'e1111111-1111-4111-8111-111111111111',
     'ayesha@haat.demo',
     'Welcome to Haat (হাট) — Local Isolated Demo Ready',
-    '<p>Assalamu Alaikum Ayesha! Your isolated Docker demo inbox is live. All transactional emails are captured safely here when RESEND_API_KEY is unset.</p>'
+    'Assalamu Alaikum Ayesha! Your isolated Docker demo inbox is live. All transactional emails are captured safely here when RESEND_API_KEY is unset.'
   )
 ON CONFLICT (id) DO NOTHING;

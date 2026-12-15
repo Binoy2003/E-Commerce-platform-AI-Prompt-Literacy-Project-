@@ -4,6 +4,7 @@ import {
   getDistrictsByDivision,
   getUpazilasByDistrict,
   isValidBdLocation,
+  isValidBdUpazila,
   TOTAL_BD_DIVISIONS,
   TOTAL_BD_DISTRICTS,
 } from "../bd-geo";
@@ -52,9 +53,13 @@ describe("Bangladesh Geo Hierarchy (bd-geo)", () => {
     expect(jashoreUpazilas).toContain("Jhikargacha");
   });
 
-  it("rejects invalid divisions and districts", () => {
+  it("rejects invalid divisions, districts, and upazilas", () => {
     expect(isValidBdLocation("Atlantis", "Dhaka")).toBe(false);
     expect(isValidBdLocation("Dhaka", "Gotham")).toBe(false);
+    expect(isValidBdUpazila("Dhaka", "Dhaka", "Dhanmondi")).toBe(true);
+    expect(isValidBdUpazila("Dhaka", "Dhaka", "Dohar")).toBe(true);
+    expect(isValidBdUpazila("Chattogram", "Chattogram", "Fatikchhari")).toBe(true);
+    expect(isValidBdUpazila("Dhaka", "Dhaka", "FakeThana")).toBe(false);
     expect(getDistrictsByDivision("Nonexistent")).toEqual([]);
     expect(getUpazilasByDistrict("Dhaka", "Nonexistent")).toEqual([]);
   });

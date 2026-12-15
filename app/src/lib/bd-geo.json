@@ -7,67 +7,176 @@
         {
           "name_en": "Dhaka",
           "name_bn": "ঢাকা",
-          "upazilas": ["Dhanmondi", "Gulshan", "Banani", "Uttara", "Mirpur", "Mohammadpur", "Motijheel", "Tejgaon", "Badda", "Rampura", "Bashundhara", "Savar", "Keraniganj", "Dhamrai", "Dhaka Sadar"]
+          "upazilas": [
+            "Dhanmondi",
+            "Gulshan",
+            "Banani",
+            "Uttara",
+            "Mirpur",
+            "Mohammadpur",
+            "Motijheel",
+            "Tejgaon",
+            "Badda",
+            "Rampura",
+            "Bashundhara",
+            "Savar",
+            "Keraniganj",
+            "Dhamrai",
+            "Dhaka Sadar",
+            "Dohar",
+            "Nawabganj"
+          ]
         },
         {
           "name_en": "Gazipur",
           "name_bn": "গাজীপুর",
-          "upazilas": ["Gazipur Sadar", "Kaliakair", "Kapasia", "Sreepur", "Kaliganj"]
+          "upazilas": [
+            "Gazipur Sadar",
+            "Kaliakair",
+            "Kapasia",
+            "Sreepur",
+            "Kaliganj"
+          ]
         },
         {
           "name_en": "Narayanganj",
           "name_bn": "নারায়ণগঞ্জ",
-          "upazilas": ["Narayanganj Sadar", "Bandar", "Araihazar", "Sonargaon", "Rupganj"]
+          "upazilas": [
+            "Narayanganj Sadar",
+            "Bandar",
+            "Araihazar",
+            "Sonargaon",
+            "Rupganj"
+          ]
         },
         {
           "name_en": "Manikganj",
           "name_bn": "মানিকগঞ্জ",
-          "upazilas": ["Manikganj Sadar", "Singair", "Shivalaya", "Saturia", "Harirampur", "Ghior"]
+          "upazilas": [
+            "Manikganj Sadar",
+            "Singair",
+            "Shivalaya",
+            "Saturia",
+            "Harirampur",
+            "Ghior"
+          ]
         },
         {
           "name_en": "Munshiganj",
           "name_bn": "মুন্সিগঞ্জ",
-          "upazilas": ["Munshiganj Sadar", "Sreenagar", "Sirajdikhan", "Louhajang", "Tongibari", "Gazaria"]
+          "upazilas": [
+            "Munshiganj Sadar",
+            "Sreenagar",
+            "Sirajdikhan",
+            "Louhajang",
+            "Tongibari",
+            "Gazaria"
+          ]
         },
         {
           "name_en": "Narsingdi",
           "name_bn": "নরসিংদী",
-          "upazilas": ["Narsingdi Sadar", "Palash", "Raypura", "Shibpur", "Monohardi", "Belabo"]
+          "upazilas": [
+            "Narsingdi Sadar",
+            "Palash",
+            "Raypura",
+            "Shibpur",
+            "Monohardi",
+            "Belabo"
+          ]
         },
         {
           "name_en": "Tangail",
           "name_bn": "টাঙ্গাইল",
-          "upazilas": ["Tangail Sadar", "Delduar", "Madhupur", "Ghatail", "Kalihati", "Mirzapur", "Sakhipur", "Basail", "Bhuapur", "Nagarpur", "Dhanbari"]
+          "upazilas": [
+            "Tangail Sadar",
+            "Delduar",
+            "Madhupur",
+            "Ghatail",
+            "Kalihati",
+            "Mirzapur",
+            "Sakhipur",
+            "Basail",
+            "Bhuapur",
+            "Nagarpur",
+            "Dhanbari"
+          ]
         },
         {
           "name_en": "Kishoreganj",
           "name_bn": "কিশোরগঞ্জ",
-          "upazilas": ["Kishoreganj Sadar", "Hossainpur", "Pakundia", "Katiadi", "Karimganj", "Tarail", "Itna", "Mithamain", "Austagram", "Bajitpur", "Kuliarchar", "Bhairab"]
+          "upazilas": [
+            "Kishoreganj Sadar",
+            "Hossainpur",
+            "Pakundia",
+            "Katiadi",
+            "Karimganj",
+            "Tarail",
+            "Itna",
+            "Mithamain",
+            "Austagram",
+            "Bajitpur",
+            "Kuliarchar",
+            "Bhairab"
+          ]
         },
         {
           "name_en": "Faridpur",
           "name_bn": "ফরিদপুর",
-          "upazilas": ["Faridpur Sadar", "Boalmari", "Alfadanga", "Madhukhali", "Bhanga", "Nagarkanda", "Charbhadrasan", "Sadarpur"]
+          "upazilas": [
+            "Faridpur Sadar",
+            "Boalmari",
+            "Alfadanga",
+            "Madhukhali",
+            "Bhanga",
+            "Nagarkanda",
+            "Charbhadrasan",
+            "Sadarpur"
+          ]
         },
         {
           "name_en": "Madaripur",
           "name_bn": "মাদারীপুর",
-          "upazilas": ["Madaripur Sadar", "Shibchar", "Kalkini", "Rajoir"]
+          "upazilas": [
+            "Madaripur Sadar",
+            "Shibchar",
+            "Kalkini",
+            "Rajoir"
+          ]
         },
         {
           "name_en": "Gopalganj",
           "name_bn": "গোপালগঞ্জ",
-          "upazilas": ["Gopalganj Sadar", "Kashiani", "Kotalipara", "Tungipara", "Muksudpur"]
+          "upazilas": [
+            "Gopalganj Sadar",
+            "Kashiani",
+            "Kotalipara",
+            "Tungipara",
+            "Muksudpur"
+          ]
         },
         {
           "name_en": "Shariatpur",
           "name_bn": "শরীয়তপুর",
-          "upazilas": ["Shariatpur Sadar", "Naria", "Zajira", "Gosairhat", "Bhedarganj", "Damudya"]
+          "upazilas": [
+            "Shariatpur Sadar",
+            "Naria",
+            "Zajira",
+            "Gosairhat",
+            "Bhedarganj",
+            "Damudya"
+          ]
         },
         {
           "name_en": "Rajbari",
           "name_bn": "রাজবাড়ী",
-          "upazilas": ["Rajbari Sadar", "Goalanda", "Pangsha", "Baliakandi", "Kalukhali"]
+          "upazilas": [
+            "Rajbari Sadar",
+            "Goalanda",
+            "Pangsha",
+            "Baliakandi",
+            "Kalukhali"
+          ]
         }
       ]
     },
@@ -78,57 +187,172 @@
         {
           "name_en": "Chattogram",
           "name_bn": "চট্টগ্রাম",
-          "upazilas": ["Chattogram Sadar", "Pahartali", "Kotwali", "Double Mooring", "Patenga", "Hathazari", "Boalkhali", "Patiya", "Rangunia", "Sitakunda", "Mirsharai", "Sandwip", "Anwara", "Banshkhali", "Chandanaish", "Satkania", "Lohagara"]
+          "upazilas": [
+            "Chattogram Sadar",
+            "Pahartali",
+            "Kotwali",
+            "Double Mooring",
+            "Patenga",
+            "Hathazari",
+            "Boalkhali",
+            "Patiya",
+            "Rangunia",
+            "Sitakunda",
+            "Mirsharai",
+            "Sandwip",
+            "Anwara",
+            "Banshkhali",
+            "Chandanaish",
+            "Satkania",
+            "Lohagara",
+            "Fatikchhari",
+            "Raozan",
+            "Karnaphuli"
+          ]
         },
         {
           "name_en": "Cox's Bazar",
           "name_bn": "কক্সবাজার",
-          "upazilas": ["Cox's Bazar Sadar", "Chakaria", "Kutubdia", "Ukhiya", "Teknaf", "Pekua", "Ramu", "Maheshkhali"]
+          "upazilas": [
+            "Cox's Bazar Sadar",
+            "Chakaria",
+            "Kutubdia",
+            "Ukhiya",
+            "Teknaf",
+            "Pekua",
+            "Ramu",
+            "Maheshkhali"
+          ]
         },
         {
           "name_en": "Rangamati",
           "name_bn": "রাঙামাটি",
-          "upazilas": ["Rangamati Sadar", "Kaptai", "Kawkhali", "Baghaichhari", "Barkal", "Langadu", "Rajasthali", "Belaichhari", "Juraichhari", "Naniarchar"]
+          "upazilas": [
+            "Rangamati Sadar",
+            "Kaptai",
+            "Kawkhali",
+            "Baghaichhari",
+            "Barkal",
+            "Langadu",
+            "Rajasthali",
+            "Belaichhari",
+            "Juraichhari",
+            "Naniarchar"
+          ]
         },
         {
           "name_en": "Bandarban",
           "name_bn": "বান্দরবান",
-          "upazilas": ["Bandarban Sadar", "Alikadam", "Naikhongchhari", "Rowangchhari", "Lama", "Thanchi", "Ruma"]
+          "upazilas": [
+            "Bandarban Sadar",
+            "Alikadam",
+            "Naikhongchhari",
+            "Rowangchhari",
+            "Lama",
+            "Thanchi",
+            "Ruma"
+          ]
         },
         {
           "name_en": "Khagrachhari",
           "name_bn": "খাগড়াছড়ি",
-          "upazilas": ["Khagrachhari Sadar", "Dighinala", "Panchhari", "Laxmichhari", "Mahalchhari", "Manaikchhari", "Ramgarh", "Matiranga", "Guimara"]
+          "upazilas": [
+            "Khagrachhari Sadar",
+            "Dighinala",
+            "Panchhari",
+            "Laxmichhari",
+            "Mahalchhari",
+            "Manaikchhari",
+            "Ramgarh",
+            "Matiranga",
+            "Guimara"
+          ]
         },
         {
           "name_en": "Noakhali",
           "name_bn": "নোয়াখালী",
-          "upazilas": ["Noakhali Sadar", "Companiganj", "Begumganj", "Hatia", "Subarnachar", "Kabirhat", "Senbagh", "Chatkhil"]
+          "upazilas": [
+            "Noakhali Sadar",
+            "Companiganj",
+            "Begumganj",
+            "Hatia",
+            "Subarnachar",
+            "Kabirhat",
+            "Senbagh",
+            "Chatkhil"
+          ]
         },
         {
           "name_en": "Feni",
           "name_bn": "ফেনী",
-          "upazilas": ["Feni Sadar", "Daganbhuiyan", "Chhagalnaiya", "Sonagazi", "Parshuram", "Fulgazi"]
+          "upazilas": [
+            "Feni Sadar",
+            "Daganbhuiyan",
+            "Chhagalnaiya",
+            "Sonagazi",
+            "Parshuram",
+            "Fulgazi"
+          ]
         },
         {
           "name_en": "Lakshmipur",
           "name_bn": "লক্ষ্মীপুর",
-          "upazilas": ["Lakshmipur Sadar", "Raipur", "Ramganj", "Ramgati", "Kamalnagar"]
+          "upazilas": [
+            "Lakshmipur Sadar",
+            "Raipur",
+            "Ramganj",
+            "Ramgati",
+            "Kamalnagar"
+          ]
         },
         {
           "name_en": "Cumilla",
           "name_bn": "কুমিল্লা",
-          "upazilas": ["Cumilla Sadar", "Barura", "Brahmanpara", "Burichong", "Chandina", "Chauddagram", "Daudkandi", "Homna", "Laksam", "Muradnagar", "Nangalkot", "Meghna", "Titas", "Monoharganj"]
+          "upazilas": [
+            "Cumilla Sadar",
+            "Barura",
+            "Brahmanpara",
+            "Burichong",
+            "Chandina",
+            "Chauddagram",
+            "Daudkandi",
+            "Homna",
+            "Laksam",
+            "Muradnagar",
+            "Nangalkot",
+            "Meghna",
+            "Titas",
+            "Monoharganj"
+          ]
         },
         {
           "name_en": "Brahmanbaria",
           "name_bn": "ব্রাহ্মণবাড়িয়া",
-          "upazilas": ["Brahmanbaria Sadar", "Ashuganj", "Nasirnagar", "Nabinagar", "Sarail", "Kasba", "Akhaura", "Bancharampur", "Bijoynagar"]
+          "upazilas": [
+            "Brahmanbaria Sadar",
+            "Ashuganj",
+            "Nasirnagar",
+            "Nabinagar",
+            "Sarail",
+            "Kasba",
+            "Akhaura",
+            "Bancharampur",
+            "Bijoynagar"
+          ]
         },
         {
           "name_en": "Chandpur",
           "name_bn": "চাঁদপুর",
-          "upazilas": ["Chandpur Sadar", "Haimchar", "Matlab North", "Matlab South", "Kachua", "Shahrasti", "Faridganj", "Hajiganj"]
+          "upazilas": [
+            "Chandpur Sadar",
+            "Haimchar",
+            "Matlab North",
+            "Matlab South",
+            "Kachua",
+            "Shahrasti",
+            "Faridganj",
+            "Hajiganj"
+          ]
         }
       ]
     },
@@ -139,42 +363,113 @@
         {
           "name_en": "Rajshahi",
           "name_bn": "রাজশাহী",
-          "upazilas": ["Rajshahi Sadar", "Paba", "Durgapur", "Mohanpur", "Charghat", "Puthia", "Bagha", "Tanore", "Godagari"]
+          "upazilas": [
+            "Rajshahi Sadar",
+            "Paba",
+            "Durgapur",
+            "Mohanpur",
+            "Charghat",
+            "Puthia",
+            "Bagha",
+            "Tanore",
+            "Godagari"
+          ]
         },
         {
           "name_en": "Bogura",
           "name_bn": "বগুড়া",
-          "upazilas": ["Bogura Sadar", "Shibganj", "Sherpur", "Dhunat", "Gabtali", "Kahaloo", "Nandigram", "Sonatala", "Shahjahanpur", "Adamdighi", "Dupchanchia"]
+          "upazilas": [
+            "Bogura Sadar",
+            "Shibganj",
+            "Sherpur",
+            "Dhunat",
+            "Gabtali",
+            "Kahaloo",
+            "Nandigram",
+            "Sonatala",
+            "Shahjahanpur",
+            "Adamdighi",
+            "Dupchanchia"
+          ]
         },
         {
           "name_en": "Naogaon",
           "name_bn": "নওগাঁ",
-          "upazilas": ["Naogaon Sadar", "Raninagar", "Atrai", "Badalgachhi", "Manda", "Patnitala", "Porsha", "Sapahar", "Niamatpur"]
+          "upazilas": [
+            "Naogaon Sadar",
+            "Raninagar",
+            "Atrai",
+            "Badalgachhi",
+            "Manda",
+            "Patnitala",
+            "Porsha",
+            "Sapahar",
+            "Niamatpur"
+          ]
         },
         {
           "name_en": "Natore",
           "name_bn": "নাটোর",
-          "upazilas": ["Natore Sadar", "Baraigram", "Bagatipara", "Lalpur", "Singra", "Gurudaspur", "Naldanga"]
+          "upazilas": [
+            "Natore Sadar",
+            "Baraigram",
+            "Bagatipara",
+            "Lalpur",
+            "Singra",
+            "Gurudaspur",
+            "Naldanga"
+          ]
         },
         {
           "name_en": "Chapainawabganj",
           "name_bn": "চাঁপাইনবাবগঞ্জ",
-          "upazilas": ["Chapainawabganj Sadar", "Gomostapur", "Nachole", "Bholahat", "Shibganj"]
+          "upazilas": [
+            "Chapainawabganj Sadar",
+            "Gomostapur",
+            "Nachole",
+            "Bholahat",
+            "Shibganj"
+          ]
         },
         {
           "name_en": "Pabna",
           "name_bn": "পাবনা",
-          "upazilas": ["Pabna Sadar", "Ishwardi", "Bhangura", "Atgharia", "Chatmohar", "Santhia", "Sujanagar", "Bera"]
+          "upazilas": [
+            "Pabna Sadar",
+            "Ishwardi",
+            "Bhangura",
+            "Atgharia",
+            "Chatmohar",
+            "Santhia",
+            "Sujanagar",
+            "Bera"
+          ]
         },
         {
           "name_en": "Sirajganj",
           "name_bn": "সিরাজগঞ্জ",
-          "upazilas": ["Sirajganj Sadar", "Belkuchi", "Chauhali", "Kamarkhanda", "Kazipur", "Shahjadpur", "Tarash", "Ullahpara", "Raiganj"]
+          "upazilas": [
+            "Sirajganj Sadar",
+            "Belkuchi",
+            "Chauhali",
+            "Kamarkhanda",
+            "Kazipur",
+            "Shahjadpur",
+            "Tarash",
+            "Ullahpara",
+            "Raiganj"
+          ]
         },
         {
           "name_en": "Joypurhat",
           "name_bn": "জয়পুরহাট",
-          "upazilas": ["Joypurhat Sadar", "Akkelpur", "Kalai", "Khetlal", "Panchbibi"]
+          "upazilas": [
+            "Joypurhat Sadar",
+            "Akkelpur",
+            "Kalai",
+            "Khetlal",
+            "Panchbibi"
+          ]
         }
       ]
     },
@@ -185,52 +480,123 @@
         {
           "name_en": "Khulna",
           "name_bn": "খুলনা",
-          "upazilas": ["Khulna Sadar", "Sonadanga", "Khalishpur", "Daulatpur", "Batiaghata", "Dacope", "Dumuria", "Dighalia", "Koyra", "Paikgachha", "Phultala", "Rupsha"]
+          "upazilas": [
+            "Khulna Sadar",
+            "Sonadanga",
+            "Khalishpur",
+            "Daulatpur",
+            "Batiaghata",
+            "Dacope",
+            "Dumuria",
+            "Dighalia",
+            "Koyra",
+            "Paikgachha",
+            "Phultala",
+            "Rupsha"
+          ]
         },
         {
           "name_en": "Jashore",
           "name_bn": "যশোর",
-          "upazilas": ["Jashore Sadar", "Jhikargacha", "Abhaynagar", "Bagherpara", "Chaugachha", "Keshabpur", "Manirampur", "Sharsha"]
+          "upazilas": [
+            "Jashore Sadar",
+            "Jhikargacha",
+            "Abhaynagar",
+            "Bagherpara",
+            "Chaugachha",
+            "Keshabpur",
+            "Manirampur",
+            "Sharsha"
+          ]
         },
         {
           "name_en": "Satkhira",
           "name_bn": "সাতক্ষীরা",
-          "upazilas": ["Satkhira Sadar", "Assasuni", "Debhata", "Kalaroa", "Kaliganj", "Shyamnagar", "Tala"]
+          "upazilas": [
+            "Satkhira Sadar",
+            "Assasuni",
+            "Debhata",
+            "Kalaroa",
+            "Kaliganj",
+            "Shyamnagar",
+            "Tala"
+          ]
         },
         {
           "name_en": "Meherpur",
           "name_bn": "মেহেরপুর",
-          "upazilas": ["Meherpur Sadar", "Gangni", "Mujibnagar"]
+          "upazilas": [
+            "Meherpur Sadar",
+            "Gangni",
+            "Mujibnagar"
+          ]
         },
         {
           "name_en": "Narail",
           "name_bn": "নড়াইল",
-          "upazilas": ["Narail Sadar", "Lohagara", "Kalia"]
+          "upazilas": [
+            "Narail Sadar",
+            "Lohagara",
+            "Kalia"
+          ]
         },
         {
           "name_en": "Chuadanga",
           "name_bn": "চুয়াডাঙ্গা",
-          "upazilas": ["Chuadanga Sadar", "Alamdanga", "Damurhuda"]
+          "upazilas": [
+            "Chuadanga Sadar",
+            "Alamdanga",
+            "Damurhuda"
+          ]
         },
         {
           "name_en": "Kushtia",
           "name_bn": "কুষ্টিয়া",
-          "upazilas": ["Kushtia Sadar", "Kumarkhali", "Khoksa", "Mirpur", "Bheramara", "Daulatpur"]
+          "upazilas": [
+            "Kushtia Sadar",
+            "Kumarkhali",
+            "Khoksa",
+            "Mirpur",
+            "Bheramara",
+            "Daulatpur"
+          ]
         },
         {
           "name_en": "Magura",
           "name_bn": "মাগুরা",
-          "upazilas": ["Magura Sadar", "Mohammadpur", "Shalikha", "Sreepur"]
+          "upazilas": [
+            "Magura Sadar",
+            "Mohammadpur",
+            "Shalikha",
+            "Sreepur"
+          ]
         },
         {
           "name_en": "Bagerhat",
           "name_bn": "বাগেরহাট",
-          "upazilas": ["Bagerhat Sadar", "Chitalmari", "Fakirhat", "Kachua", "Mollahat", "Mongla", "Morrelganj", "Rampal", "Sarankhola"]
+          "upazilas": [
+            "Bagerhat Sadar",
+            "Chitalmari",
+            "Fakirhat",
+            "Kachua",
+            "Mollahat",
+            "Mongla",
+            "Morrelganj",
+            "Rampal",
+            "Sarankhola"
+          ]
         },
         {
           "name_en": "Jhenaidah",
           "name_bn": "ঝিনাইদহ",
-          "upazilas": ["Jhenaidah Sadar", "Harinakundu", "Kaliganj", "Kotchandpur", "Shailkupa", "Maheshpur"]
+          "upazilas": [
+            "Jhenaidah Sadar",
+            "Harinakundu",
+            "Kaliganj",
+            "Kotchandpur",
+            "Shailkupa",
+            "Maheshpur"
+          ]
         }
       ]
     },
@@ -241,32 +607,78 @@
         {
           "name_en": "Barishal",
           "name_bn": "বরিশাল",
-          "upazilas": ["Barishal Sadar", "Bakerganj", "Babuganj", "Wazirpur", "Banaripara", "Gournadi", "Agailjhara", "Mehendiganj", "Muladi", "Hizla"]
+          "upazilas": [
+            "Barishal Sadar",
+            "Bakerganj",
+            "Babuganj",
+            "Wazirpur",
+            "Banaripara",
+            "Gournadi",
+            "Agailjhara",
+            "Mehendiganj",
+            "Muladi",
+            "Hizla"
+          ]
         },
         {
           "name_en": "Bhola",
           "name_bn": "ভোলা",
-          "upazilas": ["Bhola Sadar", "Burhanuddin", "Char Fasson", "Doulatkhan", "Lalmohan", "Tazumuddin", "Manpura"]
+          "upazilas": [
+            "Bhola Sadar",
+            "Burhanuddin",
+            "Char Fasson",
+            "Doulatkhan",
+            "Lalmohan",
+            "Tazumuddin",
+            "Manpura"
+          ]
         },
         {
           "name_en": "Jhalokati",
           "name_bn": "ঝালকাঠি",
-          "upazilas": ["Jhalokati Sadar", "Kathalia", "Nalchity", "Rajapur"]
+          "upazilas": [
+            "Jhalokati Sadar",
+            "Kathalia",
+            "Nalchity",
+            "Rajapur"
+          ]
         },
         {
           "name_en": "Pirojpur",
           "name_bn": "পিরোজপুর",
-          "upazilas": ["Pirojpur Sadar", "Nazirpur", "Kawkhali", "Bhandaria", "Mathbaria", "Nesarabad"]
+          "upazilas": [
+            "Pirojpur Sadar",
+            "Nazirpur",
+            "Kawkhali",
+            "Bhandaria",
+            "Mathbaria",
+            "Nesarabad"
+          ]
         },
         {
           "name_en": "Patuakhali",
           "name_bn": "পটুয়াখালী",
-          "upazilas": ["Patuakhali Sadar", "Bauphal", "Dashmina", "Galachipa", "Rangabali", "Dumki", "Kalapara"]
+          "upazilas": [
+            "Patuakhali Sadar",
+            "Bauphal",
+            "Dashmina",
+            "Galachipa",
+            "Rangabali",
+            "Dumki",
+            "Kalapara"
+          ]
         },
         {
           "name_en": "Barguna",
           "name_bn": "বরগুনা",
-          "upazilas": ["Barguna Sadar", "Amtali", "Bamna", "Betagi", "Patharghata", "Taltali"]
+          "upazilas": [
+            "Barguna Sadar",
+            "Amtali",
+            "Bamna",
+            "Betagi",
+            "Patharghata",
+            "Taltali"
+          ]
         }
       ]
     },
@@ -277,22 +689,61 @@
         {
           "name_en": "Sylhet",
           "name_bn": "সিলেট",
-          "upazilas": ["Sylhet Sadar", "Beanibazar", "Golapganj", "Companiganj", "Fenchuganj", "Jaintiapur", "Kanaighat", "Osmaninagar", "South Surma", "Zakiganj"]
+          "upazilas": [
+            "Sylhet Sadar",
+            "Beanibazar",
+            "Golapganj",
+            "Companiganj",
+            "Fenchuganj",
+            "Jaintiapur",
+            "Kanaighat",
+            "Osmaninagar",
+            "South Surma",
+            "Zakiganj"
+          ]
         },
         {
           "name_en": "Moulvibazar",
           "name_bn": "মৌলভীবাজার",
-          "upazilas": ["Moulvibazar Sadar", "Barlekha", "Juri", "Kamlganj", "Kulaura", "Sreemangal", "Rajnagar"]
+          "upazilas": [
+            "Moulvibazar Sadar",
+            "Barlekha",
+            "Juri",
+            "Kamlganj",
+            "Kulaura",
+            "Sreemangal",
+            "Rajnagar"
+          ]
         },
         {
           "name_en": "Habiganj",
           "name_bn": "হবিগঞ্জ",
-          "upazilas": ["Habiganj Sadar", "Ajmiriganj", "Baniachong", "Bahubal", "Chunarughat", "Madhabpur", "Nabiganj", "Sayestaganj"]
+          "upazilas": [
+            "Habiganj Sadar",
+            "Ajmiriganj",
+            "Baniachong",
+            "Bahubal",
+            "Chunarughat",
+            "Madhabpur",
+            "Nabiganj",
+            "Sayestaganj"
+          ]
         },
         {
           "name_en": "Sunamganj",
           "name_bn": "সুনামগঞ্জ",
-          "upazilas": ["Sunamganj Sadar", "South Sunamganj", "Bishwamvarpur", "Chhatak", "Doarabazar", "Jagannathpur", "Derai", "Sulla", "Tahirpur", "Jamalganj"]
+          "upazilas": [
+            "Sunamganj Sadar",
+            "South Sunamganj",
+            "Bishwamvarpur",
+            "Chhatak",
+            "Doarabazar",
+            "Jagannathpur",
+            "Derai",
+            "Sulla",
+            "Tahirpur",
+            "Jamalganj"
+          ]
         }
       ]
     },
@@ -303,42 +754,107 @@
         {
           "name_en": "Rangpur",
           "name_bn": "রংপুর",
-          "upazilas": ["Rangpur Sadar", "Badarganj", "Gangachara", "Kaunia", "Mithapukur", "Pirgachha", "Pirganj", "Taraganj"]
+          "upazilas": [
+            "Rangpur Sadar",
+            "Badarganj",
+            "Gangachara",
+            "Kaunia",
+            "Mithapukur",
+            "Pirgachha",
+            "Pirganj",
+            "Taraganj"
+          ]
         },
         {
           "name_en": "Dinajpur",
           "name_bn": "দিনাজপুর",
-          "upazilas": ["Dinajpur Sadar", "Birampur", "Birganj", "Bochaganj", "Chirirbandar", "Phulbari", "Ghoraghat", "Hakimpur", "Kaharole", "Khansama", "Nawabganj", "Parbatipur"]
+          "upazilas": [
+            "Dinajpur Sadar",
+            "Birampur",
+            "Birganj",
+            "Bochaganj",
+            "Chirirbandar",
+            "Phulbari",
+            "Ghoraghat",
+            "Hakimpur",
+            "Kaharole",
+            "Khansama",
+            "Nawabganj",
+            "Parbatipur"
+          ]
         },
         {
           "name_en": "Gaibandha",
           "name_bn": "গাইবান্ধা",
-          "upazilas": ["Gaibandha Sadar", "Fulchhari", "Gobindaganj", "Palashbari", "Sadullapur", "Saghata", "Sundarganj"]
+          "upazilas": [
+            "Gaibandha Sadar",
+            "Fulchhari",
+            "Gobindaganj",
+            "Palashbari",
+            "Sadullapur",
+            "Saghata",
+            "Sundarganj"
+          ]
         },
         {
           "name_en": "Kurigram",
           "name_bn": "কুড়িগ্রাম",
-          "upazilas": ["Kurigram Sadar", "Nageshwari", "Bhurungamari", "Phulbari", "Rajarhat", "Ulipur", "Chilmari", "Rowmari", "Char Rajibpur"]
+          "upazilas": [
+            "Kurigram Sadar",
+            "Nageshwari",
+            "Bhurungamari",
+            "Phulbari",
+            "Rajarhat",
+            "Ulipur",
+            "Chilmari",
+            "Rowmari",
+            "Char Rajibpur"
+          ]
         },
         {
           "name_en": "Lalmonirhat",
           "name_bn": "লালমনিরহাট",
-          "upazilas": ["Lalmonirhat Sadar", "Aditmari", "Kaliganj", "Hatibandha", "Patgram"]
+          "upazilas": [
+            "Lalmonirhat Sadar",
+            "Aditmari",
+            "Kaliganj",
+            "Hatibandha",
+            "Patgram"
+          ]
         },
         {
           "name_en": "Nilphamari",
           "name_bn": "নীলফামারী",
-          "upazilas": ["Nilphamari Sadar", "Saidpur", "Jaldhaka", "Kishoreganj", "Domar", "Dimla"]
+          "upazilas": [
+            "Nilphamari Sadar",
+            "Saidpur",
+            "Jaldhaka",
+            "Kishoreganj",
+            "Domar",
+            "Dimla"
+          ]
         },
         {
           "name_en": "Panchagarh",
           "name_bn": "পঞ্চগড়",
-          "upazilas": ["Panchagarh Sadar", "Boda", "Debiganj", "Atwari", "Tetulia"]
+          "upazilas": [
+            "Panchagarh Sadar",
+            "Boda",
+            "Debiganj",
+            "Atwari",
+            "Tetulia"
+          ]
         },
         {
           "name_en": "Thakurgaon",
           "name_bn": "ঠাকুরগাঁও",
-          "upazilas": ["Thakurgaon Sadar", "Pirganj", "Baliadangi", "Haripur", "Ranisankail"]
+          "upazilas": [
+            "Thakurgaon Sadar",
+            "Pirganj",
+            "Baliadangi",
+            "Haripur",
+            "Ranisankail"
+          ]
         }
       ]
     },
@@ -349,22 +865,56 @@
         {
           "name_en": "Mymensingh",
           "name_bn": "ময়মনসিংহ",
-          "upazilas": ["Mymensingh Sadar", "Trishal", "Bhaluka", "Muktagachha", "Gouripur", "Haluaghat", "Nandail", "Phulpur", "Dhobaura"]
+          "upazilas": [
+            "Mymensingh Sadar",
+            "Trishal",
+            "Bhaluka",
+            "Muktagachha",
+            "Gouripur",
+            "Haluaghat",
+            "Nandail",
+            "Phulpur",
+            "Dhobaura"
+          ]
         },
         {
           "name_en": "Jamalpur",
           "name_bn": "জামালপুর",
-          "upazilas": ["Jamalpur Sadar", "Baksiganj", "Dewanganj", "Islampur", "Madarganj", "Melandaha", "Sarishabari"]
+          "upazilas": [
+            "Jamalpur Sadar",
+            "Baksiganj",
+            "Dewanganj",
+            "Islampur",
+            "Madarganj",
+            "Melandaha",
+            "Sarishabari"
+          ]
         },
         {
           "name_en": "Netrokona",
           "name_bn": "নেত্রকোণা",
-          "upazilas": ["Netrokona Sadar", "Barhatta", "Durgapur", "Kendua", "Madan", "Mohanganj", "Purbadhala", "Kalmakanda", "Atpara"]
+          "upazilas": [
+            "Netrokona Sadar",
+            "Barhatta",
+            "Durgapur",
+            "Kendua",
+            "Madan",
+            "Mohanganj",
+            "Purbadhala",
+            "Kalmakanda",
+            "Atpara"
+          ]
         },
         {
           "name_en": "Sherpur",
           "name_bn": "শেরপুর",
-          "upazilas": ["Sherpur Sadar", "Nalitabari", "Sreebordi", "Jhenaigati", "Nakla"]
+          "upazilas": [
+            "Sherpur Sadar",
+            "Nalitabari",
+            "Sreebordi",
+            "Jhenaigati",
+            "Nakla"
+          ]
         }
       ]
     }

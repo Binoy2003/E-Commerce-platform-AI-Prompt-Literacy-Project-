@@ -1,3 +1,11 @@
+export interface DemoVariant {
+  sku: string;
+  labelEn: string;
+  labelBn: string;
+  pricePaisa: number;
+  stockCount: number;
+}
+
 export interface DemoProduct {
   id: string;
   slug: string;
@@ -19,12 +27,7 @@ export interface DemoProduct {
   macroImage?: string;
   altEn: string;
   altBn: string;
-  variants: Array<{
-    sku: string;
-    labelEn: string;
-    labelBn: string;
-    pricePaisa: number;
-  }>;
+  variants: DemoVariant[];
 }
 
 export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
@@ -57,6 +60,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
         labelEn: "12 Haat + Unstitched Blouse Piece",
         labelBn: "১২ হাত + ব্লাউজ পিস",
         pricePaisa: 420_000,
+        stockCount: 6,
       },
     ],
   },
@@ -70,22 +74,22 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
       "Breathable natural-dyed indigo handloom cotton Panjabi finished with terracotta and cream Nakshi Kantha running stitches along the collar and placket.",
     descriptionBn:
       "প্রাকৃতিক নীল রঙের হাতে বোনা সুতি পাঞ্জাবি — গলা ও প্লেটে টেরাকোটা ও কোরা সুতার নিখুঁত নকশী কাঁথা কাজ।",
-    craftOriginEn: "Tangail & Jessore",
+    craftOriginEn: "Tangail & Jashore",
     craftOriginBn: "টাঙ্গাইল ও যশোর",
     makerEn: "Karim Handloom Collective",
     makerBn: "করিম হ্যান্ডলুম কালেক্টিভ",
     pricePaisa: 245_000,
     rating: 4.85,
     reviewCount: 29,
-    stockCount: 2,
+    stockCount: 18,
     heroImage: "/assets/products/eid-panjabi-hero.webp",
     macroImage: "/assets/products/eid-panjabi-macro.webp",
     altEn: "Deep Bengal indigo cotton Panjabi with Nakshi Kantha collar embroidery",
     altBn: "নকশী কাঁথা কাজের গাঢ় নীল সুতির ঈদ পাঞ্জাবি",
     variants: [
-      { sku: "HAAT-PAN-M", labelEn: "Size 40 (M)", labelBn: "সাইজ ৪০ (এম)", pricePaisa: 245_000 },
-      { sku: "HAAT-PAN-L", labelEn: "Size 42 (L)", labelBn: "সাইজ ৪২ (এল)", pricePaisa: 245_000 },
-      { sku: "HAAT-PAN-XL", labelEn: "Size 44 (XL)", labelBn: "সাইজ ৪৪ (এক্সএল)", pricePaisa: 255_000 },
+      { sku: "HAAT-PAN-M", labelEn: "Size 40 (M)", labelBn: "সাইজ ৪০ (এম)", pricePaisa: 245_000, stockCount: 11 },
+      { sku: "HAAT-PAN-L", labelEn: "Size 42 (L)", labelBn: "সাইজ ৪২ (এল)", pricePaisa: 245_000, stockCount: 2 },
+      { sku: "HAAT-PAN-XL", labelEn: "Size 44 (XL)", labelBn: "সাইজ ৪৪ (এক্সএল)", pricePaisa: 255_000, stockCount: 5 },
     ],
   },
   {
@@ -98,7 +102,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
       "Three layers of soft washed kora cotton hand-quilted by 14 women artisans in Jhikargacha with indigo and terracotta botanical motifs.",
     descriptionBn:
       "ঝিকরগাছার ১৪ জন নারী শিল্পীর হাতে সেলাই করা তিন স্তরের নরম কোরা সুতির নকশী কাঁথা।",
-    craftOriginEn: "Jhikargacha, Jessore",
+    craftOriginEn: "Jhikargacha, Jashore",
     craftOriginBn: "ঝিকরগাছা, যশোর",
     makerEn: "Padma Kantha Guild",
     makerBn: "পদ্মা নকশী কাঁথা সংঘ",
@@ -116,6 +120,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
         labelEn: "Throw (150 × 210 cm)",
         labelBn: "থ্রো (১৫০ × ২১০ সেমি)",
         pricePaisa: 360_000,
+        stockCount: 4,
       },
     ],
   },
@@ -131,8 +136,8 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
       "ধামরাইয়ের ভাটিতে পোড়ানো মাটির কেটলি ও দুটি কাপ, সাথে শ্রীমঙ্গলের খাঁটি ২৫০ গ্রাম অর্থোডক্স চা পাতা।",
     craftOriginEn: "Dhamrai & Sreemangal",
     craftOriginBn: "ধামরাই ও শ্রীমঙ্গল",
-    makerEn: "Mati & Patta Studio",
-    makerBn: "মাটি ও পাতা স্টুডিও",
+    makerEn: "Padma Kantha Guild",
+    makerBn: "পদ্মা নকশী কাঁথা সংঘ",
     pricePaisa: 165_000,
     rating: 4.88,
     reviewCount: 19,
@@ -146,6 +151,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
         labelEn: "Kettle + 2 Cups + 250g Tea",
         labelBn: "কেটলি + ২ কাপ + ২৫০ গ্রাম চা",
         pricePaisa: 165_000,
+        stockCount: 18,
       },
     ],
   },
@@ -161,8 +167,8 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
       "ধামরাইয়ের ঐতিহ্যবাহী মোম-ছাঁচে তৈরি ও হাতে পেটানো পিতলের প্রদীপ।",
     craftOriginEn: "Dhamrai, Dhaka",
     craftOriginBn: "ধামরাই, ঢাকা",
-    makerEn: "Banik Brass Workshop",
-    makerBn: "বণিক কাঁসা-পিতল কর্মশালা",
+    makerEn: "Padma Kantha Guild",
+    makerBn: "পদ্মা নকশী কাঁথা সংঘ",
     pricePaisa: 285_000,
     rating: 4.91,
     reviewCount: 14,
@@ -176,6 +182,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
         labelEn: "Table Size (22 cm)",
         labelBn: "টেবিল সাইজ (২২ সেমি)",
         pricePaisa: 285_000,
+        stockCount: 3,
       },
     ],
   },
@@ -191,8 +198,8 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
       "সাতক্ষীরার মৌয়ালদের সংগৃহীত খাঁটি প্রাকৃতিক খলিশা ফুলের মধু, সাথে নিম কাঠের হানি ডিপার।",
     craftOriginEn: "Shyamnagar, Satkhira",
     craftOriginBn: "শ্যামনগর, সাতক্ষীরা",
-    makerEn: "Bonoful Mouwal Co-op",
-    makerBn: "বনফুল মৌয়াল সমবায়",
+    makerEn: "Karim Handloom Collective",
+    makerBn: "করিম হ্যান্ডলুম কালেক্টিভ",
     pricePaisa: 115_000,
     rating: 4.96,
     reviewCount: 63,
@@ -206,6 +213,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
         labelEn: "500g Glass Jar + Neem Dipper",
         labelBn: "৫০০ গ্রাম জার + নিম ডিপার",
         pricePaisa: 115_000,
+        stockCount: 25,
       },
     ],
   },

@@ -657,3 +657,451 @@
 > *(Note: The recording of this session is available in the conversation artifacts.)*
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-038 · 2026-12-15 19:17 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Higher-Model Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `06-verifier-senior` (Higher-Model Verifier) running in a brand-new clean session for branch `feat/p1-next-scaffold` (commit `5b38471`).
+> Follow `docs/agents/06-verifier-senior.md` strictly. You are read-only; do NOT edit files or commit.
+>
+> Review all code added in `feat/p1-next-scaffold` against:
+> - `docs/trackers/BRAND_ASSETS.md` (zero raw hex colors outside `globals.css`, anti-AI-slop design, Bangla/English typography, whole Taka formatting)
+> - `docs/plan/10-tech-stack-and-adrs.md` (`ADR-001` module boundaries, `ADR-006` human-in-the-loop Concierge approval, `ADR-008` unified Postgres 16 + Auth.js v5 + `haat_anon` / `db.asUser()` RLS + fail-closed `demo-guard`)
+> - `docs/security/rls-matrix.md` (`SEC-05`)
+> - `AGENTS.md` (strict TS, Zod validation, `import "server-only"`, zero `.md` files in `app/`)
+>
+> Inspect `app/package.json`, `app/eslint.config.mjs`, `app/src/env.ts`, `app/src/middleware.ts`, `app/src/lib/demo-guard.ts`, `app/src/lib/auth.ts`, `app/src/lib/format.ts`, `app/src/db/{index,raw,schema}.ts`, `app/src/db/migrations/{0000_init,0001_rls,0002_demo_seed}.sql`, `app/src/app/api/**/*.ts`, `app/src/components/{VisualDemoStorefront,AccountPortal}.tsx`, and `app/Dockerfile*`.
+>
+> Return:
+> 1. Exact verdict line: `VERIFIER: PASS` or `VERIFIER: BLOCKED`
+> 2. Any defects with `file:line` references and severity (`P0`–`P3`).
+> 3. Concise confirmation of each checked architecture contract.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-039 · 2026-12-15 19:17 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session QA Tester · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `07-tester-qa` (Clean-Session QA Tester) running in a brand-new clean session for branch `feat/p1-next-scaffold` (commit `5b38471`).
+> Follow `docs/agents/07-tester-qa.md` strictly. Do NOT edit files or run `git commit` (read-only verification + running test commands only).
+>
+> Independently execute and report raw command output for:
+> 1. `pnpm --dir app run check:no-hex`
+> 2. `pnpm --dir app run typecheck`
+> 3. `pnpm --dir app run lint`
+> 4. `pnpm --dir app run test:run`
+> 5. Folder hygiene & doc links check: confirm 0 `.md` files inside `app/` (excluding `node_modules`) and 0 broken relative Markdown links in `docs/`.
+> 6. Asset budget check: verify file sizes of every generated `.webp`, `.webm`, `.mp4` under `app/public/assets/` against `docs/trackers/BRAND_ASSETS.md` Section 5 budgets.
+> 7. Audit `app/src/lib/bd-geo.json` and `app/src/db/__tests__/rls.integration.test.ts` against `docs/plan/20-master-test-cases.md` and `docs/security/rls-matrix.md`.
+>
+> Return:
+> - Exact verdict line: `TESTER: PASS` or `TESTER: FAIL`
+> - Actual pass/fail counts and any defects or coverage gaps found.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-040 · 2026-12-15 19:17 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Bug & Security Hunter · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Bug Finder & Adversarial Security Auditor) running in a brand-new clean session for branch `feat/p1-next-scaffold` (commit `5b38471`).
+> Follow `docs/agents/08-bug-finder-security.md` strictly. You are read-only; do NOT modify files.
+>
+> Aggressively hunt for bugs and security vulnerabilities across `app/src/**`, `app/scripts/**`, `app/Dockerfile*`, and `docker-compose.yml`, specifically checking:
+> 1. SQL injection (including inside `app/scripts/db-bootstrap.mjs`, `0000_init.sql`, `0001_rls.sql`, `src/db/index.ts`, and API routes).
+> 2. RLS bypasses, column-level privilege leaks (`min_negotiable_price_paisa`, `password_hash`, `payments.raw`, `profiles.role`, `sellers.status`), and PgBouncer `:6543` cross-tenant session leaks.
+> 3. Auth.js v5 misconfigurations, credential brute-force / missing rate limiting, demo-mode bypass in production (`demo-guard.ts`), CSRF / cookie flags, privilege escalation on `/api/auth/register`, `/api/account/addresses`, `/api/admin/dev-inbox`.
+> 4. XSS, unsafe HTML injection (`dangerouslySetInnerHTML`, `dev_email_inbox`), CSP gaps, hydration mismatches, double-submit race conditions, missing null/bounds checks, or Next.js standalone Docker pitfalls.
+>
+> Return a severity-ranked table (`P0` Critical, `P1` High, `P2` Medium, `P3` Low) with exact `file:line`, exploit/failure scenario, and concrete fix. Explicitly state `P0 count` and `P1 count`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-041 · 2026-12-15 19:17 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `flash` · Role: Different-Model Feature Finder Scout #1 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `09-feature-finder` (Different-Model New Feature Finder Scout #1) running in a brand-new clean session at the end of Phase 1.
+> Follow `docs/agents/09-feature-finder.md`. You are read-only; return your full markdown proposal so the orchestrator can save it to `docs/proposals/2026-12-15-phase1-feature-scout.md`.
+>
+> Read `docs/plan/02-market-research.md`, `docs/plan/21-bangladesh-market-spec.md`, and `docs/plan/24-mind-bending-features-research.md`, then run 2–3 focused web searches on 2026 South Asian / Bangladesh e-commerce differentiators and high-conversion craft marketplace features.
+>
+> Propose 4 concrete, high-impact, zero-GPU / $0 free-tier features NOT already in our backlog (`XF-01..25`), tailored specifically to Bangladeshi craft buyers/makers and winning the Fall 2026 AI Prompt Literacy award. For each feature include:
+> - Problem solved & industry evidence
+> - Why it wins judges on beauty + practicality
+> - Zero-GPU / $0 free-tier implementation approach
+> - Effort estimate (S/M/L) & target Phase (2, 3, or 4).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-042 · 2026-12-15 19:18 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> **Target path for orchestrator to save:** `docs/proposals/2026-12-15-phase1-feature-scout.md`  
+> **Status:** Read-only scout complete (`09-feature-finder`, clean session). Zero files modified.
+>
+> ---
+>
+> ### Ranked Top 3 Recommendations (For Human Decision)
+>
+> 1. **`XF-28` — COD-Smart Trust Shield & Partial-Prepay Nudge (Effort: M, Phase 2):** Directly solves Bangladesh's ~75% COD return-to-origin (RTO) & fake-order crisis while eliminating buyer scam fear (product balance stays Open-Box COD; only delivery fee is nudged via bKash/Nagad for a ৳30 discount). Zero GPU, $0, reuses our existing SSLCommerz/COD pipeline.
+> 2. **`XF-26` — Karigor Provenance Passport & QR Craft Verifier (Effort: S, Phase 2/4):** Cures BD craft buyers' #1 fear (power-loom fakes sold as Jamdani/Nakshi Kantha) with a museum-grade GI provenance drawer, HMAC-signed SVG QR authenticity card, and Gemini Flash Free care coach. Effort `S`, instant visual beauty win on PDP.
+> 3. **`XF-29` — 30-Sec Bangla Voice-to-Listing & F-Commerce Share Card (Effort: M, Phase 3):** Bridges Bangladesh's massive Facebook/WhatsApp F-commerce ecosystem into Haat—rural artisans speak 1 Bangla sentence + snap a photo to publish a bilingual listing and get a dynamic `next/og` WhatsApp/Messenger checkout card.
+>
+> ---
+>
+> ### Full Markdown Proposal (Ready to Save to `docs/proposals/2026-12-15-phase1-feature-scout.md`)
+>
+> ```markdown
+> # Phase 1 Feature Scout Proposal — Bangladesh Craft & Trust Differentiators
+>
+> - **Date:** 2026-12-15
+> - **Scout Agent:** `09-feature-finder` (Clean Session, Independent Model)
+> - **Status:** **PROPOSED — Awaiting Human Approval** (Zero-Guessing Rule; not added to `docs/plan/03-requirements.md`)
+> - **Scope:** 4 non-overlapping, zero-GPU / `$0` free-tier features **not** already in `FR-*` or `XF-01..25`, tailored to Bangladeshi craft buyers/makers and the Fall 2026 AI Prompt Literacy *"most beautiful & smashable"* award.
+>
+> ---
+>
+> ## 1. Live 2026 Web Research Synthesis (BD & Craft Marketplaces)
+>
+> Three live web searches (2026-12-15) surfaced four acute market realities in Bangladesh and South Asian artisan commerce:
+>
+> 1. **Trust & Counterfeit Deficit:** Post-Evaly skepticism and rampant counterfeiting (e.g., machine-made imitations sold as handloom Jamdani or Nakshi Kantha) remain buyers' top barrier, compounded by unverified social sellers disappearing before/after Eid (*The Daily Star*, *New Age BD*, DNCRP complaint data).
+> 2. **The COD Paradox (~75% Share):** Cash on Delivery still dominates (~75% of BD retail transactions per PaymentsCMI / local reports) as buyers' "last line of defense," yet exposes small craft sellers to massive Return-to-Origin (RTO) losses, prank/fake orders, and cash-flow bottlenecks. Partial-COD (digital MFS advance on delivery fee only) is emerging as the highest-converting compromise.
+> 3. **Informal F-Commerce & Low-Tech Artisans:** Hundreds of thousands of BD micro-sellers operate informally on Facebook Pages and WhatsApp because traditional seller portals demand English forms and manual SKU entry; platforms unlocking voice-assisted listing and shareable chat-to-checkout cards capture supply without friction.
+> 4. **Craft Provenance & Gifting Anxiety:** Baymard gifting UX benchmarks show buyers abandon handmade orders when gift options appear too late or when price-revealing invoices risk shipping to recipients, whereas "Meet the Maker" provenance stories and gift-card previews materially boost craft conversion.
+>
+> ### Backlog Non-Overlap Check (`FR-*` & `XF-01..25`)
+> Verified against `docs/plan/03-requirements.md`, `docs/plan/21-bangladesh-market-spec.md`, and `docs/plan/24-mind-bending-features-research.md`:
+> - `FR-PM-05` covers single-photo `en↔bn` title/description draft, **not** Bangla voice-dictated artisan listing or dynamic WhatsApp/F-commerce OG checkout cards.
+> - `XF-06` covers promo coupons, **not** interactive cultural gift-box building or price-hidden packing slips.
+> - `P2-07` implements COD + SSLCommerz, **not** COD fake-order risk scoring or partial-delivery-advance MFS nudges.
+> - `Verified BD Maker` is a seller-level badge (`docs/plan/21`), **not** an item-level GI Provenance Passport, QR Authenticity Card, or weave/care verifier.
+>
+> ---
+>
+> ## 2. Proposed Features (`XF-26` – `XF-29`)
+>
+> ### Proposal 1: Karigor Provenance Passport & QR Authenticity Card (`XF-26`)
+> > *"কারু-পাসপোর্ট" — Every authentic Bangladeshi craft ships with a scannable Geographical Indication (GI) origin passport, maker lineage, and AI care coach.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - Counterfeit crafts (power-loom synthetics sold as Dhakai Jamdani, factory prints sold as Jessore Nakshi Kantha) erode buyer willingness to pay artisan prices (*The Daily Star* counterfeiting reports; DNCRP consumer complaint trends).
+>   - Craft marketplace UX studies show explicit material/origin provenance modules and "traces of the hand" storytelling directly increase buyer trust and justify handmade price premiums.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Beauty:** Renders as an archival, museum-grade terracotta-and-indigo **"Karigor Passport"** card inside the PDP (following `BRAND_ASSETS.md` `#FBF8F3` paper palette, `Fraunces` / `Noto Serif Bengali` typography, and subtle Alpona/Nakshi border motifs), plus a crisp downloadable/printable SVG QR certificate.
+>   - **Practicality:** When someone receives a Haat gift or scans the parcel QR (`/verify/[certId]`), they see the maker's district GI stamp (e.g., *Sonargaon Handloom*, *Dhamrai Lost-Wax Brass*), craft hours invested, and care instructions—with zero prices leaked.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **QR & Verification (`$0`):** Lightweight `qrcode` SVG generator (~15 KB) + HMAC-SHA256 signed verification slug stored in `orders` / `craft_passports` JSONB; verified server-side at `/verify/[certId]`.
+>   - **Optional AI Craft Care & Weave Coach (`$0`):** Uses **Gemini Flash Free Tier** (text/vision) on PDP or `/verify/[certId]` so buyers can ask *"How do I wash starch-finished Jamdani?"* or upload a weave photo for handloom care tips.
+>   - **Offline Docker Fallback:** Deterministic JSON care-rule lookup keyed by craft category (`jamdani`, `kantha`, `brass`, `terracotta`, `honey`).
+> - **Effort Estimate & Target Phase:** **`S`** (Small — 1–2 days) · **Target: Phase 2** (core PDP passport + `/verify/[certId]` QR route; AI care prompt optional in Phase 4).
+> - **Risk to Core Roadmap:** Low — additive JSONB metadata on `products`/`order_items` and a single read-only public route.
+> - **Recommendation:** **Add to Phase 2** (high visual craft + low effort).
+>
+> ---
+>
+> ### Proposal 2: COD-Smart Trust Shield & Partial-Prepay Nudge (`XF-28`)
+> > *"বিশ্বাস-কবচ" — Cuts fake COD returns for small BD artisans while letting cautious buyers keep product payment as Open-Box Cash on Delivery.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - ~75% of BD e-commerce relies on COD (PaymentsCMI / local BD retail analyses), exposing artisan sellers to high Return-to-Origin (RTO) shipping losses and malicious prank orders, while legacy Evaly-style fraud keeps buyers terrified of paying full product price upfront.
+>   - Local logistics analyses highlight **hybrid Partial-COD** (paying only the courier fee via bKash/Nagad upfront while keeping the product price COD) as the optimal trust bridge.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Practicality:** Directly attacks Bangladesh's #1 operational e-commerce killer with real fintech architecture (split `advance_paid_paisa` + `cod_due_paisa`) instead of naive all-or-nothing payment toggles.
+>   - **Beauty:** A calm, transparent two-card checkout comparison (*"Full COD — ৳130 delivery"* vs. *"Smart Open-Box COD — Pay ৳100 delivery now via bKash/Nagad, pay ৳2,400 product cash ONLY after opening the box — Save ৳30 + Priority Dispatch"*), plus a clean `Low / Medium / High RTO Risk` pill in the Seller Order Queue.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **Pure TypeScript Risk Engine (`< 1 ms` CPU, `$0`):** Deterministic `scoreCodRisk()` checking `UNLOGGED` velocity counters, BD phone verification status, repeat-buyer delivery history, and high-ticket outside-Dhaka first-order rules.
+>   - **Payment Split (`$0`):** Reuses existing **SSLCommerz Sandbox** (or local Docker `/api/sandbox/*` simulator) for the small delivery-fee advance, recording `advance_paid_paisa` and `cod_due_paisa` on `orders`. High-risk flagged orders trigger a 1-tap phone/dev-inbox OTP confirmation before seller dispatch.
+>   - **Security Note:** Risk thresholds and overrides remain strictly server-side (`import "server-only"`); client never sets `advance_paid_paisa`.
+> - **Effort Estimate & Target Phase:** **`M`** (Medium — 2–3 days) · **Target: Phase 2** (checkout partial-COD + schema split) with Seller risk badge surfaced in **Phase 3**.
+> - **Risk to Core Roadmap:** Low-Medium — requires two integer columns (`advance_paid_paisa`, `cod_due_paisa`) in `orders` and testing in `FIN-01..10` invariants.
+> - **Recommendation:** **Add to Phase 2** (highest real-world BD marketplace differentiation).
+>
+> ---
+>
+> ### Proposal 3: 30-Second Bangla Voice-to-Listing & F-Commerce Share Card (`XF-29`)
+> > *"কারু-দোকান" — Lets low-tech rural artisans list a product in 30 seconds by speaking Bangla + snapping a photo, and generates a WhatsApp/Facebook "Buy Protected" checkout card.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - Most Bangladeshi micro-artisans sell only on Facebook Pages and WhatsApp (*F-commerce*), struggling with complex English seller forms (`entrepreneurs.bd`, `newagebd.net`), while buyers in private Messenger/WhatsApp chats lack escrow/return protection.
+>   - 2026 South Asian marketplace studies show voice-to-listing mobile onboarding and chat-to-checkout links dramatically boost artisan supply and social conversion.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Demo Showstopper:** During a live judge presentation, the presenter taps **"বাংলায় বলুন (Speak in Bangla)"**, speaks one natural sentence (*"এইটা টাঙ্গাইলের হাতে বোনা সুতির শাড়ি, দাম বাইশশো টাকা, দশটা আছে"*), attaches a photo, and watches a complete bilingual (`bn`/`en`) listing with BDT pricing, stock, and provenance tags materialize in seconds.
+>   - **Practicality:** Generates a 1-tap **"Share to Facebook / WhatsApp"** button with a rich dynamic OpenGraph preview card (`৳2,200 · Verified BD Maker · Open-Box COD`), funneling informal F-commerce buyers into safe Haat checkout.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **Voice Capture (`$0`, 0 KB ML):** Browser-native **Web Speech API (`bn-BD`)** (already aligned with `XF-19` browser pattern; graceful text input fallback where unsupported).
+>   - **Structured Extraction (`$0`):** **Gemini Flash Free Tier** with strict Zod/JSON `responseSchema` converts spoken Bangla/Banglish + photo into bilingual title, story, `price_paisa`, `stock`, and category—always staged for **1-tap seller confirmation** before publishing.
+>   - **Offline Docker Fallback:** Deterministic Bangla numeral/keyword parser (`টাকা`, `পিস`, district names) maps speech/text into draft fields without external API calls.
+>   - **Social Share Card (`$0`):** Next.js built-in `next/og` (`ImageResponse`) generates crisp dynamic OG images for WhatsApp/Facebook link previews.
+> - **Effort Estimate & Target Phase:** **`M`** (Medium — 2–3 days) · **Target: Phase 3** (natural extension of Seller Portal `P3-02`).
+> - **Risk to Core Roadmap:** Low — builds directly onto existing `FR-PM-05` photo-draft route (`P3-02`) and `/p/[slug]` metadata.
+> - **Recommendation:** **Add to Phase 3** (elevates Seller Portal from standard CRUD to authentic BD artisan empowerment).
+>
+> ---
+>
+> ### Proposal 4: Eid & Festival Gift-Box Studio + Invoice-Free *Upohar* Card (`XF-27`)
+> > *"উপহার স্টুডিও" — Upfront cart gifting toggle with Bengali Alpona greeting-card preview, AI Shuvheccha writer, and guaranteed price-hidden packing slips.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - Gifting peaks during Eid, Pohela Boishakh, *Biye/Holud*, and diaspora orders (`USD` -> BD address), yet Baymard gifting UX research shows buyers abandon carts when gift options are buried at final checkout or when they fear prices/invoices will print inside the parcel.
+>   - Multi-seller craft carts especially fail gifters when items lack unified wrapping selection and personalized note previews.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Beauty:** Interactive **Alpona-bordered Bengali/English digital greeting card preview** rendered live as the buyer types (or clicks **"AI শুভেচ্ছা লিখুন / AI Wish Writer"** for poetic Eid, Boishakh, or wedding messages), paired with tactile wrapping swatches (*Pat/Jute Ribbon*, *Alpona Festive Box*, *Gamchha Eco-Wrap*).
+>   - **Practicality:** Explicit reassurance microcopy (*"Guaranteed: No price or invoice inside the parcel"*) + `hide_price_on_slip` flag on Seller packing slips + a shareable price-free **"A Gift Is On Its Way"** tracking view.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **UI & Storage (`$0`):** Pure React cart drawer toggle + SVG Alpona card template + `gift_options` JSONB (`wrap_style`, `note_text`, `hide_price_on_slip`) on `orders`.
+>   - **AI Wish Writer (`$0`):** **Gemini Flash Free Tier** short-prompt generator (rate-limited, strict character cap, sanitized plain text) with curated offline Bangla/English Eid & Pohela Boishakh greeting templates as Docker fallback.
+> - **Effort Estimate & Target Phase:** **`S–M`** (2 days) · **Target: Phase 2** (cart toggle + checkout flag) or **Stretch in Phase 3** (seller packing-slip print view).
+> - **Risk to Core Roadmap:** Very Low — self-contained cart drawer UI + optional `gift_options` JSONB column.
+> - **Recommendation:** **Add as Stretch to Phase 2/3** (high delight if schedule permits after `XF-28` and `XF-26`).
+>
+> ---
+>
+> ## 3. Summary Decision Matrix for Human Review
+>
+> | ID | Feature Name | Effort | Target Phase | GPU / Cloud Cost | Core Differentiation | Recommendation |
+> |---|---|---|---|---|---|---|
+> | **`XF-28`** | COD-Smart Trust Shield & Partial-Prepay Nudge | `M` | Phase 2 | None / `$0` | Solves BD's ~75% COD RTO & prank-order crisis | **Add to Phase 2** |
+> | **`XF-26`** | Karigor Provenance Passport & QR Verifier | `S` | Phase 2 | None / `$0` | Cures fake-craft fear + museum-grade PDP beauty | **Add to Phase 2** |
+> | **`XF-29`** | 30-Sec Bangla Voice-to-Listing & F-Commerce Card | `M` | Phase 3 | None / `$0` | Onboards rural artisans + captures WhatsApp/FB sales | **Add to Phase 3** |
+> | **`XF-27`** | Eid/Festival Gift-Box Studio & Price-Free Slip | `S–M` | Phase 2–3 | None / `$0` | Fixes Baymard gifting abandonment + Eid/diaspora AOV | **Add as Stretch** |
+>
+> ---
+>
+> ## 4. Sources (2026 Live Web Research)
+> - **Bangladesh E-Commerce, COD & Social Commerce (2026):** PaymentsCMI (~75% COD share & MFS growth), *The Daily Star* (counterfeit goods in BD supply chains), *New Age BD* / DNCRP (F-commerce & Eid-season social scam reports), `entrepreneurs.bd` & `blueprint.bd` (DBID accountability, vertical craft trust, F-commerce onboarding).
+> - **Craft Marketplace & Gifting UX:** Baymard Institute (cart-level gifting toggles, price-free receipt anxiety), handmade provenance & "traces of the hand" conversion UX studies (`arthelper.com`, `join-stories.com`, `craftsandkeepsakes.com`).
+> ```
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-043 · 2026-12-15 19:19 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: FAIL
+>
+> Verified branch `feat/p1-next-scaffold` at commit `5b38471d1776374473b78b3b66cfd6478d67a80e` (uncommitted `M docs/prompts/SUBAGENT_PROMPTS_LOG.md` present prior to QA run; no files edited and no commits made).
+>
+> ---
+>
+> ### 1. Command Execution Results (Raw Counts & Output)
+>
+> 1. `pnpm --dir app run check:no-hex` -> **PASS (exit 0)**
+> ```text
+> $ node scripts/security/check-design-tokens.mjs
+> PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.
+> ```
+>
+> 2. `pnpm --dir app run typecheck` -> **PASS (exit 0)**
+> ```text
+> $ tsc --noEmit
+> ```
+>
+> 3. `pnpm --dir app run lint` -> **PASS (exit 0)**
+> ```text
+> $ eslint .
+> ```
+>
+> 4. `pnpm --dir app run test:run` -> **18 passed | 6 skipped (24 total); 3 files passed | 1 skipped (4 total)** (exit 0)
+> ```text
+>  ✓ src/lib/__tests__/bd-geo.test.ts (3 tests) 6ms
+>  ✓ src/lib/__tests__/demo-guard.test.ts (6 tests) 8ms
+>  ✓ src/lib/__tests__/format.test.ts (9 tests) 63ms
+>  ↓ src/db/__tests__/rls.integration.test.ts (6 tests | 6 skipped)
+>
+>  Test Files  3 passed | 1 skipped (4)
+>       Tests  18 passed | 6 skipped (24)
+> ```
+> - **Why RLS skipped:** `RUN_RLS_TESTS === "1" && process.env.DATABASE_URL` was false, and neither Docker daemon (`/var/run/docker.sock` missing), `psql`, `postgres`, nor listening Postgres ports (`ss -tlnp` empty) were available in this environment. Per `docs/agents/07-tester-qa.md` and `docs/security/rls-matrix.md`, skipping all 6 RLS tests leaves live RLS unverified.
+>
+> ---
+>
+> ### 2. Folder Hygiene & Markdown Link Check
+>
+> - `find app -name "*.md" -not -path "*/node_modules/*" -not -path "*/.next/*"` -> **PASS (exit 0)**: `0` `.md` files found in `app/`.
+> - `docs/` relative Markdown link check -> **PASS**: `446` relative links checked across `docs/**/*.md`, **`0` broken** (`0` non-session `file://` links). *(Note: immutable historical session transcript `docs/prompts/sessions/2026-12-15_173c116f-8fb8-4949-8778-48780cdc7275.md` contains `file://` links to pre-reorganization `docs/01-*.md` paths.)*
+>
+> ---
+>
+> ### 3. Asset Budget Check (`docs/trackers/BRAND_ASSETS.md` Section 5) -> **FAIL**
+>
+> - **P2 Budget Violation (`<= 80 KB` product cap):**
+>   - `app/public/assets/products/eid-panjabi-macro.webp`: **83,528 bytes (81.57 KiB / 83.53 KB)** — exceeds 80 KB under both binary (`81,920 B`) and decimal (`80,000 B`) definitions.
+> - **Borderline Editorial Assets (`<= 140 KB` editorial cap — passes KiB `143,360 B`, exceeds decimal `140,000 B`):**
+>   - `app/public/assets/editorial/maker-jessore-kantha.webp`: **141,426 bytes (138.11 KiB / 141.43 KB)**
+>   - `app/public/assets/editorial/maker-tangail-loom.webp`: **142,206 bytes (138.87 KiB / 142.21 KB)**
+> - **Passing Assets:**
+>   - `app/public/assets/editorial/hero-eid-dhaka.webp`: `134,072` B (`130.93 KiB` / `134.07 KB`, 1600x900) <= 140 KB
+>   - `app/public/assets/products/dhamrai-brass-lamp.webp`: `47,762` B (`46.64 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/products/eid-panjabi-hero.webp`: `55,160` B (`53.87 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/products/jamdani-saree-hero.webp`: `69,362` B (`67.74 KiB`, 720x900) <= 80 KB
+>   - `app/public/assets/products/jamdani-saree-macro.webp`: `75,502` B (`73.73 KiB`, 560x700) <= 80 KB
+>   - `app/public/assets/products/jessore-kantha-throw.webp`: `71,900` B (`70.21 KiB`, 720x900) <= 80 KB
+>   - `app/public/assets/products/sundarbans-honey-jar.webp`: `45,756` B (`44.68 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/products/sylhet-tea-terracotta.webp`: `75,154` B (`73.39 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/videos/hero-eid-desktop.webm`: `352,249` B (`343.99 KiB` / `0.35 MB`) <= 2.2 MB
+>   - `app/public/assets/videos/hero-eid-desktop.mp4`: `560,575` B (`547.44 KiB` / `0.56 MB`)
+>   - `app/public/assets/videos/hero-eid-poster.webp`: `115,464` B (`112.76 KiB` / `115.46 KB`, 1600x900) <= 120 KB
+>   - `app/public/assets/brand/favicon.svg`: `335` B; `pattern-kantha.svg`: `718` B
+> - **Missing Section 5 Assets:** `videos/hero-eid-mobile.webm` (9:16 720p VP9 <= 1.0 MB — `VisualDemoStorefront.tsx` currently serves desktop `.webm`/`.mp4` on all viewports), `brand/og-image.webp` (1200x630), `brand/logo-en.svg`/`logo-bn.svg` (inline `BrandWordmark.tsx` used), and `app/public/assets/empty-states/` is empty.
+>
+> ---
+>
+> ### 4. Audit of `bd-geo.json` & `rls.integration.test.ts` (vs `20-master-test-cases.md` & `rls-matrix.md`)
+>
+> #### A. `app/src/lib/bd-geo.json` & `app/src/lib/bd-geo.ts`
+> - **Verified baseline:** 8 divisions, 64 unique districts (both `name_en` and `name_bn` populated, 0 empty/duplicate upazilas inside any district), 481 upazila/thana entries total.
+> - **Defects & Coverage Gaps:**
+>   1. **[P1] Incomplete upazila coverage vs Bangladesh's 495 official upazilas:** E.g., `Dhaka` district (`bd-geo.json:10`) includes Dhaka metro thanas and `Dhaka Sadar` while omitting **Dohar** and **Nawabganj** upazilas; `Chattogram` district (`bd-geo.json:81`) omits **Fatikchhari**, **Raozan**, and **Karnaphuli** upazilas.
+>   2. **[P1] English-only upazilas (`NFR-UX-03` / `TC-UX-003`):** `upazilas` is `string[]` with no `name_bn`. In `AccountPortal.tsx:482-486`, Division and District translate under `/bn`, while Upazila remains English-only.
+>   3. **[P1] Unvalidated `upazila` in `isValidBdLocation`:** `app/src/lib/bd-geo.ts:40-48` checks only `(divisionEn, districtEn)`, so `POST /api/account/addresses` accepts arbitrary invalid `upazila` values.
+>   4. **[P1] International address blocked (`TC-AUTH-013`, `FR-PAY-01`):** `app/src/app/api/account/addresses/route.ts:18,68,96` and `AccountPortal.tsx` hardcode `country: "BD"`, require 4-digit `/^\d{4}$/` postcode, require `+8801...` BD phone, and reject non-BD division/district — cannot add an international address like Toronto.
+>   5. **[P2] Shipping zone mismatch (`app/src/lib/format.ts:86`):** `estimateBdShippingPaisa` checks `district` against `["gazipur", "narayanganj", "savar", "keraniganj", "munshiganj"]`, even though `Savar` and `Keraniganj` are upazilas inside `Dhaka` district in `bd-geo.json`, not districts.
+>   6. **[P2] `bd-geo.test.ts` coverage:** Only 3 basic tests; does not assert `name_bn` completeness, upazila-level validation, or whitespace/case normalization.
+>
+> #### B. `app/src/db/__tests__/rls.integration.test.ts` & `app/src/db/migrations/0001_rls.sql`
+> 1. **[P0] Test 6 title/implementation mismatch (`rls.integration.test.ts:107-118`):** Test title states `"blocks sellerA from reading custA payments_public or mutating orders directly"`, **but the test body never sets `SELLER_A` and never queries `payments_public`** — it only tests `CUST_A` `INSERT INTO public.orders`.
+> 2. **[P0] Missing `CUST_B` and `SELLER_B` negative isolation tests (`docs/security/rls-matrix.md`):** `rls.integration.test.ts` defines only `CUST_A`, `SELLER_A`, `ADMIN`, and `haat_anon`. Every `🚫` assertion requiring a peer tenant (`custB`, `sellerB`) is untested:
+>    - `profiles`: `anon` denial; `custB` read/update `custA` -> 0 rows.
+>    - `addresses`: `custB` read/update/delete `custA` -> 0 rows; `custA` cross-user `INSERT`.
+>    - `sellers`: completely untested (`sellerA` self-approval `status = 'approved'`; `anon`/`custA`/`sellerB` seeing `pending`/`suspended` sellers; `sellerB` updating `sellerA`).
+>    - `products` / `product_variants` / `inventory`: `anon`/`custA`/`sellerB` blocked from `draft`/`archived` products; `sellerB` blocked from mutating `sellerA` product; `custA` blocked from mutating `inventory.on_hand` or `price_paisa`; `haat_app` blocked from reading `min_negotiable_price_paisa` (currently tested only for `haat_anon`).
+>    - `carts` / `cart_items`: completely untested (`custB` read/delete `custA` cart).
+>    - `orders` / `shipments`: `custB` reading `custA` orders; `custA` `UPDATE orders SET status = 'paid'`; `shipments` completely untested (`sellerB` reading/marking shipped `sellerA` shipment).
+>    - `payments` / `payments_public`: completely untested (direct `payments` denied; `sellerA`/`custB` reading `payments_public` -> 0 rows).
+>    - `wishlist_items`: completely untested (`custB` reading `custA` wishlist -> 0 rows).
+>    - Phase 2–4 tables (`reviews`, `conversations`/`messages`, `concierge_*`, `agent_*`) do not exist yet in `0000_init.sql`/`0001_rls.sql`.
+> 3. **[P0/P1] `0001_rls.sql` missing write RLS policies on `product_variants`, `inventory`, `product_images` (`0001_rls.sql:97,114-119,201-213`):** `GRANT INSERT, UPDATE, DELETE` is granted to `haat_app` (line 97) and `FORCE ROW LEVEL SECURITY` is enabled (lines 114–119), **but only `FOR SELECT` policies exist on those 3 tables**, blocking even owning sellers and `admin` from inserting/updating/deleting variants, inventory, or images under `haat_app`. Additionally, `variants_read` (line 204) omits owning seller read access on `draft` products, while `inventory_read` and `images_read` use `USING (true)`.
+> 4. **[P1] Other Phase 1 `20-master-test-cases.md` gaps:** No automated tests exist for `/api/auth/register` (`TC-AUTH-002` case-insensitive duplicate email), `/api/account/addresses`, `/api/admin/dev-inbox`, `/api/health` (`TC-NFR-007`), or `TC-AUTH-008` login rate limiting (auth rate limiter not yet wired to `rate_limit_buckets`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-044 · 2026-12-15 19:21 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: BLOCKED
+>
+> Verified branch `feat/p1-next-scaffold` (HEAD `5b38471`) in a clean read-only session (`06-verifier-senior`).
+>
+> ## Static & Verification Gate Results
+> - `cd app && pnpm lint` (`eslint .`): **PASS** (exit 0)
+> - `cd app && pnpm typecheck` (`tsc --noEmit`): **PASS** (exit 0)
+> - `cd app && pnpm check:no-hex` (`check-design-tokens.mjs`): **PASS** (`0` raw hex colors in `app/src/**/*.{ts,tsx}`)
+> - `find app -maxdepth 5 -name '*.md' -not -path 'app/node_modules/*'`: **PASS** (`0` `.md` files in `app/`)
+> - `cd app && pnpm test:run` (`vitest run`) & `pnpm build`: **NOT EXECUTABLE IN READ-ONLY SANDBOX** (`vitest` fails with `EROFS: read-only file system` writing `app/node_modules/.vite-temp/...`; `.next` build artifacts exist from `19:09`, but clean-session `pnpm build` + `vitest` could not write in read-only mode and must still be verified on a writable runner).
+>
+> ---
+>
+> ## Defects Found (Severity | `file:line` | Rule Violated | Required Fix)
+>
+> | Severity | Location | Rule Violated | Issue & Required Fix |
+> |---|---|---|---|
+> | **P1** | `app/src/lib/auth.ts:119`, `app/src/env.ts:12-15` | `ADR-008` / `NFR-SEC-*` (No hardcoded prod secret fallback; env validation) | `auth.ts` falls back to `"haat-local-dev-secret-change-in-production-32b"` whenever `AUTH_SECRET` is unset, allowing anyone to forge `admin` JWT session cookies if `AUTH_SECRET` is omitted in production. Additionally `app/src/env.ts` is never imported anywhere (and also defines a `.default(...)` on `AUTH_SECRET`). **Fix:** Import `@/env` at startup (`next.config.ts`/server entry) and throw / `process.exit(1)` when `NODE_ENV === "production"` and `HAAT_DEMO_MODE !== "isolated"` if `AUTH_SECRET` is missing, `< 32` chars, or matches dev/placeholder strings. |
+> | **P1** | `app/src/lib/auth.ts:108-144` | `FR-AUTH-02` (Google OAuth -> `public.users`/`profiles` persistence) | Google provider is registered when `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET` are set, but there is no adapter or `signIn`/`jwt` callback upserting the user into `public.users` + `public.profiles`. `token.uid` becomes Auth.js's transient OAuth ID (missing from `public.profiles`), causing `POST /api/account/addresses` FK failure (`23503`) and breaking account linking by email. **Fix:** Upsert/lookup user + profile in `signIn`/`jwt` callbacks and attach DB `users.id` and `profiles.role` to `token.uid`/`token.role`. |
+> | **P1** | `app/src/app/api/auth/register/route.ts:76`, `app/src/lib/auth.ts:44-72` | `FR-AUTH-01` (Tagged in `5b38471`: Email + password sign-up with email verification) | In non-isolated mode (`HAAT_DEMO_MODE !== "isolated"`), `register` sets `emailVerifiedAt: null`, sends no verification email/token, and `credentials.authorize()` does not require `emailVerifiedAt` (no verification endpoint exists yet). **Fix:** Either complete verification token issuance/route + check in standard mode before marking `FR-AUTH-01` done, or keep `FR-AUTH-01` explicitly gated in `REMAINING.md` until implemented. |
+> | **P1** | `app/src/db/migrations/0001_rls.sql:97, 188-198` | `SEC-05` (`docs/security/rls-matrix.md` — least-privilege column/status guards) | `GRANT INSERT, UPDATE, DELETE ON public.products ... TO haat_app` grants table-wide `UPDATE` without column restriction or trigger protection, letting any seller run `UPDATE public.products SET rating_avg = 5.0, rating_count = 999, is_featured = true` on their own rows; `products_write_seller` also fails to verify `s.status = 'approved'`, allowing `pending`/`suspended` sellers to publish `status = 'active'` products. **Fix:** Restrict `haat_app` `UPDATE` on `products` to editable seller columns (like `profiles`/`sellers`) + add a trigger/policy check blocking non-admin edits to `rating_*`, `is_featured`, and requiring `s.status = 'approved'`. |
+> | **P2** | `app/src/db/migrations/0001_rls.sql:201-212` | `SEC-05` (`rls-matrix.md:13` — active product visibility & draft privacy) | `variants_read` omits owning seller check (sellers cannot read variants of their own `draft` products), while `inventory_read` and `images_read` use `USING (true)` (exposing draft/archived product stock and images to `haat_anon` and other users). Also `product_variants`/`inventory`/`product_images` have `GRANT INSERT, UPDATE, DELETE` but zero write policies yet. **Fix:** Mirror `products_read` visibility on `variants_read`, `inventory_read`, `images_read`, and add seller-scoped write policies when Phase 3 product CRUD lands. |
+> | **P2** | `app/src/db/migrations/0001_rls.sql:150-154, 215-231` | `SEC-05` (`rls-matrix.md:10,14,19` — admin `R` only on `addresses`/`carts`/`wishlist_items`) | `addresses_owner_all`, `carts_owner`, and `wishlist_owner` use `FOR ALL ... USING (... OR haat_role() = 'admin')`, allowing `admin` to `DELETE` customer rows via `asUser()` instead of read-only (`R`). **Fix:** Split `FOR SELECT` (owner or admin) from `FOR INSERT/UPDATE/DELETE` (owner only). |
+> | **P2** | `app/src/db/migrations/0000_init.sql:245-249`, `0001_rls.sql:101-135` | `SEC-05` (RLS on every table) | `public.rate_limit_buckets` does not have `ENABLE ROW LEVEL SECURITY` / `FORCE ROW LEVEL SECURITY` in `0001_rls.sql` (though `REVOKE ALL` blocks `haat_anon`/`haat_app`). **Fix:** Enable + force RLS on `rate_limit_buckets`. |
+> | **P2** | `app/eslint.config.mjs:42-62` | `ADR-008` (Lint-enforced `db.asUser()` boundary) | `src/app/api/account/**` is ignored from the `@/db/raw` ban (even though account routes must strictly use `asUser()`), and `src/modules/**` / `src/components/**` are not covered by the rule at all. **Fix:** Remove `src/app/api/account/**` from `ignores` and apply the `@/db/raw` restriction to `src/modules/**/*.{ts,tsx}` and `src/components/**/*.{ts,tsx}` (keeping only `src/db/**`, `src/lib/auth.ts`, `src/app/api/auth/**`, `src/app/api/health/route.ts` explicitly allowed). |
+> | **P2** | `app/src/db/__tests__/rls.integration.test.ts:107-118` | `SEC-05` (Automated negative RLS assertions) | Test `"blocks sellerA from reading custA payments_public or mutating orders directly"` only tests `custA` `INSERT INTO orders`; it never tests `sellerA` or `custB` querying `payments_public`/`payments`, nor `sellers` self-approval, `products` cross-seller tampering, `anon` draft visibility, or `carts`/`wishlist_items` cross-tenant isolation. **Fix:** Add explicit assertions for every `🚫` cell in `docs/security/rls-matrix.md`. |
+> | **P2** | `app/src/middleware.ts:20-33`, `app/src/app/[locale]/layout.tsx:90` | `DEC-001` / `docs/plan/13:36` (Nonce-based `PRIVATE_CSP`) | `PRIVATE_CSP` still allows `"script-src 'self' 'unsafe-inline'"` rather than a per-request nonce (`DEC-001` route-split CSP), and `isPrivateRoute` omits `checkout` / `developers`. **Fix:** Generate a request nonce for private routes (including `/checkout`, `/developers`) and pass it to the inline theme script in `layout.tsx`. |
+> | **P2** | `app/src/app/api/account/addresses/route.ts:47`, `app/src/app/api/auth/register/route.ts:21` | API input validation / error handling | `addresses` `POST` calls `await request.json()` without `try/catch` (malformed JSON causes an unhandled 500), and `register` `POST` catches malformed JSON in the outer `catch` returning 500 instead of 400. **Fix:** Parse JSON safely and return `400 Bad Request`. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:188-215, 749` | Functional demo correctness | Clicking `"Message Maker"` (`viewWorkshop`) on the Tangail Loom or Jessore Kantha maker cards calls `handleConciergeAsk("Tell me about <maker.name>")`, which hits the `else` branch and replies with the Dhamrai Terracotta Kettle & Sylhet Tea Pairing (`products[3]`). **Fix:** Add maker/Jamdani/Kantha keyword branches so maker inquiry buttons suggest the matching Tangail/Jessore pieces. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:766, 939, 1081`, `app/src/components/AccountPortal.tsx:262-312, 392-500` | `design-review` #9, #10 / `NFR-UX-02` (WCAG 2.2 AA) | The 3 overlays (`selectedProduct`, `conciergeOpen`, `bagOpen`) are raw `div[role="dialog"]` elements with no `Escape` key closing, no focus trap/restore, and no Radix `Dialog` primitive. In `AccountPortal.tsx`, form `<label>`s lack `htmlFor`/`id` association with their `<input>`/`<select>` elements. **Fix:** Use Radix Dialog (or add `Escape` + focus trap/restore) and bind `htmlFor`/`id` on all form controls. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:256, 263, 574, 704, 711, 1014, 1100, 1156, 1173, 1184`, `app/src/components/AccountPortal.tsx:125, 157, 331, 370, 379, 434, 456, 476, 495` | `NFR-UX-03` / `design-review` #5, #11 (Bilingual en/bn parity) | Several visible strings, `aria-label`s, form labels (`Division`, `District`, `Upazila / Thana`), and image `alt` texts (`alt={msg.suggestedProduct.altEn}`, `alt={item.product.altEn}`, maker `alt`s) are hardcoded in English even on `/bn`. **Fix:** Move all remaining UI copy and `alt` attributes into `messages/{en,bn}.json` and locale-aware product fields. |
+> | **P3** | `app/src/components/ThemeToggle.tsx:29`, `LocaleSwitcher.tsx:19`, `VisualDemoStorefront.tsx:302,309,782,965,1101,1175,1186`, `AccountPortal.tsx:371` | `design-review` #12 (44×44 px mobile touch targets) | Several interactive buttons (header toggles, modal close buttons, bag `-`/`+` qty buttons, delete address button) are `32×32` (`h-8 w-8`) or `40px` (`h-10` / `min-h-[40px]`), below the 44×44 px minimum touch target. |
+> | **P3** | `app/public/assets/products/eid-panjabi-macro.webp`, `VisualDemoStorefront.tsx:571-579` | `BRAND_ASSETS.md:90` & `docs/plan/26:38` (Asset budget & lazy macro hover) | `eid-panjabi-macro.webp` is `83,528` bytes (~81.6 KiB, slightly over the `<= 80 KB` product image budget). `VisualDemoStorefront.tsx` mounts the macro `<Image>` immediately at `opacity-0` rather than only on hover/focus (`onMouseEnter`/`onFocus`). (Also `hero-eid-mobile.webm` and `videos/makers/` are still pending in `REMAINING.md` `P1.5-01`, and `middleware.ts` does not yet perform Phase 3 `/seller`/`/admin` role gating per `FR-AUTH-03`.) |
+>
+> ---
+>
+> ## Confirmed Passing Architecture Contracts
+> - **`BRAND_ASSETS.md` & Visual System:** 0 raw hex colors outside `app/src/app/globals.css`; 0 forbidden Tailwind colors (`slate-*`, `indigo-*`, `purple-*`, `cyan-*`, `white`, `black`); warm paper/charcoal/indigo/terracotta/marigold CSS variables defined for light & `.dark` (`globals.css:9-65`); Fraunces + Inter always loaded and Noto Serif Bengali + Hind Siliguri conditionally loaded for `bn` (`layout.tsx:82-85`) with `line-height: 1.65` (`globals.css:108-110`); whole-Taka formatting omits `.00` and formats `bn` digits cleanly (`format.ts:18-39`); ambient hero video respects `prefers-reduced-motion`, `Save-Data`, and 2G/3G (`VisualDemoStorefront.tsx:99-108`).
+> - **`ADR-001` Module Boundaries:** `eslint.config.mjs:25-40` blocks `src/{modules,db,lib}` from importing `@/app/*` (`eslint .` passes).
+> - **`ADR-006` Human-in-the-Loop Concierge:** `VisualDemoStorefront.tsx:1004-1047` gates bag additions behind explicit buyer approval (`Approve & Add to Bag`).
+> - **`ADR-008` Unified Postgres 16 + `asAnon`/`asUser` + `demo-guard`:** Transaction-scoped `SET LOCAL ROLE haat_app` / `haat_anon` + `set_config(..., true)` in `db/index.ts:21-51`; `prepare: false` in `db/raw.ts:19` for PgBouncer `:6543`; fail-closed `demo-guard.ts`, `db-bootstrap.mjs`, and `docker-allinone-entrypoint.sh` reject `VERCEL_ENV=production`, `sk_live_*`, and `SSLCOMMERZ_SANDBOX=false`; Dockerfiles run as non-root `nextjs` with `SKIP_ENV_VALIDATION=1` at build time.
+> - **`AGENTS.md` Code Discipline:** Strict TS (`strict: true`, `noUncheckedIndexedAccess: true`, 0 `any`), Zod schemas on API payloads & auth credentials, `import "server-only"` on `demo-guard.ts`, `auth.ts`, `db/index.ts`, `db/raw.ts`, `modules/catalog/queries.ts`, and 0 `.md` files inside `app/`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-045 · 2026-12-15 19:21 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Heads-up for parent: `.agents/hooks/stop-checkpoint.py:55` still fired `[HAAT HANDOFF GUARD]` inside this read-only subagent because the Stop hook payload omits `parentConversationId`/`isSubagent` (it saw `M docs/prompts/SUBAGENT_PROMPTS_LOG.md` and `?? docs/proposals/2026-12-15-phase1-feature-scout.md`). As read-only `06-verifier-senior`, I made zero edits/commits; `continuation_active` will let the subagent stop cleanly now.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-046 · 2026-12-15 19:21 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: 2 P0, 10 P1, 6 P2, 4 P3
+>
+> **P0 count:** 2
+> **P1 count:** 10
+> **Merge Gate Verdict:** **BLOCKED** — 2 `P0` and 10 `P1` findings must be resolved and re-verified before merging `feat/p1-next-scaffold` (audited at commit `5b38471`) into `main`.
+>
+> ---
+>
+> ### Severity-Ranked Findings
+>
+> | ID | Sev | Location (`file:line`) | Root Cause & Exploit / Failure Scenario | Concrete Fix |
+> |---|---|---|---|---|
+> | **P0-1** | **P0** | `app/src/lib/auth.ts:119`<br>`app/src/env.ts:12-15` | **Hardcoded `AUTH_SECRET` fallback & uninvoked `env.ts` validation.** `auth.ts` falls back to the publicly committed `"haat-local-dev-secret-change-in-production-32b"` whenever `AUTH_SECRET` is unset, and `src/env.ts` (which also defines this `.default(...)`) is never imported anywhere in `src/`. Any deployment omitting `AUTH_SECRET` allows an attacker to forge valid Auth.js v5 JWE/JWT cookies for `role: "admin"` (`uid: 3333...`) and take over Admin endpoints and `haat_role() = 'admin'` RLS sessions. | Remove `.default(...)` on `AUTH_SECRET` and `DATABASE_URL` in `src/env.ts` for production; import `@/env` inside `src/lib/auth.ts` and `src/db/raw.ts`; fail startup if `HAAT_DEMO_MODE !== "isolated"` and `AUTH_SECRET` is missing, `< 32` chars, or matches any dev/demo placeholder. |
+> | **P0-2** | **P0** | `app/src/lib/demo-guard.ts:16-51`<br>`app/src/lib/auth.ts:74-107`<br>`app/.env.example:10`<br>`app/render.yaml:16-17`<br>`docker-compose.yml:35,42`<br>`app/scripts/docker-allinone-entrypoint.sh:9` | **Passwordless Admin bypass on non-Vercel prod / Vercel Preview / exposed Docker.** `evaluateRuntimeSafety()` only rejects `HAAT_DEMO_MODE=isolated` when `VERCEL_ENV === "production"`, `sk_live_*`, or `SSLCOMMERZ_SANDBOX === "false"`. Render (`render.yaml`), VPS/Docker (`NODE_ENV=production`), and Vercel Previews do not set `VERCEL_ENV=production` and use sandbox keys (`SECURITY.md` forbids live keys). Meanwhile `.env.example` defaults `HAAT_DEMO_MODE=isolated` and `docker-compose.yml` binds `0.0.0.0:3000`. Any remote user hitting a misconfigured prod/preview or LAN-exposed Compose can sign in as `admin@haat.demo` via `demo-persona` with **zero password**. Additionally, `docker-allinone-entrypoint.sh:9` omits the `SSLCOMMERZ_SANDBOX=false` check. | Default `.env.example` to `HAAT_DEMO_MODE=standard`. In `demo-guard.ts`, reject `HAAT_DEMO_MODE=isolated` if `VERCEL_ENV === "production" \| "preview"`, OR if `NODE_ENV === "production"` without an explicit local-only opt-in (`HAAT_ALLOW_LOCAL_DEMO=true` + loopback `NEXT_PUBLIC_APP_URL` `localhost`/`127.0.0.1`). Bind `docker-compose.yml` app port to `127.0.0.1:${PORT:-3000}:3000` and add `SSLCOMMERZ_SANDBOX=false` check to `docker-allinone-entrypoint.sh`. |
+> | **P1-1** | **P1** | `app/src/db/migrations/0000_init.sql:15,130,139,245`<br>`app/src/db/migrations/0001_rls.sql:77,101-135` | **4 public tables lack `ENABLE ROW LEVEL SECURITY` + missing `PUBLIC`/Supabase role revokes.** `stock_reservations`, `stock_movements`, `rate_limit_buckets`, and `_haat_migrations` have no RLS enabled (violating `G-SEC-01`). Line 77 only revokes privileges from `haat_anon, haat_app`, leaving `PUBLIC` and Supabase's default `anon`/`authenticated` PostgREST roles untouched. On Supabase Free (ADR-008 parity), any holder of `NEXT_PUBLIC_SUPABASE_ANON_KEY` can read/mutate `rate_limit_buckets` (bypassing rate limits) and `stock_reservations` via `/rest/v1/`. | Add `ENABLE/FORCE ROW LEVEL SECURITY` on all 4 tables in `0001_rls.sql` (deny-all policies for client roles; server-only access) and execute `REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;` (plus conditional `REVOKE` from `anon, authenticated` if those roles exist). |
+> | **P1-2** | **P1** | `app/src/db/migrations/0001_rls.sql:97-98,188-213,234-262`<br>`app/src/db/migrations/0000_init.sql:173-190` | **Cross-seller order PII leak & incomplete seller/product/inventory RLS.** (1) `orders_read` (`235-245`) grants a seller full `SELECT` on any multi-vendor `orders` row containing their shipment, leaking `guest_token_hash`, `cod_refund_wallet` (bKash/Nagad), `guest_email`, and other sellers' order totals (violating `rls-matrix.md:15`). (2) `products_write_seller` (`189-198`) and `shipments_update_seller` (`257-262`) omit `s.status = 'approved'`, letting pending/suspended sellers publish `active` products and mutate shipments. (3) `GRANT INSERT, UPDATE ON public.products` (`97`) lets sellers overwrite `rating_avg`, `rating_count`, and `is_featured`. (4) `inventory_read` (`207`) and `images_read` (`211`) use `USING (true)` (exposing draft/archived inventory & URLs), `variants_read` (`202`) blocks sellers from viewing their own draft variants, and `product_variants`/`inventory`/`product_images` have `GRANT INSERT, UPDATE, DELETE` (`97`) with zero write RLS policies (default-denying legitimate seller writes). | Scope `orders_read` strictly to `user_id = haat_uid() OR haat_role() = 'admin'` and expose a restricted `seller_order_summaries` view for sellers. Add `s.status = 'approved'` to `products_write_seller` and `shipments_update_seller`. Use column-level `INSERT`/`UPDATE` grants on `products` excluding `rating_avg`, `rating_count`, `is_featured`. Scope `variants_read`/`inventory_read`/`images_read` to active products, owning approved seller, or admin, and add seller-ownership write policies on variants/images/inventory. |
+> | **P1-3** | **P1** | `app/src/lib/auth.ts:44-72`<br>`app/src/app/api/auth/register/route.ts:18`<br>`app/src/app/api/account/addresses/route.ts:22,41,107` | **Missing rate limiting on auth & account mutations.** `rate_limit_buckets` exists in `0000_init.sql:245`, yet zero routes enforce rate limits (`SEC-06`/`G-COST-02`). Attackers can run unlimited credential brute-force against `credentials` `authorize()`, flood `users`/`profiles`/`dev_email_inbox` via `/api/auth/register`, or insert unbounded rows into `addresses` (`GET` also lacks `.limit()`). | Implement a Postgres `rate_limit_buckets` sliding/fixed-window helper (`consumeRateLimit`) enforced in `credentials` `authorize()` (per IP/email), `POST /api/auth/register` (returning `429`), and `POST`/`DELETE /api/account/addresses`; enforce max 25 addresses/user and `.limit(50)` on `GET`. |
+> | **P1-4** | **P1** | `app/src/lib/auth.ts:49-71`<br>`app/src/app/api/auth/register/route.ts:76`<br>`app/src/components/AccountPortal.tsx:85-103` | **Unverified email accounts allowed to log in.** In standard mode, `/api/auth/register` inserts `emailVerifiedAt: null` (`76`), yet `credentials` `authorize()` never selects or validates `users.emailVerifiedAt`, and `AccountPortal.tsx:99` immediately calls `signIn("credentials")` after registration. Anyone can register unverified emails (or claim an unverified victim address before verification) and immediately authenticate. | Select `users.emailVerifiedAt` in `authorize()` and reject login when `!row.emailVerifiedAt` in non-isolated mode. Update `AccountPortal.tsx` to display a verification-required notice instead of auto-signing-in when `!isIsolatedDemo`. |
+> | **P1-5** | **P1** | `app/src/lib/auth.ts:108-115,127-143` | **Google OAuth lacks DB user/profile provisioning or account linking.** Enabling `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET` without an adapter or `signIn` provisioning sets `session.user.id` to an ephemeral random OAuth UUID absent from `public.users`/`public.profiles`. Any subsequent DB write (`POST /api/account/addresses`) crashes with Postgres FK error `23503`, and existing email/password sellers/admins signing in with Google receive unlinked phantom customer sessions. | Add a `callbacks.signIn` handler for OAuth (`account?.provider === "google"` requiring `profile?.email_verified === true`) that atomically looks up or provisions `public.users` + `public.profiles` and passes the DB `id`/`role` to `jwt()`. |
+> | **P1-6** | **P1** | `app/src/lib/auth.ts:121-144`<br>`app/src/db/index.ts:21-35`<br>`app/src/db/migrations/0001_rls.sql:26-29` | **Stale 7-day JWT role & unverified `app.current_user_role` GUC trust.** `jwt()` caches `token.role` only at login (`maxAge: 7d`) and `asUser()` sets `app.current_user_role` directly from `session.role` without checking `public.profiles.role`. Demoted/suspended admins or sellers retain `admin`/`seller` privileges and pass `haat_role() = 'admin'` RLS checks for up to 7 days (and any future raw/SQLi vector inside `haat_app` could call `set_config('app.current_user_role', 'admin', true)`). | Make `public.haat_role()` read `SELECT role FROM public.profiles WHERE id = public.haat_uid()` (via `SECURITY DEFINER` function with `SET search_path = public`) instead of trusting a session GUC, and periodically refresh `token.role` from `profiles` in `jwt()`. |
+> | **P1-7** | **P1** | `app/src/middleware.ts:7-47,60-64`<br>`app/vercel.json:31`<br>`app/src/app/[locale]/layout.tsx:64,90` | **CSP allows `'unsafe-inline'` in `script-src` & header drift between Vercel and Docker.** Both `middleware.ts` and `vercel.json` include `'unsafe-inline'` in `script-src`, completely defeating CSP XSS mitigation. `middleware.ts` also allows `img-src https:` on private routes (`/account`, `/admin`), omits `object-src 'none'` and Stripe `script-src`/`frame-src` (breaking Stripe in Docker), and exempts `/_next/image` and `/assets/*` (`63`). On Vercel, `vercel.json` overwrites `PRIVATE_CSP` with the public header on all routes. | Generate a per-request CSP nonce in `middleware.ts` (`x-nonce`), pass it to `THEME_INIT_SCRIPT` and Next.js scripts using `'nonce-...' 'strict-dynamic'`, remove `'unsafe-inline'` from `script-src`, add `object-src 'none'`, restrict `img-src` on private routes, and align `vercel.json` so it does not weaken `PRIVATE_CSP`. |
+> | **P1-8** | **P1** | `app/src/app/api/account/addresses/route.ts:47,68-73,78-100`<br>`app/src/db/migrations/0000_init.sql:40-55` | **Missing `upazila` validation, unhandled JSON 500, and `isDefault` concurrency race.** (1) `POST` validates `division`/`district` via `isValidBdLocation()` but never checks `upazila` via `getUpazilasByDistrict()`. (2) `await request.json()` (`47`) is not wrapped in `try/catch`, crashing with 500 on malformed JSON. (3) Resetting `isDefault: false` then inserting `isDefault: true` under `READ COMMITTED` without a partial unique index lets concurrent double-submits create multiple default addresses. | Validate `getUpazilasByDistrict(division, district).includes(upazila)`; catch JSON parse errors and return `400`; add `CREATE UNIQUE INDEX uq_addresses_one_default ON public.addresses (user_id) WHERE is_default = true` (plus row lock on user's addresses or `ON CONFLICT` handling). |
+> | **P1-9** | **P1** | `app/src/components/VisualDemoStorefront.tsx:144-186`<br>`app/src/modules/catalog/queries.ts:84-87`<br>`app/src/modules/catalog/demo-catalog.ts:80` | **Out-of-stock bag deletion & variant stock overselling mismatch.** `addToBag()` inserts `qty: 1` even when `stockCount === 0`; clicking `+` runs `Math.min(0, 1 + 1)` and deletes the item. Also `queries.ts:84-87` sums stock across all variants rather than tracking per-variant `onHand - reserved` (e.g., Panjabi Size 42 has stock `2` in `0002_demo_seed.sql:156` while Size 40 has `11`, letting buyers add `13` of Size 42), and `demo-catalog.ts` diverges from `0002_demo_seed.sql` in variants/makers. | Track `stockCount` per variant SKU, disable `addToBag` when variant stock `<= 0`, clamp `qty` to `[1, variant.stockCount]` on `+`, and keep `demo-catalog.ts` aligned with `0002_demo_seed.sql`. |
+> | **P1-10** | **P1** | `app/src/modules/catalog/queries.ts:52-77,134-136` | **Unbounded full-table scans & silent DB error masking.** `queries.ts:61-77` loads every row of `product_images`, `product_variants`, and `inventory` into memory without `WHERE product_id IN (...)` (breaks `NFR-SCALE-03` at 10k products). Line 55 omits explicit `eq(sellers.status, "approved")`, and the empty `catch` on line 134 silently hides DB/RLS failures behind hardcoded `FLAGSHIP_DEMO_PRODUCTS` whose SKUs/prices/makers differ from Postgres. | Filter images/variants with `inArray(..., activeProductIds)` and add `eq(sellers.status, "approved")`. Log DB errors to telemetry/stderr and only return `static_fallback` during explicit build/preview (`SKIP_ENV_VALIDATION=1`) or surface a degraded banner rather than silently masquerading fallback SKUs as live DB data. |
+> | **P2-1** | **P2** | `app/src/db/migrations/0001_rls.sql:67-74,151,216,222,228` | **`payments_public` view not `security_invoker` & `FOR ALL` grants admin `DELETE` on user tables.** `payments_public` runs with view-owner privileges (flags Supabase Security Advisor `security_definer_view`). Separately, `FOR ALL` policies on `addresses`, `carts`, `cart_items`, and `wishlist_items` include `haat_role() = 'admin'` in `USING`, granting admins unintended `DELETE` rights (`rls-matrix.md` specifies `R` only). Also `profiles.role` and `sellers.status` lack admin update path under `haat_app`. | Add `WITH (security_invoker = true)` + column-scoped `payments` `SELECT` policy (excluding `raw`); split `FOR ALL` into `FOR SELECT` (owner or admin) and `FOR INSERT, UPDATE, DELETE` (owner only). |
+> | **P2-2** | **P2** | `app/src/app/api/auth/register/route.ts:21,57-65,70-119` | **Email enumeration, concurrent registration 500, & malformed JSON 500.** Returning `409 "An account with this email already exists"` enables email probing; concurrent duplicate `POST`s race past lines 51-55 and hit `23505` returning `500` instead of handling the constraint error cleanly; invalid JSON on line 21 falls into the `catch` block returning `500` instead of `400`. | Parse `request.json()` in its own `try/catch` returning `400`; catch Postgres `23505` cleanly; consider generic `202` verification-email response in standard mode to eliminate enumeration. |
+> | **P2-3** | **P2** | `app/src/app/api/admin/dev-inbox/route.ts:21-31`<br>`app/src/db/migrations/0000_init.sql:236-242` | **Unsanitized `html_body` in `dev_email_inbox` (Admin Stored XSS risk).** `dev-inbox/route.ts` returns raw `htmlBody` from DB. While `register/route.ts:95` strips `[<>]` on `fullName`, any future writer interpolating `subject`, seller names, or order notes risks Stored XSS in the Admin viewer. | Sanitize/strip HTML or store plain-text/structured template params and enforce strict `DOMPurify` + sandboxed rendering before displaying `dev_email_inbox` entries in any Admin UI. |
+> | **P2-4** | **P2** | `app/src/lib/auth.ts:120`<br>`app/src/app/api/account/addresses/route.ts:41,107`<br>`app/src/app/api/auth/register/route.ts:18` | **`trustHost: true` host-header trust & missing `Origin`/`Content-Type` CSRF hardening.** Behind unhardened proxies in standalone Docker, `trustHost: true` accepts spoofed `X-Forwarded-Host` for Auth.js callbacks/URLs. Custom state-changing API routes (`POST`/`DELETE` on `addresses`, `POST` on `register`) lack `Origin` checks against `NEXT_PUBLIC_APP_URL` and `Content-Type: application/json` enforcement (leaving same-site subdomains unprotected beyond `SameSite=Lax`). | Validate `Origin` (or `AUTH_URL`) and require `application/json` on custom mutating routes; document/require trusted proxy `Host` stripping or bind `AUTH_URL` explicitly in production. |
+> | **P2-5** | **P2** | `docker-compose.yml:13,41`<br>`app/scripts/docker-allinone-entrypoint.sh:51,59-61`<br>`app/scripts/docker-entrypoint.sh:24`<br>`app/src/db/migrations/0002_demo_seed.sql:12-14` | **Docker superuser `DATABASE_URL`, abrupt Postgres shutdown on `SIGTERM`, & `pgcrypto` schema portability.** (1) `docker-compose.yml` connects Next.js (`rawDb`) as Postgres superuser `haat` (`BYPASSRLS`), negating RLS if `rawDb` is misused. (2) `docker-allinone-entrypoint.sh:59-61` does not forward `SIGTERM` to `node server.js` before `cleanup` runs `pg_ctl stop`. (3) Entrypoints omit `pgcrypto` from pre-created extensions and `0002_demo_seed.sql` calls `crypt()`/`gen_salt()` unqualified (fails on Supabase if `pgcrypto` lives in `extensions` outside `search_path`). | Use a dedicated `NOBYPASSRLS` runtime DB role in Compose `DATABASE_URL`; trap `TERM INT` in `docker-allinone-entrypoint.sh` to `kill -TERM "$APP_PID"` and `wait "$APP_PID"` before stopping Postgres; add `CREATE EXTENSION IF NOT EXISTS pgcrypto` / schema-safe lookup. |
+> | **P2-6** | **P2** | `app/src/app/layout.tsx`<br>`app/src/app/[locale]/error.tsx`<br>`app/src/components/AccountPortal.tsx:65-72,117-168` | **Missing `global-error.tsx` & missing client double-submit / error handling.** `[locale]/error.tsx` depends on `NextIntlClientProvider` in `[locale]/layout.tsx`; errors in `[locale]/layout.tsx` itself crash ungracefully without `app/src/app/global-error.tsx`. In `AccountPortal.tsx`, `handleAddAddress` has no `busy` lock (allowing double-submit) and no `try/catch`; `handleDemoPersona` leaves `busy=true` if `signIn` throws; `handleDeleteAddress` ignores `!res.ok`. | Add `app/src/app/global-error.tsx` (and root `not-found.tsx`); add `busy` state and `try/catch/finally` error feedback across `AccountPortal.tsx` handlers. |
+> | **P3-1** | **P3** | `app/scripts/db-bootstrap.mjs:67,83` | **SQL string interpolation of migration filenames.** Interpolates `file` into `psql -c` strings instead of passing parameterized `psql -v fname="$file"` (`:'fname'`). Low risk since filenames come from local `src/db/migrations/`, but brittle if filenames ever contain backslashes or non-standard quoting. | Pass `-v fname=...` and query `:'fname'` via `psql` variables. |
+> | **P3-2** | **P3** | `app/src/lib/auth.ts:62`<br>`app/src/db/raw.ts:7` | **Login timing side-channel & hardcoded DB URI fallback.** `authorize()` returns immediately when `!row?.passwordHash`, skipping `bcrypt.compare` and leaking account existence via response latency. `raw.ts:7` retains a hardcoded local Postgres credential fallback. | Run a dummy `bcrypt.compare` when user is not found; remove hardcoded prod fallback in `raw.ts` when `HAAT_DEMO_MODE !== "isolated"`. |
+> | **P3-3** | **P3** | `app/src/lib/format.ts:45-53,84-88` | **`formatDhakaDateTime` crash on invalid dates & dead suburb condition.** Invalid date strings throw uncaught `RangeError` from `Intl.DateTimeFormat.format()`. `estimateBdShippingPaisa` checks `["savar", "keraniganj"]` as `district`, which is unreachable because Savar/Keraniganj are upazilas under `district === "Dhaka"` (matched earlier at line 81). | Guard `Number.isNaN(d.getTime())` in `formatDhakaDateTime`; pass optional `upazila` to `estimateBdShippingPaisa` if Savar/Keraniganj suburb pricing is desired. |
+> | **P3-4** | **P3** | `app/src/components/VisualDemoStorefront.tsx:140-141,169-170,218-220,765-935`<br>`app/src/middleware.ts:35`<br>`app/eslint.config.mjs:42-62` | **Minor UI/tooling polish.** `VisualDemoStorefront`: uncleaned `setTimeout` on `addedFlashId`, millisecond `Date.now()` message key collisions, dialogs lack `Escape` close/focus trap, and `bagShipping` hardcodes Dhaka `৳60` instead of selected zone. `middleware.ts:35` emits HSTS over plain HTTP localhost. `eslint.config.mjs:46` still exempts `src/app/api/account/**` from `@/db/raw` restriction and omits `src/components/**` from the guard. | Clear timeout via ref + use `crypto.randomUUID()`, add `Escape`/focus management to dialogs, emit HSTS only when `x-forwarded-proto === "https"` or HTTPS, and remove the `api/account/**` ESLint exemption. |
+>
+> ---
+>
+> ### Verified Safe / Negative Probing Summary
+> - **Zero raw `#hex` tokens** in `app/src/**/*.{ts,tsx}` (`pnpm check:no-hex` passed; `tsc --noEmit` & `eslint .` passed).
+> - **Parameterized Drizzle queries:** API routes (`register`, `addresses`, `dev-inbox`, `catalog/queries.ts`) and `db.asUser()`/`db.asAnon()` use Drizzle query builders and tagged `sql\`...\`` parameters (no user-input SQL string concatenation in app runtime).
+> - **Transaction-scoped PgBouncer `:6543` isolation in `db/index.ts`:** Both `asUser` and `asAnon` wrap queries in `rawDb.transaction` with `SET LOCAL ROLE` + `set_config(..., true)` and `prepare: false` in `raw.ts`, preventing cross-transaction role/user leakage across pooled connections.
+> - **`min_negotiable_price_paisa` & `password_hash` & `payments.raw` column guards:** `0001_rls.sql` revokes `SELECT` on `users`, `payments`, and `products.min_negotiable_price_paisa` from `haat_anon` and `haat_app`; `profiles` `UPDATE` omits `role` and `sellers` `UPDATE` omits `status` (backed by triggers `trg_profiles_no_role_escalation` and `trg_sellers_no_self_approval`).
+> - **Curated `VisualDemoStorefront.tsx` & `AccountPortal.tsx` rendering:** User inputs (`heroPrompt`, `conciergeInput`, address fields) are rendered via React text nodes (no `dangerouslySetInnerHTML` on user data; only static `THEME_INIT_SCRIPT` in `layout.tsx:90`).
+
+**Dispatch Status:** `dispatched`

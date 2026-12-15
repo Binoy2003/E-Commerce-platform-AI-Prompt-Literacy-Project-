@@ -39,11 +39,14 @@ const eslintConfig = [
     },
   },
   {
-    files: ["src/app/**/*.{ts,tsx}"],
+    files: [
+      "src/app/**/*.{ts,tsx}",
+      "src/modules/**/*.{ts,tsx}",
+      "src/components/**/*.{ts,tsx}",
+    ],
     ignores: [
       "src/app/api/health/route.ts",
       "src/app/api/auth/**",
-      "src/app/api/account/**",
     ],
     rules: {
       "no-restricted-imports": [
@@ -53,7 +56,7 @@ const eslintConfig = [
             {
               name: "@/db/raw",
               message:
-                "ADR-008 RLS boundary: import scoped db.asUser() or anonDb from '@/db' instead of raw privileged client.",
+                "ADR-008 RLS boundary: import scoped asUser() or asAnon() from '@/db' instead of rawDb.",
             },
           ],
         },

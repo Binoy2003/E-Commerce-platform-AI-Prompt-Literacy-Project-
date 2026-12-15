@@ -5,9 +5,11 @@ import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
+import { env } from "@/env";
 import { rawDb } from "@/db/raw";
 import { profiles, users } from "@/db/schema";
-import { assertSafeRuntimeMode } from "@/lib/demo-guard";
+import { assertSafeRuntimeMode, getValidatedAuthSecret } from "@/lib/demo-guard";
+import { consumeRateLimit } from "@/lib/rate-limit";
 import type { HaatRole } from "@/db";
 
 declare module "next-auth" {
@@ -33,6 +35,12 @@ const DEMO_PERSONA_EMAILS = new Set([
   "admin@haat.demo",
 ]);
 
+// Constant-time dummy bcrypt hash used when email is not found (prevents timing enumeration)
+const DUMMY_BCRYPT_HASH =
+  "$2b$10$CwTycUXWue0Thq9StjUM0uJ8uW7rC0G9gN3v8nK2R5c1V6qH9Z7xS";
+
+const ROLE_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+
 const providers = [
   Credentials({
     id: "credentials",
@@ -42,15 +50,20 @@ const providers = [
       password: { label: "Password", type: "password" },
     },
     async authorize(rawCreds) {
+      const isIsolatedDemo = assertSafeRuntimeMode();
       const parsed = credentialsSchema.safeParse(rawCreds);
       if (!parsed.success) return null;
 
       const email = parsed.data.email.trim().toLowerCase();
+      const rl = await consumeRateLimit(`auth:login:${email}`, 10, 300);
+      if (!rl.allowed) return null;
+
       const [row] = await rawDb
         .select({
           id: users.id,
           email: users.email,
           passwordHash: users.passwordHash,
+          emailVerifiedAt: users.emailVerifiedAt,
           fullName: profiles.fullName,
           role: profiles.role,
         })
@@ -59,9 +72,18 @@ const providers = [
         .where(eq(users.email, email))
         .limit(1);
 
-      if (!row?.passwordHash) return null;
+      if (!row?.passwordHash) {
+        await bcrypt.compare(parsed.data.password, DUMMY_BCRYPT_HASH);
+        return null;
+      }
+
       const valid = await bcrypt.compare(parsed.data.password, row.passwordHash);
       if (!valid) return null;
+
+      // Enforce verified email in standard/production mode (P1-4 / FR-AUTH-01)
+      if (!isIsolatedDemo && !row.emailVerifiedAt) {
+        return null;
+      }
 
       return {
         id: row.id,
@@ -105,30 +127,106 @@ const providers = [
       };
     },
   }),
-  ...(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET
+  ...(env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET
     ? [
         Google({
-          clientId: process.env.AUTH_GOOGLE_ID,
-          clientSecret: process.env.AUTH_GOOGLE_SECRET,
+          clientId: env.AUTH_GOOGLE_ID,
+          clientSecret: env.AUTH_GOOGLE_SECRET,
         }),
       ]
     : []),
 ];
 
+async function upsertGoogleUser(email: string, name?: string | null) {
+  const normalized = email.trim().toLowerCase();
+  return rawDb.transaction(async (tx) => {
+    const [existing] = await tx
+      .select({
+        id: users.id,
+        role: profiles.role,
+        fullName: profiles.fullName,
+      })
+      .from(users)
+      .innerJoin(profiles, eq(profiles.id, users.id))
+      .where(eq(users.email, normalized))
+      .limit(1);
+
+    if (existing) return existing;
+
+    const [created] = await tx
+      .insert(users)
+      .values({
+        email: normalized,
+        passwordHash: null,
+        emailVerifiedAt: new Date(),
+      })
+      .returning({ id: users.id });
+
+    if (!created) throw new Error("Failed to provision OAuth user");
+
+    const fullName = (name ?? normalized.split("@")[0] ?? "Haat Member").slice(0, 120);
+    await tx.insert(profiles).values({
+      id: created.id,
+      fullName,
+      role: "customer",
+      locale: "en",
+      currency: "BDT",
+    });
+
+    return { id: created.id, role: "customer" as const, fullName };
+  });
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  secret: process.env.AUTH_SECRET ?? "haat-local-dev-secret-change-in-production-32b",
-  trustHost: true,
+  secret: getValidatedAuthSecret(),
+  trustHost: Boolean(env.HAAT_DEMO_MODE === "isolated" || env.VERCEL_ENV),
   session: {
     strategy: "jwt",
     maxAge: 60 * 60 * 24 * 7,
   },
   providers,
   callbacks: {
+    async signIn({ account, profile, user }) {
+      if (account?.provider === "google") {
+        const emailVerified = Boolean(
+          (profile as { email_verified?: boolean } | undefined)?.email_verified
+        );
+        if (!emailVerified || !user.email) return false;
+        const dbUser = await upsertGoogleUser(user.email, user.name);
+        user.id = dbUser.id;
+        user.role = dbUser.role;
+      }
+      return true;
+    },
     async jwt({ token, user }) {
       if (user?.id) {
         token.uid = user.id;
         token.role = user.role ?? "customer";
+        token.roleCheckedAt = Date.now();
+        return token;
       }
+
+      // Periodically refresh role from DB so demotions/suspensions take effect promptly (P1-6)
+      const lastChecked = typeof token.roleCheckedAt === "number" ? token.roleCheckedAt : 0;
+      if (
+        typeof token.uid === "string" &&
+        Date.now() - lastChecked > ROLE_REFRESH_INTERVAL_MS
+      ) {
+        try {
+          const [fresh] = await rawDb
+            .select({ role: profiles.role })
+            .from(profiles)
+            .where(eq(profiles.id, token.uid))
+            .limit(1);
+          if (fresh) {
+            token.role = fresh.role;
+          }
+          token.roleCheckedAt = Date.now();
+        } catch {
+          // Keep existing token claim if DB temporarily unreachable
+        }
+      }
+
       return token;
     },
     async session({ session, token }) {

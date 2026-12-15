@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -77,6 +78,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   // Locale-conditional Bengali font class per docs/plan/26 (saves ~85 KB on English routes)
   const fontClasses =
@@ -87,7 +89,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning className={fontClasses}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased selection:bg-primary selection:text-primary-fg">
         <NextIntlClientProvider locale={locale} messages={messages}>

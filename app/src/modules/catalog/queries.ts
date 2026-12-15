@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 import { asAnon } from "@/db";
 import {
   categories,
@@ -19,7 +19,8 @@ function mapCategorySlugToKey(slug: string): "fashion" | "home" | "craft" {
 
 /**
  * Loads active storefront products via the read-only `haat_anon` RLS pool (ADR-008).
- * Falls back cleanly to FLAGSHIP_DEMO_PRODUCTS only during DB-less static build / preview.
+ * Uses `inArray()` scoped subqueries (zero full-table scans, P1-10) and tracks per-variant
+ * available stock (`onHand - reserved`, P1-9).
  */
 export async function getFeaturedStorefrontProducts(): Promise<{
   products: DemoProduct[];
@@ -52,15 +53,18 @@ export async function getFeaturedStorefrontProducts(): Promise<{
         .from(products)
         .innerJoin(sellers, eq(sellers.id, products.sellerId))
         .innerJoin(categories, eq(categories.id, products.categoryId))
-        .where(eq(products.status, "active"))
+        .where(and(eq(products.status, "active"), eq(sellers.status, "approved")))
         .orderBy(asc(products.createdAt))
         .limit(12);
 
       if (activeProducts.length === 0) return [];
 
+      const productIds = activeProducts.map((p) => p.id);
+
       const imgs = await tx
         .select()
         .from(productImages)
+        .where(inArray(productImages.productId, productIds))
         .orderBy(asc(productImages.position));
 
       const vars = await tx
@@ -74,17 +78,35 @@ export async function getFeaturedStorefrontProducts(): Promise<{
           reserved: inventory.reserved,
         })
         .from(productVariants)
-        .leftJoin(inventory, eq(inventory.variantId, productVariants.id));
+        .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
+        .where(inArray(productVariants.productId, productIds));
 
       return activeProducts.map((p): DemoProduct => {
         const pImgs = imgs.filter((i) => i.productId === p.id);
         const heroImg = pImgs.find((i) => i.kind === "hero") ?? pImgs[0];
         const macroImg = pImgs.find((i) => i.kind === "macro");
         const pVars = vars.filter((v) => v.productId === p.id);
-        const stockCount = pVars.reduce(
-          (sum, v) => sum + Math.max(0, (v.onHand ?? 0) - (v.reserved ?? 0)),
-          0
-        );
+
+        const mappedVariants =
+          pVars.length > 0
+            ? pVars.map((v) => ({
+                sku: v.sku,
+                labelEn: v.labelEn,
+                labelBn: v.labelBn,
+                pricePaisa: v.pricePaisa,
+                stockCount: Math.max(0, (v.onHand ?? 0) - (v.reserved ?? 0)),
+              }))
+            : [
+                {
+                  sku: p.slug.toUpperCase(),
+                  labelEn: "Standard",
+                  labelBn: "স্ট্যান্ডার্ড",
+                  pricePaisa: p.basePricePaisa,
+                  stockCount: 0,
+                },
+              ];
+
+        const stockCount = mappedVariants.reduce((sum, v) => sum + v.stockCount, 0);
 
         return {
           id: p.id,
@@ -107,22 +129,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
           macroImage: macroImg?.url,
           altEn: heroImg?.altEn ?? p.titleEn,
           altBn: heroImg?.altBn ?? p.titleBn,
-          variants:
-            pVars.length > 0
-              ? pVars.map((v) => ({
-                  sku: v.sku,
-                  labelEn: v.labelEn,
-                  labelBn: v.labelBn,
-                  pricePaisa: v.pricePaisa,
-                }))
-              : [
-                  {
-                    sku: p.slug.toUpperCase(),
-                    labelEn: "Standard",
-                    labelBn: "স্ট্যান্ডার্ড",
-                    pricePaisa: p.basePricePaisa,
-                  },
-                ],
+          variants: mappedVariants,
         };
       });
     });
@@ -131,7 +138,8 @@ export async function getFeaturedStorefrontProducts(): Promise<{
       return { products: rows, source: "postgres_rls" };
     }
     return { products: FLAGSHIP_DEMO_PRODUCTS, source: "static_fallback" };
-  } catch {
+  } catch (err) {
+    console.error("[catalog/queries] Failed to query active products:", err);
     return { products: FLAGSHIP_DEMO_PRODUCTS, source: "static_fallback" };
   }
 }

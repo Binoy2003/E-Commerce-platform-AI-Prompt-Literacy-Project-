@@ -43,6 +43,9 @@ export function formatDhakaDateTime(
   locale: "en" | "bn" = "en"
 ): string {
   const d = typeof date === "string" ? new Date(date) : date;
+  if (Number.isNaN(d.getTime())) {
+    return "";
+  }
   return new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-BD", {
     timeZone: "Asia/Dhaka",
     year: "numeric",
@@ -71,19 +74,28 @@ export function isValidBdPhone(raw: string): boolean {
 
 export const BD_FREE_SHIPPING_THRESHOLD_PAISA = 250_000; // ৳2,500 per seller
 
-export function estimateBdShippingPaisa(division: string, district: string): {
+export function estimateBdShippingPaisa(
+  division: string,
+  district: string,
+  upazila?: string
+): {
   feePaisa: number;
   etaDays: string;
   zone: "dhaka_metro" | "dhaka_suburb" | "outside_dhaka";
 } {
   const d = district.trim().toLowerCase();
   const div = division.trim().toLowerCase();
+  const u = (upazila ?? "").trim().toLowerCase();
+
   if (d === "dhaka") {
+    if (["savar", "keraniganj", "dhamrai", "dohar", "nawabganj"].includes(u)) {
+      return { feePaisa: 9_000, etaDays: "2–3", zone: "dhaka_suburb" };
+    }
     return { feePaisa: 6_000, etaDays: "1–2", zone: "dhaka_metro" };
   }
   if (
     div === "dhaka" &&
-    ["gazipur", "narayanganj", "savar", "keraniganj", "munshiganj"].includes(d)
+    ["gazipur", "narayanganj", "munshiganj", "savar", "keraniganj"].includes(d)
   ) {
     return { feePaisa: 9_000, etaDays: "2–3", zone: "dhaka_suburb" };
   }

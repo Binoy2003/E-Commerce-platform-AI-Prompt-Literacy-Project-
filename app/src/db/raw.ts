@@ -1,10 +1,22 @@
 import "server-only";
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
+import { env } from "@/env";
 import * as schema from "./schema";
 
-const connectionString =
-  process.env.DATABASE_URL ?? "postgresql://haat:haat_local_dev@localhost:5432/haat";
+function resolveDatabaseUrl(): string {
+  if (env.DATABASE_URL) return env.DATABASE_URL;
+  if (
+    env.HAAT_DEMO_MODE === "isolated" ||
+    env.NODE_ENV !== "production" ||
+    process.env.SKIP_ENV_VALIDATION === "1"
+  ) {
+    return "postgresql://haat:haat_local_dev@localhost:5432/haat";
+  }
+  throw new Error("FATAL: DATABASE_URL is required in production.");
+}
+
+const connectionString = resolveDatabaseUrl();
 
 const globalForDb = globalThis as unknown as {
   haatPgClient?: ReturnType<typeof postgres>;

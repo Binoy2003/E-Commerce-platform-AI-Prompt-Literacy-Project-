@@ -15,8 +15,8 @@ type DrizzleTx = Parameters<Parameters<typeof rawDb.transaction>[0]>[0];
 /**
  * ADR-008 Portable Transaction-Scoped RLS Executor:
  * Runs EVERY authenticated query under `SET LOCAL ROLE haat_app` with transaction-local
- * `app.current_user_id` and `app.current_user_role` so Supabase PgBouncer (:6543) and
- * local Docker Postgres 16 enforce identical RLS with zero cross-tenant connection leakage.
+ * `app.current_user_id`. Note: `public.haat_role()` resolves role directly from
+ * `public.profiles` (SECURITY DEFINER), preventing stale JWT or GUC spoofing (P1-6).
  */
 export async function asUser<T>(
   session: DbSessionContext,
@@ -26,9 +26,6 @@ export async function asUser<T>(
     await tx.execute(sql`SET LOCAL ROLE haat_app`);
     await tx.execute(
       sql`SELECT set_config('app.current_user_id', ${session.userId}, true)`
-    );
-    await tx.execute(
-      sql`SELECT set_config('app.current_user_role', ${session.role}, true)`
     );
     return callback(tx);
   });
@@ -45,7 +42,6 @@ export async function asAnon<T>(
   return rawDb.transaction(async (tx) => {
     await tx.execute(sql`SET LOCAL ROLE haat_anon`);
     await tx.execute(sql`SELECT set_config('app.current_user_id', '', true)`);
-    await tx.execute(sql`SELECT set_config('app.current_user_role', 'anon', true)`);
     return callback(tx);
   });
 }

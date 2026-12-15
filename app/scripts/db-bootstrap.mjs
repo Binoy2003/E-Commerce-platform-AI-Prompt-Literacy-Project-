@@ -1,11 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency idempotent database bootstrapper (ADR-008 / DEC-001).
- * Works identically inside hardened Docker runner containers (using `psql`) and
- * on developer machines (falling back to `psql` via DATABASE_URL).
- *
- * Applies SQL files in `src/db/migrations/` in sorted order, skipping `0002_demo_seed.sql`
- * unless HAAT_DEMO_MODE=isolated or HAAT_SEED_DEMO=1.
+ * Uses parameterized psql `-v fname=...` (`:'fname'`) to avoid SQL interpolation (P3-1).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -21,10 +17,11 @@ if (!databaseUrl) {
 if (process.env.HAAT_DEMO_MODE === "isolated") {
   if (
     process.env.VERCEL_ENV === "production" ||
+    process.env.VERCEL_ENV === "preview" ||
     (process.env.STRIPE_SECRET_KEY && process.env.STRIPE_SECRET_KEY.startsWith("sk_live_")) ||
     process.env.SSLCOMMERZ_SANDBOX === "false"
   ) {
-    console.error("[db-bootstrap] FATAL: HAAT_DEMO_MODE=isolated cannot run with production credentials.");
+    console.error("[db-bootstrap] FATAL: HAAT_DEMO_MODE=isolated cannot run with production/preview credentials.");
     process.exit(1);
   }
 }
@@ -41,10 +38,12 @@ function runPsqlFile(filePath) {
   });
 }
 
-function runPsqlQuery(sql) {
-  return execFileSync("psql", [databaseUrl, "-v", "ON_ERROR_STOP=1", "-tAc", sql], {
-    encoding: "utf8",
-  }).trim();
+function runPsqlVarQuery(sqlTemplate, fileName) {
+  return execFileSync(
+    "psql",
+    [databaseUrl, "-v", "ON_ERROR_STOP=1", "-v", `fname=${fileName}`, "-tA"],
+    { input: `${sqlTemplate}\n`, encoding: "utf8" }
+  ).trim();
 }
 
 const shouldSeedDemo =
@@ -63,12 +62,12 @@ for (const file of files) {
 
   let alreadyApplied = false;
   try {
-    const check = runPsqlQuery(
-      `SELECT 1 FROM public._haat_migrations WHERE name = '${file.replace(/'/g, "''")}'`
+    const check = runPsqlVarQuery(
+      "SELECT 1 FROM public._haat_migrations WHERE name = :'fname'",
+      file
     );
     alreadyApplied = check === "1";
   } catch {
-    // Table does not exist yet on first run
     alreadyApplied = false;
   }
 
@@ -79,8 +78,9 @@ for (const file of files) {
 
   console.log(`[db-bootstrap] Applying ${file}...`);
   runPsqlFile(path.join(migrationsDir, file));
-  runPsqlQuery(
-    `INSERT INTO public._haat_migrations (name) VALUES ('${file.replace(/'/g, "''")}') ON CONFLICT DO NOTHING;`
+  runPsqlVarQuery(
+    "INSERT INTO public._haat_migrations (name) VALUES (:'fname') ON CONFLICT DO NOTHING;",
+    file
   );
   console.log(`[db-bootstrap] Applied ${file}.`);
 }
