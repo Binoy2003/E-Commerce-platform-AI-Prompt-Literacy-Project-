@@ -46,11 +46,13 @@
 | 19 | [Free-Tier-Only Deployment Guide](./docs/19-free-tier-deployment.md) | \$0 stack (Vercel Hobby, Supabase Free + 5-day keep-alive, Gemini Free, GitHub Actions CI/Security/Backups, Render/Docker fallback) |
 | 20 | [Master Website Test Case Suite (Senior QA)](./docs/20-master-test-cases.md) | 126 numbered end-to-end/edge-case/race/a11y/perf test cases (`TC-AUTH`–`TC-NFR`), paired with 20 LLM red-team + 10 financial + 14-table RLS security matrices |
 | 21 | [Bangladesh Market Specification](./docs/21-bangladesh-market-spec.md) | Locked BD-first localization: BDT (`৳`), COD + SSLCommerz (bKash/Nagad/Rocket), 8 divisions / 64 districts / 495 upazilas, Banglish search, BD couriers, Eid/Boishakh calendar |
+| 22 | [Visual Media Market Research (Gemini & Flow)](./docs/22-visual-media-market-research.md) | Live research on Aarong/Aranya/Sailor & 2026 human-editorial authenticity, anti-AI-slop rules, Gemini photo + Google Flow (Veo) video shot list, prompt blueprints & `ffmpeg` web compression |
 
 **Other folders & root files**
 
 - [`BOOT.md`](./BOOT.md) — 1-page zero-reminder cold-start guide for any new AI session or model (paired with auto-loaded [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md), and [`.github/copilot-instructions.md`](./.github/copilot-instructions.md))
 - [`agents/`](./agents/README.md) — **12 specialist AI agent blueprints** (Orchestrator, Builders, UI Craftsman, AI Concierge Engineer, Verifier, Clean-Session Tester, Bug Finder, Different-Model Feature Finder, Autoresearch, Benchmark, and Adversarial Council)
+- [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) — **mandatory brand color palette, typography, human-to-human copy, media directory, and Anti-AI-Slop rules** followed by every AI agent
 - [`REMAINING.md`](./REMAINING.md) — **live "what is left to do" record** (contains ONLY unfinished tasks + burn-down count; remove items as you finish them)
 - [`TODO.md`](./TODO.md) — complete historical checklist (both done `[x]` and pending `[ ]`) across every phase, blocker, QA gate, autoresearch track, benchmark, and submission deliverable
 - [`HANDOFF.md`](./HANDOFF.md) & [`STATUS.md`](./STATUS.md) — live continuity state so any new AI agent or model can resume immediately

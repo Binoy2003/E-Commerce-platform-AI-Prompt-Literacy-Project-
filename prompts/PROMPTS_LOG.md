@@ -129,3 +129,13 @@
 > I have another account signed in in my GitHub CLI. I want to switch to another account so that I can push my git to the GitHub. Can you help me on that? 
 
 **Outcome:** Verified `gh` CLI v2.102.0 supports multi-account login & `gh auth switch --user`, and provided exact terminal steps to add `SHTasin` alongside `hacksawn`, switch active accounts cleanly, and push `main` to GitHub.
+
+---
+
+### P-012 · 2026-12-15 14:30 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> For the website design, I don't want it to be a generic AI design. I want it to be like the real websites. You can make AI-generated videos and images using Gemini and Flow and add them to this website. Make sure that the website looks more human-to-them. Before making the full frontend, you should give me a demo so that I know what will be done. For the images and the video, you do proper web search and market research before building those images and videos. After doing the market research, set them in the MD file and based on that, you will do the future works. And for the website assets brand color, you can make an MD file that all the AI agents will follow. 
+
+**Outcome:** Conducted live web & market research on real Bangladeshi lifestyle/craft stores (Aarong, Aranya, Sailor, Daraz BD), 2026 human-editorial authenticity trends, and Google Flow (Veo) + Gemini image/video web-performance best practices; authored [`docs/22-visual-media-market-research.md`](../docs/22-visual-media-market-research.md) (shot list, prompt blueprints, `ffmpeg` compression pipeline, `Save-Data` / `prefers-reduced-motion` rules) and [`BRAND_ASSETS.md`](../BRAND_ASSETS.md) (canonical 60/25/10/5 brand color palette, forbidden AI-slop blacklist, human-to-human copy rules, asset directory); synchronized [`docs/09-design-system.md`](../docs/09-design-system.md), [`agents/04-ui-craftsman.md`](../agents/04-ui-craftsman.md), and `design-review`; added mandatory **Phase 1.5 Pre-Frontend Visual Demo Gate** across [`docs/14-roadmap.md`](../docs/14-roadmap.md), [`REMAINING.md`](../REMAINING.md) (66 items), [`TODO.md`](../TODO.md), [`AGENTS.md`](../AGENTS.md), and `SessionStart` hook; verified links/counts, exported Session 1, and committed cleanly to `main`.

@@ -75,9 +75,10 @@ def main() -> None:
         "Full startup guide: BOOT.md & agents/README.md."
     )
     parts.append(
-        "Mandatory reminders (AGENTS.md): log every user prompt verbatim in prompts/PROMPTS_LOG.md, "
-        "never guess when uncertain (ask human first, Adversarial Council only if delegated), "
-        "and commit + update HANDOFF.md/TODO.md before stopping."
+        "Mandatory reminders (AGENTS.md & BRAND_ASSETS.md): log every user prompt verbatim in "
+        "prompts/PROMPTS_LOG.md, follow BRAND_ASSETS.md (strictly zero generic AI design; get human "
+        "approval on Pre-Frontend Visual Demo before full frontend), never guess when uncertain "
+        "(ask human first, Adversarial Council only if delegated), and commit + update HANDOFF.md/REMAINING.md/TODO.md before stopping."
     )
 
     out = {

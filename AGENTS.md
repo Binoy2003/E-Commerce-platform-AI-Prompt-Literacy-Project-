@@ -61,7 +61,7 @@ Full spec: [`docs/17-multi-agent-orchestration.md`](./docs/17-multi-agent-orches
 - Server-only secrets never reach client bundles (`server-only` import, `NEXT_PUBLIC_` only for public values).
 - Every database table has row-level security (RLS) enabled with explicit policies.
 - Every new page must pass: Lighthouse mobile performance ≥ 90, accessibility ≥ 95, and axe with 0 critical issues (see [`docs/11-benchmarking-plan.md`](./docs/11-benchmarking-plan.md)).
-- Use the design tokens from [`docs/09-design-system.md`](./docs/09-design-system.md). No hard-coded colors.
+- Follow [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) and [`docs/22-visual-media-market-research.md`](./docs/22-visual-media-market-research.md) strictly: **zero generic AI design** (no neon purple/cyan gradients or AI-slop copy), CSS tokens only (no hard-coded colors), and build + get human approval on the **Pre-Frontend Visual Demo** before implementing the full multi-page frontend.
 - Conventional Commits. Small PRs.
 
 ## 7. Autoresearch runs

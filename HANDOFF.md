@@ -2,7 +2,7 @@
 
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), and [`AGENTS.md`](./AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 14:43 (+06:00)
+- **Last updated:** 2026-12-15 14:48 (+06:00)
 - **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
@@ -16,9 +16,9 @@
 
 1. **Verbatim brief conversion:**
    - [E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md) converted verbatim from the PDF.
-2. **Full 21-document planning suite (`docs/01`–`docs/21`):**
-   - Vision (`01`) → Orchestration (`17`), Guardrails & Cybersecurity (`18`), \$0 Free-Tier Deployment (`19`), 20-Year Senior QA Master Test Case Suite (`20` — 126 `TC-*` cases), and **locked Bangladesh Market Specification (`21` — BDT `৳`, COD + SSLCommerz bKash/Nagad, 64-district geo, Banglish search, BD couriers, Eid/Boishakh campaigns)**.
-   - Live unfinished-items tracker created at [`REMAINING.md`](./REMAINING.md) (63 remaining items cleanly indexed across Human Blockers + Phases 1–6).
+2. **Full 22-document planning suite (`docs/01`–`docs/22`) + `BRAND_ASSETS.md`:**
+   - Vision (`01`) → Orchestration (`17`), Guardrails & Cybersecurity (`18`), \$0 Free-Tier Deployment (`19`), 20-Year Senior QA Master Test Case Suite (`20`), locked Bangladesh Market Spec (`21`), **Visual Media Market Research for Gemini & Google Flow (`22`)**, and canonical **[`BRAND_ASSETS.md`](./BRAND_ASSETS.md)** (anti-AI-slop rules, 60/25/10/5 color palette, human copy voice, asset directory, and mandatory **Phase 1.5 Pre-Frontend Visual Demo Gate**).
+   - Live unfinished-items tracker at [`REMAINING.md`](./REMAINING.md) (66 remaining items across Human Blockers + Phases 1, 1.5, 2–6).
 3. **Guardrails, Cybersecurity Test Suite & Free-Tier Deployment Files:**
    - [`SECURITY.md`](./SECURITY.md), [`security/rls-matrix.md`](./security/rls-matrix.md), [`security/llm-redteam-cases.yaml`](./security/llm-redteam-cases.yaml), [`security/financial-security-cases.md`](./security/financial-security-cases.md), [`scripts/security/check-headers.mjs`](./scripts/security/check-headers.mjs).
    - 100% Free-Tier deployment files: [`.env.example`](./.env.example), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`Dockerfile`](./Dockerfile), [`.dockerignore`](./.dockerignore), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, and [`.github/dependabot.yml`](./.github/dependabot.yml).

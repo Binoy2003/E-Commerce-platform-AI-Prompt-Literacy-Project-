@@ -24,8 +24,9 @@
 - [x] Convert project brief PDF verbatim to Markdown ([E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md))
 - [x] Research Andrej Karpathy's `karpathy/autoresearch` (`README.md` + `program.md`) and adapt for CPU hardware ([docs/12-autoresearch-plan.md](./docs/12-autoresearch-plan.md))
 - [x] Research 2026 e-commerce trends, agentic commerce (UCP/ACP), conversion/abandonment & Core Web Vitals benchmarks ([docs/02-market-research.md](./docs/02-market-research.md))
-- [x] Write full 21-document planning suite ([docs/01](./docs/01-vision-and-concept.md) through [docs/21](./docs/21-bangladesh-market-spec.md)) incl. locked Bangladesh Market Spec (`docs/21`)
-- [x] Create live unfinished-backlog tracker ([REMAINING.md](./REMAINING.md) — 63 remaining tasks tracked with burn-down counts)
+- [x] Write full 22-document planning suite ([docs/01](./docs/01-vision-and-concept.md) through [docs/22](./docs/22-visual-media-market-research.md)) incl. locked Bangladesh Market Spec (`docs/21`) & Gemini/Flow Visual Media Market Research (`docs/22`)
+- [x] Create canonical Brand Colors, Assets & Anti-AI-Slop Bible ([BRAND_ASSETS.md](./BRAND_ASSETS.md)) enforced across all 12 agents & `design-review`
+- [x] Create live unfinished-backlog tracker ([REMAINING.md](./REMAINING.md) — 66 remaining tasks tracked with burn-down counts)
 - [x] Write 20-year Senior QA Master Website Test Case Suite ([docs/20-master-test-cases.md](./docs/20-master-test-cases.md): 126 `TC-*` cases wired directly into [`agents/07-tester-qa.md`](./agents/07-tester-qa.md))
 - [x] Add hard project guardrails & 11-suite cybersecurity test specs ([docs/18](./docs/18-guardrails-and-cybersecurity.md), [SECURITY.md](./SECURITY.md), [security/rls-matrix.md](./security/rls-matrix.md), [security/llm-redteam-cases.yaml](./security/llm-redteam-cases.yaml), [security/financial-security-cases.md](./security/financial-security-cases.md), [scripts/security/check-headers.mjs](./scripts/security/check-headers.mjs))
 - [x] Add 100% free-tier-only deployment & CI/security/backup files ([docs/19](./docs/19-free-tier-deployment.md), [.env.example](./.env.example), [vercel.json](./vercel.json), [render.yaml](./render.yaml), [Dockerfile](./Dockerfile), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, [.github/dependabot.yml](./.github/dependabot.yml))
@@ -58,6 +59,7 @@
 - [ ] Set up GitHub Actions CI (`lint`, `typecheck`, `unit`, `build`, Lighthouse CI budgets), Vercel deploy, Sentry, and `@t3-oss/env-nextjs`
 - [ ] Re-verify all ⚠️-marked statistics in [docs/02-market-research.md](./docs/02-market-research.md) against primary sources & run initial competitor design scan (Daraz, Aarong, Etsy)
 - [ ] **Phase 1 Gates:** Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1) + Different-Model Feature Finder scout #1
+- [ ] **Phase 1.5 — Pre-Frontend Visual Demo Gate (BEFORE Phase 2 full frontend):** Generate research-backed Gemini starter photos + Google Flow (Veo) silent hero/maker loops (`docs/22`), build interactive clickable human-first Demo (`BRAND_ASSETS.md`), and obtain explicit human visual sign-off before building full frontend routes.
 
 ---
 

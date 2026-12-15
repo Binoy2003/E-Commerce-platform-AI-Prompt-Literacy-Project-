@@ -5,7 +5,7 @@ description: Use before committing any UI change in Haat (new page, component, o
 
 # design-review
 
-Haat competes on being the **most beautiful** project. Every UI change gets this review. Source of truth: `docs/09-design-system.md`.
+Haat competes on being the **most beautiful, human-crafted** project — strictly **no generic AI design**. Every UI change gets this review. Sources of truth: `BRAND_ASSETS.md`, `docs/22-visual-media-market-research.md`, and `docs/09-design-system.md`.
 
 ## Procedure
 
@@ -14,7 +14,8 @@ Haat competes on being the **most beautiful** project. Every UI change gets this
 
 | # | Check |
 |---|---|
-| 1 | Only design tokens are used (grep the diff for raw `#hex`, `rgb(` or arbitrary Tailwind colors) |
+| 0 | **Anti-AI-Slop check:** Looks like a real human-crafted Bangladeshi editorial store — zero neon purple/cyan gradients, zero glassmorphism blobs, zero plastic AI imagery, zero cliché AI copy |
+| 1 | Only `BRAND_ASSETS.md` design tokens are used (grep the diff for raw `#hex`, `rgb(` or arbitrary Tailwind colors) |
 | 2 | Typography: Fraunces/Noto Serif Bengali for headings, Inter/Hind Siliguri for body; the scale is respected |
 | 3 | Spacing follows the 4 px scale; alignment is consistent; generous whitespace |
 | 4 | One clear primary action per view |

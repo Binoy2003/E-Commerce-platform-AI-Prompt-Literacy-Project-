@@ -2,7 +2,9 @@
 
 ## 1. Brand direction
 
-**Concept: "Modern Haat."** The warmth of a Bangladeshi market (handloom textures, terracotta, indigo, marigold) delivered through calm, premium, editorial UI. Think *Aarong meets Linear*.
+> **Canonical source for all colors, forbidden AI-slop patterns, photography/video direction & asset budgets:** [`BRAND_ASSETS.md`](../BRAND_ASSETS.md) and [`docs/22-visual-media-market-research.md`](./22-visual-media-market-research.md).
+
+**Concept: "Modern Haat."** Real human craft — the calm editorial luxury of **Aarong**, the earthy natural-dye soul of **Aranya**, and modern commerce speed. Strictly **zero generic AI design** (no neon purple/cyan gradients, no glassmorphism blobs, no plastic stock gloss).
 
 | Principle | Meaning in practice |
 |---|---|
@@ -18,15 +20,16 @@
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#FBF8F3` (handmade paper) | `#121212` | Page background |
-| `--surface` | `#FFFFFF` | `#1C1B19` | Cards |
-| `--ink` | `#1F1B16` | `#F2EDE4` | Primary text |
-| `--ink-muted` | `#6B6359` | `#A69E92` | Secondary text |
-| `--primary` | `#1E3A8A` (indigo, *neel*) | `#8FA8FF` | Primary actions, links |
-| `--accent` | `#C2410C` (terracotta) | `#FB923C` | Highlights, sale tags |
-| `--marigold` | `#F59E0B` | `#FBBF24` | Ratings, Concierge sparkle |
-| `--success` / `--warning` / `--danger` | `#15803D` / `#B45309` / `#B91C1C` | lighter equivalents | Status |
-| `--border` | `#E8E1D6` | `#2E2C28` | Dividers |
+| `--bg` | `#FBF8F3` (kora handmade paper) | `#12110F` | Page background (60% canvas) |
+| `--surface` | `#FFFFFF` | `#1C1A17` | Cards & panels |
+| `--surface-warm` | `#F3ECE1` | `#25221E` | Category strips, studio photo backdrop, skeletons |
+| `--ink` | `#1E1A16` (loom charcoal) | `#F3EDE3` | Primary text |
+| `--ink-muted` | `#625A50` (warm clay) | `#ABA296` | Secondary text |
+| `--primary` | `#1B365D` (Bengal indigo, *neel*) | `#8CAAD9` | Primary actions, links (10%) |
+| `--accent` | `#B84A27` (fired terracotta, *mati*) | `#E57B57` | Festive highlights, sale tags (5%) |
+| `--marigold` | `#D98A16` (*gada*) | `#F4B444` | Ratings, restrained Concierge mark |
+| `--success` / `--warning` / `--danger` | `#1F6B45` / `#A15C07` / `#A62626` | `#52B788` / `#E6A23C` / `#E05A5A` | Status |
+| `--border` | `#E5DDD0` (woven thread) | `#2F2B26` | Hairline dividers |
 
 Every text/background pair must reach a contrast of ≥ 4.5:1, checked automatically in CI.
 

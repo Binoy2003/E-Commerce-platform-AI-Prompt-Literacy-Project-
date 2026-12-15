@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 14:42 (+06:00) · **Current Phase:** Phase 0 Planning Done → Ready to Push & Start Phase 1
+**Last updated:** 2026-12-15 14:48 (+06:00) · **Current Phase:** Phase 0 Planning Done → Ready to Push & Start Phase 1 + Pre-Frontend Visual Demo
 
 ---
 
@@ -14,12 +14,13 @@
 |---|---|---|
 | 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **6** | 🔴 Yes — blocks push & Phase 1 kickoff |
 | 1. Phase 1 — Foundation (Next.js, BD Geo/i18n, Supabase, Auth, CI) | **11** | Starts immediately after Phase 0 sign-off |
-| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, Orders) | **10** | Depends on Phase 1 |
+| 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate | **3** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
+| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Admin Console | **9** | Depends on Phase 2 |
 | 4. Phase 4 — Headline Feature (Concierge + Banglish/Visual Search + Agent API) | **8** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video & Final Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **63** | |
+| **TOTAL REMAINING** | **66** | |
 
 ---
 
@@ -49,6 +50,16 @@
 - [ ] **P1-09** (`03-builder-fullstack`): Wire Vercel Hobby production deployment, GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`), Sentry Free, PostHog Free, and verify `scripts/security/check-headers.mjs` passes 8/8 `[SEC-04]`.
 - [ ] **P1-10** (`09-feature-finder` / research): Re-verify all ⚠️-marked stats in `docs/02-market-research.md` against primary sources & run initial design/UX scan on Daraz BD, Aarong, and Etsy.
 - [ ] **P1-11** (**Phase 1 Gate**): Run `06-verifier-senior`, clean-session `07-tester-qa` (`TC-AUTH-001..015`), clean-session `08-bug-finder-security` (`0 P0/P1`), and different-model `09-feature-finder` scout #1 before merging to `main`.
+
+---
+
+## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate (3 items)
+
+*Mandatory gate (P-012): Show the human a real, clickable, anti-AI-slop storefront Demo BEFORE building the full 43-route frontend.*
+
+- [ ] **P1.5-01** (`04-ui-craftsman` + `image` skill): Generate research-backed starter visual assets strictly per [`docs/22-visual-media-market-research.md`](./docs/22-visual-media-market-research.md) & [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) — 12 flagship Gemini 35mm product/editorial photos + 1 hero & 2 maker silent Google Flow (Veo) video loops compressed with `ffmpeg` (`webm` + `mp4` + Frame-0 `webp` poster).
+- [ ] **P1.5-02** (`04-ui-craftsman`): Build an interactive, clickable **Pre-Frontend Visual Demo** (real editorial Hero with Flow film loop, Category strip, Lookbook/Maker story strip, Product Card Grid with macro weave hover, PDP preview, Concierge drawer preview, Bangla/English toggle, Light/Dark toggle) adhering 100% to `BRAND_ASSETS.md` (zero AI slop).
+- [ ] **P1.5-03** (**Human Visual Sign-Off Gate**): Present the live Demo to the human for inspection and iterate until explicitly approved before starting Phase 2 full frontend implementation.
 
 ---
 
