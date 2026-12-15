@@ -76,17 +76,24 @@ function normalizeValidIp(raw?: string | null): string | null {
 }
 
 /**
- * Extracts client IP from trusted edge/platform headers first (Vercel/Cloudflare/proxy),
- * falling back to the right-most proxy-appended X-Forwarded-For hop and validating with
- * `net.isIP()` so spoofed garbage values cannot bypass IP rate limits (P1).
+ * Extracts client IP from trusted platform headers ONLY when running on that platform
+ * (`VERCEL`/`VERCEL_ENV` for `x-vercel-forwarded-for`; explicit `TRUST_CF_HEADERS=true`
+ * for `cf-connecting-ip`), falling back to `x-real-ip` and rightmost `x-forwarded-for`
+ * hop validated with `net.isIP()` (prevents header-spoofing DoS on self-hosted/Nginx).
  */
-export function extractClientIp(request: Request): string {
-  const platformHeaders = [
-    request.headers.get("x-vercel-forwarded-for"),
-    request.headers.get("cf-connecting-ip"),
-    request.headers.get("x-real-ip"),
-  ];
-  for (const val of platformHeaders) {
+export function extractClientIp(request?: Request | null): string {
+  if (!request) return "unknown";
+
+  const trustedHeaders: Array<string | null> = [];
+  if (process.env.VERCEL || process.env.VERCEL_ENV) {
+    trustedHeaders.push(request.headers.get("x-vercel-forwarded-for"));
+  }
+  if (process.env.TRUST_CF_HEADERS === "true") {
+    trustedHeaders.push(request.headers.get("cf-connecting-ip"));
+  }
+  trustedHeaders.push(request.headers.get("x-real-ip"));
+
+  for (const val of trustedHeaders) {
     const first = val?.split(",")[0];
     const valid = normalizeValidIp(first);
     if (valid) return valid;
@@ -94,7 +101,6 @@ export function extractClientIp(request: Request): string {
 
   const xff = request.headers.get("x-forwarded-for");
   if (xff) {
-    // Use rightmost proxy-appended IP (harder to spoof behind proxy_add_x_forwarded_for)
     const parts = xff.split(",").map((p) => p.trim()).filter(Boolean);
     for (let i = parts.length - 1; i >= 0; i--) {
       const valid = normalizeValidIp(parts[i]);

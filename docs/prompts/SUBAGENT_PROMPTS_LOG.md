@@ -1331,3 +1331,184 @@
 > - **Bounded queries & cart stock (`addresses/route.ts`, `dev-inbox/route.ts`, `VisualDemoStorefront.tsx`):** Endpoints cap results (`.limit(50)`, `.limit(30)`, `.limit(12)`); `addresses` enforces `MAX_ADDRESSES_PER_USER = 25` and handles `23505` default-address race with `409`; storefront tracks and clamps per-variant `onHand - reserved` stock.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-053 · 2026-12-15 19:47 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Verifier #3 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `06-verifier-senior` (Higher-Model Verifier #3) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `49ba715`. Strictly read-only (no edits/commits).
+>
+> Verify the final remediation diff (`git diff 641e6f2..49ba715`) and static checks:
+> 1. `app/src/middleware.ts`: `x-nonce` and `content-security-policy` set on request headers before `intlMiddleware` AND merged into `x-middleware-override-headers` on non-redirect responses (live Docker test confirmed 25/25 scripts on `/en` and `/bn` and 24/24 on `/en/account` carry matching nonce with 0 leaked middleware headers).
+> 2. `app/scripts/docker-allinone-entrypoint.sh`: `CREATE ROLE haat LOGIN CREATEROLE BYPASSRLS` + idempotent `ALTER ROLE` while `asUser()`/`asAnon()` drop to `NOBYPASSRLS` roles.
+> 3. `app/src/lib/rate-limit.ts`: platform headers first, rightmost XFF fallback, `net.isIP()` validation, TTL pruning.
+> 4. `app/src/db/migrations/0001_rls.sql` (column-scoped `sellers` INSERT), `app/src/app/api/auth/register/route.ts` (uniform 202 in standard mode), `app/scripts/db-bootstrap.mjs` (prod guard on `shouldSeedDemo`), `app/src/components/VisualDemoStorefront.tsx` (`min-h-[44px]` chips), `app/src/app/global-error.tsx` (`globals.css`), `app/vitest.config.ts` (ESM `fileURLToPath`), `app/src/lib/demo-guard.ts` & `app/src/db/raw.ts` (`SKIP_ENV_VALIDATION`).
+>
+> Run `pnpm --dir app run check:no-hex`, `pnpm --dir app run typecheck`, `pnpm --dir app run lint` and return `VERIFIER: PASS` or `VERIFIER: BLOCKED` with any remaining P0/P1 findings.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-054 · 2026-12-15 19:47 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session QA Tester #3 · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `07-tester-qa` (Clean-Session QA Tester #3) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `49ba715`. Strictly read-only (no edits/commits).
+>
+> Run:
+> 1. `pnpm --dir app run check:no-hex`
+> 2. `pnpm --dir app run typecheck`
+> 3. `pnpm --dir app run lint`
+> 4. `pnpm --dir app run test:run`
+> 5. Verify `git diff 641e6f2..49ba715` resolves both previous Tester #2 items: CSP nonce propagation in `middleware.ts` AND `admin_audit_logs` + cross-tenant `UPDATE`/`DELETE` assertions in `rls.integration.test.ts` (note: live 7/7 RLS integration & 25/25 `<script nonce>` checks ran against host Docker Postgres/Next.js outside sandbox).
+>
+> Return `TESTER: PASS` or `TESTER: FAIL` with raw pass/fail counts.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-055 · 2026-12-15 19:47 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Security Hunter #3 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Security Hunter #3) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `49ba715`. Strictly read-only (no edits/commits).
+>
+> Inspect `git diff 641e6f2..49ba715` plus the affected files (`app/scripts/docker-allinone-entrypoint.sh`, `app/src/middleware.ts`, `app/src/lib/rate-limit.ts`, `app/src/db/migrations/0001_rls.sql`, `app/src/app/api/auth/register/route.ts`, `app/scripts/db-bootstrap.mjs`) to verify all 3 prior P0/P1 blockers and 3 P2s are cleanly resolved without introducing any new P0/P1 vulnerability or bug.
+>
+> Return:
+> - `P0 count: <N>, P1 count: <M>`
+> - `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: BLOCKED` with exact `file:line` details.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-056 · 2026-12-15 19:49 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: PASS
+>
+> Verified branch `feat/p1-next-scaffold` at commit `49ba715c6ddeae7346f805b1cd525d48e411a7a6` in a clean read-only QA session (pre-existing uncommitted `M docs/prompts/SUBAGENT_PROMPTS_LOG.md`; zero edits or commits made).
+>
+> ### 1. Command Execution Results (Raw Pass/Fail Counts)
+> 1. `pnpm --dir app run check:no-hex` -> **PASS (exit 0)**
+>    - `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> 2. `pnpm --dir app run typecheck` -> **PASS (exit 0)**
+>    - `$ tsc --noEmit`
+> 3. `pnpm --dir app run lint` -> **PASS (exit 0)**
+>    - `$ eslint .`
+> 4. `pnpm --dir app run test:run` -> **PASS (exit 0) for unit suite; integration file skipped in sandbox**
+>    - `Test Files  3 passed | 1 skipped (4)`
+>    - `Tests       19 passed | 7 skipped (26)`
+>    - `src/lib/__tests__/bd-geo.test.ts`: **3 passed**
+>    - `src/lib/__tests__/demo-guard.test.ts`: **7 passed**
+>    - `src/lib/__tests__/format.test.ts`: **9 passed**
+>    - `src/db/__tests__/rls.integration.test.ts`: **7 skipped** (`RUN_RLS_TESTS=1` and `DATABASE_URL` are unset inside this sandbox; live 7/7 RLS integration was not executed inside this sandbox and relies on the host Docker Postgres verification noted by the parent).
+>
+> ### 2. Verification of `git diff 641e6f2..49ba715` Against Both Tester #2 Items
+> 1. **CSP `x-nonce` propagation (`app/src/middleware.ts:66-105`):** **RESOLVED (by code & framework inspection)**
+>    - Computes `nonce` and `csp = buildCsp(nonce, isPrivateRoute)` before `intlMiddleware`, clones `request.headers` with `x-nonce` and `content-security-policy` into `forwardedRequest = new NextRequest(request.url, { headers: requestHeaders, method: request.method })`, invokes `intlMiddleware(forwardedRequest)`, and for non-redirect responses (`!response.headers.has("location")`) merges `"x-nonce"` and `"content-security-policy"` into `x-middleware-override-headers` alongside `x-middleware-request-x-nonce` and `x-middleware-request-content-security-policy`.
+>    - Confirmed against `app/node_modules/next-intl/dist/esm/production/middleware/middleware.js` (`k(r)` preserves `t.headers`), `app/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:378-404` (unpacks `x-middleware-override-headers` keys into `req.headers` and strips internal `x-middleware-*` headers from HTTP responses), and `app/node_modules/next/dist/server/app-render/app-render.js:108-109` (`getScriptNonceFromHeader` extracts nonce from request `content-security-policy`), feeding `LocaleLayout` (`app/src/app/[locale]/layout.tsx:81,92`) and framework script tags. *(Live `<script nonce>` HTML rendering was not executed inside the sandbox; noted by parent as 25/25 verified against host Docker Next.js.)*
+>
+> 2. **`admin_audit_logs` + cross-tenant `UPDATE`/`DELETE` assertions (`app/src/db/__tests__/rls.integration.test.ts:110-124,180-195,229-242`):** **RESOLVED (by test-diff & RLS policy inspection)**
+>    - `rls.integration.test.ts:110-124`: adds `CUST_B` cross-tenant `DELETE FROM public.addresses WHERE user_id = '${CUST_A}' RETURNING id` (expects `0` rows) and `CUST_B` cross-tenant `UPDATE public.profiles SET full_name = 'Hijacked' WHERE id = '${CUST_A}' RETURNING id` (expects `0` rows).
+>    - `rls.integration.test.ts:180-195`: removes the inaccurate `"rolled-back savepoint"` comment on the `SELLER_A` no-op update and adds `CUST_A` `UPDATE public.inventory SET on_hand = 999 RETURNING variant_id` (expects `0` rows).
+>    - `rls.integration.test.ts:229-242`: updates Test 7 title to include `admin_audit_logs` and `cannot insert`, asserts `CUST_A` `SELECT * FROM public.admin_audit_logs` returns `0` rows, and asserts `CUST_A` `INSERT INTO public.admin_audit_logs (...)` rejects with `/row-level security/i` (matching `0001_rls.sql:475-479` `audit_admin_only`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-057 · 2026-12-15 19:50 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: PASS
+>
+> Verified `feat/p1-next-scaffold` at commit `49ba715` (diff `641e6f2..49ba715` plus surrounding integration points) in a clean read-only session. **0 P0/P1 findings remain.**
+>
+> ### Static Gates Executed
+> - `pnpm --dir app run check:no-hex`: **PASS (exit 0)** — `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> - `pnpm --dir app run typecheck`: **PASS (exit 0)** — `tsc --noEmit` clean (including `app/vitest.config.ts`).
+> - `pnpm --dir app run lint`: **PASS (exit 0)** — `eslint .` clean.
+> - Note on `pnpm --dir app run test:run`: failed in this read-only verifier sandbox only with `EROFS: read-only file system` creating `app/node_modules/.vite-temp/...`; `vitest.config.ts` ESM `__dirname` fix (`fileURLToPath(import.meta.url)`) verified via `typecheck` and inspection.
+> - Working tree status: only `M docs/prompts/SUBAGENT_PROMPTS_LOG.md` (hook log).
+>
+> ### Non-Blocking Observations (P3)
+> | Severity | Location | Rule / Concern | Recommended Follow-Up |
+> |---|---|---|---|
+> | P3 | `app/src/app/api/auth/register/route.ts:95-104,142-151,165-173` | Minor residual registration enumeration side-channel in standard mode: `existing` returns HTTP `202` without `emailVerified` and skips `bcrypt.hash`, newly created returns HTTP `202` with `emailVerified: false`, and `23505` returns `type: ".../email-exists"`. (`AccountPortal.tsx:107` handles `undefined` and `false` safely.) | Align JSON body keys (`emailVerified: false`) across all standard-mode `202` branches and optionally perform dummy hash when `existing` matches. |
+> | P3 | `docker-compose.ghcr.yml:36-38` (pre-existing on `main`, untouched in `feat/p1-next-scaffold`) | Sets `NODE_ENV=production` + `HAAT_DEMO_MODE=isolated` without `HAAT_ALLOW_LOCAL_DEMO=true`, which `demo-guard.ts:100-110` will fail-closed reject when GHCR image is run via that compose file. | Add `HAAT_ALLOW_LOCAL_DEMO: "true"` to `docker-compose.ghcr.yml` before GHCR publish. |
+>
+> ### 3 Highest-Risk Areas Inspected & Why They Held Up
+> 1. **CSP Nonce Propagation Across `next-intl` Middleware & SSR (`app/src/middleware.ts:66-105`, `app/src/app/[locale]/layout.tsx:81,92`)**:
+>    - `middleware.ts` generates a 16-byte CSPRNG nonce (`crypto.getRandomValues`) and builds route-scoped CSP (`script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`, `object-src 'none'`, `frame-ancestors 'none'`).
+>    - Both `x-nonce` and `content-security-policy` are injected onto `requestHeaders` BEFORE `intlMiddleware(forwardedRequest)`, and for non-redirect responses (`!response.headers.has("location")`), merged into `x-middleware-override-headers` alongside `x-middleware-request-x-nonce` and `x-middleware-request-content-security-policy` while preserving any `next-intl` override headers. Next.js 15 consumes `content-security-policy` to auto-nonce framework scripts and strips `x-middleware-*` headers from external responses, while `[locale]/layout.tsx` attaches `nonce` to `THEME_INIT_SCRIPT`.
+> 2. **All-in-One DB Owner `BYPASSRLS` vs Request-Scoped `NOBYPASSRLS` (`app/scripts/docker-allinone-entrypoint.sh:43-55`, `app/src/db/index.ts:21-47`, `app/src/db/migrations/0001_rls.sql:8-13,143,169-210`)**:
+>    - Granting `BYPASSRLS` (idempotently via `CREATE ROLE` / `ALTER ROLE`) to the non-superuser DB owner `haat` unblocks `db-bootstrap.mjs`, `rawDb` auth lookups, registration, and `rate_limit_buckets` under 21-table `FORCE ROW LEVEL SECURITY`.
+>    - Every application data access via `db.asUser()` / `db.asAnon()` executes inside `rawDb.transaction` with `SET LOCAL ROLE haat_app` / `SET LOCAL ROLE haat_anon` (both `NOLOGIN NOBYPASSRLS`). PostgreSQL evaluates RLS against the active `current_user`, keeping full tenant isolation and column-level guards (including the newly column-scoped `sellers` `INSERT` grant on `0001_rls.sql:143` preventing `rating_avg` forgery) strictly intact.
+> 3. **IP Rate-Limit Spoofing & Build-Time `SKIP_ENV_VALIDATION` Boundaries (`app/src/lib/rate-limit.ts:27-32,72-106`, `app/src/lib/demo-guard.ts:46-113,142-153`, `app/src/db/raw.ts:7-18`, `app/scripts/db-bootstrap.mjs:16-30`)**:
+>    - `extractClientIp` prioritizes trusted edge headers (`x-vercel-forwarded-for`, `cf-connecting-ip`, `x-real-ip`), falls back to the right-most `x-forwarded-for` entry, validates all candidates with `node:net` `isIP()`, and defaults to `"unknown"`; `consumeRateLimit` runs ~5% probabilistic TTL pruning on `rate_limit_buckets` and fails closed on DB errors.
+>    - `SKIP_ENV_VALIDATION` only bypasses `AUTH_SECRET`, `DATABASE_URL`, loopback URL, and `HAAT_ALLOW_LOCAL_DEMO` checks for Docker image builds (`ENV SKIP_ENV_VALIDATION=1` in builder stage only, absent from `runner` stages and compose files), while `VERCEL_ENV=production|preview`, `sk_live_*`, and `SSLCOMMERZ_SANDBOX=false` remain unconditionally blocked in both `demo-guard.ts` and `db-bootstrap.mjs` (now covering `HAAT_SEED_DEMO=1`).
+>
+> ### Remaining Remediation Items Verified
+> - `app/src/components/VisualDemoStorefront.tsx:1115`: Concierge prompt chips updated to `min-h-[44px]` (`px-3.5 py-2`).
+> - `app/src/app/global-error.tsx:3`: Imports `./globals.css` so design tokens render in the root error boundary.
+> - `app/src/db/__tests__/rls.integration.test.ts:110-124,188-195,232-241`: Expanded peer-tenant `DELETE`/`UPDATE`, customer `inventory`, and non-admin `admin_audit_logs` assertions.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-058 · 2026-12-15 19:52 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> P0 count: 0, P1 count: 1
+>
+> BUG_FINDER: BLOCKED
+>
+> Clean-session read-only security audit of `feat/p1-next-scaffold` @ `49ba715` (`git diff 641e6f2..49ba715` + affected files).
+>
+> ---
+>
+> ### Verification of Prior Findings
+>
+> 1. **Prior P0 — `app/scripts/docker-allinone-entrypoint.sh:43-55` (`BYPASSRLS` on `haat`) -> RESOLVED.**
+>    - Creates/alters `haat` with `LOGIN CREATEROLE BYPASSRLS` (non-superuser). `db-bootstrap.mjs` (`_haat_migrations`, `0002_demo_seed.sql`), `rawDb` (`auth.ts`, `register/route.ts`, `rate-limit.ts`), and `public.haat_role()` (`SECURITY DEFINER`) execute cleanly under 21-table `FORCE ROW LEVEL SECURITY`, while `asUser()`/`asAnon()` drop privileges via `SET LOCAL ROLE haat_app`/`haat_anon` (`NOBYPASSRLS`).
+> 2. **Prior P1 — `app/src/middleware.ts:66-105` (CSP nonce propagation) -> RESOLVED.**
+>    - `x-nonce` and `content-security-policy` are injected onto `requestHeaders` before calling `intlMiddleware(forwardedRequest)`, and for non-redirect responses (`!response.headers.has("location")`) both keys are merged into `x-middleware-override-headers` with matching `x-middleware-request-*` headers. Verified against `next@15.5.7` (`resolve-routes.js:378-404`, `app-render.js:108-109`) and `next-intl@4.0.2`: `req.headers` receives both headers, response `x-middleware-request-*` headers are stripped, Next.js hydration scripts receive the CSP nonce, and `app/src/app/[locale]/layout.tsx:81,92` receives `x-nonce` for `THEME_INIT_SCRIPT`. (Redirect responses skip override headers.)
+> 3. **Prior P2s -> RESOLVED (with 1 minor P2 residual noted below):**
+>    - `app/src/db/migrations/0001_rls.sql:143`: `GRANT INSERT` on `public.sellers` is now column-scoped (`owner_id, name, name_bn, slug, region_en, region_bn, logo_url, bio_en, bio_bn, status`), blocking forged `rating_avg` / `id` / `created_at`; `sellers_insert_pending` enforces `status = 'pending'`.
+>    - `app/scripts/db-bootstrap.mjs:16-30`: `shouldSeedDemo` (`HAAT_DEMO_MODE === "isolated" || HAAT_SEED_DEMO === "1"`) is now gated by the `VERCEL_ENV` / `sk_live_` / `SSLCOMMERZ_SANDBOX=false` fail-closed check.
+>    - `app/src/app/global-error.tsx:3`, `app/src/components/VisualDemoStorefront.tsx:1115`, `app/vitest.config.ts:1-6`, `app/src/lib/demo-guard.ts:145-146`, `app/src/db/raw.ts:12-13`, `app/src/db/__tests__/rls.integration.test.ts:129-143,180-190,229-242`: all cleanly addressed.
+>
+> ---
+>
+> ### Remaining P1 Blocker
+>
+> | Sev | Location | Issue & Impact | Minimal Fix |
+> |---|---|---|---|
+> | **P1** | `app/src/lib/rate-limit.ts:83-93`, `app/src/app/api/auth/register/route.ts:31-38,107`, `app/src/lib/auth.ts:52-59` | **Platform IP headers trusted unconditionally on non-Vercel/non-Cloudflare deployments + missing IP rate limit on login.** (1) `extractClientIp()` unconditionally prefers `x-vercel-forwarded-for` and `cf-connecting-ip` before `x-real-ip` and rightmost `x-forwarded-for`, without checking `process.env.VERCEL` / `VERCEL_ENV` or an explicit trusted-proxy flag. On Docker / Contabo VPS / Nginx reverse-proxy deployments (which set `X-Real-IP` / `X-Forwarded-For` but do not strip `X-Vercel-Forwarded-For` or `CF-Connecting-IP` by default), an unauthenticated attacker sending `X-Vercel-Forwarded-For: 198.51.100.<n>` overrides Nginx's real IP, bypassing `/api/auth/register` (`auth:register:ip:${ip}`, `10/900s`) and triggering unlimited `bcrypt.hash(..., 12)` CPU work + `users`/`profiles`/`rate_limit_buckets` writes using distinct emails. (2) `Credentials.authorize(rawCreds)` in `app/src/lib/auth.ts:52-59` omits the `request` parameter (`authorize(credentials, request)` in `@auth/core`) and enforces only per-email limiting (`auth:login:${email}`), leaving login unthrottled by IP for password-spraying and `DUMMY_BCRYPT_HASH` `bcrypt.compare` CPU DoS. | (1) Gate `x-vercel-forwarded-for` behind `Boolean(process.env.VERCEL \|\| process.env.VERCEL_ENV)`, and gate `cf-connecting-ip` behind an explicit opt-in (e.g. `process.env.TRUST_CF_HEADERS === "true"`), falling back to `x-real-ip` / rightmost `x-forwarded-for` on self-hosted/Nginx deployments. (2) Update `Credentials.authorize(rawCreds, request)` in `app/src/lib/auth.ts:52` to extract IP via `extractClientIp(request)` and enforce `consumeRateLimit(\`auth:login:ip:\${ip}\`, 25, 300)` alongside the per-email limit. |
+>
+> ---
+>
+> ### Remaining Non-Blocking Residual (P2)
+>
+> - **P2 — `app/src/app/api/auth/register/route.ts:95-104,142-152,166-173`:** In `standard` mode, existing emails return `{ type, title, status: 202 }` (immediately, no `emailVerified` property), newly registered emails return `{ type, title, status: 202, emailVerified: false }` (after ~250ms `bcrypt.hash`), and concurrent `23505` duplicates return `{ type: "https://haat.bd/errors/email-exists", title: "Registration could not be duplicated", status: 202 }`. An API caller can still distinguish registered vs new emails from the presence of `emailVerified` / error `type` / timing. Minimal fix: omit `emailVerified` from the `202` JSON in `standard` mode and return the exact same `202` payload across lines 95, 143, and 166.
+>
+> ---
+>
+> ### Read-Only Checks Executed on `49ba715`
+> - `pnpm --dir app run check:no-hex` -> PASS (`0` raw hex colors)
+> - `pnpm --dir app run typecheck` -> PASS (`tsc --noEmit` exit `0`)
+> - `pnpm --dir app run lint` -> PASS (`eslint .` exit `0`)
+> - `pnpm --dir app exec vitest run --configLoader native` -> PASS (`3` files / `19` unit tests passed; `rls.integration.test.ts` `7` skipped in sandbox without DB)
+> - `git status --short` -> unmodified by auditor (only pre-existing `M docs/prompts/SUBAGENT_PROMPTS_LOG.md`)
+
+**Dispatch Status:** `dispatched`

@@ -9,7 +9,7 @@ import { env } from "@/env";
 import { rawDb } from "@/db/raw";
 import { profiles, users } from "@/db/schema";
 import { assertSafeRuntimeMode, getValidatedAuthSecret } from "@/lib/demo-guard";
-import { consumeRateLimit } from "@/lib/rate-limit";
+import { consumeRateLimit, extractClientIp } from "@/lib/rate-limit";
 import type { HaatRole } from "@/db";
 
 declare module "next-auth" {
@@ -49,8 +49,12 @@ const providers = [
       email: { label: "Email", type: "email" },
       password: { label: "Password", type: "password" },
     },
-    async authorize(rawCreds) {
+    async authorize(rawCreds, request) {
       const isIsolatedDemo = assertSafeRuntimeMode();
+      const ip = extractClientIp(request);
+      const ipRl = await consumeRateLimit(`auth:login:ip:${ip}`, 25, 300);
+      if (!ipRl.allowed) return null;
+
       const parsed = credentialsSchema.safeParse(rawCreds);
       if (!parsed.success) return null;
 

@@ -20,6 +20,12 @@ const registerSchema = z.object({
   locale: z.enum(["en", "bn"]).default("en"),
 });
 
+const STANDARD_ACCEPTED_PAYLOAD = {
+  type: "https://haat.bd/errors/registration-accepted",
+  title: "If this email is new, a verification message has been queued",
+  status: 202,
+} as const;
+
 export async function POST(request: Request) {
   const isIsolatedDemo = assertSafeRuntimeMode();
 
@@ -92,15 +98,17 @@ export async function POST(request: Request) {
       .limit(1);
 
     if (existing) {
+      if (!isIsolatedDemo) {
+        await bcrypt.hash(parsed.data.password, 12);
+        return NextResponse.json(STANDARD_ACCEPTED_PAYLOAD, { status: 202 });
+      }
       return NextResponse.json(
         {
-          type: "https://haat.bd/errors/registration-accepted",
-          title: isIsolatedDemo
-            ? "An account with this email already exists"
-            : "If this email is new, a verification message has been queued",
-          status: isIsolatedDemo ? 409 : 202,
+          type: "https://haat.bd/errors/email-exists",
+          title: "An account with this email already exists",
+          status: 409,
         },
-        { status: isIsolatedDemo ? 409 : 202 }
+        { status: 409 }
       );
     }
 
@@ -140,15 +148,7 @@ export async function POST(request: Request) {
     });
 
     if (!isIsolatedDemo) {
-      return NextResponse.json(
-        {
-          type: "https://haat.bd/errors/registration-accepted",
-          title: "If this email is new, a verification message has been queued",
-          status: 202,
-          emailVerified: false,
-        },
-        { status: 202 }
-      );
+      return NextResponse.json(STANDARD_ACCEPTED_PAYLOAD, { status: 202 });
     }
 
     return NextResponse.json(
@@ -163,13 +163,16 @@ export async function POST(request: Request) {
   } catch (err: unknown) {
     const code = (err as { code?: string } | null)?.code;
     if (code === "23505") {
+      if (!isIsolatedDemo) {
+        return NextResponse.json(STANDARD_ACCEPTED_PAYLOAD, { status: 202 });
+      }
       return NextResponse.json(
         {
           type: "https://haat.bd/errors/email-exists",
-          title: "Registration could not be duplicated",
-          status: isIsolatedDemo ? 409 : 202,
+          title: "An account with this email already exists",
+          status: 409,
         },
-        { status: isIsolatedDemo ? 409 : 202 }
+        { status: 409 }
       );
     }
     console.error("[api/auth/register] error:", err);
