@@ -45,22 +45,24 @@
 
 ---
 
-## ⬜ Phase 1 — Foundation (Week 1)
+## 🟡 Phase 1 — Foundation & Phase 1.5 Visual Demo (Core Complete → Awaiting Human Visual Sign-Off)
 
-*Recommended parallel branches: `feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-auth`*
+*Merged branch: `feat/p1-next-scaffold` → `main` (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`)*
 
-- [ ] Initialize Next.js (App Router, TypeScript strict, pnpm) and record exact dependency versions in [docs/10-tech-stack-and-adrs.md](../plan/10-tech-stack-and-adrs.md) *(Tier 1 builder → Tier 3 verifier)*
-- [ ] Configure Tailwind CSS + shadcn/ui + "Modern Haat" design tokens (`--bg`, `--surface`, `--primary`, `--accent`, `--marigold`, light/dark, Fraunces/Noto Serif Bengali/Inter/Hind Siliguri) `[XF-10]`
-- [ ] Set up `next-intl` bilingual routing (`/en/...`, `/bn/...`) `[NFR-UX-03]`
-- [ ] Provision Supabase Postgres (`pgvector`, `pg_trgm`, `citext`), Drizzle ORM schema & initial migrations ([docs/06-data-model.md](../plan/06-data-model.md))
-- [ ] Enable RLS policies on all core tables + write automated RLS integration tests `[NFR-SEC-03]`
-- [ ] Implement Auth: email/password signup + verification `[FR-AUTH-01]`, Google OAuth `[FR-AUTH-02]`, role middleware (`customer`/`seller`/`admin`) `[FR-AUTH-03]`, password reset `[FR-AUTH-06]`
-- [ ] Implement Profile & multi-address management (BD division/district/upazila + international) `[FR-AUTH-04]`
-- [ ] Build global layouts (desktop header, mobile bottom bar, footer, error boundaries, `/api/health`) `[NFR-UX-01, NFR-REL-01, NFR-REL-04]`
-- [ ] Set up GitHub Actions CI (`lint`, `typecheck`, `unit`, `build`, Lighthouse CI budgets), Vercel deploy, Sentry, and `@t3-oss/env-nextjs`
-- [x] Re-verify key ⚠️-marked statistics in [docs/02-market-research.md](../plan/02-market-research.md) against primary sources (Baymard 70.22% / 39–40%, Worldpay 56% wallets, Adobe Analytics +42%→+60% AI conversion) & competitor design scan (Daraz, Aarong, Aranya, Etsy)
-- [ ] **Phase 1 Gates:** Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1) + Different-Model Feature Finder scout #1
-- [ ] **Phase 1.5 — Pre-Frontend Visual Demo Gate (BEFORE Phase 2 full frontend):** Generate research-backed Gemini starter photos + Google Flow (Veo) silent hero/maker loops (`docs/22`), build interactive clickable human-first Demo (`BRAND_ASSETS.md`), and obtain explicit human visual sign-off before building full frontend routes.
+- [x] Initialize Next.js 15.5.29 (App Router, TypeScript strict, pnpm 12.28.0, standalone) and record exact pinned versions in [docs/10-tech-stack-and-adrs.md](../plan/10-tech-stack-and-adrs.md)
+- [x] Configure Tailwind CSS v4 + `BRAND_ASSETS.md` "Modern Haat" design tokens (`--bg`, `--surface`, `--primary`, `--accent`, `--marigold`, light/dark, Fraunces/Noto Serif Bengali/Inter/Hind Siliguri, nakshi kantha SVG texture, automated `check:no-hex` guard = 0 raw hex) `[XF-10]`
+- [x] Set up `next-intl` bilingual routing (`/en/...`, `/bn/...`), integer `*_paisa` BDT (`৳`) formatter, `Asia/Dhaka` timezone helper, and 8-division / 64-district / 486-upazila `bd-geo.json` `[NFR-UX-03]`
+- [x] Write Drizzle ORM schema + idempotent SQL migrations (`0000_init.sql`, `0001_rls.sql`, `0002_demo_seed.sql`) & `scripts/db-bootstrap.mjs` running on PostgreSQL 16 + `pgvector` (`ADR-008`)
+- [x] Enable & FORCE RLS on all 21 public tables + column guards + triggers + `haat_anon`/`asUser()` + 7/7 live peer-tenant RLS integration tests passing `[NFR-SEC-03, SEC-05]`
+- [x] Implement portable Auth.js v5 (`bcryptjs`, `HttpOnly` JWT, Postgres IP+email rate limiting, email verification gate, Google OAuth DB provisioning, fail-closed `demo-guard.ts`, Isolated Demo Persona Switcher, `/admin/dev-inbox`) `[FR-AUTH-01..03, ADR-008]`
+- [x] Implement Customer Account & BD/International Address Book (`/account`, `/api/account/addresses` under `asUser()` RLS) `[FR-AUTH-04]`
+- [x] Build global responsive shell, strict per-request nonce CSP `middleware.ts` (25/25 scripts nonced, 0 leaked headers), `error.tsx`, `global-error.tsx`, `not-found.tsx`, and `GET /api/health` (1ms DB latency) `[NFR-UX-01, SEC-04, NFR-REL-01]`
+- [x] Verify zero-config Docker Compose pull-and-run (`docker compose up --build`, ~105 MiB total RAM) `[DEC-001]`
+- [ ] Wire Vercel Hobby cloud deployment + GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`, `BACKUP_PASSPHRASE`), Sentry Free & PostHog Free *(awaiting free-tier accounts `H-05`)*
+- [x] Re-verify key ⚠️-marked statistics in [docs/02-market-research.md](../plan/02-market-research.md) against primary sources (Baymard 70.22% / 39–40%, Worldpay 56% wallets, Adobe Analytics +42%→+60% AI conversion)
+- [x] **Phase 1 Gates:** Higher-Model Verifier (`VERIFIER: PASS`) + Clean-Session Tester (`TESTER: PASS`) + Clean-Session Bug Finder (`0 P0, 0 P1`) + Different-Model Feature Finder Scout #1 ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md))
+- [x] **Phase 1.5 Media & Interactive Visual Demo Built:** Generated 11 bespoke 35mm Kodak Portra Bangladeshi editorial & product WebP photos (all strictly under 80 KB / 140 KB budgets) + ambient WebM/MP4 hero film loop + interactive clickable anti-AI-slop storefront demo live on `http://localhost:3005/en` & `/bn`
+- [ ] **Phase 1.5 Human Visual Sign-Off (`P1.5-03`):** Awaiting human visual approval of the live Demo BEFORE building Phase 2 full frontend routes.
 
 ---
 

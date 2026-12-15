@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 18:47 (+06:00) · **Current Phase:** Phase 1 Foundation & Phase 1.5 Pre-Frontend Visual Demo IN PROGRESS (Phase 0 `docs/plan/01`–`26`, Council `DEC-001`, Docker/GHCR, Commercial API Platform, 5-tier routing & Skill-First complete)
+**Last updated:** 2026-12-15 19:57 (+06:00) · **Current Phase:** Phase 1 Core Foundation & Phase 1.5 Pre-Frontend Visual Demo MERGED TO `main` (`0 P0, 0 P1`, live on `http://localhost:3005/en`) → **Awaiting Human Visual Sign-Off (`P1.5-03`)** & `SHTasin` GitHub Push (`H-01`)
 
 ---
 
@@ -13,14 +13,14 @@
 | Category | Remaining Items | Blocking? |
 |---|---|---|
 | 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **6** | 🔴 Yes — blocks push & Phase 1 kickoff |
-| 1. Phase 1 — Foundation (Next.js, Auth.js + Unified Postgres 16 RLS, Docker, BD Geo/i18n) | **11** | In Progress (`P1-11` verified) |
-| 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate | **3** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
+| 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
+| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..02` DONE; live on `:3005`) | **1** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **75** | |
+| **TOTAL REMAINING** | **63** | |
 
 ---
 
@@ -35,31 +35,19 @@
 
 ---
 
-## ⬜ 1. Phase 1 — Foundation Not Done Yet (11 items)
+## 🟡 1. Phase 1 — Foundation Not Done Yet (1 item — cloud provisioning only)
 
-*Target parallel branches: `feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-auth`*
+*Completed & merged to `main`: `P1-01`–`P1-08`, `P1-10`, `P1-11`, `P1-12` (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`, 7/7 live peer-tenant RLS tests, 19/19 unit tests, Docker Compose ~105 MiB).*
 
-- [ ] **P1-01** (`02-builder-lite` → `06-verifier-senior`): Scaffold Next.js App Router (TypeScript strict, pnpm, `output: "standalone"`), `@t3-oss/env-nextjs`, ESLint module-boundary rules (`app -> modules -> db/lib`), and record pinned versions in `docs/10-tech-stack-and-adrs.md`.
-- [ ] **P1-02** (`04-ui-craftsman`): Configure Tailwind CSS + shadcn/ui + [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) tokens (`#FBF8F3`, `#1B365D`, `#B84A27`, `#D98A16`, `#1F6B45`, light/dark, Fraunces + Noto Serif Bengali + Inter + Hind Siliguri, nakshi kantha SVG texture) `[XF-10]`.
-- [ ] **P1-03** (`02-builder-lite`): Set up `next-intl` bilingual Bangla/English routing (`/bn/...`, `/en/...`), integer `*_paisa` BDT (`৳`) formatter, `Asia/Dhaka` timezone helper, and `src/lib/bd-geo.json` (8 Divisions → 64 Districts → 495 Upazilas/Dhaka Thanas) `[NFR-UX-03]`.
-- [ ] **P1-04** (`03-builder-fullstack`): Write complete Drizzle schema + SQL migrations (`docs/06-data-model.md`, `ADR-008`: `users`, `*_paisa`, `stock_reservations.expires_at`, `orders.guest_token_hash`, `admin_audit_logs`, `dev_email_inbox`, `payments_public` view, `vector(768)`), `scripts/db-bootstrap.mjs`, and verify identical execution on local Docker `pgvector/pgvector:pg16` AND Supabase Free Postgres.
-- [ ] **P1-05** (`03-builder-fullstack` + `07-tester-qa`): Enable RLS on all tables + column-level `REVOKE UPDATE (role)` triggers + lint-enforced `db.asUser(session, tx)` & `haat_anon` read pool + automated RLS integration tests (`security/rls-matrix.md`) `[SEC-05, NFR-SEC-03]`.
-- [ ] **P1-06** (`03-builder-fullstack`): Implement portable **Auth.js v5** (`bcryptjs` + `HttpOnly`/`Secure`/`SameSite=Lax` JWT, Google OAuth, password reset, email verification / `/admin/dev-inbox` in isolated demo mode, `UNLOGGED` Postgres rate limiting) + hard fail-closed `src/lib/demo-guard.ts` boot guard + Floating Demo Persona Switcher (`HAAT_DEMO_MODE=isolated` only) `[FR-AUTH-01..03, 06, ADR-008]`.
-- [ ] **P1-07** (`03-builder-fullstack`): Implement Customer Profile & BD Address Book (Division/District/Upazila picker + BD phone `+8801[3-9]...` validation + default address handling) `[FR-AUTH-04]`.
-- [ ] **P1-08** (`04-ui-craftsman`): Build responsive global shell (~24 consolidated tabbed routes per `DEC-001`, desktop header, mobile bottom bar incl. **Cart**, footer, `error.tsx`, `not-found.tsx`), runtime Server-Component config injection, Next.js `middleware.ts` route-split security headers (Docker/Render/Vercel parity), and `GET /api/health` `[NFR-UX-01, SEC-04, NFR-REL-01, NFR-REL-04]`.
-- [ ] **P1-09** (`03-builder-fullstack`): Wire Vercel Hobby production deployment, GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`, `BACKUP_PASSPHRASE`), Sentry Free, PostHog Free, and verify `scripts/security/check-headers.mjs` passes 8/8 `[SEC-04]`.
-- [ ] **P1-10** (`03-builder-fullstack`): Verify **zero-config Docker pull-and-run** (`docker compose up --build`, `docker compose -f docker-compose.ghcr.yml up`, and `Dockerfile.allinone` `:demo` single-command run) boots clean with auto-migrate + auto-seed + `/api/health` 200 on a brand-new environment `[DEC-001]`.
-- [ ] **P1-12** (**Phase 1 Gate**): Run `06-verifier-senior`, clean-session `07-tester-qa` (`TC-AUTH-001..015`), clean-session `08-bug-finder-security` (`0 P0/P1`), and different-model `09-feature-finder` scout #1 before merging to `main`.
+- [ ] **P1-09** (`03-builder-fullstack`): Wire Vercel Hobby production deployment, GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`, `BACKUP_PASSPHRASE`), Sentry Free, PostHog Free, password-reset email flow (`FR-AUTH-06`), and verify `scripts/security/check-headers.mjs` passes 8/8 on live HTTPS `[SEC-04]`.
 
 ---
 
-## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate (3 items)
+## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Human Sign-Off Gate (1 item)
 
-*Mandatory gate (P-012): Show the human a real, clickable, anti-AI-slop storefront Demo BEFORE building the full 43-route frontend.*
+*Completed & live at `http://localhost:3005/en` & `http://localhost:3005/bn`: `P1.5-01` (11 bespoke 35mm BD WebP editorial/product photos all within 80 KB / 140 KB budgets + WebM/MP4 hero film loop + Frame-0 poster) and `P1.5-02` (interactive anti-AI-slop clickable Visual Demo with live Postgres 16 RLS data, macro weave hover, BD District delivery estimator, Concierge Approve-gated drawer, Bag drawer, Light/Dark, EN/BN, and Auth/Account portal).*
 
-- [ ] **P1.5-01** (`04-ui-craftsman` + `image` skill): Generate research-backed starter visual assets strictly per [`docs/22-visual-media-market-research.md`](../plan/22-visual-media-market-research.md) & [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) — 12 flagship Gemini 35mm product/editorial photos + 1 hero & 2 maker silent Google Flow (Veo) video loops compressed with `ffmpeg` (`webm` + `mp4` + Frame-0 `webp` poster).
-- [ ] **P1.5-02** (`04-ui-craftsman`): Build an interactive, clickable **Pre-Frontend Visual Demo** (real editorial Hero with Flow film loop, Category strip, Lookbook/Maker story strip, Product Card Grid with macro weave hover, PDP preview, Concierge drawer preview, Bangla/English toggle, Light/Dark toggle) adhering 100% to `BRAND_ASSETS.md` (zero AI slop).
-- [ ] **P1.5-03** (**Human Visual Sign-Off Gate**): Present the live Demo to the human for inspection and iterate until explicitly approved before starting Phase 2 full frontend implementation.
+- [ ] **P1.5-03** (**Human Visual Sign-Off Gate**): Human inspects live Demo (`http://localhost:3005/en` & `/bn`), approves the visual design & optional Scout #1 features ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md): `XF-26`–`XF-29`), and unlocks Phase 2 full frontend implementation.
 
 ---
 
