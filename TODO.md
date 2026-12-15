@@ -9,7 +9,7 @@
 
 ## 🔴 Immediate Blockers (Human Input Required — Zero-Guessing Policy)
 
-- [!] **D10 — Attach GitHub remote & push `main`:** Provide exact GitHub repo URL and authenticate (`gh auth login` or credentials for `ShahriarHasan <shahriarhasantasin85@gmail.com>`), then run `./scripts/setup-git.sh <URL> && git push -u origin main`.
+- [!] **D10 — Authenticate `SHTasin` & push `main`:** Remote `origin` is already configured to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`, but `git push` returned HTTP 403 (`Permission denied to hacksawn`) because `gh` CLI is currently signed in only as `hacksawn`. Run `gh auth login` for `SHTasin` (or add `hacksawn` as collaborator), then run `git push -u origin main`.
 - [!] **D1 — Confirm submission deadline** (current roadmap assumes ~6 weeks; see [docs/14-roadmap.md](./docs/14-roadmap.md)).
 - [!] **D2–D4 — Confirm niche, name (*Haat*), and headline feature** (Haat Concierge + Agent-Ready Storefront; see [docs/16-risks-and-open-decisions.md](./docs/16-risks-and-open-decisions.md)).
 - [!] **D5–D6 — Confirm solo vs team & payment scope** (Stripe test + SSLCommerz sandbox + COD vs Stripe-only).
@@ -32,7 +32,8 @@
 - [x] Create faculty prompt archive ([prompts/PROMPTS_LOG.md](./prompts/PROMPTS_LOG.md), [prompts/templates.md](./prompts/templates.md), [scripts/export_ai_session.py](./scripts/export_ai_session.py)) and export Session 1 transcript
 - [x] Create continuity trackers ([HANDOFF.md](./HANDOFF.md), [STATUS.md](./STATUS.md), `TODO.md`, [docs/handoffs/](./docs/handoffs/))
 - [x] Initialize local Git repo on `main` as `ShahriarHasan <shahriarhasantasin85@gmail.com>` and commit Phase 0 cleanly
-- [ ] Push Phase 0 to GitHub remote `origin` *(blocked on D10)*
+- [x] Configure `origin` remote → `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`
+- [ ] Push Phase 0 to GitHub remote `origin` *(blocked on D10: `SHTasin` GitHub auth)*
 
 ---
 

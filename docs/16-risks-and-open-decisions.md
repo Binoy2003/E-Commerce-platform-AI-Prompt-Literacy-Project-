@@ -13,7 +13,7 @@
 | D7 | **AI provider** | Gemini (free tier, multimodal) through the AI SDK | OpenAI, Anthropic (swap by config) |
 | D8 | **Backend** | Custom on Supabase (ADR-002) | Medusa v2 to save time on commerce core |
 | D9 | **Accounts** | Supabase, Vercel, Stripe, SSLCommerz sandbox, Google AI Studio, Resend, Sentry, PostHog (all free tiers) | Need you to create or confirm these in Phase 1 |
-| D10 | **GitHub remote URL & auth** | Local Git initialized as `ShahriarHasan <shahriarhasantasin85@gmail.com>` with auto-push hook installed | **Needs your exact GitHub repository URL** + `gh auth login` (or PAT/SSH key) for your account so we can attach `origin` and push (current GitHub MCP is signed into `hacksawn`, so we did not guess) |
+| D10 | **GitHub remote & push auth** | `origin` set to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`; commits authored as `ShahriarHasan <shahriarhasantasin85@gmail.com>` | **Needs `SHTasin` GitHub auth** (`gh auth login` + `gh auth switch --user SHTasin`, or add `hacksawn` as collaborator) — local `gh` is currently logged in only as `hacksawn` (HTTP 403 on push) |
 | D11 | **Auto-push cadence** | Auto-push every **3 commits** (`HAAT_AUTOPUSH_EVERY=3`) or immediately on `[push]` / `handoff` commits | Change to every 1, 2, or 5 commits in `.githooks/post-commit` |
 
 ## 2. Risk register

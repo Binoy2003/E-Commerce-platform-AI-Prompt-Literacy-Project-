@@ -2,13 +2,13 @@
 
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), and [`AGENTS.md`](./AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 14:18 (+06:00)
+- **Last updated:** 2026-12-15 14:22 (+06:00)
 - **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
 - **Active branch:** `main`
 - **Git identity configured:** `ShahriarHasan <shahriarhasantasin85@gmail.com>`
-- **Remote `origin`:** **NOT ATTACHED YET** (waiting on user's exact GitHub repository URL + GitHub auth)
+- **Remote `origin`:** `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` (attached; push blocked with HTTP 403 because local `gh` CLI is signed in only as `hacksawn`, not `SHTasin`)
 
 ---
 
@@ -36,7 +36,7 @@
 ## 2. In Progress / Waiting on Human (DO NOT GUESS)
 
 Per `AGENTS.md` Rule 3 (Zero-Guessing Policy), we are waiting on the human to confirm:
-1. **GitHub repo URL & auth (D10):** User created a GitHub repo for `ShahriarHasan` (`shahriarhasantasin85@gmail.com`) but has not shared the repo URL yet, and `gh auth status` is not logged in on this machine (GitHub MCP is logged into `hacksawn`, a separate account).
+1. **GitHub push authentication (D10):** Attached `origin` → `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` (confirmed empty, public, `main`). Push returned `403: Permission denied to hacksawn` because `gh auth status` is logged in only as `hacksawn`. Waiting on user to either run `gh auth login` (and `gh auth switch --user SHTasin`) or add `hacksawn` as a collaborator.
 2. **Core project decisions (D1–D9, D11 in [`docs/16-risks-and-open-decisions.md`](./docs/16-risks-and-open-decisions.md)):**
    - Submission deadline (D1)
    - Confirm niche "Haat" vs alternative niche (D2–D3)
@@ -47,9 +47,8 @@ Per `AGENTS.md` Rule 3 (Zero-Guessing Policy), we are waiting on the human to co
 
 ## 3. Exact Next Steps (For the Next Agent / Model)
 
-1. **Once user provides GitHub repo URL (and runs `gh auth login` or supplies credentials):**
+1. **Once user authenticates `SHTasin` via `gh auth login` (or adds collaborator access):**
    ```bash
-   ./scripts/setup-git.sh <USER_GITHUB_REPO_URL>
    git push -u origin main
    ```
 2. **Once user approves Phase 0 plan & answers D1–D9 (or delegates any ambiguity to the Adversarial Council):**
