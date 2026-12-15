@@ -87,6 +87,11 @@ IDs are referenced in commits, tests and PRs.
 | XF-14 | Delivery-date estimator by district | Fulfillment transparency | C | 4 |
 | XF-15 | Command palette (⌘K) for search and navigation | Delight | C | 5 |
 | XF-16 | Live shopping, BNPL, loyalty points | Future work | W | — |
+| XF-17 | **AI Virtual Dress Trial** ("Try On This Outfit" — free HF ZeroGPU `CatVTON` + `<canvas>` resize + 4 BD model presets + offline 2D drape fallback; see [24](./24-mind-bending-features-research.md)) | Mind-bending fashion wow factor; 0 local GPU, \$0 cloud | M | 4 |
+| XF-18 | **AI *Dor-Dam* (BD *Haat* Bargain & Bundle Negotiator)** with server-enforced seller floor price & single-use 15-min coupon (`RT-22`) | Authentic Bangladeshi market magic + gamified conversion; 0 GPU, \$0 Gemini Flash Free | M | 4 |
+| XF-19 | **Voice-First Bangla / Banglish / English Shopping** ("বলে কিনুন" via browser Web Speech API `bn-BD` + Concierge) | Effortless hands-free mobile BD shopping; 0 KB ML weight, 0 GPU, \$0 | M | 4 |
+| XF-20 | **"See It in Your Dhaka Room" 2D Visualizer + Gemini Vision Stylist** (HTML5 60fps canvas + shadow blend + room palette check) | Solves home/craft return hesitation on budget phones (replaces heavy 3D WebGL!) | S | 4 |
+| XF-21 | **South Asian Smart Fit & Size Predictor** ("My Exact Fit" — deterministic TS sizing + Dhaka-summer fabric shrink tip) | Cuts fashion returns; < 1ms CPU, \$0 | S | 4 |
 
 ## 4. Out of scope (explicit)
 

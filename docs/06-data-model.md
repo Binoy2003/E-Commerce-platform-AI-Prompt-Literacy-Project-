@@ -56,7 +56,7 @@ erDiagram
 | `addresses` | `id`, `user_id`, `label`, `line1`, `division`, `district`, `upazila`, `postcode`, `country`, `is_default` | BD geo-hierarchy plus international |
 | `sellers` | `id`, `owner_id`, `name`, `slug (unique)`, `logo_url`, `bio`, `status ('pending','approved','suspended')`, `rating_avg` | |
 | `categories` | `id`, `parent_id`, `slug`, `name_en`, `name_bn`, `position` | Tree |
-| `products` | `id`, `seller_id`, `category_id`, `slug`, `title_en`, `title_bn`, `description_*`, `base_price_paisa`, `status ('draft','active','archived')`, `rating_avg`, `rating_count`, `search_tsv (generated tsvector)`, `created_at` | GIN on `search_tsv`, trigram on titles |
+| `products` | `id`, `seller_id`, `category_id`, `slug`, `title_en`, `title_bn`, `description_*`, `base_price_paisa`, `min_negotiable_price_paisa nullable`, `status ('draft','active','archived')`, `rating_avg`, `rating_count`, `search_tsv (generated tsvector)`, `created_at` | GIN on `search_tsv`, trigram on titles; `min_negotiable_price_paisa` is server-only (never exposed to buyer client!) |
 | `product_variants` | `id`, `product_id`, `sku (unique)`, `options jsonb {size,color}`, `price_paisa`, `compare_at_paisa` | Integer paisa (`৳2,900 = 290000`) |
 | `inventory` | `variant_id (PK)`, `on_hand`, `reserved`, `low_stock_threshold` | `CHECK (reserved <= on_hand AND on_hand >= 0)` |
 | `stock_reservations` | `id`, `variant_id`, `order_id`, `qty`, `expires_at`, `released_at` | 15-min lazy TTL expiry (`WHERE expires_at > now() AND released_at IS NULL`) |
@@ -80,6 +80,8 @@ erDiagram
 | `agent_checkout_sessions` | `id`, `client_id`, `idempotency_key unique`, `approval_token_hash`, `status ('open','awaiting_buyer','completed','cancelled')`, `line_items jsonb`, `buyer_email`, `order_id?`, `expires_at` | UCP/ACP-style lifecycle with signed buyer approval link |
 | `admin_audit_logs` | `id`, `actor_id`, `action`, `target_type`, `target_id`, `diff jsonb`, `created_at` | Immutable log of seller approvals, product moderation, refunds, API key lifecycle |
 | `dev_email_inbox` | `id`, `to_email`, `subject`, `html_body`, `created_at` | Used ONLY under `HAAT_DEMO_MODE=isolated` when `RESEND_API_KEY` is unset |
+| `bargain_sessions` | `id`, `user_id nullable`, `product_ids uuid[]`, `rounds jsonb`, `agreed_discount_paisa`, `issued_coupon_id nullable`, `expires_at` | Powers `XF-18` AI *Dor-Dam*; server clamps strictly above `min_negotiable_price_paisa` |
+| `tryon_jobs` | `id`, `user_id nullable`, `product_id`, `status ('queued','done','fallback','failed')`, `result_url`, `expires_at` | Powers `XF-17` AI Dress Trial; user upload & output auto-deleted after 1 hour |
 
 ## 3. Row-level security (summary)
 

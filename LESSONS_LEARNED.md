@@ -72,3 +72,9 @@
 - **Root cause:** Assuming standard cloud cron/always-on defaults instead of verifying free-tier ceilings upfront.
 - **Fix applied:** Switched 15-min stock reservation expiry to lazy DB checks (`WHERE expires_at > now()`) + 1 daily Vercel Hobby cron (`vercel.json`), and added a free 5-day GitHub Actions `/api/health` keep-alive ping ([`.github/workflows/keepalive-and-backup.yml`](./.github/workflows/keepalive-and-backup.yml)).
 - **Never-again rule (for all AI agents):** Verify every new infrastructure dependency against [`docs/19-free-tier-deployment.md`](./docs/19-free-tier-deployment.md) \$0 free-tier limits before adding it.
+
+### L-010 · 2026-12-15 · Phase 0 · Category: AI / Free-Tier Deployment
+- **What went wrong:** Almost assumed Google Gemini's Image-Editing API (Nano Banana API) had a free developer API tier for live runtime virtual try-on / room staging.
+- **Root cause:** Confusing free consumer UI access (Gemini app / AI Studio UI) with developer API billing rules — Gemini Flash text & vision understanding are free-tier APIs, while native image generation/editing API endpoints require Pay-As-You-Go billing.
+- **Fix applied:** Verified live 2026 API limits during `P-015` market research and architected [`docs/24-mind-bending-features-research.md`](./docs/24-mind-bending-features-research.md) to run live AI Virtual Dress Trial on **free Hugging Face ZeroGPU Spaces (`CatVTON`)** via `@gradio/client` + client `<canvas>` resize + 2D offline fallback, and Room Visualizer on **60fps HTML5 2D Canvas + Gemini Flash Vision Free Tier**.
+- **Never-again rule (for all AI agents):** NEVER wire a live runtime feature to a paid-only image/video API endpoint on this \$0 project; reserve Gemini/Flow UI for pre-built static media (`docs/22`) and use verified \$0 runtime APIs (Gemini Flash text/vision Free, HF ZeroGPU Spaces, native Web Speech API, HTML5 Canvas).

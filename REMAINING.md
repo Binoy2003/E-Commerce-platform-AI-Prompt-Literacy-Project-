@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 15:02 (+06:00) · **Current Phase:** Phase 0 Planning + Adversarial Council Eval (`DEC-001`) COMPLETE → Ready to Push & Start Phase 1
+**Last updated:** 2026-12-15 15:15 (+06:00) · **Current Phase:** Phase 0 Planning + Adversarial Council Eval (`DEC-001`) + Mind-Bending Zero-GPU Features (`docs/24`) COMPLETE → Ready to Push & Start Phase 1
 
 ---
 
@@ -17,10 +17,10 @@
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate | **3** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
-| 4. Phase 4 — Headline Feature (Concierge + Banglish/Visual Search + Agent API) | **8** | Depends on Phase 3 |
+| 4. Phase 4 — Headline & Mind-Bending Features (Concierge, Agent API, AI Dress Trial, *Dor-Dam*, Voice, Dhaka Room Visualizer, Smart Fit) | **13** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **67** | |
+| **TOTAL REMAINING** | **72** | |
 
 ---
 
@@ -97,18 +97,23 @@
 
 ---
 
-## ⬜ 4. Phase 4 — Headline Feature: Haat Concierge + Agent-Ready Storefront Not Done Yet (8 items)
+## ⬜ 4. Phase 4 — Headline & Mind-Bending Zero-GPU Features Not Done Yet (13 items)
 
-*Target parallel branches: `feat/p4-embeddings-visual`, `feat/p4-concierge`, `feat/p4-agent-api`*
+*Target parallel branches: `feat/p4-embeddings-visual`, `feat/p4-concierge`, `feat/p4-agent-api`, `feat/p4-tryon-dordam-room`*
 
 - [ ] **P4-01** (`05-ai-concierge-engineer`): Build Gemini text + image embedding pipeline (`product_embeddings` + HNSW indexes) and tunable hybrid ranker (`ranker.ts` + `ranker.config.ts`) `[FR-CAT-04]`.
 - [ ] **P4-02** (`05-ai-concierge-engineer`): Build Visual Photo Search (`/search/visual`, `/api/search/visual` with magic-byte + 5 MB validation) `[XF-02]`.
 - [ ] **P4-03** (`05-ai-concierge-engineer` + `04-ui-craftsman`): Build **Haat Concierge** (`/api/concierge`, Vercel AI SDK + Gemini Free Tier) with all 8 tools, English/Bangla/Banglish understanding, generative UI cards, explicit Approve-gated `CartDiffCard`, prompt-injection delimiters, per-user rate limits, and graceful HTTP 429 fallback to Postgres FTS `[XF-01, G-AI-01..06]`.
 - [ ] **P4-04** (`05-ai-concierge-engineer`): Wire Concierge human handoff (`handoff_to_human`) into real-time Seller/Support chat `[FR-MSG-04]`.
-- [ ] **P4-05** (`05-ai-concierge-engineer`): Build AI photo-to-listing draft for sellers `[FR-PM-05]`, grounded AI review summaries `[XF-04]`, "Similar / Complete the look" recommendations `[XF-07]`, and BD district delivery ETA tool `[XF-14]`.
+- [ ] **P4-05** (`05-ai-concierge-engineer`): Build grounded AI review summaries `[XF-04]`, "Similar / Complete the look" recommendations `[XF-07]`, and BD district delivery ETA tool `[XF-14]`.
 - [ ] **P4-06** (`05-ai-concierge-engineer`): Build **Agent-Ready Storefront**: `/.well-known/ucp`, `/llms.txt`, `/api/agent/v1/feed.json`, `/api/agent/v1/products`, `/api/agent/v1/checkout-sessions/*` (Bearer hashed keys, scopes, RFC 9457 errors, `Idempotency-Key`, mandatory `awaiting_buyer` approval link), OpenAPI 3.1 + `/developers` page, and `pnpm agent:demo` CLI `[XF-03]`.
-- [ ] **P4-07** (`05-ai-concierge-engineer`): Build frozen evaluation harnesses with 20% held-out splits: `evals/search/` (60 en/bn/Banglish queries), `evals/concierge/` (30 scenarios + all 20 `security/llm-redteam-cases.yaml` cases), and `evals/visual/` (40 photo queries) `[B7, B8, B9, SEC-10]`.
-- [ ] **P4-08** (**Phase 4 Gate**): Pass E2E journeys 4, 6, 8, `TC-AI-001..013`, 20/20 `RT-01..20` red-team cases, and pre-autoresearch Concierge score ≥ 75% (0 price hallucinations).
+- [ ] **P4-07** (`05-ai-concierge-engineer` + `04-ui-craftsman`): Build **AI Virtual Dress Trial** (`/api/tryon` via free HF ZeroGPU `CatVTON` + `@gradio/client`, client `<canvas>` resize to `768×1024`, 4 pre-cached BD model presets, Before/After slider, 1-hour auto-delete privacy TTL, and offline 2D drape fallback) `[XF-17, TC-AI-014, RT-23]`.
+- [ ] **P4-08** (`05-ai-concierge-engineer`): Build **AI *Dor-Dam* (Bangladeshi *Haat* Bargain & Bundle Negotiator)** (`/api/bargain` on Gemini Flash Free + deterministic 3-round offline fallback, strictly clamping single-use 15-min coupons at or above server-only `products.min_negotiable_price_paisa`) `[XF-18, TC-AI-015, RT-22]`.
+- [ ] **P4-09** (`04-ui-craftsman`): Build **Voice-First Bangla / Banglish / English Shopping** ("বলে কিনুন" using native browser Web Speech API `bn-BD` / `en-US` with graceful unsupported-browser hide) `[XF-19, TC-AI-016]`.
+- [ ] **P4-10** (`04-ui-craftsman` + `05-ai-concierge-engineer`): Build **"See It in Your Dhaka Room" 2D Interactive Visualizer** (60fps zero-WebGL HTML5 Canvas drag/scale/shadow blend + 3 Dhaka room presets + Gemini Flash Vision Free room-harmony stylist check) `[XF-20, TC-AI-017]`.
+- [ ] **P4-11** (`02-builder-lite` + `05-ai-concierge-engineer`): Build **South Asian Smart Fit & Size Predictor** ("My Exact Fit" — deterministic < 1ms TS sizing model + Dhaka-summer fabric shrink tip + saved fit profile) `[XF-21, TC-AI-018]`.
+- [ ] **P4-12** (`05-ai-concierge-engineer`): Build frozen evaluation harnesses with 20% held-out splits: `evals/search/` (60 en/bn/Banglish queries), `evals/concierge/` (30 scenarios + all 23 `security/llm-redteam-cases.yaml` cases `RT-01`–`RT-23`), and `evals/visual/` (40 photo queries) `[B7, B8, B9, SEC-10]`.
+- [ ] **P4-13** (**Phase 4 Gate**): Pass E2E journeys 4, 6, 8, `TC-AI-001..018`, 23/23 `RT-01..23` red-team cases, and pre-autoresearch Concierge score ≥ 75% (0 price hallucinations).
 
 ---
 

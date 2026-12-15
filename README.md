@@ -48,6 +48,7 @@
 | 21 | [Bangladesh Market Specification](./docs/21-bangladesh-market-spec.md) | Locked BD-first localization: BDT (`৳`), COD + SSLCommerz (bKash/Nagad/Rocket), 8 divisions / 64 districts / 495 upazilas, Banglish search, BD couriers, Eid/Boishakh calendar |
 | 22 | [Visual Media Market Research (Gemini & Flow)](./docs/22-visual-media-market-research.md) | Live research on Aarong/Aranya/Sailor & 2026 human-editorial authenticity, anti-AI-slop rules, Gemini photo + Google Flow (Veo) video shot list, prompt blueprints & `ffmpeg` web compression |
 | 23 | [Plan Evaluation & Portable Docker/GHCR Guide](./docs/23-plan-evaluation-and-docker-guide.md) | 4-seat Adversarial Council audit (`DEC-001`), stakeholder UX/security/schema fixes, and pull-and-run Docker (`docker compose up` & single-command `ghcr.io/shtasin/haat-demo:latest`) |
+| 24 | [Mind-Bending 2026 Features (Zero-GPU & \$0 Free Cloud)](./docs/24-mind-bending-features-research.md) | Live 2026 research + architecture for AI Virtual Dress Trial (HF ZeroGPU `CatVTON`), AI *Dor-Dam* Negotiator, Bangla Voice Shopping (`bn-BD`), 60fps Dhaka Room Visualizer, and South Asian Smart Fit |
 
 **Other folders & root files**
 
