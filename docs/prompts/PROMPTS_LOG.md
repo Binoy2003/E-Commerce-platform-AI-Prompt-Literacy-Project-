@@ -299,3 +299,23 @@
 > i have google colab with a100 with it with 200 compute... i want to use the. my antigravity models will be the orchestrator and the colabs qwen models will be the works. antigravity models passes the work to the qwen models it do the works and antigravity models will verify them. is it doable?
 
 **Outcome:** Confirmed it's doable with this setup: vLLM serving Qwen3.5-35B-A3B on the Colab A100 (OpenAI-compatible, protected by an API key), a Cloudflare tunnel, OpenCode pointed at that endpoint, and Antigravity orchestrating and verifying. Explained what fits on a 40 GB vs 80 GB card, gave rough speeds, estimated the 200 units at roughly 15–18 A100 hours, and listed the Colab session and terms caveats. Offered to build the notebook and wrapper script once the user confirms the card size and model name.
+
+---
+
+### P-029 · 2026-12-15 20:15 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+
+**Prompt (verbatim):**
+
+> it will be 80gb and the model will be qwen4 35b a3b. you can use it with mtp and quantized version but you can use the lower quantized version till its output makes disturb
+
+**Outcome:** Confirmed online that Qwen4-35B-A3B exists (official FP8, built-in MTP, 1M context) and corrected my earlier doubt. Built the Tier-0 Colab worker: `app/scripts/colab/qwen4_vllm_server.py` (vLLM, FP8 + MTP, context/KV fallback ladder, Drive weight cache, API key, Cloudflare tunnel), `app/scripts/run-opencode-qwen-colab.sh` (OpenCode runner, exit-42 failover, delegated-prompt logging) and `app/scripts/qwen-colab-check.py` (tok/s, needle, tool-call and coding checks with a fp8-vs-int4 ADOPT/KEEP verdict). Wrote the runbook `docs/plan/27-colab-qwen4-worker.md` and added Tier-0 to the AGENTS.md routing. Syntax-checked only; nothing has run on Colab yet.
+
+---
+
+### P-025 · 2026-12-15 18:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> put all the assests on the project
+
+**Outcome:** _pending_P025_

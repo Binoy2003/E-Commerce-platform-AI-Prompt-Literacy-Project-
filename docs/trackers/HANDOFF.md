@@ -3,7 +3,7 @@
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), [`REMAINING.md`](./REMAINING.md), [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md), and [`AGENTS.md`](../../AGENTS.md). Do NOT redo completed work.
 
 - **Last updated:** 2026-12-15 20:15 (+06:00)
-- **Last session ID:** `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` (advisory-only: P-026 local-Qwen feasibility; no code changed)
+- **Last session ID:** `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` (P-026..P-029: built Tier-0 Colab Qwen4-35B-A3B worker — see [`docs/plan/27-colab-qwen4-worker.md`](../plan/27-colab-qwen4-worker.md); NOT yet run on Colab: next step = user runs the Colab cell, fills `app/.env.qwen-colab`, then `qwen-colab-check.py --label fp8` baseline; `opencode` binary is not installed on this laptop)
 - **WIP note:** `P-025` asset-integration changes from session `173c116f…` were committed as-is in a `wip(handoff)` commit on `feat/p1-5-complete-assets` — they are **NOT yet verified** (run lint/typecheck/build + `check-assets-budget.mjs` + clean-session gates before merging). `P-025` Outcome is still `_pending_P025_`.
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 1 Core Foundation & Phase 1.5 Pre-Frontend Visual Demo COMPLETE & MERGED TO `main`** → **Awaiting Human Visual Sign-Off (`P1.5-03`)** before starting Phase 2 Core Commerce
