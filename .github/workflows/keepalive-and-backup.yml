@@ -30,17 +30,26 @@ jobs:
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
 
-      - name: Dump Postgres schema & data
+      - name: Dump Postgres schema & data (encrypted when BACKUP_PASSPHRASE is set)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
           STAMP=$(date -u +%Y-%m-%d_%H%M)
-          pg_dump "$DATABASE_URL" --no-owner --no-privileges | gzip > "haat-backup-${STAMP}.sql.gz"
-          ls -lh "haat-backup-${STAMP}.sql.gz"
+          if [ -n "$BACKUP_PASSPHRASE" ]; then
+            pg_dump "$DATABASE_URL" --no-owner --no-privileges | gzip | \
+              openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:BACKUP_PASSPHRASE \
+              -out "haat-backup-${STAMP}.sql.gz.enc"
+            ls -lh "haat-backup-${STAMP}.sql.gz.enc"
+          else
+            echo "::warning::BACKUP_PASSPHRASE secret not set; skipping artifact upload to prevent unencrypted PII exposure (DEC-001)."
+            exit 0
+          fi
 
-      - name: Upload 30-day private backup artifact
+      - name: Upload 30-day encrypted backup artifact
+        if: ${{ secrets.BACKUP_PASSPHRASE != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: haat-pg-backup-${{ github.run_id }}
-          path: haat-backup-*.sql.gz
+          path: haat-backup-*.sql.gz.enc
           retention-days: 30

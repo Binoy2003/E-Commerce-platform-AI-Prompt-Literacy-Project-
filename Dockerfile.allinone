@@ -1,0 +1,61 @@
+# Single-Command Self-Contained Demo Image (`ghcr.io/shtasin/haat-demo:latest`)
+# Allows anyone (faculty, judges, reviewers) to run the ENTIRE website with ZERO setup:
+#   docker pull ghcr.io/shtasin/haat-demo:latest
+#   docker run --rm -p 3000:3000 ghcr.io/shtasin/haat-demo:latest
+#
+# Per DEC-001 (Seat 4 dissent honored): strictly for local `:demo` evaluation ONLY
+# (`HAAT_DEMO_MODE=isolated`). Production & staging MUST use hardened `Dockerfile` + external Postgres.
+
+FROM node:22.14-bookworm-slim AS deps
+RUN corepack enable && corepack prepare pnpm@10.6.5 --activate
+WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+FROM node:22.14-bookworm-slim AS builder
+RUN corepack enable && corepack prepare pnpm@10.6.5 --activate
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV SKIP_ENV_VALIDATION=1
+RUN pnpm build
+
+FROM pgvector/pgvector:pg16 AS runner
+ENV DEBIAN_FRONTEND=noninteractive
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+ENV PGDATA=/var/lib/postgresql/data
+ENV DATABASE_URL=postgresql://haat:haat_demo_local@127.0.0.1:5432/haat
+ENV HAAT_DEMO_MODE=isolated
+ENV UPLOAD_DIR=/data/uploads
+ENV AUTH_SECRET=haat-isolated-demo-secret-do-not-use-in-prod
+ENV CRON_SECRET=haat-isolated-demo-cron-secret
+ENV SSLCOMMERZ_SANDBOX=true
+ENV EMAIL_DRY_RUN=true
+
+# Install Node 22 LTS alongside Postgres 16 + pgvector
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates gnupg gosu \
+  && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+  && apt-get install -y --no-install-recommends nodejs \
+  && rm -rf /var/lib/apt/lists/* \
+  && groupadd --system --gid 1001 nodejs \
+  && useradd --system --uid 1001 --gid nodejs nextjs \
+  && mkdir -p /app /data/uploads \
+  && chown -R nextjs:nodejs /app /data/uploads
+
+WORKDIR /app
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/docker-allinone-entrypoint.sh ./scripts/docker-allinone-entrypoint.sh
+RUN chmod +x ./scripts/docker-allinone-entrypoint.sh
+
+EXPOSE 3000
+
+HEALTHCHECK --interval=20s --timeout=5s --start-period=60s --retries=5 \
+  CMD curl -fsS http://127.0.0.1:3000/api/health || exit 1
+
+ENTRYPOINT ["./scripts/docker-allinone-entrypoint.sh"]

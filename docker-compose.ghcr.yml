@@ -1,0 +1,48 @@
+# Pull-and-Run Prebuilt GHCR Stack (Zero local build — ideal for judges & 7 GB RAM machines!)
+# Usage:
+#   docker compose -f docker-compose.ghcr.yml up
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: haat
+      POSTGRES_PASSWORD: haat_demo_local
+      POSTGRES_DB: haat
+    volumes:
+      - haat_ghcr_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U haat -d haat"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  app:
+    image: ghcr.io/shtasin/haat:latest
+    pull_policy: always
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      DATABASE_URL: postgresql://haat:haat_demo_local@postgres:5432/haat
+      HAAT_DEMO_MODE: isolated
+      AUTH_SECRET: haat-isolated-demo-secret-do-not-use-in-prod
+      CRON_SECRET: haat-isolated-demo-cron-secret
+      UPLOAD_DIR: /data/uploads
+      SSLCOMMERZ_SANDBOX: "true"
+      EMAIL_DRY_RUN: "true"
+      GOOGLE_GENERATIVE_AI_API_KEY: ${GOOGLE_GENERATIVE_AI_API_KEY:-}
+    volumes:
+      - haat_ghcr_uploads:/data/uploads
+
+volumes:
+  haat_ghcr_pgdata:
+  haat_ghcr_uploads:

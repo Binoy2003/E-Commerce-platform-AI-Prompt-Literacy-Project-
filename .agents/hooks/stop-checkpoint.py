@@ -42,8 +42,14 @@ def main() -> None:
     root = Path(workspace)
     reason = str(payload.get("terminationReason") or "")
     continuation_active = bool(payload.get("continuationActive", False))
+    fully_idle = bool(payload.get("fullyIdle", True))
     conv_id = str(payload.get("conversationId") or "unknown")
     model = str(payload.get("modelName") or "unknown")
+
+    # Never interrupt while background subagents/tasks are actively running
+    if reason == "NO_TOOL_CALL" and not fully_idle:
+        print(json.dumps({"decision": "stop"}))
+        return
 
     if not (root / ".git").exists():
         print(json.dumps({"decision": "stop"}))

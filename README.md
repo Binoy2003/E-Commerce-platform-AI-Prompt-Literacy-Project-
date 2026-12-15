@@ -47,6 +47,7 @@
 | 20 | [Master Website Test Case Suite (Senior QA)](./docs/20-master-test-cases.md) | 126 numbered end-to-end/edge-case/race/a11y/perf test cases (`TC-AUTH`–`TC-NFR`), paired with 20 LLM red-team + 10 financial + 14-table RLS security matrices |
 | 21 | [Bangladesh Market Specification](./docs/21-bangladesh-market-spec.md) | Locked BD-first localization: BDT (`৳`), COD + SSLCommerz (bKash/Nagad/Rocket), 8 divisions / 64 districts / 495 upazilas, Banglish search, BD couriers, Eid/Boishakh calendar |
 | 22 | [Visual Media Market Research (Gemini & Flow)](./docs/22-visual-media-market-research.md) | Live research on Aarong/Aranya/Sailor & 2026 human-editorial authenticity, anti-AI-slop rules, Gemini photo + Google Flow (Veo) video shot list, prompt blueprints & `ffmpeg` web compression |
+| 23 | [Plan Evaluation & Portable Docker/GHCR Guide](./docs/23-plan-evaluation-and-docker-guide.md) | 4-seat Adversarial Council audit (`DEC-001`), stakeholder UX/security/schema fixes, and pull-and-run Docker (`docker compose up` & single-command `ghcr.io/shtasin/haat-demo:latest`) |
 
 **Other folders & root files**
 
@@ -61,7 +62,7 @@
 - [`.agents/skills/`](./.agents/skills/) — 7 project-specific agent skills installed in this workspace
 - [`.agents/hooks.json`](./.agents/hooks.json) & [`.githooks/`](./.githooks/) — automated `SessionStart` context injection, `PreInvocation` prompt-log & session-limit guards, `PreToolUse` safety guard, `Stop` auto-checkpoint, Git `pre-commit` secret block, and Git `post-commit` auto-push hook
 - [`SECURITY.md`](./SECURITY.md) & [`security/`](./security/rls-matrix.md) — security policy, RLS access matrix (`SEC-05`), 20 LLM red-team attack cases (`SEC-10`), financial/webhook security specs (`SEC-07`), and HTTP header verifier ([`scripts/security/check-headers.mjs`](./scripts/security/check-headers.mjs))
-- Deployment files (100% free tier): [`.env.example`](./.env.example), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`Dockerfile`](./Dockerfile), [`.github/workflows/`](./.github/workflows/ci.yml) (`ci.yml`, `security.yml`, `keepalive-and-backup.yml`), and [`.github/dependabot.yml`](./.github/dependabot.yml)
+- Deployment & Docker files (100% free tier + pull-and-run anywhere): [`.env.example`](./.env.example), [`Dockerfile`](./Dockerfile), [`Dockerfile.allinone`](./Dockerfile.allinone), [`docker-compose.yml`](./docker-compose.yml), [`docker-compose.ghcr.yml`](./docker-compose.ghcr.yml), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`.github/workflows/`](./.github/workflows/ci.yml) (`ci.yml`, `security.yml`, `keepalive-and-backup.yml`, `docker-publish.yml`), and [`.github/dependabot.yml`](./.github/dependabot.yml)
 - [`scripts/`](./scripts/) — session export (`export_ai_session.py`), Git/hook setup (`setup-git.sh`), and security header checker (`security/check-headers.mjs`)
 
 ---

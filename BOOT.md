@@ -24,9 +24,9 @@
 | [`STATUS.md`](./STATUS.md) | Phase & parallel branch merge-gate tracker |
 | [`AGENTS.md`](./AGENTS.md) | Mandatory rules for every AI agent & model |
 | [`agents/`](./agents/README.md) | **12 ready-to-use specialist agent blueprints** (Orchestrator, Builders, Verifier, Tester, Bug Finder, Feature Finder, Autoresearch, Benchmark, Adversarial Council) |
-| [`docs/01`–`22`](./README.md) | Complete architecture, data model, API, sitemap, design system, ADRs, benchmarks, orchestration, guardrails & cybersecurity (`18`), \$0 free-tier deployment (`19`), 20-year Senior QA Master Test Suite (`20`), locked Bangladesh Market Spec (`21`), and Visual Media Market Research (`22`) |
+| [`docs/01`–`23`](./README.md) | Full architecture, BD spec (`21`), Gemini/Flow visual research (`22`), 4-seat Council Plan Evaluation & Portable Docker Guide (`23`), plus Council verdict [`DEC-001`](./docs/decisions/DEC-001-plan-eval-and-docker-portability.md) |
 | [`security/`](./security/rls-matrix.md) & [`SECURITY.md`](./SECURITY.md) | RLS security matrix (`SEC-05`), 20 OWASP LLM red-team tests (`SEC-10`), financial/webhook security cases (`SEC-07`), and `scripts/security/check-headers.mjs` |
-| Deployment (`$0` free tier) | [`.env.example`](./.env.example), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`Dockerfile`](./Dockerfile), `.github/workflows/{ci,security,keepalive-and-backup}.yml` |
+| Deployment & Docker (`$0` free tier + pull-and-run) | [`.env.example`](./.env.example), [`Dockerfile`](./Dockerfile), [`Dockerfile.allinone`](./Dockerfile.allinone), [`docker-compose.yml`](./docker-compose.yml), [`docker-compose.ghcr.yml`](./docker-compose.ghcr.yml), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), `.github/workflows/{ci,security,keepalive-and-backup,docker-publish}.yml` |
 | [`autoresearch/`](./autoresearch/README.md) | 3 Karpathy-style autonomous optimization tracks (`search-relevance`, `concierge-prompt`, `storefront-perf`) |
 | [`prompts/`](./prompts/README.md) | Verbatim prompt log (`PROMPTS_LOG.md`), reusable templates (`templates.md`), exported session transcripts (`sessions/`) |
 | [`.agents/skills/`](./.agents/skills/) | 7 installed workspace skills (`log-ai-session`, `orchestrator-workflow`, `adversarial-council`, `session-handoff`, `autoresearch-loop`, `benchmark-runner`, `design-review`) |

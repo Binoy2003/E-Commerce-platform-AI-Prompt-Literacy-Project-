@@ -40,11 +40,10 @@
 - **Decision:** Implement the commerce domain ourselves, borrowing Medusa's module boundaries and workflow (saga) pattern for checkout.
 - **Fallback:** If behind schedule, adopt Medusa v2 for cart, order and inventory and keep our storefront, Concierge and agent API.
 
-### ADR-003: Supabase as the backend platform
-- **Status:** Accepted (planning)
-- **Decision:** Supabase for Postgres, Auth, Realtime and Storage (Singapore region).
-- **Alternatives:** Neon + Auth.js + Pusher (more moving parts); Firebase (NoSQL is a poor fit for orders and inventory).
-- **Consequences:** RLS becomes our main authorization layer and must be tested.
+### ADR-003: Supabase Postgres as managed cloud database (Auth & Realtime decoupled per ADR-008)
+- **Status:** Amended by ADR-008 (`DEC-001`, 2026-12-15)
+- **Decision:** Use **Supabase Free Plan** in Singapore (`ap-southeast-1`) for managed **PostgreSQL 16 (`pgvector`, `pg_trgm`, `citext`)** and S3-compatible object storage in cloud deployment, while **decoupling Auth and Realtime from proprietary Supabase APIs** so Docker and Cloud execute 100% identical SQL, Auth, and RLS logic.
+- **Consequences:** Eliminates dual-backend drift between local Docker and Vercel production. See **ADR-008** below.
 
 ### ADR-004: Gemini via the Vercel AI SDK for Concierge
 - **Status:** Accepted (planning)
@@ -66,6 +65,17 @@
 - **Context:** The original requires a single NVIDIA GPU (tested on H100). The dev laptop has an AMD Ryzen 5 PRO 4650U with integrated graphics.
 - **Decision:** Reuse the *method* (one editable file, fixed evaluator, fixed budget, one metric, keep/discard, `results.tsv`, `program.md`) for three CPU-friendly tracks. Optionally run the original on a free cloud GPU (Kaggle/Colab) as an appendix showcase.
 - See [12-autoresearch-plan.md](./12-autoresearch-plan.md).
+
+### ADR-008: Portable Unified Postgres 16 + Auth.js v5 + Cursor Realtime + Fail-Closed Docker Demo Mode
+- **Status:** Accepted (`DEC-001`, 4-seat Adversarial Decision Council verdict, 2026-12-15)
+- **Context:** Requirement `P-013` mandates that pulling a Docker image and running it makes the entire website fully runnable on any machine with zero external SaaS accounts or "works on my machine" issues, while staying on \$0 free-tier cloud (Vercel Hobby + Supabase Free Postgres) and a 7 GB RAM laptop.
+- **Decision:**
+  1. **Single shared dependency = PostgreSQL 16 (`pgvector`, `pg_trgm`, `citext`)** across `pgvector/pgvector:pg16` (Docker) and Supabase Free Postgres (Cloud).
+  2. **Auth & Portable RLS:** **Auth.js v5** (`bcryptjs` + `HttpOnly`/`Secure`/`SameSite=Lax` JWT cookies + Google OAuth) over `public.users`. Real Postgres RLS runs identically in Docker & Cloud via two separated pools: read-only `haat_anon` (preserves public ISR & `< 2.0s` LCP) and lint-enforced transactional `db.asUser(session, tx)` (`SET LOCAL ROLE haat_app` + `set_config('app.current_user_id', ...)` — preventing PgBouncer `:6543` cross-tenant leakage).
+  3. **Portable Realtime & Storage:** RLS-guarded incremental cursor polling (`/api/realtime/events?since=`, 2s active-tab) replaces proprietary Realtime WebSockets (works identically in Docker and Vercel Hobby without serverless timeouts). `StorageProvider` writes to `/data/uploads` in Docker or S3-compatible Supabase Storage in Cloud (seed media baked into `public/assets/`).
+  4. **Zero-Key Offline Sandbox + Fail-Closed Guard:** Under `HAAT_DEMO_MODE=isolated`, local mock payment simulators (firing real HMAC-signed webhooks), `/admin/dev-inbox`, FTS+vector Concierge fallback, and a floating Demo Persona Bar activate automatically. Boot crashes immediately (`process.exit(1)`) if `HAAT_DEMO_MODE=isolated` is paired with `VERCEL_ENV=production`, `sk_live_*`, or `SSLCOMMERZ_SANDBOX=false`.
+  5. **Packaging:** Ship both 2-container `docker-compose.yml` / `docker-compose.ghcr.yml` (`ghcr.io/shtasin/haat:latest`, ~320 MB RAM) and single-command demo `Dockerfile.allinone` (`ghcr.io/shtasin/haat-demo:latest`). Runtime public config is passed by Server Components (no build-baked `NEXT_PUBLIC_*` lock-in); HTTP security headers live in Next.js `next.config.ts`/`middleware.ts` (route-split CSP).
+- **Full debate & recorded dissent:** [`docs/decisions/DEC-001-plan-eval-and-docker-portability.md`](./decisions/DEC-001-plan-eval-and-docker-portability.md).
 
 ## 3. Environment variables (planned)
 

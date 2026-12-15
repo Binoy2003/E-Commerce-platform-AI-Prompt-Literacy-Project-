@@ -47,33 +47,39 @@ erDiagram
 
 ## 2. Tables (key columns)
 
+> **Standardized per `DEC-001` / `ADR-008`:** All monetary columns use **integer minor units (`*_paisa`, where `৳1 = 100 paisa`)** to prevent float rounding drift. Auth runs via Auth.js v5 over `public.users`, making 100% of schema & RLS portable between Docker Postgres 16 and Supabase Free Postgres.
+
 | Table | Key columns | Notes |
 |---|---|---|
-| `profiles` | `id (= auth.users.id)`, `full_name`, `avatar_url`, `phone`, `role ('customer','seller','admin')`, `locale`, `currency` | Created by trigger on sign-up |
+| `users` | `id (uuid PK)`, `email citext unique`, `password_hash`, `email_verified_at`, `created_at` | Auth.js v5 identity table (bcrypt hash; identical in Docker & Cloud) |
+| `profiles` | `id (= users.id)`, `full_name`, `avatar_url`, `phone`, `role ('customer','seller','admin')`, `locale`, `currency` | Column-level `REVOKE UPDATE (role)` + `BEFORE UPDATE` trigger prevents self-escalation (`SEC-05`) |
 | `addresses` | `id`, `user_id`, `label`, `line1`, `division`, `district`, `upazila`, `postcode`, `country`, `is_default` | BD geo-hierarchy plus international |
 | `sellers` | `id`, `owner_id`, `name`, `slug (unique)`, `logo_url`, `bio`, `status ('pending','approved','suspended')`, `rating_avg` | |
 | `categories` | `id`, `parent_id`, `slug`, `name_en`, `name_bn`, `position` | Tree |
-| `products` | `id`, `seller_id`, `category_id`, `slug`, `title_en`, `title_bn`, `description_*`, `base_price_bdt`, `status ('draft','active','archived')`, `rating_avg`, `rating_count`, `search_tsv (generated tsvector)`, `created_at` | GIN on `search_tsv`, trigram on titles |
-| `product_variants` | `id`, `product_id`, `sku (unique)`, `options jsonb {size,color}`, `price_bdt`, `compare_at_bdt` | |
-| `inventory` | `variant_id (PK)`, `on_hand`, `reserved`, `low_stock_threshold` | `CHECK (reserved <= on_hand)` |
+| `products` | `id`, `seller_id`, `category_id`, `slug`, `title_en`, `title_bn`, `description_*`, `base_price_paisa`, `status ('draft','active','archived')`, `rating_avg`, `rating_count`, `search_tsv (generated tsvector)`, `created_at` | GIN on `search_tsv`, trigram on titles |
+| `product_variants` | `id`, `product_id`, `sku (unique)`, `options jsonb {size,color}`, `price_paisa`, `compare_at_paisa` | Integer paisa (`৳2,900 = 290000`) |
+| `inventory` | `variant_id (PK)`, `on_hand`, `reserved`, `low_stock_threshold` | `CHECK (reserved <= on_hand AND on_hand >= 0)` |
+| `stock_reservations` | `id`, `variant_id`, `order_id`, `qty`, `expires_at`, `released_at` | 15-min lazy TTL expiry (`WHERE expires_at > now() AND released_at IS NULL`) |
 | `stock_movements` | `id`, `variant_id`, `delta`, `reason ('order','restock','adjust','release')`, `ref_id` | Audit trail |
 | `product_images` | `id`, `product_id`, `url`, `alt_en`, `alt_bn`, `position`, `blurhash` | |
-| `product_embeddings` | `product_id (PK)`, `text_vec vector(768)`, `image_vec vector(…)`, `model`, `updated_at` | HNSW indexes; dimensions depend on the embedding model chosen in Phase 4 |
+| `product_embeddings` | `product_id (PK)`, `text_vec vector(768)`, `image_vec vector(768)`, `model`, `updated_at` | HNSW indexes; fixed 768-dim Gemini embeddings |
 | `carts` / `cart_items` | `cart.id`, `user_id nullable`, `guest_token`; `item.variant_id`, `qty` | Guest cart merged on login |
-| `orders` | `id`, `number (human-friendly)`, `user_id`, `status`, `currency`, `subtotal`, `shipping`, `discount`, `tax`, `total`, `address_snapshot jsonb`, `coupon_id`, `source ('web','concierge','agent_api')` | `source` lets us measure Concierge impact |
-| `shipments` | `id`, `order_id`, `seller_id`, `status`, `tracking_no`, `eta` | One per seller |
-| `order_items` | `id`, `shipment_id`, `variant_id`, `title_snapshot`, `unit_price`, `qty` | Price snapshot |
-| `order_events` | `id`, `order_id`, `type`, `payload`, `created_at` | Timeline and Realtime feed |
-| `payments` | `id`, `order_id`, `provider ('stripe','sslcommerz','cod')`, `provider_ref`, `amount`, `status`, `raw jsonb` | Unique `(provider, provider_ref)` for idempotency |
+| `orders` | `id`, `number (human-friendly)`, `user_id nullable`, `guest_email`, `guest_token_hash`, `status`, `currency`, `subtotal_paisa`, `shipping_paisa`, `discount_paisa`, `tax_paisa`, `total_paisa`, `address_snapshot jsonb`, `cod_refund_wallet jsonb nullable`, `coupon_id`, `source ('web','concierge','agent_api')` | `guest_token_hash` powers signed `/track` lookups for guest buyers; `cod_refund_wallet` stores bKash/Nagad for COD returns |
+| `shipments` | `id`, `order_id`, `seller_id`, `status`, `courier`, `tracking_no`, `shipping_paisa`, `eta` | One per seller; supports Pathao/Steadfast/RedX/Sundarban |
+| `order_items` | `id`, `shipment_id`, `variant_id`, `title_snapshot`, `unit_price_paisa`, `qty` | Price snapshot |
+| `order_events` | `id`, `order_id`, `type`, `payload`, `created_at` | Timeline & cursor-poll realtime feed |
+| `payments` | `id`, `order_id`, `provider ('stripe','sslcommerz','cod','sandbox')`, `provider_ref`, `amount_paisa`, `status`, `raw jsonb` | Unique `(provider, provider_ref)`; customers read sanitized `payments_public` view (excludes `raw`) |
 | `reviews` | `id`, `product_id`, `user_id`, `rating 1-5`, `body`, `images[]`, `verified_purchase` | One per user per product |
 | `wishlist_items` | `user_id`, `product_id` | Composite primary key |
-| `coupons` | `code citext unique`, `type ('percent','fixed')`, `value`, `min_order`, `seller_id nullable`, `starts_at`, `ends_at`, `max_uses` | |
+| `coupons` | `code citext unique`, `type ('percent','fixed')`, `value`, `min_order_paisa`, `seller_id nullable`, `starts_at`, `ends_at`, `max_uses`, `used_count` | |
 | `conversations` | `id`, `type ('buyer_seller','support')`, `product_id?`, `order_id?`, `last_message_at` | |
 | `conversation_participants` | `conversation_id`, `user_id`, `last_read_at` | Unread counts |
-| `messages` | `id`, `conversation_id`, `sender_id`, `body`, `attachments jsonb`, `created_at` | Realtime publication enabled |
+| `messages` | `id`, `conversation_id`, `sender_id`, `body`, `attachments jsonb`, `created_at` | Cursor-indexed for portable `/api/realtime/events` |
 | `concierge_sessions` / `concierge_turns` | `turn.role`, `content`, `tool_calls jsonb`, `latency_ms`, `tokens_in/out`, `cost_usd` | Powers Concierge analytics and evals |
 | `agent_clients` | `id`, `name`, `api_key_hash`, `scopes[]`, `rate_limit` | External agents |
-| `agent_checkout_sessions` | `id`, `client_id`, `status ('open','awaiting_buyer','completed','cancelled')`, `line_items jsonb`, `buyer_email`, `order_id?` | UCP/ACP-style lifecycle |
+| `agent_checkout_sessions` | `id`, `client_id`, `idempotency_key unique`, `approval_token_hash`, `status ('open','awaiting_buyer','completed','cancelled')`, `line_items jsonb`, `buyer_email`, `order_id?`, `expires_at` | UCP/ACP-style lifecycle with signed buyer approval link |
+| `admin_audit_logs` | `id`, `actor_id`, `action`, `target_type`, `target_id`, `diff jsonb`, `created_at` | Immutable log of seller approvals, product moderation, refunds, API key lifecycle |
+| `dev_email_inbox` | `id`, `to_email`, `subject`, `html_body`, `created_at` | Used ONLY under `HAAT_DEMO_MODE=isolated` when `RESEND_API_KEY` is unset |
 
 ## 3. Row-level security (summary)
 

@@ -1,0 +1,59 @@
+# Zero-Config Local Docker Compose Stack (DEC-001 / ADR-008)
+# Run the entire Haat Bangladesh marketplace locally in 1 command (~320 MB RAM):
+#   docker compose up --build
+#
+# Optional: pass real free-tier keys via `.env.local`:
+#   docker compose --env-file .env.local up --build
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-haat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-haat_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-haat}
+    volumes:
+      - haat_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-haat} -d ${POSTGRES_DB:-haat}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-haat}:${POSTGRES_PASSWORD:-haat_local_dev}@postgres:5432/${POSTGRES_DB:-haat}
+      HAAT_DEMO_MODE: ${HAAT_DEMO_MODE:-isolated}
+      AUTH_SECRET: ${AUTH_SECRET:-haat-local-dev-secret-change-in-prod}
+      CRON_SECRET: ${CRON_SECRET:-haat-local-cron-secret}
+      UPLOAD_DIR: /data/uploads
+      SSLCOMMERZ_SANDBOX: "true"
+      EMAIL_DRY_RUN: ${EMAIL_DRY_RUN:-true}
+      # Optional live free-tier keys (leave empty for automatic offline sandbox adapters)
+      GOOGLE_GENERATIVE_AI_API_KEY: ${GOOGLE_GENERATIVE_AI_API_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      SSLCOMMERZ_STORE_ID: ${SSLCOMMERZ_STORE_ID:-}
+      SSLCOMMERZ_STORE_PASSWORD: ${SSLCOMMERZ_STORE_PASSWORD:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+    volumes:
+      - haat_uploads:/data/uploads
+
+volumes:
+  haat_pgdata:
+  haat_uploads:

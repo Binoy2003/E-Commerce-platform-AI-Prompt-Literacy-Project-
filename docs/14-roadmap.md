@@ -26,14 +26,14 @@ flowchart LR
     W5 --> W6["Week 6<br/>Polish + Submit"]
 ```
 
-## 2. Scope-cut ladder (if time runs short, cut from the top)
+## 2. Scope-cut ladder (if time runs short, cut from the top — aligned with `DEC-001` & `docs/21`)
 
 1. XF-13 3D/AR viewer
-2. XF-11 PWA push notifications
-3. Track C (storefront-perf autoresearch); do manual performance tuning instead
-4. SSLCommerz (keep Stripe + COD)
-5. XF-08 seller analytics charts (keep simple counts)
-6. **Never cut:** the 7 required FRs, Concierge core, prompt logging, benchmarks B1/B5/B7/B8
+2. XF-11 PWA push notifications & `FR-PM-06` CSV bulk import (keep inline stock quick-edit)
+3. Track C (storefront-perf autoresearch); do manual Lighthouse optimization instead
+4. Optional Stripe international rail (keep locked Bangladesh **Must** rails: **COD + SSLCommerz sandbox** + local Docker simulator!)
+5. Advanced seller charts (keep clean BDT earnings & COD settlement summary)
+6. **Never cut:** the 7 required FRs, BD COD + SSLCommerz, Pre-Frontend Visual Demo (1 Hero + 2 Maker Flow loops + 12–18 Gemini sets), Haat Concierge core, pull-and-run Docker portability, prompt logging, and benchmarks B1/B5/B7/B8
 
 ## 3. Definition of done (per feature)
 

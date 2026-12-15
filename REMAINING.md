@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 14:48 (+06:00) · **Current Phase:** Phase 0 Planning Done → Ready to Push & Start Phase 1 + Pre-Frontend Visual Demo
+**Last updated:** 2026-12-15 15:02 (+06:00) · **Current Phase:** Phase 0 Planning + Adversarial Council Eval (`DEC-001`) COMPLETE → Ready to Push & Start Phase 1
 
 ---
 
@@ -13,14 +13,14 @@
 | Category | Remaining Items | Blocking? |
 |---|---|---|
 | 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **6** | 🔴 Yes — blocks push & Phase 1 kickoff |
-| 1. Phase 1 — Foundation (Next.js, BD Geo/i18n, Supabase, Auth, CI) | **11** | Starts immediately after Phase 0 sign-off |
+| 1. Phase 1 — Foundation (Next.js, Auth.js + Unified Postgres 16 RLS, Docker, BD Geo/i18n) | **12** | Starts immediately after Phase 0 sign-off |
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate | **3** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
-| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, Orders) | **10** | Depends on Phase 1.5 visual approval |
-| 3. Phase 3 — Messaging, Seller Portal & Admin Console | **9** | Depends on Phase 2 |
+| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
+| 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
 | 4. Phase 4 — Headline Feature (Concierge + Banglish/Visual Search + Agent API) | **8** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
-| 6. Phase 6 — Polish, QA Sign-Off, Demo Video & Final Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **66** | |
+| 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
+| **TOTAL REMAINING** | **67** | |
 
 ---
 
@@ -40,16 +40,17 @@
 *Target parallel branches: `feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-auth`*
 
 - [ ] **P1-01** (`02-builder-lite` → `06-verifier-senior`): Scaffold Next.js App Router (TypeScript strict, pnpm, `output: "standalone"`), `@t3-oss/env-nextjs`, ESLint module-boundary rules (`app -> modules -> db/lib`), and record pinned versions in `docs/10-tech-stack-and-adrs.md`.
-- [ ] **P1-02** (`04-ui-craftsman`): Configure Tailwind CSS + shadcn/ui + "Modern Haat" design tokens (`#FBF8F3`, `#1E3A8A`, `#C2410C`, `#F59E0B`, light/dark, Fraunces + Noto Serif Bengali + Inter + Hind Siliguri, nakshi kantha SVG texture) `[XF-10]`.
-- [ ] **P1-03** (`02-builder-lite`): Set up `next-intl` bilingual Bangla/English routing (`/bn/...`, `/en/...`), BDT (`৳`) formatter, `Asia/Dhaka` timezone helper, and `src/lib/bd-geo.json` (8 Divisions → 64 Districts → 495 Upazilas/Dhaka Thanas) `[NFR-UX-03]`.
-- [ ] **P1-04** (`03-builder-fullstack`): Configure Supabase Postgres (`pgvector`, `pg_trgm`, `citext`), write complete Drizzle schema + SQL migrations (`docs/06-data-model.md`), and verify `pnpm db:migrate`.
-- [ ] **P1-05** (`03-builder-fullstack` + `07-tester-qa`): Enable RLS on all tables + write full automated RLS negative/positive integration test suite matching `security/rls-matrix.md` `[SEC-05, NFR-SEC-03]`.
-- [ ] **P1-06** (`03-builder-fullstack`): Implement Auth: email/password signup + email verification `[FR-AUTH-01]`, Google OAuth `[FR-AUTH-02]`, role middleware (`customer`/`seller`/`admin`) `[FR-AUTH-03]`, password reset `[FR-AUTH-06]`, and brute-force rate limiting `[NFR-SEC-05]`.
+- [ ] **P1-02** (`04-ui-craftsman`): Configure Tailwind CSS + shadcn/ui + [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) tokens (`#FBF8F3`, `#1B365D`, `#B84A27`, `#D98A16`, `#1F6B45`, light/dark, Fraunces + Noto Serif Bengali + Inter + Hind Siliguri, nakshi kantha SVG texture) `[XF-10]`.
+- [ ] **P1-03** (`02-builder-lite`): Set up `next-intl` bilingual Bangla/English routing (`/bn/...`, `/en/...`), integer `*_paisa` BDT (`৳`) formatter, `Asia/Dhaka` timezone helper, and `src/lib/bd-geo.json` (8 Divisions → 64 Districts → 495 Upazilas/Dhaka Thanas) `[NFR-UX-03]`.
+- [ ] **P1-04** (`03-builder-fullstack`): Write complete Drizzle schema + SQL migrations (`docs/06-data-model.md`, `ADR-008`: `users`, `*_paisa`, `stock_reservations.expires_at`, `orders.guest_token_hash`, `admin_audit_logs`, `dev_email_inbox`, `payments_public` view, `vector(768)`), `scripts/db-bootstrap.mjs`, and verify identical execution on local Docker `pgvector/pgvector:pg16` AND Supabase Free Postgres.
+- [ ] **P1-05** (`03-builder-fullstack` + `07-tester-qa`): Enable RLS on all tables + column-level `REVOKE UPDATE (role)` triggers + lint-enforced `db.asUser(session, tx)` & `haat_anon` read pool + automated RLS integration tests (`security/rls-matrix.md`) `[SEC-05, NFR-SEC-03]`.
+- [ ] **P1-06** (`03-builder-fullstack`): Implement portable **Auth.js v5** (`bcryptjs` + `HttpOnly`/`Secure`/`SameSite=Lax` JWT, Google OAuth, password reset, email verification / `/admin/dev-inbox` in isolated demo mode, `UNLOGGED` Postgres rate limiting) + hard fail-closed `src/lib/demo-guard.ts` boot guard + Floating Demo Persona Switcher (`HAAT_DEMO_MODE=isolated` only) `[FR-AUTH-01..03, 06, ADR-008]`.
 - [ ] **P1-07** (`03-builder-fullstack`): Implement Customer Profile & BD Address Book (Division/District/Upazila picker + BD phone `+8801[3-9]...` validation + default address handling) `[FR-AUTH-04]`.
-- [ ] **P1-08** (`04-ui-craftsman`): Build responsive global shell (desktop header, mobile bottom thumb bar, footer, `error.tsx`, `not-found.tsx`) + `GET /api/health` DB ping endpoint `[NFR-UX-01, NFR-REL-01, NFR-REL-04]`.
-- [ ] **P1-09** (`03-builder-fullstack`): Wire Vercel Hobby production deployment, GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`), Sentry Free, PostHog Free, and verify `scripts/security/check-headers.mjs` passes 8/8 `[SEC-04]`.
-- [ ] **P1-10** (`09-feature-finder` / research): Re-verify all ⚠️-marked stats in `docs/02-market-research.md` against primary sources & run initial design/UX scan on Daraz BD, Aarong, and Etsy.
-- [ ] **P1-11** (**Phase 1 Gate**): Run `06-verifier-senior`, clean-session `07-tester-qa` (`TC-AUTH-001..015`), clean-session `08-bug-finder-security` (`0 P0/P1`), and different-model `09-feature-finder` scout #1 before merging to `main`.
+- [ ] **P1-08** (`04-ui-craftsman`): Build responsive global shell (~24 consolidated tabbed routes per `DEC-001`, desktop header, mobile bottom bar incl. **Cart**, footer, `error.tsx`, `not-found.tsx`), runtime Server-Component config injection, Next.js `middleware.ts` route-split security headers (Docker/Render/Vercel parity), and `GET /api/health` `[NFR-UX-01, SEC-04, NFR-REL-01, NFR-REL-04]`.
+- [ ] **P1-09** (`03-builder-fullstack`): Wire Vercel Hobby production deployment, GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`, `BACKUP_PASSPHRASE`), Sentry Free, PostHog Free, and verify `scripts/security/check-headers.mjs` passes 8/8 `[SEC-04]`.
+- [ ] **P1-10** (`03-builder-fullstack`): Verify **zero-config Docker pull-and-run** (`docker compose up --build`, `docker compose -f docker-compose.ghcr.yml up`, and `Dockerfile.allinone` `:demo` single-command run) boots clean with auto-migrate + auto-seed + `/api/health` 200 on a brand-new environment `[DEC-001]`.
+- [ ] **P1-11** (`09-feature-finder` / research): Re-verify all ⚠️-marked stats in `docs/02-market-research.md` against primary sources & run initial design/UX scan on Daraz BD, Aarong, and Etsy.
+- [ ] **P1-12** (**Phase 1 Gate**): Run `06-verifier-senior`, clean-session `07-tester-qa` (`TC-AUTH-001..015`), clean-session `08-bug-finder-security` (`0 P0/P1`), and different-model `09-feature-finder` scout #1 before merging to `main`.
 
 ---
 
@@ -71,10 +72,10 @@
 - [ ] **P2-02** (`03-builder-fullstack` + `04-ui-craftsman`): Build Category tree pages (SSR/ISR with `revalidateTag`) `[FR-CAT-01]` and URL-persisted multi-facet filters (category, BDT price range, rating, seller, in-stock, sort) `[FR-CAT-02]`.
 - [ ] **P2-03** (`03-builder-fullstack`): Implement typo-tolerant English + Bangla + Banglish search (Postgres FTS + `pg_trgm` + Banglish synonym/transliteration normalization) & typeahead `/api/search/suggest` `[FR-CAT-03]`.
 - [ ] **P2-04** (`04-ui-craftsman`): Build Product Detail Page (zoomable gallery, variant chips, BD delivery zone ETA widget, Verified BD Maker card, Open-Box COD badge, reviews, JSON-LD `Product`/`Offer`/`AggregateRating`) `[FR-CAT-05]`.
-- [ ] **P2-05** (`03-builder-fullstack`): Build Shopping Cart — guest cookie cart + login merge with stock clamping `[FR-CART-01]`, stock-bounded optimistic stepper `[FR-CART-02]`, upfront BDT totals (subtotal + Inside/Outside Dhaka shipping + coupon + VAT) `[FR-CART-03]`, and per-seller shipment splitting `[FR-CART-04]`.
+- [ ] **P2-05** (`03-builder-fullstack`): Build Shopping Cart — guest cookie cart + login merge with stock clamping `[FR-CART-01]`, stock-bounded optimistic stepper `[FR-CART-02]`, interactive BD Zone selector with transparent per-seller shipping + per-seller `৳2,500` free-shipping progress bar + 50% second-seller shipping discount `[FR-CART-03, FR-CART-04, DEC-001]`.
 - [ ] **P2-06** (`03-builder-fullstack` + `04-ui-craftsman`): Build ≤ 3-step single-page Checkout + Guest Checkout with BD address & phone validation `[FR-PAY-01, NFR-UX-04]`.
-- [ ] **P2-07** (`03-builder-fullstack`): Implement Payments behind `PaymentProvider`: **Cash on Delivery (COD)** `[FR-PAY-04]`, **SSLCommerz Sandbox** (bKash/Nagad/Rocket/BD cards in BDT) `[FR-PAY-03]`, **Stripe Test Mode** `[FR-PAY-02]`, signed webhook verification, idempotency, transactional `SELECT ... FOR UPDATE`, and 15-min lazy stock-reservation expiry `[FR-PAY-05, FIN-01..10]`.
-- [ ] **P2-08** (`03-builder-fullstack`): Build Order History `[FR-ORD-01]`, Order State Machine & Tracking Timeline with simulated BD courier milestones (Pathao/Steadfast/RedX/Sundarban) `[FR-ORD-02]`.
+- [ ] **P2-07** (`03-builder-fullstack`): Implement Payments behind `PaymentProvider`: **Cash on Delivery (COD)** `[FR-PAY-04]`, **SSLCommerz Sandbox** (bKash/Nagad/Rocket/BD cards in BDT) `[FR-PAY-03]`, **Stripe Test Mode** `[FR-PAY-02]`, offline local Docker webhook simulator (`/api/sandbox/*` under `HAAT_DEMO_MODE=isolated`), signed webhook verification, idempotency, transactional `SELECT ... FOR UPDATE`, and 15-min lazy stock-reservation expiry `[FR-PAY-05, FIN-01..10]`.
+- [ ] **P2-08** (`03-builder-fullstack`): Build Order History `[FR-ORD-01]`, Order State Machine & Tracking Timeline with simulated BD courier milestones, **token-secured public `/track` page (`orders.guest_token_hash`)** for guest tracking/pre-ship cancel, and **COD return bKash/Nagad refund wallet capture** `[FR-ORD-02, DEC-001]`.
 - [ ] **P2-09** (`03-builder-fullstack`): Build Verified-Buyer Reviews with photo upload `[XF-04]` and Wishlist + back-in-stock alerts `[XF-05]`.
 - [ ] **P2-10** (**Phase 2 Gate**): Pass E2E journeys 1–2, `TC-CAT-001..016`, `TC-CART-001..011`, `TC-PAY-001..014`, `FIN-01..10` via `06-verifier-senior`, clean-session `07-tester-qa`, and clean-session `08-bug-finder-security`.
 
@@ -85,12 +86,12 @@
 *Target parallel branches: `feat/p3-seller-portal`, `feat/p3-realtime-messaging`, `feat/p3-admin-console`*
 
 - [ ] **P3-01** (`03-builder-fullstack` + `04-ui-craftsman`): Build `/sell` "Become a BD Maker/Seller" onboarding + admin approval workflow `[FR-AUTH-05]`.
-- [ ] **P3-02** (`03-builder-fullstack`): Build Seller Product & Variant CRUD + signed Supabase Storage drag-drop image uploads `[FR-PM-01]`.
+- [ ] **P3-02** (`03-builder-fullstack`): Build Seller Product & Variant CRUD + `StorageProvider` uploads + **inline stock/price quick-edit** + **single-photo `en↔bn` AI auto-draft lite (`FR-PM-05`, pulled forward per `DEC-001`)** `[FR-PM-01]`.
 - [ ] **P3-03** (`03-builder-fullstack`): Build Seller Inventory manager, low-stock threshold alerts, and `stock_movements` audit trail `[FR-PM-02]`.
-- [ ] **P3-04** (`03-builder-fullstack`): Build Seller Order Queue (accept, pick BD courier, enter tracking number, mark shipped) `[FR-PM-03]`, live Realtime buyer order updates + Resend emails `[FR-ORD-03]`, and pre-ship cancel / post-delivery return request `[FR-ORD-04]`.
-- [ ] **P3-05** (`03-builder-fullstack`): Build Real-Time Buyer ↔ Seller Messaging (Supabase Realtime, typing indicator, read receipts, product/order/image attachments, unread badges, 10-min unread email debounce) `[FR-MSG-01..03, 05]`.
-- [ ] **P3-06** (`03-builder-fullstack`): Build Coupons & Seller Discounts (e.g., `EID15`, `BOISHAKH10`) `[XF-06]` and Seller Analytics Dashboard (BDT revenue, orders, top items) `[XF-08]`.
-- [ ] **P3-07** (`03-builder-fullstack`): Build Admin Console (approve/suspend sellers, moderate/feature products, support inbox, refund handling, Agent API key manager, audit logs) `[FR-PM-04]`.
+- [ ] **P3-04** (`03-builder-fullstack`): Build Seller Order Queue (accept, pick BD courier, enter tracking number, mark shipped) `[FR-PM-03]`, portable cursor-poll live buyer order updates + Resend/dev-inbox emails `[FR-ORD-03]`, and pre-ship cancel / post-delivery return request `[FR-ORD-04]`.
+- [ ] **P3-05** (`03-builder-fullstack`): Build Portable Real-Time Buyer ↔ Seller Messaging (`/api/realtime/events`, typing indicator, read receipts, product/order/image attachments, 3 one-tap Bangla/English seller quick-replies, unread badges, 10-min unread email debounce) `[FR-MSG-01..03, 05, DEC-001]`.
+- [ ] **P3-06** (`03-builder-fullstack`): Build Coupons & Seller Discounts (`EID15`, `BOISHAKH10`) `[XF-06]` and Seller Earnings & COD Settlement Summary Dashboard `[XF-08, DEC-001]`.
+- [ ] **P3-07** (`03-builder-fullstack`): Build Consolidated Tabbed Admin Console (bulk seller/product moderation queue, support inbox, refund handling, Agent API key manager, `/admin/dev-inbox` in demo mode, `admin_audit_logs`) `[FR-PM-04, DEC-001]`.
 - [ ] **P3-08** (`03-builder-fullstack`): Build daily maintenance cron route (`/api/cron/daily-maintenance`) authorized by `CRON_SECRET` for Vercel Hobby daily schedule.
 - [ ] **P3-09** (**Phase 3 Gate — All 7 Required FRs Complete**): Pass E2E journeys 3, 5, 7, `TC-ORD-001..009`, `TC-SEL-001..008`, `TC-ADM-001..004`, `TC-MSG-001..009`, plus `09-feature-finder` scout #2.
 
@@ -136,4 +137,4 @@
 - [ ] **P6-05**: Record 2–3 minute demo video (featuring the 60-sec Bangla/English Concierge + visual search + bKash/Stripe checkout + external agent CLI demo) and presentation slides.
 - [ ] **P6-06**: Verify 100% of secrets are test/sandbox only, DB & storage are well within \$0 free-tier ceilings (`TC-NFR-011`), and GitHub Actions keep-alive ping is green.
 - [ ] **P6-07**: Export final AI session transcripts (`python3 scripts/export_ai_session.py --latest`) and verify `prompts/PROMPTS_LOG.md` + `prompts/sessions/` are 100% complete for faculty.
-- [ ] **P6-08**: Clean-clone verification test (`git clone` → follow README setup from scratch), final release tag (`v1.0.0`), and submit repository link!
+- [ ] **P6-08**: Clean-clone + **fresh-machine GHCR Docker pull-and-run test** (`docker pull ghcr.io/shtasin/haat-demo:latest && docker run -p 3000:3000` + `docker compose -f docker-compose.ghcr.yml up`), final release tag (`v1.0.0`), and submit repository link!
