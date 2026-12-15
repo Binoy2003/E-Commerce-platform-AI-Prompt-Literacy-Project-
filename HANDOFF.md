@@ -1,0 +1,60 @@
+# HANDOFF.md — Live Session Continuity State
+
+> **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`STATUS.md`](./STATUS.md) and [`AGENTS.md`](./AGENTS.md). Do NOT redo completed work.
+
+- **Last updated:** 2026-12-15 14:15 (+06:00)
+- **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
+- **Last orchestrator model:** Gemini 4 Neon (XHigh)
+- **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
+- **Active branch:** `main`
+- **Git identity configured:** `ShahriarHasan <shahriarhasantasin85@gmail.com>`
+- **Remote `origin`:** **NOT ATTACHED YET** (waiting on user's exact GitHub repository URL + GitHub auth)
+
+---
+
+## 1. Completed Work (Do Not Redo)
+
+1. **Verbatim brief conversion:**
+   - [E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md) converted verbatim from the PDF.
+2. **Full 17-document planning suite (`docs/01`–`docs/17`):**
+   - Vision & positioning (`01`), 2026 market/agentic-commerce research (`02`), MoSCoW requirements & FR/NFR/XF traceability (`03`), Headline feature Haat Concierge + Agent-Ready Storefront (`04`), C4 system architecture (`05`), Postgres/Drizzle/pgvector/RLS data model (`06`), Server actions + UCP/ACP-inspired Agent API (`07`), Sitemap & IA (`08`), "Modern Haat" design system (`09`), Tech stack & ADRs (`10`), 11-dimension benchmarking plan (`11`), Karpathy-adapted CPU autoresearch plan (`12`), Testing/OWASP/reliability (`13`), 6-week roadmap & scope-cut ladder (`14`), AI workflow/skills/plugins (`15`), Risks & open decisions (`16`), and Multi-agent orchestration/model-tiering/hooks/handoff protocol (`17`).
+3. **Karpathy-adapted Autoresearch tracks (`autoresearch/`):**
+   - `autoresearch/README.md`, `search-relevance/program.md`, `concierge-prompt/program.md`, `storefront-perf/program.md`.
+4. **7 Workspace Skills (`.agents/skills/`):**
+   - `log-ai-session`, `orchestrator-workflow`, `adversarial-council`, `session-handoff`, `autoresearch-loop`, `benchmark-runner`, `design-review`.
+5. **Working Hooks & Scripts:**
+   - Git auto-push hook: `.githooks/post-commit` (pushes every 3 commits or immediately on `[push]` / `handoff` / `checkpoint`, skips `autoresearch/*`).
+   - Antigravity lifecycle hooks: `.agents/hooks.json` + `.agents/hooks/{session-start,session-limit-guard,stop-checkpoint}.py`.
+   - Scripts: `scripts/setup-git.sh`, `scripts/export_ai_session.py`.
+6. **Faculty Prompt & Session Archive (`prompts/`):**
+   - `prompts/README.md`, `prompts/PROMPTS_LOG.md` (all 4 prompts verbatim), `prompts/templates.md`, and exported Session 1 transcript in `prompts/sessions/`.
+7. **Git repository initialized locally on `main`** with `core.hooksPath = .githooks` and clean initial commits.
+
+---
+
+## 2. In Progress / Waiting on Human (DO NOT GUESS)
+
+Per `AGENTS.md` Rule 3 (Zero-Guessing Policy), we are waiting on the human to confirm:
+1. **GitHub repo URL & auth (D10):** User created a GitHub repo for `ShahriarHasan` (`shahriarhasantasin85@gmail.com`) but has not shared the repo URL yet, and `gh auth status` is not logged in on this machine (GitHub MCP is logged into `hacksawn`, a separate account).
+2. **Core project decisions (D1–D9, D11 in [`docs/16-risks-and-open-decisions.md`](./docs/16-risks-and-open-decisions.md)):**
+   - Submission deadline (D1)
+   - Confirm niche "Haat" vs alternative niche (D2–D3)
+   - Confirm Headline Feature: Concierge + Agent-Ready Storefront (D4)
+   - Solo vs team (D5), payments scope (D6), marketplace plugins installation (Supabase, Stripe, Vercel, Chrome DevTools, Gemini API).
+
+---
+
+## 3. Exact Next Steps (For the Next Agent / Model)
+
+1. **Once user provides GitHub repo URL (and runs `gh auth login` or supplies credentials):**
+   ```bash
+   ./scripts/setup-git.sh <USER_GITHUB_REPO_URL>
+   git push -u origin main
+   ```
+2. **Once user approves Phase 0 plan & answers D1–D9 (or delegates any ambiguity to the Adversarial Council):**
+   - Update `docs/16-risks-and-open-decisions.md` with confirmed answers.
+   - Start **Phase 1 — Foundation** following [`docs/14-roadmap.md`](./docs/14-roadmap.md) and [`docs/17-multi-agent-orchestration.md`](./docs/17-multi-agent-orchestration.md):
+     - Gemini Neon orchestrates; divide Phase 1 into parallel branches (e.g. `feat/p1-next-scaffold`, `feat/p1-design-tokens`, `feat/p1-db-schema-auth`).
+     - Route mechanical scaffolding/token work to lower models (`flash_lite`/`flash`).
+     - Run Higher-Model Verifier (`pro`), Clean-Session Tester, and Clean-Session Bug Finder before merging each branch to `main`.
+3. **Never forget:** Log every new user prompt verbatim to `prompts/PROMPTS_LOG.md`, update `HANDOFF.md` + `STATUS.md`, and commit before stopping!

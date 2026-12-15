@@ -1,0 +1,61 @@
+# Verbatim Prompts Log
+
+> **Rules (from [`AGENTS.md`](../AGENTS.md)):**
+> 1. Every user prompt is appended **verbatim** — no typo fixes, no paraphrasing.
+> 2. Secrets (if any ever appear) are replaced with `[REDACTED]` and noted.
+> 3. Never delete or rewrite earlier entries; corrections go in a new entry.
+> 4. Full transcripts live in [`sessions/`](./sessions/).
+
+## Entry Template
+
+```markdown
+### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Session `<conversation-id>` · Model: <human-readable model name>
+
+**Prompt (verbatim):**
+
+> <verbatim prompt>
+
+**Outcome:** <1–3 lines describing what was produced/changed with relative links and skills/tools used>
+```
+
+---
+
+### P-001 · 2026-12-15 13:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (Medium)
+
+**Prompt (verbatim):**
+
+> make the pdf file md file... nothing should be changed from it
+
+**Outcome:** Extracted text and formatting from [E-Commerce_Platform_Project_Proposal-v2.pdf](../E-Commerce_Platform_Project_Proposal-v2.pdf) using `read_file` and `pdftotext`, and created verbatim Markdown copy at [E-Commerce_Platform_Project_Proposal-v2.md](../E-Commerce_Platform_Project_Proposal-v2.md).
+
+---
+
+### P-002 · 2026-12-15 13:58 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Claude Opus 5.5 (High)
+
+**Prompt (verbatim):**
+
+> i need to build this for my project... the goal is to make more better output with By building this thing and also add more features to it. We have to show how it was built, and the award goes to the person who made the most beautiful and smashable project. You build it, modify it, do auto research, add benchmarkings, find the features which are working right now, which are needed by the industry, make site maps, make architectural designs. Make sure you put all the prompts that has been given to the AI in a separate folder, or you can add the sessions to the folder so that the faculties can see that how we have built it. Now this is the part for planning only, you make as many as MD files as it needs to start the project. 
+>
+> You can also mention all the skills that you have been used and also you need to find the skills that you will need to build the projects and install them. You also use the auto-research repository by Andrew Karpathy for building this project. Now you give me the full plan. 
+
+**Outcome:** Researched `karpathy/autoresearch` (Firecrawl scrape of README + `program.md`), 2026 agentic commerce trends/UCP/ACP/Core Web Vitals/benchmarks (`search_web`), local dev specs, and marketplace plugins (`search_marketplace`). Created [README.md](../README.md), [AGENTS.md](../AGENTS.md), planning docs [01](../docs/01-vision-and-concept.md)–[16](../docs/16-risks-and-open-decisions.md), 3 Karpathy-style autoresearch tracks in [autoresearch/](../autoresearch/README.md), and 4 initial workspace skills in [`.agents/skills/`](../.agents/skills/).
+
+---
+
+### P-003 · 2026-12-15 14:01 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> I have created a GitHub repository for this. Here are the things to add to the GitHub repository. The username will be ShahriarHasan and the Gmail will be shahriarhasantasin85@gmail.com. 
+
+**Outcome:** Checked GitHub MCP (`get_me` showed `hacksawn`, not `ShahriarHasan`) and local `gh auth status` (not logged in). Per the zero-guessing rule, initialized local Git repo on `main` with `user.name = ShahriarHasan` and `user.email = shahriarhasantasin85@gmail.com`, installed Git hooks via [`scripts/setup-git.sh`](../scripts/setup-git.sh), committed the full planning repository locally, and logged Open Decision D10 asking for the exact repository URL and GitHub auth before pushing.
+
+---
+
+### P-004 · 2026-12-15 14:12 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> While building this project, Gemini Neon will be the main orchestrator agent. It will divide the task between different sub-agents. Make sure that which tasks are easier to do are done by the lower AI models, but the check will be done by the higher AI models. And the tester of this project should be with a new session. This will be also a new sub-agent. Make a hook that after some few new things added, it will be pushed to the GitHub. If multiple agents are working, they will work in a separate branch if they are doing separate works. And if all of them are passes, then they will merge it to the main branch. Make sure the tester will also have a clear session. It will be a sub-agent. The new feature finder will be a new AI model with a new session. It will also be a sub-agent. The bug finder will also be a new AI agent with a clear session. It will also be the sub-agent. And if any thing occur that AI isn't sure about, it shouldn't do any guessing work. It should ask the human first. And if the human isn't enough to give a solution, then it will create a pool of agents that will discuss among them, grill their answers, and based on that, they will take the decision. There will be no yes guys. And before the session limit ends, make sure that any of the AI agents running the task will make a git commit. And make sure it will note down what it has done before it has stopped, because if I add a new AI agent or new AI model, it should be able to run the task after the task has been done till then. 
+
+**Outcome:** Designed and added full multi-agent orchestration architecture in [docs/17-multi-agent-orchestration.md](../docs/17-multi-agent-orchestration.md); updated [AGENTS.md](../AGENTS.md), [README.md](../README.md), [docs/15-ai-workflow-and-skills.md](../docs/15-ai-workflow-and-skills.md), and [docs/16-risks-and-open-decisions.md](../docs/16-risks-and-open-decisions.md); installed 3 new workspace skills (`orchestrator-workflow`, `adversarial-council`, `session-handoff`); implemented Git auto-push hook [`.githooks/post-commit`](../.githooks/post-commit) and Antigravity lifecycle hooks in [`.agents/hooks.json`](../.agents/hooks.json); created [`HANDOFF.md`](../HANDOFF.md), [`STATUS.md`](../STATUS.md), [`prompts/`](./README.md), and [`scripts/export_ai_session.py`](../scripts/export_ai_session.py); exported session transcript and committed cleanly to `main`.

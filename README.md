@@ -1,0 +1,75 @@
+# Haat — the marketplace that shops with you
+
+> **Working name.** *Haat* (হাট) is the Bengali word for a traditional open-air village market.
+> Haat is a full-stack, multi-vendor e-commerce platform for Bangladeshi makers and independent brands.
+> Its headline feature is **Haat Concierge**, an AI shopping agent that builds a cart for you, plus an **agent-ready storefront** that outside AI agents (Gemini, ChatGPT and others) can browse and buy from.
+
+**Course:** AI Prompt Literacy, Fall 2026
+**Brief:** [E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md) (original PDF alongside)
+**Status:** 🟡 Phase 0 — Planning (this repo currently contains the plan only, no application code yet)
+
+---
+
+## Why this project should win
+
+| Award criterion | How Haat answers it |
+|---|---|
+| **Beautiful** | A custom design system inspired by Bangladeshi textiles (nakshi kantha, jamdani), motion-rich UI, dark mode, Bangla/English. See [09-design-system.md](./docs/09-design-system.md) |
+| **Smashable** (impressive, demo-ready) | An agentic AI concierge, visual (photo) search, real-time chat, live order tracking, and an agent-commerce API. See [04-headline-feature.md](./docs/04-headline-feature.md) |
+| **Shows how it was built** | Every prompt and AI session is logged in [`prompts/`](./prompts/). Decisions are recorded as ADRs, and a Karpathy-style **autoresearch** loop leaves a traceable experiment log. See [12-autoresearch-plan.md](./docs/12-autoresearch-plan.md) |
+| **Measured, not claimed** | Benchmarked against Daraz, Aarong, Etsy and a Shopify reference store on Core Web Vitals, accessibility, search relevance and load. See [11-benchmarking-plan.md](./docs/11-benchmarking-plan.md) |
+
+---
+
+## 📚 Planning documents (read in order)
+
+| # | Document | What it covers |
+|---|---|---|
+| 01 | [Vision & Concept](./docs/01-vision-and-concept.md) | Problem, audience, positioning, personas, success metrics |
+| 02 | [Market & Industry Research](./docs/02-market-research.md) | 2026 e-commerce trends, competitors, which features the industry needs, sources |
+| 03 | [Requirements & Feature Backlog](./docs/03-requirements.md) | Required FR/NFR traceability, extra features, MoSCoW priorities |
+| 04 | [Headline Feature: Concierge + Agent-Ready Store](./docs/04-headline-feature.md) | Deep spec of the differentiator |
+| 05 | [System Architecture](./docs/05-architecture.md) | C4 diagrams, request flows, deployment, realtime, AI pipeline |
+| 06 | [Data Model](./docs/06-data-model.md) | ERD, tables, indexes, row-level security |
+| 07 | [API Design](./docs/07-api-design.md) | Internal API, server actions, agent-commerce endpoints, webhooks |
+| 08 | [Sitemap & Information Architecture](./docs/08-sitemap-and-ia.md) | Page tree, user flows, URL scheme, SEO sitemap |
+| 09 | [Design System](./docs/09-design-system.md) | Brand, tokens, typography, motion, components, accessibility |
+| 10 | [Tech Stack & ADRs](./docs/10-tech-stack-and-adrs.md) | Stack choices and architecture decision records |
+| 11 | [Benchmarking Plan](./docs/11-benchmarking-plan.md) | Metrics, targets, tools, competitor benchmark protocol |
+| 12 | [Autoresearch Plan](./docs/12-autoresearch-plan.md) | Applying Karpathy's `autoresearch` to this project |
+| 13 | [Testing, Security & Reliability](./docs/13-testing-security-reliability.md) | Test pyramid, OWASP, backups, error handling |
+| 14 | [Roadmap & Milestones](./docs/14-roadmap.md) | Phases, deliverables, definition of done |
+| 15 | [AI Workflow, Skills & Tools](./docs/15-ai-workflow-and-skills.md) | Skills used and needed, plugins, MCP servers, the prompt-logging protocol |
+| 16 | [Risks & Open Decisions](./docs/16-risks-and-open-decisions.md) | What needs your input, risk register |
+| 17 | [Multi-Agent Orchestration, Hooks & Handoffs](./docs/17-multi-agent-orchestration.md) | Gemini Neon orchestrator, model tiering, clean-session QA/bug/feature sub-agents, adversarial council ("no yes guys"), Git & Antigravity hooks, handoff continuity |
+
+**Other folders & root files**
+
+- [`HANDOFF.md`](./HANDOFF.md) & [`STATUS.md`](./STATUS.md) — live continuity state so any new AI agent or model can resume immediately
+- [`prompts/`](./prompts/) — verbatim prompt log, reusable prompt templates, and full AI session transcripts for faculty review
+- [`autoresearch/`](./autoresearch/) — `program.md` files for each autonomous optimization track
+- [`.agents/skills/`](./.agents/skills/) — 7 project-specific agent skills installed in this workspace
+- [`.agents/hooks.json`](./.agents/hooks.json) & [`.githooks/`](./.githooks/) — session-start context injection, session-limit checkpoint guard, and automatic GitHub push hook
+- [`AGENTS.md`](./AGENTS.md) — mandatory rules every AI agent and model must follow in this repo
+- [`scripts/`](./scripts/) — session export (`export_ai_session.py`) and Git/hook setup (`setup-git.sh`)
+
+---
+
+## Quick summary of the plan
+
+```mermaid
+flowchart LR
+    P0["Phase 0<br/>Planning ✅"] --> P1["Phase 1<br/>Foundation"]
+    P1 --> P2["Phase 2<br/>Core commerce"]
+    P2 --> P3["Phase 3<br/>Messaging + Seller"]
+    P3 --> P4["Phase 4<br/>Concierge + Agent API"]
+    P4 --> P5["Phase 5<br/>Autoresearch + Benchmarks"]
+    P5 --> P6["Phase 6<br/>Polish, Demo, Submit"]
+```
+
+**Stack (proposed):** Next.js (App Router, TypeScript) · Tailwind CSS + shadcn/ui + Motion · Supabase (Postgres, Auth, Realtime, Storage, pgvector) · Drizzle ORM · Stripe (test mode) + SSLCommerz sandbox (bKash/Nagad/cards) · Gemini API (chat, vision, embeddings) · Vercel · Vitest + Playwright + Lighthouse CI + k6.
+
+## Submission deliverables (from the brief)
+
+- [ ] GitHub repository with full source and a clear README (setup + headline feature) → this file will grow into it
+- [ ] Prompts log → [`prompts/PROMPTS_LOG.md`](./prompts/PROMPTS_LOG.md) + [`prompts/sessions/`](./prompts/sessions/)

@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Auto-push Git hook for Haat
+# Pushes the current branch to origin automatically every N commits (default: 3),
+# or immediately on handoff/checkpoint/milestone commits.
+#
+# Configuration via environment variables:
+#   HAAT_AUTOPUSH=0        -> temporarily disable auto-push
+#   HAAT_AUTOPUSH_EVERY=3  -> number of unpushed commits before auto-pushing
+
+set -u
+
+if [ "${HAAT_AUTOPUSH:-1}" = "0" ]; then
+  exit 0
+fi
+
+EVERY="${HAAT_AUTOPUSH_EVERY:-3}"
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+
+# Skip detached HEAD
+if [ -z "$BRANCH" ]; then
+  exit 0
+fi
+
+# Skip autonomous experiment scratch branches so discarded/reset commits never pollute origin
+case "$BRANCH" in
+  autoresearch/*)
+    exit 0
+    ;;
+esac
+
+# Skip gracefully if origin is not configured yet
+if ! git remote get-url origin >/dev/null 2>&1; then
+  echo "[auto-push] Remote 'origin' not configured yet; commit saved locally on '$BRANCH'."
+  exit 0
+fi
+
+LAST_MSG="$(git log -1 --pretty=%B 2>/dev/null || true)"
+FORCE_TRIGGER=0
+if echo "$LAST_MSG" | grep -qiE '(\[push\]|handoff|checkpoint|milestone)'; then
+  FORCE_TRIGGER=1
+fi
+
+# Count unpushed commits
+if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+  AHEAD="$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)"
+else
+  # No upstream tracking branch yet — push on first batch or force trigger
+  AHEAD="$(git rev-list --count HEAD 2>/dev/null || echo 0)"
+fi
+
+if [ "$FORCE_TRIGGER" -eq 1 ] || [ "$AHEAD" -ge "$EVERY" ]; then
+  echo "[auto-push] Pushing '$BRANCH' ($AHEAD commit(s) ahead) to origin..."
+  if git push -u origin "$BRANCH"; then
+    echo "[auto-push] Push succeeded."
+  else
+    echo "[auto-push] Warning: push failed (offline or auth required). Local commit is intact."
+  fi
+else
+  echo "[auto-push] $AHEAD/$EVERY commit(s) queued on '$BRANCH' before next auto-push (add [push] to push immediately)."
+fi
+
+exit 0
