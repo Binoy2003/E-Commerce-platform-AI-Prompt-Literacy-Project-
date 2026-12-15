@@ -45,13 +45,14 @@
 
 **Other folders & root files**
 
+- [`BOOT.md`](./BOOT.md) — 1-page zero-reminder cold-start guide for any new AI session or model (paired with auto-loaded [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md), and [`.github/copilot-instructions.md`](./.github/copilot-instructions.md))
+- [`agents/`](./agents/README.md) — **12 specialist AI agent blueprints** (Orchestrator, Builders, UI Craftsman, AI Concierge Engineer, Verifier, Clean-Session Tester, Bug Finder, Different-Model Feature Finder, Autoresearch, Benchmark, and Adversarial Council)
 - [`TODO.md`](./TODO.md) — master task & requirement checklist tracking every phase, blocker, QA gate, autoresearch track, benchmark, and submission deliverable
 - [`HANDOFF.md`](./HANDOFF.md) & [`STATUS.md`](./STATUS.md) — live continuity state so any new AI agent or model can resume immediately
 - [`prompts/`](./prompts/) — verbatim prompt log, reusable prompt templates, and full AI session transcripts for faculty review
 - [`autoresearch/`](./autoresearch/) — `program.md` files for each autonomous optimization track
 - [`.agents/skills/`](./.agents/skills/) — 7 project-specific agent skills installed in this workspace
-- [`.agents/hooks.json`](./.agents/hooks.json) & [`.githooks/`](./.githooks/) — session-start context injection, session-limit checkpoint guard, and automatic GitHub push hook
-- [`AGENTS.md`](./AGENTS.md) — mandatory rules every AI agent and model must follow in this repo
+- [`.agents/hooks.json`](./.agents/hooks.json) & [`.githooks/`](./.githooks/) — automated `SessionStart` context injection, `PreInvocation` prompt-log & session-limit guards, `PreToolUse` safety guard, `Stop` auto-checkpoint, Git `pre-commit` secret block, and Git `post-commit` auto-push hook
 - [`scripts/`](./scripts/) — session export (`export_ai_session.py`) and Git/hook setup (`setup-git.sh`)
 
 ---

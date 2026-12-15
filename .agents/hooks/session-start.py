@@ -66,9 +66,18 @@ def main() -> None:
     if todo:
         parts.append("--- TODO.md (top excerpt) ---\n" + todo)
     parts.append(
+        "--- Specialist Agents (agents/) ---\n"
+        "01-orchestrator-gemini-neon | 02-builder-lite (flash) | 03-builder-fullstack | "
+        "04-ui-craftsman | 05-ai-concierge-engineer | 06-verifier-senior (pro, clean) | "
+        "07-tester-qa (clean) | 08-bug-finder-security (pro, clean) | "
+        "09-feature-finder (diff model, clean) | 10-autoresearch-scientist | "
+        "11-benchmark-perf-engineer | 12-adversarial-council (4 seats, no yes guys). "
+        "Full startup guide: BOOT.md & agents/README.md."
+    )
+    parts.append(
         "Mandatory reminders (AGENTS.md): log every user prompt verbatim in prompts/PROMPTS_LOG.md, "
         "never guess when uncertain (ask human first, Adversarial Council only if delegated), "
-        "and commit + update HANDOFF.md before stopping."
+        "and commit + update HANDOFF.md/TODO.md before stopping."
     )
 
     out = {

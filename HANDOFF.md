@@ -2,7 +2,7 @@
 
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), and [`AGENTS.md`](./AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 14:22 (+06:00)
+- **Last updated:** 2026-12-15 14:26 (+06:00)
 - **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
@@ -22,9 +22,11 @@
    - `autoresearch/README.md`, `search-relevance/program.md`, `concierge-prompt/program.md`, `storefront-perf/program.md`.
 4. **7 Workspace Skills (`.agents/skills/`):**
    - `log-ai-session`, `orchestrator-workflow`, `adversarial-council`, `session-handoff`, `autoresearch-loop`, `benchmark-runner`, `design-review`.
-5. **Working Hooks & Scripts:**
-   - Git auto-push hook: `.githooks/post-commit` (pushes every 3 commits or immediately on `[push]` / `handoff` / `checkpoint`, skips `autoresearch/*`).
-   - Antigravity lifecycle hooks: `.agents/hooks.json` + `.agents/hooks/{session-start,session-limit-guard,stop-checkpoint}.py`.
+5. **Zero-Reminder Boot Files, 12 Specialist Agents & Full Hook Suite:**
+   - Cross-tool zero-reminder startup: [`BOOT.md`](./BOOT.md), [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md), [`.github/copilot-instructions.md`](./.github/copilot-instructions.md).
+   - 12 specialist agent blueprints in [`agents/`](./agents/README.md) (`01-orchestrator-gemini-neon` through `12-adversarial-council`).
+   - Git hooks: `.githooks/pre-commit` (secret/env blocker) and `.githooks/post-commit` (auto-push every 3 commits or `[push]` / `handoff`, skips `autoresearch/*`).
+   - Antigravity lifecycle hooks: `.agents/hooks.json` + `.agents/hooks/{session-start,prompt-log-guard,session-limit-guard,pre-tool-safety,stop-checkpoint}.py`.
    - Scripts: `scripts/setup-git.sh`, `scripts/export_ai_session.py`.
 6. **Faculty Prompt & Session Archive (`prompts/`) + Master Tracker (`TODO.md`):**
    - [`TODO.md`](./TODO.md) — master checklist across Phases 0–6, all `FR-*`/`NFR-*`/`XF-*` IDs, open blockers, benchmarks, autoresearch tracks, and submission items.

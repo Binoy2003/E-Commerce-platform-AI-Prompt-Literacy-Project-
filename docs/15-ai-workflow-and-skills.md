@@ -76,9 +76,12 @@ flowchart LR
 
 | Hook | Location | Purpose |
 |---|---|---|
-| Antigravity `SessionStart` | [`.agents/hooks/session-start.py`](../.agents/hooks/session-start.py) | Injects `HANDOFF.md`, `STATUS.md`, and git status whenever any new agent or model starts |
-| Antigravity `PreInvocation` | [`.agents/hooks/session-limit-guard.py`](../.agents/hooks/session-limit-guard.py) | Debounced step-threshold warning so agents commit and write handoffs before hitting session limits |
+| Antigravity `SessionStart` | [`.agents/hooks/session-start.py`](../.agents/hooks/session-start.py) | Injects `HANDOFF.md`, `STATUS.md`, `TODO.md`, `agents/` roster, and git status whenever any new agent or model starts |
+| Antigravity `PreInvocation` (turn start) | [`.agents/hooks/prompt-log-guard.py`](../.agents/hooks/prompt-log-guard.py) | Fires once per turn (`invocationNum == 0`) to remind the agent if the new user prompt isn't logged in `prompts/PROMPTS_LOG.md` yet |
+| Antigravity `PreInvocation` (limit guard) | [`.agents/hooks/session-limit-guard.py`](../.agents/hooks/session-limit-guard.py) | Debounced step-threshold warning so agents commit and write handoffs before hitting session limits |
+| Antigravity `PreToolUse` | [`.agents/hooks/pre-tool-safety.py`](../.agents/hooks/pre-tool-safety.py) | Blocks force-pushes, `.env` staging, and tampering with frozen `evals/` / `benchmarks/` / `program.md` on `autoresearch/*` branches |
 | Antigravity `Stop` | [`.agents/hooks/stop-checkpoint.py`](../.agents/hooks/stop-checkpoint.py) | Ensures uncommitted work is committed + documented on normal stop; failsafe emergency WIP commit on `MAX_INVOCATIONS` / `MAX_TOKEN_BUDGET_EXCEEDED` |
+| Git `pre-commit` | [`.githooks/pre-commit`](../.githooks/pre-commit) | Blocks committing `.env*` files or raw API keys / private keys |
 | Git `post-commit` | [`.githooks/post-commit`](../.githooks/post-commit) | Automatically pushes to GitHub every 3 commits (or immediately on `handoff` / `checkpoint` / `[push]` commits), skipping `autoresearch/*` scratch branches |
 
 ## 5. MCP servers and plugins

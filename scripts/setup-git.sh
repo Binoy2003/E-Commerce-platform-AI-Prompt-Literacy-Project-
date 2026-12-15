@@ -17,8 +17,9 @@ git config user.name "ShahriarHasan"
 git config user.email "shahriarhasantasin85@gmail.com"
 git config core.hooksPath .githooks
 
-chmod +x .githooks/post-commit scripts/setup-git.sh scripts/export_ai_session.py \
-  .agents/hooks/session-start.py .agents/hooks/session-limit-guard.py .agents/hooks/stop-checkpoint.py
+chmod +x .githooks/pre-commit .githooks/post-commit scripts/setup-git.sh scripts/export_ai_session.py \
+  .agents/hooks/session-start.py .agents/hooks/prompt-log-guard.py \
+  .agents/hooks/session-limit-guard.py .agents/hooks/pre-tool-safety.py .agents/hooks/stop-checkpoint.py
 
 if [ "${1:-}" != "" ]; then
   REMOTE_URL="$1"

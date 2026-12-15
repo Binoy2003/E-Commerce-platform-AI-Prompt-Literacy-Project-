@@ -11,8 +11,25 @@
     "PreInvocation": [
       {
         "type": "command",
+        "command": "python3 ./hooks/prompt-log-guard.py",
+        "timeout": 10
+      },
+      {
+        "type": "command",
         "command": "python3 ./hooks/session-limit-guard.py",
         "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/pre-tool-safety.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [

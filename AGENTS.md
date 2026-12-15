@@ -16,7 +16,7 @@ This project is graded partly on **how it was built with AI**. Faculty will read
 
 ## 2. Multi-agent orchestration & model tiering
 
-Full spec: [`docs/17-multi-agent-orchestration.md`](./docs/17-multi-agent-orchestration.md).
+Full spec: [`docs/17-multi-agent-orchestration.md`](./docs/17-multi-agent-orchestration.md) · Ready-to-use agent roster: [`agents/README.md`](./agents/README.md) · Cold-start cheat sheet: [`BOOT.md`](./BOOT.md).
 
 1. **Main Orchestrator:** **Gemini Neon** is the primary orchestrator. It decomposes tasks, assigns model tiers, manages branches, and enforces merge gates.
 2. **Build cheap, verify strong:**

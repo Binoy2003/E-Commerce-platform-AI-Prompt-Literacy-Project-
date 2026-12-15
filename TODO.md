@@ -27,8 +27,9 @@
 - [x] Create 3 Karpathy-style autoresearch tracks ([autoresearch/README.md](./autoresearch/README.md))
 - [x] Install 7 workspace skills in [`.agents/skills/`](./.agents/skills/) (`log-ai-session`, `orchestrator-workflow`, `adversarial-council`, `session-handoff`, `autoresearch-loop`, `benchmark-runner`, `design-review`)
 - [x] Configure multi-agent orchestration rules in [AGENTS.md](./AGENTS.md) (Gemini Neon orchestrator, lower-model builders / higher-model verifiers, clean-session Tester / Bug Finder / different-model Feature Finder, parallel branches + merge gate, zero-guessing + "no yes guys" Adversarial Council)
-- [x] Implement Git auto-push hook ([.githooks/post-commit](./.githooks/post-commit)) and setup script ([scripts/setup-git.sh](./scripts/setup-git.sh))
-- [x] Implement & smoke-test Antigravity lifecycle hooks ([.agents/hooks.json](./.agents/hooks.json): `SessionStart`, `PreInvocation` session-limit guard, `Stop` checkpoint guard)
+- [x] Create zero-reminder cold-start & cross-tool rule files ([BOOT.md](./BOOT.md), [GEMINI.md](./GEMINI.md), [CLAUDE.md](./CLAUDE.md), [.github/copilot-instructions.md](./.github/copilot-instructions.md))
+- [x] Create 12 specialist AI agent definitions in [`agents/`](./agents/README.md) (`01-orchestrator-gemini-neon` through `12-adversarial-council`)
+- [x] Implement & smoke-test full Git & Antigravity hook suite ([.githooks/pre-commit](./.githooks/pre-commit), [.githooks/post-commit](./.githooks/post-commit), [.agents/hooks.json](./.agents/hooks.json): `SessionStart`, `PreInvocation` prompt-log + session-limit guards, `PreToolUse` safety guard, `Stop` checkpoint guard)
 - [x] Create faculty prompt archive ([prompts/PROMPTS_LOG.md](./prompts/PROMPTS_LOG.md), [prompts/templates.md](./prompts/templates.md), [scripts/export_ai_session.py](./scripts/export_ai_session.py)) and export Session 1 transcript
 - [x] Create continuity trackers ([HANDOFF.md](./HANDOFF.md), [STATUS.md](./STATUS.md), `TODO.md`, [docs/handoffs/](./docs/handoffs/))
 - [x] Initialize local Git repo on `main` as `ShahriarHasan <shahriarhasantasin85@gmail.com>` and commit Phase 0 cleanly
