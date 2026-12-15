@@ -1512,3 +1512,85 @@
 > - `git status --short` -> unmodified by auditor (only pre-existing `M docs/prompts/SUBAGENT_PROMPTS_LOG.md`)
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-059 · 2026-12-15 19:53 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Security Hunter #4 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Security Hunter #4) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `b579f81`. Strictly read-only (no edits/commits).
+>
+> Inspect `git diff 49ba715..b579f81` plus `app/src/lib/rate-limit.ts`, `app/src/lib/auth.ts`, `app/src/app/api/auth/register/route.ts`, and `docker-compose.ghcr.yml`:
+> 1. Confirm `extractClientIp()` gates `x-vercel-forwarded-for` behind `process.env.VERCEL || process.env.VERCEL_ENV` and `cf-connecting-ip` behind `TRUST_CF_HEADERS === "true"`, falling back to `x-real-ip` and rightmost `x-forwarded-for` validated via `net.isIP()`.
+> 2. Confirm `Credentials.authorize(rawCreds, request)` enforces per-IP rate limiting (`auth:login:ip:<ip>`) alongside per-email limiting (`auth:login:<email>`).
+> 3. Confirm `register/route.ts` returns uniform HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD` (with dummy bcrypt work on existing emails) in `standard` mode.
+> 4. Confirm `docker-compose.ghcr.yml` binds loopback `127.0.0.1` and sets `HAAT_ALLOW_LOCAL_DEMO: "true"`.
+>
+> Return:
+> - `P0 count: <N>, P1 count: <M>`
+> - `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: BLOCKED`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-060 · 2026-12-15 19:56 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: PASS (0 P0, 0 P1)
+> P0 count: 0, P1 count: 0
+>
+> Clean-session read-only security audit of `feat/p1-next-scaffold` at commit `b579f81` (`git diff 49ba715..b579f81`).
+>
+> ---
+>
+> ### 1. Verification of Requested Fixes
+>
+> 1. **`extractClientIp()` platform-header gating (`app/src/lib/rate-limit.ts:72-112`) — VERIFIED**
+>    - `x-vercel-forwarded-for` is read only when `Boolean(process.env.VERCEL || process.env.VERCEL_ENV)` (`rate-limit.ts:88-90`).
+>    - `cf-connecting-ip` is read only when `process.env.TRUST_CF_HEADERS === "true"` (`rate-limit.ts:91-93`).
+>    - Falls back to `x-real-ip` (`rate-limit.ts:94-100`, comma-split first element) and then rightmost `x-forwarded-for` hop (`rate-limit.ts:102-109`, reverse loop from `parts.length - 1` down to `0`), each validated with `node:net` `isIP()` via `normalizeValidIp()` (`rate-limit.ts:72-76`, bracket-stripping for IPv6) and returning `"unknown"` otherwise.
+>
+> 2. **`Credentials.authorize(rawCreds, request)` IP + Email rate limiting (`app/src/lib/auth.ts:52-98`) — VERIFIED**
+>    - Signature `async authorize(rawCreds, request)` extracts client IP via `extractClientIp(request)` and enforces `consumeRateLimit(\`auth:login:ip:\${ip}\`, 25, 300)` (`auth.ts:52-56`) before Zod validation, per-email limiting (`auth:login:${email}`, 10/300s at `auth.ts:61-63`), DB query, or `bcrypt.compare` (`auth.ts:79-85`).
+>    - Verified runtime contract in installed `@auth/core@0.37.2` (`lib/actions/callback/index.js:231-233`) and `next-auth@5.0.0-beta.25` (`lib/actions.js:7,43`): both API callback POSTs and Server Action `signIn("credentials", ...)` pass a Web Fetch `Request` containing incoming HTTP `Headers`.
+>
+> 3. **Uniform `202` register parity in `standard` mode (`app/src/app/api/auth/register/route.ts:23-27,100-113,150-168`) — VERIFIED**
+>    - `STANDARD_ACCEPTED_PAYLOAD` (`{ type: "https://haat.bd/errors/registration-accepted", title: "If this email is new, a verification message has been queued", status: 202 }`) is returned identically across all 3 `standard`-mode (`!isIsolatedDemo`) outcomes:
+>      - Existing email (`register/route.ts:100-104`): executes `await bcrypt.hash(parsed.data.password, 12)` to equalize timing before returning HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD`.
+>      - New user creation (`register/route.ts:115-152`): returns HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD` without `emailVerified`.
+>      - Concurrent `23505` unique violation (`register/route.ts:165-168`, after line 115 `bcrypt.hash` already executed): returns HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD`.
+>    - `isolated` mode cleanly returns uniform `409` (`email-exists`) on duplicate and `201` on creation; `app/src/components/AccountPortal.tsx:101-115` handles the `202` response without `emailVerified` by displaying the verification-pending notice and switching to sign-in.
+>
+> 4. **`docker-compose.ghcr.yml` loopback bind & demo-guard parity (`docker-compose.ghcr.yml:28-37`) — VERIFIED**
+>    - `app` port mapping binds loopback `"127.0.0.1:${PORT:-3000}:3000"` (`docker-compose.ghcr.yml:29`); `postgres` publishes no host ports.
+>    - `HAAT_ALLOW_LOCAL_DEMO: "true"` is set (`docker-compose.ghcr.yml:37`) alongside `NODE_ENV: production`, `HAAT_DEMO_MODE: isolated`, `NEXT_PUBLIC_APP_URL: http://localhost:3000`, `SSLCOMMERZ_SANDBOX: "true"`, and 42-char `AUTH_SECRET`. Verified against `app/src/lib/demo-guard.ts:40-113` and `app/src/env.ts` that `evaluateRuntimeSafety()` passes without triggering fail-closed `process.exit(1)`.
+>
+> ---
+>
+> ### 2. Attack Vectors Probed & Non-Blocking Residuals
+>
+> - **Probed safe:**
+>   - `X-Vercel-Forwarded-For` / `CF-Connecting-IP` header spoofing on self-hosted/Docker hosts (`VERCEL`, `VERCEL_ENV`, `TRUST_CF_HEADERS` unset) -> ignored.
+>   - Garbage / non-IP strings in `X-Real-IP` / `X-Forwarded-For` -> rejected by `net.isIP()`.
+>   - Password spraying across distinct emails via NextAuth credentials callback -> capped at 25 attempts / 300s per IP (`auth:login:ip:<ip>`).
+>   - Account enumeration on `/api/auth/register` via HTTP status, response JSON shape (`emailVerified` / error `type`), case-insensitive `CITEXT` duplicates, concurrent `23505` race, or bcrypt timing delta -> uniform `202` + `STANDARD_ACCEPTED_PAYLOAD` + `bcrypt.hash(..., 12)` in `standard` mode.
+>   - GHCR compose container boot failure in `NODE_ENV=production` due to missing `HAAT_ALLOW_LOCAL_DEMO` -> fixed.
+>
+> - **Non-blocking residuals (P2/P3):**
+>   - **P2 (Hardening):** `app/src/lib/rate-limit.ts:94` unconditionally trusts `x-real-ip` before `x-forwarded-for`. Safe behind Nginx (`proxy_set_header X-Real-IP $remote_addr;`), Vercel (`x-vercel-forwarded-for` checked first), and Cloudflare with `TRUST_CF_HEADERS=true`; however, if deployed behind a proxy that only appends `X-Forwarded-For` without stripping/overwriting `X-Real-IP` (e.g., Render `app/render.yaml` / AWS ALB), a client could spoof `X-Real-IP`. Minimal future fix: gate `x-real-ip` behind `TRUST_PROXY_REAL_IP=true` or Nginx proxy stripping.
+>   - **P3 (Minor):** `app/src/lib/auth.ts:27-30` `credentialsSchema.email` lacks `.max(160)` (unlike `registerSchema` in `register/route.ts:17`), so >149-char emails collide when `consumeRateLimit` slices `bucketKey` to 160 chars (`rate-limit.ts:24`).
+>
+> ---
+>
+> ### 3. Read-Only Checks Executed on `b579f81`
+>
+> - `pnpm --dir app run check:no-hex` -> PASS (`0` raw hex colors)
+> - `pnpm --dir app run typecheck` -> PASS (`tsc --noEmit` exit `0`)
+> - `pnpm --dir app run lint` -> PASS (`eslint .` exit `0`)
+> - `pnpm --dir app exec vitest run --configLoader native` -> PASS (`3` files / `19` unit tests passed; `src/db/__tests__/rls.integration.test.ts` `7` skipped without DB)
+> - Workspace left untouched (strictly read-only).
+
+**Dispatch Status:** `dispatched`
