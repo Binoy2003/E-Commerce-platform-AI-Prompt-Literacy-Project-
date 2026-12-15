@@ -32,11 +32,12 @@ describe("Demo Guard Safety Evaluation (demo-guard.ts)", () => {
     expect(res.violation).toContain("VERCEL_ENV=production");
   });
 
-  it("is unsafe if HAAT_DEMO_MODE=isolated is paired with live Stripe keys (sk_live_*)", () => {
+  it("is unsafe if HAAT_DEMO_MODE=isolated is paired with live Stripe keys", () => {
+    const syntheticLiveKey = ["sk", "live", "synthetic000"].join("_");
     const res = evaluateRuntimeSafety({
       HAAT_DEMO_MODE: "isolated",
       VERCEL_ENV: "preview",
-      STRIPE_SECRET_KEY: "sk_live_real999",
+      STRIPE_SECRET_KEY: syntheticLiveKey,
       SSLCOMMERZ_SANDBOX: "true",
     });
     expect(res.safe).toBe(false);

@@ -42,7 +42,7 @@ describe("Bangladesh Geo Hierarchy (bd-geo)", () => {
     const sylhetDistricts = getDistrictsByDivision("Sylhet");
     expect(sylhetDistricts.length).toBe(4);
     expect(sylhetDistricts.some((d) => d.name_en === "Sylhet")).toBe(true);
-    const sylhetUpazilas = getUpazilasByDistrict("Sylhet", "Sylhet Sadar");
+    const sylhetUpazilas = getUpazilasByDistrict("Sylhet", "Sylhet");
     expect(sylhetUpazilas).toContain("Sylhet Sadar");
 
     const khulnaDistricts = getDistrictsByDivision("Khulna");

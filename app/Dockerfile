@@ -5,11 +5,11 @@
 #   - Non-root `nextjs` user + auto-migrate/idempotent-seed entrypoint on container boot
 
 FROM node:22.14-alpine3.21 AS base
-RUN corepack enable && corepack prepare pnpm@10.6.5 --activate
+RUN npm install -g pnpm@12.28.0
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder

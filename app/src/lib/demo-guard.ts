@@ -1,6 +1,7 @@
 import "server-only";
 
 export interface RuntimeSafetyEnv {
+  [key: string]: string | undefined;
   HAAT_DEMO_MODE?: string;
   VERCEL_ENV?: string;
   STRIPE_SECRET_KEY?: string;

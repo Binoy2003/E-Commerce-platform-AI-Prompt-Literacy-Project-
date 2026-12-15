@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   ArrowRight,
@@ -325,15 +326,17 @@ export function VisualDemoStorefront({
           <div className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[640px] flex items-center">
             {/* Instant LCP Poster + Optional Ambient Video Loop */}
             <div className="absolute inset-0">
-              <img
+              <Image
                 src="/assets/videos/hero-eid-poster.webp"
                 alt={
                   locale === "bn"
                     ? "ঢাকার ঐতিহ্যবাহী বারান্দায় টাঙ্গাইল জামদানি শাড়ি পরিহিতা নারী"
                     : "Bangladeshi woman wearing handwoven Tangail Jamdani saree in a sunlit Dhaka heritage verandah"
                 }
-                fetchPriority="high"
-                className="h-full w-full object-cover object-right md:object-center"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-right md:object-center"
               />
               {allowVideo && (
                 <video
@@ -556,20 +559,22 @@ export function VisualDemoStorefront({
                     }}
                     className="relative aspect-[4/5] w-full overflow-hidden bg-surface-warm text-left"
                   >
-                    <img
+                    <Image
                       src={product.heroImage}
                       alt={alt}
-                      loading="lazy"
-                      className={`h-full w-full object-cover transition-opacity duration-300 ${
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className={`object-cover transition-opacity duration-300 ${
                         product.macroImage ? "group-hover:opacity-0" : "group-hover:scale-[1.02] transition-transform"
                       }`}
                     />
                     {product.macroImage && (
-                      <img
+                      <Image
                         src={product.macroImage}
                         alt={`${alt} — macro texture`}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       />
                     )}
 
@@ -710,12 +715,13 @@ export function VisualDemoStorefront({
                   key={maker.name}
                   className="grid overflow-hidden rounded-2xl border border-border bg-surface sm:grid-cols-12"
                 >
-                  <div className="aspect-[4/5] sm:col-span-5 sm:aspect-auto">
-                    <img
+                  <div className="relative aspect-[4/5] sm:col-span-5 sm:aspect-auto sm:min-h-[300px]">
+                    <Image
                       src={maker.img}
                       alt={maker.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
+                      fill
+                      sizes="(max-width: 640px) 100vw, 280px"
+                      className="object-cover"
                     />
                   </div>
                   <div className="flex flex-col justify-between p-6 sm:col-span-7">
@@ -779,15 +785,17 @@ export function VisualDemoStorefront({
             </button>
 
             {/* Photo / Macro Toggle Column */}
-            <div className="relative bg-surface-warm md:col-span-6">
-              <img
+            <div className="relative min-h-[360px] bg-surface-warm md:col-span-6 md:min-h-[480px]">
+              <Image
                 src={
                   showMacroInModal && selectedProduct.macroImage
                     ? selectedProduct.macroImage
                     : selectedProduct.heroImage
                 }
                 alt={locale === "bn" ? selectedProduct.altBn : selectedProduct.altEn}
-                className="h-full max-h-[540px] w-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 448px"
+                className="object-cover"
               />
               {selectedProduct.macroImage && (
                 <div className="absolute bottom-4 left-4 flex gap-2">
@@ -1000,11 +1008,15 @@ export function VisualDemoStorefront({
                         {tCon("approveTitle")}
                       </p>
                       <div className="mt-2 flex items-center gap-3">
-                        <img
-                          src={msg.suggestedProduct.heroImage}
-                          alt={msg.suggestedProduct.altEn}
-                          className="h-16 w-14 rounded-lg object-cover bg-surface-warm"
-                        />
+                        <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
+                          <Image
+                            src={msg.suggestedProduct.heroImage}
+                            alt={msg.suggestedProduct.altEn}
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
+                        </div>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium text-ink">
                             {locale === "bn"
@@ -1138,11 +1150,15 @@ export function VisualDemoStorefront({
                       key={item.sku}
                       className="flex gap-3.5 rounded-xl border border-border bg-surface p-3.5"
                     >
-                      <img
-                        src={item.product.heroImage}
-                        alt={item.product.altEn}
-                        className="h-20 w-16 rounded-lg object-cover bg-surface-warm"
-                      />
+                      <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
+                        <Image
+                          src={item.product.heroImage}
+                          alt={item.product.altEn}
+                          fill
+                          sizes="64px"
+                          className="object-cover"
+                        />
+                      </div>
                       <div className="flex flex-1 flex-col justify-between">
                         <div>
                           <p className="text-sm font-medium text-ink">

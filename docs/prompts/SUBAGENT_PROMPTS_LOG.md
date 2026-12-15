@@ -602,3 +602,58 @@
 > File count: 5 files created successfully. No commits were made per instructions.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-036 · 2026-12-15 19:15 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `inherit` · Role: Chrome Visual Design Reviewer · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open http://localhost:3005/en in Chrome and perform a thorough visual & interactive design review of the Haat Phase 1.5 Pre-Frontend Visual Demo strictly against `docs/trackers/BRAND_ASSETS.md` and `.agents/skills/design-review/SKILL.md`.
+>
+> Test & verify ALL of the following:
+> 1. Desktop (1440px) & Mobile (390px) layout on `http://localhost:3005/en`:
+>    - Confirm zero console errors and zero broken images (`naturalWidth > 0` for hero, product cards, and maker stories).
+>    - Confirm the top bar shows `"Postgres 16 RLS Live"` (confirming live Postgres data, not static fallback).
+>    - Confirm anti-AI-slop visual quality: warm kora paper canvas, deep Bengal indigo buttons, terracotta highlights, authentic 35mm Dhaka Jamdani hero & product photography, zero neon purple/cyan gradients, zero overflow.
+> 2. Interactive flows on `/en`:
+>    - Click `"Inspect Piece"` on the Tangail Kora & Indigo Jamdani Saree -> click `"Inspect Weave"` to verify the macro texture photo swaps cleanly -> change the Delivery District dropdown to `"Sylhet City"` and confirm `"3–5 working days"` + `"Free delivery unlocked"` appear -> click `"Add to Bag"` and confirm the Bag drawer opens with `৳4,200` and `Free` delivery.
+>    - Open `"Ask Haat"` Concierge drawer -> click the chip `"Eid gift under ৳2,500"` -> verify grounded recommendation card (`Dhamrai Terracotta Kettle & Sylhet Tea Pairing` at `৳1,650`) and click `"Approve & Add to Bag"` -> verify button changes to `"Added to Your Bag"` and Bag count increments to 2.
+>    - Toggle Dark Mode and inspect contrast & legibility.
+> 3. Switch to Bangla (`/bn`) via the header `"বাংলা"` toggle:
+>    - Verify Bengali headings (`Noto Serif Bengali`), body (`Hind Siliguri`), Bengali currency numerals (`৳৪,২০০`), zero text clipping or button overflow.
+> 4. Visit `http://localhost:3005/en/account`:
+>    - Click `"Customer (Ayesha)"` under Demo Mode Personas -> verify login succeeds, role `"customer"` displays, and Ayesha's seeded Dhaka Dhanmondi address loads from PostgreSQL under RLS!
+>
+> Return a concise pass/fail report for every check, listing any visual, contrast, layout, or functional defects found (and mention screenshots taken if any).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-037 · 2026-12-15 19:15 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> **Blocked — Unable to connect to Chrome for visual & interactive design review**
+>
+> Attempting to connect via `chrome_devtools` (`list_pages`) failed immediately with:
+> > `Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.`
+> > `Cause: Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort (ENOENT)`
+>
+> Per Chrome remote debugging policy, I did **not** attempt to launch Chrome myself and stopped immediately. As a result, none of the requested checks on `http://localhost:3005/en`, `/bn`, or `/en/account` could be executed yet.
+>
+> ### Action Needed Before Re-running
+> Please ask the user to:
+> 1. Ensure standard **Google Chrome** is running.
+> 2. Enable remote debugging in Chrome by navigating to **`chrome://inspect/#remote-debugging`** and checking the appropriate remote debugging settings (or launching Chrome with remote debugging enabled).
+> 3. If the issue persists, troubleshoot by:
+>    - Checking that `/home/tasin/.config/google-chrome/DevToolsActivePort` exists in the user's default Chrome profile.
+>    - Checking that the debugging port is open.
+>    - Verifying whether multiple processes are listening on that port (and killing conflicting ones if so).
+>
+> Once Chrome remote debugging is active (and any "Allow remote debugging?" prompt in Chrome is approved), please invoke the browser review again and I will run all desktop/mobile, light/dark, EN/BN, interactive, and `/en/account` RLS checks against `docs/trackers/BRAND_ASSETS.md` and `.agents/skills/design-review/SKILL.md`.
+>
+> *(Note: The recording of this session is available in the conversation artifacts.)*
+
+**Dispatch Status:** `dispatched`
