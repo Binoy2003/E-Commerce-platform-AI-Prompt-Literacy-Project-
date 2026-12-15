@@ -11,7 +11,7 @@
 | D5 | **Solo or team?** | Solo | Team: split by module (commerce / seller+messaging / AI) |
 | D6 | **Payments & Currency** | **LOCKED (P-010): BDT (`৳`) primary** + **COD (Must)** + **SSLCommerz sandbox (bKash/Nagad/BD cards, Must)** + Stripe test fallback | Confirmed for Bangladesh market (`docs/21-bangladesh-market-spec.md`) |
 | D7 | **AI provider** | Gemini (free tier, multimodal) through the AI SDK | OpenAI, Anthropic (swap by config) |
-| D8 | **Backend** | Custom on Supabase (ADR-002) | Medusa v2 to save time on commerce core |
+| D8 | **Backend & Auth** | **LOCKED (`DEC-001` / `ADR-008`):** Custom modular monolith on unified PostgreSQL 16 (`pgvector`, `pg_trgm`, `citext`) + **Auth.js v5** + portable RLS (`db.asUser()` + `haat_anon` read pool) + cursor-poll realtime | Identical in Docker & Supabase Free Postgres |
 | D9 | **Accounts** | Supabase, Vercel, Stripe, SSLCommerz sandbox, Google AI Studio, Resend, Sentry, PostHog (all free tiers) | Need you to create or confirm these in Phase 1 |
 | D10 | **GitHub remote & push auth** | `origin` set to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`; commits authored as `ShahriarHasan <shahriarhasantasin85@gmail.com>` | **Needs `SHTasin` GitHub auth** (`gh auth login` + `gh auth switch --user SHTasin`, or add `hacksawn` as collaborator) — local `gh` is currently logged in only as `hacksawn` (HTTP 403 on push) |
 | D11 | **Auto-push cadence** | Auto-push every **3 commits** (`HAAT_AUTOPUSH_EVERY=3`) or immediately on `[push]` / `handoff` commits | Change to every 1, 2, or 5 commits in `.githooks/post-commit` |
@@ -26,7 +26,7 @@
 | AI free-tier quota or rate limits during evals | Medium | Medium | Cache tool results in evals; budget file; smaller judge model; run off-peak |
 | LLM hallucinated prices or stock | Medium | High | Prices rendered only from DB-backed cards; eval penalty; groundedness checks |
 | Prompt injection via product text | Medium | High | Delimiters, no payment tools, red-team eval scenarios |
-| SSLCommerz sandbox onboarding delays | Medium | Low | Stripe + COD cover the requirement; SSLCommerz is "Should" |
+| SSLCommerz sandbox onboarding delays | Medium | Low | Local offline Docker webhook simulator (`/api/sandbox/sslcommerz`) + COD + Stripe test cover dev/demo until sandbox credentials are issued; SSLCommerz Sandbox remains **Must** for Bangladesh launch (`D6`, `docs/plan/21-bangladesh-market-spec.md`) |
 | Autoresearch overfits the eval set | Medium | Medium | Held-out split, anti-special-casing rule, human PR review |
 | Benchmark numbers vary between runs | High | Low | Median of 5, fixed settings, record environment, report ranges |
 | Protocol specs (UCP/ACP) change | Medium | Low | Label the API "inspired by"; verify spec in Phase 4 |

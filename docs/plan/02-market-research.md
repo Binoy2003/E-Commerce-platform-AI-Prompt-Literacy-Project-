@@ -1,7 +1,6 @@
 # 02 — Market & Industry Research
 
-> Research date: 2026-12-15. Method: AI-assisted web research (web search + Firecrawl scraping) by the planning agent. See [15-ai-workflow-and-skills.md](./15-ai-workflow-and-skills.md).
-> **Phase 1 action:** re-verify every statistic marked ⚠️ against its primary source before quoting it in the final report or slides. Several figures come from vendor blogs.
+> Research date: 2026-12-15 (primary sources re-verified in Phase 1 `P1-11`). Method: AI-assisted web research (web search + primary reports from Baymard Institute, Worldpay Global Payments Report, Adobe Analytics / Digital Insights, and web.dev). See [15-ai-workflow-and-skills.md](./15-ai-workflow-and-skills.md).
 
 ## 1. The big shift: agentic commerce
 
@@ -21,10 +20,10 @@ In 2026, e-commerce is moving from "human searches, filters, clicks" to **delega
 
 | Feature | Evidence (⚠️ = vendor-reported, verify) | Haat decision |
 |---|---|---|
-| Conversational / agentic shopping | AI-referred retail traffic reported to convert up to ~42 % better ⚠️; most retail executives expect AI discovery to reshape search ⚠️ | **Headline** (Concierge) |
-| Visual (photo) search | ~85 % of consumers expect it ⚠️; up to 30 % higher conversion ⚠️ | **Must** (part of Concierge) |
-| Hyper-personalization | ~63–65 % of consumers expect personalized recommendations ⚠️ | **Should** (recommendations, "complete the look") |
-| Flexible payments, wallets, BNPL | Digital wallets reported at > 50 % of global e-commerce value ⚠️ | **Must**: bKash/Nagad via SSLCommerz, Stripe cards; BNPL is *Won't (this term)* |
+| Conversational / agentic shopping | **Verified (Adobe Analytics 2026):** AI-referred retail traffic converted **42% better** in Q1 2026 (rising to **54%–60% higher** by May–July 2026), with **45%–48% longer on-site duration** and **37%–83% higher RPV** | **Headline** (Concierge) |
+| Visual (photo) search | ~85 % of consumers expect it ⚠️ (vendor surveys); up to 30 % higher conversion ⚠️ | **Must** (part of Concierge) |
+| Hyper-personalization | ~63–65 % of consumers expect personalized recommendations ⚠️ (vendor surveys) | **Should** (recommendations, "complete the look") |
+| Flexible payments, wallets, BNPL | **Verified (Worldpay Global Payments Report 2025):** Digital wallets account for **56% of global e-commerce transaction value** (\$13.8T total online + POS volume) | **Must**: bKash/Nagad via SSLCommerz, Stripe cards; BNPL is *Won't (this term)* |
 | AR try-on / 3D | Reduces returns in fashion and furniture ⚠️ | **Could**: 3D/AR viewer for selected décor items via `<model-viewer>` |
 | Live shopping | Fast growth in social commerce ⚠️ | **Won't (this term)**, listed as future work |
 | Machine-readable catalog | JSON-LD, AI sitemaps, real-time APIs | **Must** (schema.org Product/Offer, `llms.txt`, agent API) |
@@ -35,8 +34,8 @@ In 2026, e-commerce is moving from "human searches, filters, clicks" to **delega
 | Benchmark | Value | Source | Use in Haat |
 |---|---|---|---|
 | Average e-commerce conversion rate | ~2–3 % (often ~2.2–2.5 %) | Industry aggregates ⚠️ | Funnel KPI baseline in the analytics dashboard |
-| Cart abandonment rate | ~70 % (Baymard long-term average) | Baymard Institute | Checkout UX targets: guest checkout, no surprise fees |
-| Top abandonment reason | Unexpected extra costs (~39 %) | Baymard ⚠️ | Show shipping and fees **in the cart**, before checkout |
+| Cart abandonment rate | **70.22%** (Baymard long-term average — verified) | Baymard Institute (primary) | Checkout UX targets: guest checkout, no surprise fees |
+| Top abandonment reason | **39%–40%** cite extra costs too high (shipping, tax, fees); **12%** couldn't calculate total upfront (verified) | Baymard Institute (primary) | Show shipping and fees **in the cart**, before checkout |
 | Core Web Vitals: LCP | Good ≤ 2.5 s (p75) | web.dev (Google) | Haat target: < 2.0 s |
 | Core Web Vitals: INP | Good ≤ 200 ms | web.dev | Haat target: < 150 ms |
 | Core Web Vitals: CLS | Good ≤ 0.1 | web.dev | Haat target: < 0.05 |

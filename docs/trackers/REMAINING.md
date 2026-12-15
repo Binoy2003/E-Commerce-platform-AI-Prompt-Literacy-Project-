@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 15:26 (+06:00) · **Current Phase:** Phase 0 Planning (`docs/plan/01`–`25`, Council `DEC-001`, Docker/GHCR, Commercial API Platform) COMPLETE → Ready to Push & Start Phase 1
+**Last updated:** 2026-12-15 18:47 (+06:00) · **Current Phase:** Phase 1 Foundation & Phase 1.5 Pre-Frontend Visual Demo IN PROGRESS (Phase 0 `docs/plan/01`–`26`, Council `DEC-001`, Docker/GHCR, Commercial API Platform, 5-tier routing & Skill-First complete)
 
 ---
 
@@ -13,14 +13,14 @@
 | Category | Remaining Items | Blocking? |
 |---|---|---|
 | 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **6** | 🔴 Yes — blocks push & Phase 1 kickoff |
-| 1. Phase 1 — Foundation (Next.js, Auth.js + Unified Postgres 16 RLS, Docker, BD Geo/i18n) | **12** | Starts immediately after Phase 0 sign-off |
+| 1. Phase 1 — Foundation (Next.js, Auth.js + Unified Postgres 16 RLS, Docker, BD Geo/i18n) | **11** | In Progress (`P1-11` verified) |
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Gemini/Flow Media Gate | **3** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **76** | |
+| **TOTAL REMAINING** | **75** | |
 
 ---
 
@@ -49,7 +49,6 @@
 - [ ] **P1-08** (`04-ui-craftsman`): Build responsive global shell (~24 consolidated tabbed routes per `DEC-001`, desktop header, mobile bottom bar incl. **Cart**, footer, `error.tsx`, `not-found.tsx`), runtime Server-Component config injection, Next.js `middleware.ts` route-split security headers (Docker/Render/Vercel parity), and `GET /api/health` `[NFR-UX-01, SEC-04, NFR-REL-01, NFR-REL-04]`.
 - [ ] **P1-09** (`03-builder-fullstack`): Wire Vercel Hobby production deployment, GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`, `BACKUP_PASSPHRASE`), Sentry Free, PostHog Free, and verify `scripts/security/check-headers.mjs` passes 8/8 `[SEC-04]`.
 - [ ] **P1-10** (`03-builder-fullstack`): Verify **zero-config Docker pull-and-run** (`docker compose up --build`, `docker compose -f docker-compose.ghcr.yml up`, and `Dockerfile.allinone` `:demo` single-command run) boots clean with auto-migrate + auto-seed + `/api/health` 200 on a brand-new environment `[DEC-001]`.
-- [ ] **P1-11** (`09-feature-finder` / research): Re-verify all ⚠️-marked stats in `docs/02-market-research.md` against primary sources & run initial design/UX scan on Daraz BD, Aarong, and Etsy.
 - [ ] **P1-12** (**Phase 1 Gate**): Run `06-verifier-senior`, clean-session `07-tester-qa` (`TC-AUTH-001..015`), clean-session `08-bug-finder-security` (`0 P0/P1`), and different-model `09-feature-finder` scout #1 before merging to `main`.
 
 ---
@@ -140,7 +139,7 @@
 ## ⬜ 6. Phase 6 — Polish, Full QA Sign-Off & Submission Not Done Yet (8 items)
 
 - [ ] **P6-01** (`04-ui-craftsman`): Final `design-review` sweep across 360/768/1024/1440 px × light/dark × Bangla/English × reduced-motion (`TC-UX-001..009`).
-- [ ] **P6-02** (`07-tester-qa`): Full pre-release execution of [`docs/20-master-test-cases.md`](../plan/20-master-test-cases.md) (all 126 `TC-*` cases, 0 P0/P1 open) + live-site `firecrawl-qa` & `firecrawl-seo-audit`.
+- [ ] **P6-02** (`07-tester-qa`): Full pre-release execution of [`docs/20-master-test-cases.md`](../plan/20-master-test-cases.md) (all 139 `TC-*` cases, 0 P0/P1 open) + live-site `firecrawl-qa` & `firecrawl-seo-audit`.
 - [ ] **P6-03** (`11-benchmark-perf-engineer`): Run 5-tester timed checkout usability test (< 90s, ≤ 3 steps) `[B11, TC-UX-010]` and generate final `docs/benchmarks/REPORT.md`.
 - [ ] **P6-04** (`01-orchestrator`): Finalize [README.md](../../README.md) with live Vercel demo link, screenshots/GIFs, setup steps, headline feature showcase, benchmark comparison table, and judge demo credentials (customer, BD seller, admin).
 - [ ] **P6-05**: Record 2–3 minute demo video (featuring the 60-sec Bangla/English Concierge + visual search + bKash/Stripe checkout + external agent CLI demo) and presentation slides.

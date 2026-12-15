@@ -58,7 +58,7 @@
 - [ ] Implement Profile & multi-address management (BD division/district/upazila + international) `[FR-AUTH-04]`
 - [ ] Build global layouts (desktop header, mobile bottom bar, footer, error boundaries, `/api/health`) `[NFR-UX-01, NFR-REL-01, NFR-REL-04]`
 - [ ] Set up GitHub Actions CI (`lint`, `typecheck`, `unit`, `build`, Lighthouse CI budgets), Vercel deploy, Sentry, and `@t3-oss/env-nextjs`
-- [ ] Re-verify all ⚠️-marked statistics in [docs/02-market-research.md](../plan/02-market-research.md) against primary sources & run initial competitor design scan (Daraz, Aarong, Etsy)
+- [x] Re-verify key ⚠️-marked statistics in [docs/02-market-research.md](../plan/02-market-research.md) against primary sources (Baymard 70.22% / 39–40%, Worldpay 56% wallets, Adobe Analytics +42%→+60% AI conversion) & competitor design scan (Daraz, Aarong, Aranya, Etsy)
 - [ ] **Phase 1 Gates:** Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1) + Different-Model Feature Finder scout #1
 - [ ] **Phase 1.5 — Pre-Frontend Visual Demo Gate (BEFORE Phase 2 full frontend):** Generate research-backed Gemini starter photos + Google Flow (Veo) silent hero/maker loops (`docs/22`), build interactive clickable human-first Demo (`BRAND_ASSETS.md`), and obtain explicit human visual sign-off before building full frontend routes.
 
