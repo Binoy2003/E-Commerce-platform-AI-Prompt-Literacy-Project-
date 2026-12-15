@@ -13,7 +13,7 @@ permissions:
 jobs:
   publish-images:
     name: Publish ghcr.io/${{ github.repository_owner }}/haat (:latest & :demo)
-    if: ${{ hashFiles('package.json') != '' }}
+    if: ${{ hashFiles('app/package.json') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,8 +35,8 @@ jobs:
       - name: Build & Push Production/Compose Image (:latest)
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile
+          context: ./app
+          file: ./app/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ steps.meta.outputs.owner }}/haat:latest
@@ -47,8 +47,8 @@ jobs:
       - name: Build & Push Single-Command Demo Image (:demo)
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile.allinone
+          context: ./app
+          file: ./app/Dockerfile.allinone
           push: true
           tags: |
             ghcr.io/${{ steps.meta.outputs.owner }}/haat-demo:latest

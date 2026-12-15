@@ -23,9 +23,9 @@ playwright-report/
 test-results/
 
 # Autoresearch transient files (results.tsv stays untracked during runs; summaries go to docs/benchmarks/)
-autoresearch/*/run.log
-autoresearch/*/results.tsv
-autoresearch/*/BUDGET
+docs/autoresearch/*/run.log
+docs/autoresearch/*/results.tsv
+docs/autoresearch/*/BUDGET
 
 # Python & OS
 __pycache__/

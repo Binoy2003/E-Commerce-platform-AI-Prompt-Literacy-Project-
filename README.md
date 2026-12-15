@@ -1,89 +1,57 @@
-# Haat — the marketplace that shops with you
+# Haat (হাট) — The Bangladesh Marketplace That Shops With You
 
-> **Working name.** *Haat* (হাট) is the Bengali word for a traditional open-air village market.
-> Haat is a full-stack, multi-vendor e-commerce platform for Bangladeshi makers and independent brands.
-> Its headline feature is **Haat Concierge**, an AI shopping agent that builds a cart for you, plus an **agent-ready storefront** that outside AI agents (Gemini, ChatGPT and others) can browse and buy from.
+> **Haat** is a full-stack, multi-vendor e-commerce platform built specifically for the **Bangladesh market** — combining calm, human-crafted Bangladeshi editorial design (*Aarong × Aranya*), **Haat Concierge** (Bangla/Banglish/English voice & visual AI shopping agent), **5 zero-GPU mind-bending features** (AI Virtual Dress Trial, AI *Dor-Dam* Bargain Negotiator, Bangla Voice Shopping, 60fps Dhaka Room Visualizer, South Asian Smart Fit), an **Agent-Ready Storefront** (`/.well-known/ucp`, `/api/agent/v1`), and **100% pull-and-run Docker portability** on **\$0 free-tier cloud**.
 
-**Course:** AI Prompt Literacy, Fall 2026
-**Brief:** [E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md) (original PDF alongside)
-**Status:** 🟡 Phase 0 — Planning (this repo currently contains the plan only, no application code yet)
+**Course:** AI Prompt Literacy, Fall 2026 · **Brief:** [E-Commerce_Platform_Project_Proposal-v2.md](./docs/proposal/E-Commerce_Platform_Project_Proposal-v2.md) (original [PDF](./E-Commerce_Platform_Project_Proposal-v2.pdf))
+**Status:** 🟡 Phase 0 — Planning, 4-Seat Adversarial Council Audit (`DEC-001`) & Docker/GHCR Setup Complete
 
 ---
 
-## Why this project should win
+## Clean Repository Separation (`docs/` vs `app/`)
 
-| Award criterion | How Haat answers it |
+| Folder | What Lives Here |
 |---|---|
-| **Beautiful** | A custom design system inspired by Bangladeshi textiles (nakshi kantha, jamdani), motion-rich UI, dark mode, Bangla/English. See [09-design-system.md](./docs/09-design-system.md) |
-| **Smashable** (impressive, demo-ready) | An agentic AI concierge, visual (photo) search, real-time chat, live order tracking, and an agent-commerce API. See [04-headline-feature.md](./docs/04-headline-feature.md) |
-| **Shows how it was built** | Every prompt and AI session is logged in [`prompts/`](./prompts/). Decisions are recorded as ADRs, and a Karpathy-style **autoresearch** loop leaves a traceable experiment log. See [12-autoresearch-plan.md](./docs/12-autoresearch-plan.md) |
-| **Measured, not claimed** | Benchmarked against Daraz, Aarong, Etsy and a Shopify reference store on Core Web Vitals, accessibility, search relevance and load. See [11-benchmarking-plan.md](./docs/11-benchmarking-plan.md) |
+| **[`docs/`](./docs/README.md)** | **ALL Markdown documentation** — 24 planning specs (`plan/`), live trackers & brand/learning bibles (`trackers/`), 12 specialist AI agents (`agents/`), faculty prompts & sessions (`prompts/`), Karpathy autoresearch tracks (`autoresearch/`), cybersecurity specs (`security/`), and Adversarial Council verdicts (`decisions/`) |
+| **`app/`** | **ALL coding, scripts & deployment files** — Next.js App Router source (Phase 1+), `Dockerfile`, `Dockerfile.allinone`, `.env.example`, `vercel.json`, `render.yaml`, and `app/scripts/` (zero `.md` files inside `app/`) |
+| Root (minimal) | Only tool-required auto-discovery files (`README.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`), `docker-compose.yml`, `docker-compose.ghcr.yml`, `.gitignore`, original PDF, and hidden tool folders (`.agents/`, `.githooks/`, `.github/`) |
 
 ---
 
-## 📚 Planning documents (read in order)
+## Quick Links
 
-| # | Document | What it covers |
+- **Cold-Start & Continuity:** [BOOT.md](./docs/trackers/BOOT.md) · [HANDOFF.md](./docs/trackers/HANDOFF.md) · [REMAINING.md](./docs/trackers/REMAINING.md) · [TODO.md](./docs/trackers/TODO.md) · [STATUS.md](./docs/trackers/STATUS.md) · [LESSONS_LEARNED.md](./docs/trackers/LESSONS_LEARNED.md)
+- **Design & Brand Bible:** [BRAND_ASSETS.md](./docs/trackers/BRAND_ASSETS.md) · [Visual Media Research (Gemini & Flow)](./docs/plan/22-visual-media-market-research.md)
+- **Specialist AI Team:** [12 Agents Roster](./docs/agents/README.md) · [Council Verdict DEC-001](./docs/decisions/DEC-001-plan-eval-and-docker-portability.md)
+- **Faculty AI Process Audit:** [Verbatim Prompts Log](./docs/prompts/PROMPTS_LOG.md) · [Exported AI Sessions](./docs/prompts/README.md) · [Autoresearch Tracks](./docs/autoresearch/README.md)
+- **Security & \$0 Deployment:** [SECURITY.md](./docs/trackers/SECURITY.md) · [Guardrails & Cybersecurity](./docs/plan/18-guardrails-and-cybersecurity.md) · [Free-Tier Deployment](./docs/plan/19-free-tier-deployment.md) · [Docker & GHCR Guide](./docs/plan/23-plan-evaluation-and-docker-guide.md)
+
+---
+
+## Complete 24-Document Planning Suite (`docs/plan/`)
+
+| # | Document | Focus |
 |---|---|---|
-| 01 | [Vision & Concept](./docs/01-vision-and-concept.md) | Problem, audience, positioning, personas, success metrics |
-| 02 | [Market & Industry Research](./docs/02-market-research.md) | 2026 e-commerce trends, competitors, which features the industry needs, sources |
-| 03 | [Requirements & Feature Backlog](./docs/03-requirements.md) | Required FR/NFR traceability, extra features, MoSCoW priorities |
-| 04 | [Headline Feature: Concierge + Agent-Ready Store](./docs/04-headline-feature.md) | Deep spec of the differentiator |
-| 05 | [System Architecture](./docs/05-architecture.md) | C4 diagrams, request flows, deployment, realtime, AI pipeline |
-| 06 | [Data Model](./docs/06-data-model.md) | ERD, tables, indexes, row-level security |
-| 07 | [API Design](./docs/07-api-design.md) | Internal API, server actions, agent-commerce endpoints, webhooks |
-| 08 | [Sitemap & Information Architecture](./docs/08-sitemap-and-ia.md) | Page tree, user flows, URL scheme, SEO sitemap |
-| 09 | [Design System](./docs/09-design-system.md) | Brand, tokens, typography, motion, components, accessibility |
-| 10 | [Tech Stack & ADRs](./docs/10-tech-stack-and-adrs.md) | Stack choices and architecture decision records |
-| 11 | [Benchmarking Plan](./docs/11-benchmarking-plan.md) | Metrics, targets, tools, competitor benchmark protocol |
-| 12 | [Autoresearch Plan](./docs/12-autoresearch-plan.md) | Applying Karpathy's `autoresearch` to this project |
-| 13 | [Testing, Security & Reliability](./docs/13-testing-security-reliability.md) | Test pyramid, OWASP, backups, error handling |
-| 14 | [Roadmap & Milestones](./docs/14-roadmap.md) | Phases, deliverables, definition of done |
-| 15 | [AI Workflow, Skills & Tools](./docs/15-ai-workflow-and-skills.md) | Skills used and needed, plugins, MCP servers, the prompt-logging protocol |
-| 16 | [Risks & Open Decisions](./docs/16-risks-and-open-decisions.md) | What needs your input, risk register |
-| 17 | [Multi-Agent Orchestration, Hooks & Handoffs](./docs/17-multi-agent-orchestration.md) | Gemini Neon orchestrator, model tiering, clean-session QA/bug/feature sub-agents, adversarial council ("no yes guys"), Git & Antigravity hooks, handoff continuity |
-| 18 | [Guardrails & Cybersecurity Test Suite](./docs/18-guardrails-and-cybersecurity.md) | AI/OWASP/cost/dev guardrails (`G-*`) and 11-suite free cybersecurity test program (`SEC-01`–`SEC-11`) |
-| 19 | [Free-Tier-Only Deployment Guide](./docs/19-free-tier-deployment.md) | \$0 stack (Vercel Hobby, Supabase Free + 5-day keep-alive, Gemini Free, GitHub Actions CI/Security/Backups, Render/Docker fallback) |
-| 20 | [Master Website Test Case Suite (Senior QA)](./docs/20-master-test-cases.md) | 126 numbered end-to-end/edge-case/race/a11y/perf test cases (`TC-AUTH`–`TC-NFR`), paired with 20 LLM red-team + 10 financial + 14-table RLS security matrices |
-| 21 | [Bangladesh Market Specification](./docs/21-bangladesh-market-spec.md) | Locked BD-first localization: BDT (`৳`), COD + SSLCommerz (bKash/Nagad/Rocket), 8 divisions / 64 districts / 495 upazilas, Banglish search, BD couriers, Eid/Boishakh calendar |
-| 22 | [Visual Media Market Research (Gemini & Flow)](./docs/22-visual-media-market-research.md) | Live research on Aarong/Aranya/Sailor & 2026 human-editorial authenticity, anti-AI-slop rules, Gemini photo + Google Flow (Veo) video shot list, prompt blueprints & `ffmpeg` web compression |
-| 23 | [Plan Evaluation & Portable Docker/GHCR Guide](./docs/23-plan-evaluation-and-docker-guide.md) | 4-seat Adversarial Council audit (`DEC-001`), stakeholder UX/security/schema fixes, and pull-and-run Docker (`docker compose up` & single-command `ghcr.io/shtasin/haat-demo:latest`) |
-| 24 | [Mind-Bending 2026 Features (Zero-GPU & \$0 Free Cloud)](./docs/24-mind-bending-features-research.md) | Live 2026 research + architecture for AI Virtual Dress Trial (HF ZeroGPU `CatVTON`), AI *Dor-Dam* Negotiator, Bangla Voice Shopping (`bn-BD`), 60fps Dhaka Room Visualizer, and South Asian Smart Fit |
-
-**Other folders & root files**
-
-- [`BOOT.md`](./BOOT.md) — 1-page zero-reminder cold-start guide for any new AI session or model (paired with auto-loaded [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md), and [`.github/copilot-instructions.md`](./.github/copilot-instructions.md))
-- [`agents/`](./agents/README.md) — **12 specialist AI agent blueprints** (Orchestrator, Builders, UI Craftsman, AI Concierge Engineer, Verifier, Clean-Session Tester, Bug Finder, Different-Model Feature Finder, Autoresearch, Benchmark, and Adversarial Council)
-- [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) — **AI mistake log & learning memory** (`L-001`–`L-009`+, auto-injected at startup so future AI agents never repeat past errors)
-- [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) — **mandatory brand color palette, typography, human-to-human copy, media directory, and Anti-AI-Slop rules** followed by every AI agent
-- [`REMAINING.md`](./REMAINING.md) — **live "what is left to do" record** (contains ONLY unfinished tasks + burn-down count; remove items as you finish them)
-- [`TODO.md`](./TODO.md) — complete historical checklist (both done `[x]` and pending `[ ]`) across every phase, blocker, QA gate, autoresearch track, benchmark, and submission deliverable
-- [`HANDOFF.md`](./HANDOFF.md) & [`STATUS.md`](./STATUS.md) — live continuity state so any new AI agent or model can resume immediately
-- [`prompts/`](./prompts/) — verbatim prompt log, reusable prompt templates, and full AI session transcripts for faculty review
-- [`autoresearch/`](./autoresearch/) — `program.md` files for each autonomous optimization track
-- [`.agents/skills/`](./.agents/skills/) — 7 project-specific agent skills installed in this workspace
-- [`.agents/hooks.json`](./.agents/hooks.json) & [`.githooks/`](./.githooks/) — automated `SessionStart` context injection, `PreInvocation` prompt-log & session-limit guards, `PreToolUse` safety guard, `Stop` auto-checkpoint, Git `pre-commit` secret block, and Git `post-commit` auto-push hook
-- [`SECURITY.md`](./SECURITY.md) & [`security/`](./security/rls-matrix.md) — security policy, RLS access matrix (`SEC-05`), 20 LLM red-team attack cases (`SEC-10`), financial/webhook security specs (`SEC-07`), and HTTP header verifier ([`scripts/security/check-headers.mjs`](./scripts/security/check-headers.mjs))
-- Deployment & Docker files (100% free tier + pull-and-run anywhere): [`.env.example`](./.env.example), [`Dockerfile`](./Dockerfile), [`Dockerfile.allinone`](./Dockerfile.allinone), [`docker-compose.yml`](./docker-compose.yml), [`docker-compose.ghcr.yml`](./docker-compose.ghcr.yml), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`.github/workflows/`](./.github/workflows/ci.yml) (`ci.yml`, `security.yml`, `keepalive-and-backup.yml`, `docker-publish.yml`), and [`.github/dependabot.yml`](./.github/dependabot.yml)
-- [`scripts/`](./scripts/) — session export (`export_ai_session.py`), Git/hook setup (`setup-git.sh`), and security header checker (`security/check-headers.mjs`)
-
----
-
-## Quick summary of the plan
-
-```mermaid
-flowchart LR
-    P0["Phase 0<br/>Planning ✅"] --> P1["Phase 1<br/>Foundation"]
-    P1 --> P2["Phase 2<br/>Core commerce"]
-    P2 --> P3["Phase 3<br/>Messaging + Seller"]
-    P3 --> P4["Phase 4<br/>Concierge + Agent API"]
-    P4 --> P5["Phase 5<br/>Autoresearch + Benchmarks"]
-    P5 --> P6["Phase 6<br/>Polish, Demo, Submit"]
-```
-
-**Stack (proposed):** Next.js (App Router, TypeScript) · Tailwind CSS + shadcn/ui + Motion · Supabase (Postgres, Auth, Realtime, Storage, pgvector) · Drizzle ORM · Stripe (test mode) + SSLCommerz sandbox (bKash/Nagad/cards) · Gemini API (chat, vision, embeddings) · Vercel · Vitest + Playwright + Lighthouse CI + k6.
-
-## Submission deliverables (from the brief)
-
-- [ ] GitHub repository with full source and a clear README (setup + headline feature) → this file will grow into it
-- [ ] Prompts log → [`prompts/PROMPTS_LOG.md`](./prompts/PROMPTS_LOG.md) + [`prompts/sessions/`](./prompts/sessions/)
+| 01 | [Vision & Concept](./docs/plan/01-vision-and-concept.md) | Problem, audience, positioning, personas, demo metrics |
+| 02 | [Market Research](./docs/plan/02-market-research.md) | 2026 agentic commerce, competitors, industry benchmarks |
+| 03 | [Requirements & Backlog](./docs/plan/03-requirements.md) | Required FR/NFR traceability + `XF-01`–`XF-21` MoSCoW priorities |
+| 04 | [Headline Feature](./docs/plan/04-headline-feature.md) | Haat Concierge + Agent-Ready Storefront deep spec |
+| 05 | [System Architecture](./docs/plan/05-architecture.md) | C4 diagrams, request flows, deployment, caching |
+| 06 | [Data Model](./docs/plan/06-data-model.md) | ERD, integer `*_paisa` schema, RLS, column guards, seed plan |
+| 07 | [API Design](./docs/plan/07-api-design.md) | Server actions, webhooks, `/api/agent/v1`, Concierge tools |
+| 08 | [Sitemap & IA](./docs/plan/08-sitemap-and-ia.md) | Routes, user flows, URL/SEO conventions |
+| 09 | [Design System](./docs/plan/09-design-system.md) | Modern Haat UI tokens, typography, motion, components |
+| 10 | [Tech Stack & ADRs](./docs/plan/10-tech-stack-and-adrs.md) | Stack choices + `ADR-001`–`ADR-008` |
+| 11 | [Benchmarking Plan](./docs/plan/11-benchmarking-plan.md) | `B1–B11` metrics, Daraz/Aarong/Etsy comparison protocol |
+| 12 | [Autoresearch Plan](./docs/plan/12-autoresearch-plan.md) | Karpathy `autoresearch` adapted for 3 CPU-friendly tracks |
+| 13 | [Testing, Security & Reliability](./docs/plan/13-testing-security-reliability.md) | Test pyramid, OWASP, backups, CI |
+| 14 | [Roadmap & Milestones](./docs/plan/14-roadmap.md) | Phases 0–6 + mandatory Phase 1.5 Pre-Frontend Visual Demo Gate |
+| 15 | [AI Workflow, Skills & Tools](./docs/plan/15-ai-workflow-and-skills.md) | 7 workspace skills, 7 hooks, plugins, MCP servers |
+| 16 | [Risks & Open Decisions](./docs/plan/16-risks-and-open-decisions.md) | Decisions `D1–D11`, risk register |
+| 17 | [Multi-Agent Orchestration](./docs/plan/17-multi-agent-orchestration.md) | Gemini Neon orchestrator, tiering, clean-session QA/bug/feature scouts, council |
+| 18 | [Guardrails & Cybersecurity](./docs/plan/18-guardrails-and-cybersecurity.md) | 4-layer guardrails (`G-*`) + 11-suite free security test plan (`SEC-01..11`) |
+| 19 | [Free-Tier-Only Deployment](./docs/plan/19-free-tier-deployment.md) | \$0 stack (Vercel Hobby, Supabase Free Postgres, Gemini Free, GH Actions) |
+| 20 | [Master Website Test Cases](./docs/plan/20-master-test-cases.md) | 20-year Senior QA suite: 131 `TC-*` cases + 23 `RT-*` + 10 `FIN-*` + RLS matrix |
+| 21 | [Bangladesh Market Spec](./docs/plan/21-bangladesh-market-spec.md) | BDT (`৳`), COD + SSLCommerz, 64 districts, Banglish search, Eid/Boishakh |
+| 22 | [Visual Media Research](./docs/plan/22-visual-media-market-research.md) | Real BD editorial research + Gemini photo / Google Flow (Veo) video pipeline |
+| 23 | [Plan Eval & Docker Guide](./docs/plan/23-plan-evaluation-and-docker-guide.md) | Council audit fixes + one-command `docker compose up` & `ghcr.io/shtasin/haat-demo:latest` |
+| 24 | [Mind-Bending 2026 Features](./docs/plan/24-mind-bending-features-research.md) | Zero-GPU / \$0 free-cloud AI Dress Trial, *Dor-Dam*, Voice, Dhaka Room Visualizer, Smart Fit |

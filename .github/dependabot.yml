@@ -9,7 +9,7 @@ updates:
       - "security"
 
   - package-ecosystem: "npm"
-    directory: "/"
+    directory: "/app"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

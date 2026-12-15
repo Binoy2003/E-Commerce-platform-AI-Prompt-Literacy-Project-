@@ -45,13 +45,16 @@ jobs:
       - name: Validate hooks.json and Python scripts
         run: |
           python3 -m json.tool .agents/hooks.json > /dev/null
-          python3 -m py_compile .agents/hooks/*.py scripts/export_ai_session.py
-          node --check scripts/security/check-headers.mjs
+          python3 -m py_compile .agents/hooks/*.py app/scripts/export_ai_session.py
+          node --check app/scripts/security/check-headers.mjs
 
   app-quality:
     name: Lint, Typecheck, Tests & Build
-    if: ${{ hashFiles('package.json') != '' }}
+    if: ${{ hashFiles('app/package.json') != '' }}
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
 
@@ -60,6 +63,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -81,8 +85,11 @@ jobs:
   e2e-and-a11y:
     name: Playwright E2E, Axe A11y & Lighthouse CI
     needs: app-quality
-    if: ${{ hashFiles('playwright.config.ts') != '' }}
+    if: ${{ hashFiles('app/playwright.config.ts') != '' }}
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -90,6 +97,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e

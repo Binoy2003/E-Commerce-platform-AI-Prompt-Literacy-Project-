@@ -33,8 +33,11 @@ jobs:
 
   dependency-audit:
     name: SEC-02 Dependency Vulnerability Audit (pnpm audit)
-    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+    if: ${{ hashFiles('app/pnpm-lock.yaml') != '' }}
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -42,11 +45,12 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
       - run: pnpm audit --audit-level=high
 
   codeql:
     name: SEC-03 SAST (GitHub CodeQL — Free for Public Repos)
-    if: ${{ hashFiles('package.json') != '' }}
+    if: ${{ hashFiles('app/package.json') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -68,7 +72,7 @@ jobs:
       - name: Verify HTTP Security Headers (SEC-04)
         env:
           TARGET_URL: ${{ inputs.target_url || secrets.DEPLOY_URL }}
-        run: node scripts/security/check-headers.mjs "$TARGET_URL"
+        run: node app/scripts/security/check-headers.mjs "$TARGET_URL"
 
       - name: OWASP ZAP Baseline Scan (SEC-09 — Haat Deployment Only)
         uses: zaproxy/action-baseline@v0.14.0

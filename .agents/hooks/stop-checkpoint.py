@@ -65,7 +65,7 @@ def main() -> None:
     # Hard session limit hit: perform failsafe local checkpoint commit automatically
     if reason in HARD_STOP_REASONS:
         ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        handoff_path = root / "HANDOFF.md"
+        handoff_path = root / "docs" / "trackers" / "HANDOFF.md"
         note = (
             f"\n\n---\n\n## Emergency Auto-Checkpoint ({ts})\n\n"
             f"- **Reason:** `{reason}` (hard session limit)\n"
@@ -97,8 +97,8 @@ def main() -> None:
                     "reason": (
                         f"[HAAT HANDOFF GUARD] Uncommitted changes remain on branch `{branch}`:\n"
                         f"{status}\n\n"
-                        "Per AGENTS.md Rule 4, update HANDOFF.md, STATUS.md, and prompts/PROMPTS_LOG.md "
-                        "(as applicable) and create a git commit before ending the turn."
+                        "Per AGENTS.md Rule 4, update docs/trackers/{HANDOFF,STATUS,REMAINING,TODO}.md "
+                        "and docs/prompts/PROMPTS_LOG.md (as applicable) and create a git commit before ending the turn."
                     ),
                 }
             )

@@ -55,8 +55,8 @@ def main() -> None:
     msg = (
         f"[HAAT SESSION-LIMIT GUARD — {urgency}] Trajectory has reached {steps} steps "
         f"(threshold {bucket}). Before the session limit ends, finish your current atomic unit, "
-        "update HANDOFF.md, STATUS.md, and prompts/PROMPTS_LOG.md, and make a git checkpoint commit "
-        "(`wip(handoff): <summary> [push]`) so the next AI agent or model can resume immediately."
+        "update docs/trackers/{HANDOFF,STATUS,REMAINING,TODO}.md and docs/prompts/PROMPTS_LOG.md, "
+        "and make a git checkpoint commit (`wip(handoff): <summary> [push]`) so the next AI agent or model can resume immediately."
     )
 
     out = {

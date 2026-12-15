@@ -47,10 +47,10 @@ def main() -> None:
     recent = run_git(root, "log", "-n", "3", "--oneline")
     dirty = run_git(root, "status", "--short")
 
-    handoff = read_snippet(root / "HANDOFF.md", 2200)
-    status = read_snippet(root / "STATUS.md", 900)
-    remaining = read_snippet(root / "REMAINING.md", 1600)
-    lessons = read_snippet(root / "LESSONS_LEARNED.md", 1800)
+    handoff = read_snippet(root / "docs" / "trackers" / "HANDOFF.md", 2200)
+    status = read_snippet(root / "docs" / "trackers" / "STATUS.md", 900)
+    remaining = read_snippet(root / "docs" / "trackers" / "REMAINING.md", 1600)
+    lessons = read_snippet(root / "docs" / "trackers" / "LESSONS_LEARNED.md", 1800)
 
     parts = [
         "[HAAT CONTINUITY CONTEXT — injected on SessionStart]",
@@ -69,19 +69,20 @@ def main() -> None:
     if lessons:
         parts.append("--- LESSONS_LEARNED.md (DO NOT REPEAT THESE MISTAKES) ---\n" + lessons)
     parts.append(
-        "--- Specialist Agents (agents/) ---\n"
+        "--- Specialist Agents (docs/agents/) ---\n"
         "01-orchestrator-gemini-neon | 02-builder-lite (flash) | 03-builder-fullstack | "
         "04-ui-craftsman | 05-ai-concierge-engineer | 06-verifier-senior (pro, clean) | "
         "07-tester-qa (clean) | 08-bug-finder-security (pro, clean) | "
         "09-feature-finder (diff model, clean) | 10-autoresearch-scientist | "
         "11-benchmark-perf-engineer | 12-adversarial-council (4 seats, no yes guys). "
-        "Full startup guide: BOOT.md & agents/README.md."
+        "Full startup guide: docs/trackers/BOOT.md & docs/agents/README.md. All code lives in app/."
     )
     parts.append(
-        "Mandatory reminders (AGENTS.md & BRAND_ASSETS.md): log every user prompt verbatim in "
-        "prompts/PROMPTS_LOG.md, follow BRAND_ASSETS.md (strictly zero generic AI design; get human "
-        "approval on Pre-Frontend Visual Demo before full frontend), never guess when uncertain "
-        "(ask human first, Adversarial Council only if delegated), and commit + update HANDOFF.md/REMAINING.md/TODO.md before stopping."
+        "Mandatory reminders (AGENTS.md & docs/trackers/BRAND_ASSETS.md): log every user prompt verbatim in "
+        "docs/prompts/PROMPTS_LOG.md, follow docs/trackers/BRAND_ASSETS.md (strictly zero generic AI design; get human "
+        "approval on Pre-Frontend Visual Demo before full frontend), put ALL coding files in app/ and ALL .md files in docs/, "
+        "never guess when uncertain (ask human first, Adversarial Council only if delegated), "
+        "and commit + update docs/trackers/{HANDOFF,REMAINING,TODO,LESSONS_LEARNED}.md before stopping."
     )
 
     out = {

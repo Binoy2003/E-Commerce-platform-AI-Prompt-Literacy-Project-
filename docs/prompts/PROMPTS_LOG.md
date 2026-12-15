@@ -1,0 +1,181 @@
+# Verbatim Prompts Log
+
+> **Rules (from [`AGENTS.md`](../../AGENTS.md)):**
+> 1. Every user prompt is appended **verbatim** — no typo fixes, no paraphrasing.
+> 2. Secrets (if any ever appear) are replaced with `[REDACTED]` and noted.
+> 3. Never delete or rewrite earlier entries; corrections go in a new entry.
+> 4. Full transcripts live in [`sessions/`](./sessions/).
+
+## Entry Template
+
+```markdown
+### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Session `<conversation-id>` · Model: <human-readable model name>
+
+**Prompt (verbatim):**
+
+> <verbatim prompt>
+
+**Outcome:** <1–3 lines describing what was produced/changed with relative links and skills/tools used>
+```
+
+---
+
+### P-001 · 2026-12-15 13:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (Medium)
+
+**Prompt (verbatim):**
+
+> make the pdf file md file... nothing should be changed from it
+
+**Outcome:** Extracted text and formatting from [E-Commerce_Platform_Project_Proposal-v2.pdf](../../E-Commerce_Platform_Project_Proposal-v2.pdf) using `read_file` and `pdftotext`, and created verbatim Markdown copy at [E-Commerce_Platform_Project_Proposal-v2.md](../proposal/E-Commerce_Platform_Project_Proposal-v2.md).
+
+---
+
+### P-002 · 2026-12-15 13:58 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Claude Opus 5.5 (High)
+
+**Prompt (verbatim):**
+
+> i need to build this for my project... the goal is to make more better output with By building this thing and also add more features to it. We have to show how it was built, and the award goes to the person who made the most beautiful and smashable project. You build it, modify it, do auto research, add benchmarkings, find the features which are working right now, which are needed by the industry, make site maps, make architectural designs. Make sure you put all the prompts that has been given to the AI in a separate folder, or you can add the sessions to the folder so that the faculties can see that how we have built it. Now this is the part for planning only, you make as many as MD files as it needs to start the project. 
+>
+> You can also mention all the skills that you have been used and also you need to find the skills that you will need to build the projects and install them. You also use the auto-research repository by Andrew Karpathy for building this project. Now you give me the full plan. 
+
+**Outcome:** Researched `karpathy/autoresearch` (Firecrawl scrape of README + `program.md`), 2026 agentic commerce trends/UCP/ACP/Core Web Vitals/benchmarks (`search_web`), local dev specs, and marketplace plugins (`search_marketplace`). Created [README.md](../README.md), [AGENTS.md](../../AGENTS.md), planning docs [01](../plan/01-vision-and-concept.md)–[16](../plan/16-risks-and-open-decisions.md), 3 Karpathy-style autoresearch tracks in [autoresearch/](../autoresearch/README.md), and 4 initial workspace skills in [`.agents/skills/`](../../.agents/skills/).
+
+---
+
+### P-003 · 2026-12-15 14:01 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> I have created a GitHub repository for this. Here are the things to add to the GitHub repository. The username will be ShahriarHasan and the Gmail will be shahriarhasantasin85@gmail.com. 
+
+**Outcome:** Checked GitHub MCP (`get_me` showed `hacksawn`, not `ShahriarHasan`) and local `gh auth status` (not logged in). Per the zero-guessing rule, initialized local Git repo on `main` with `user.name = ShahriarHasan` and `user.email = shahriarhasantasin85@gmail.com`, installed Git hooks via [`scripts/setup-git.sh`](../../app/scripts/setup-git.sh), committed the full planning repository locally, and logged Open Decision D10 asking for the exact repository URL and GitHub auth before pushing.
+
+---
+
+### P-004 · 2026-12-15 14:12 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> While building this project, Gemini Neon will be the main orchestrator agent. It will divide the task between different sub-agents. Make sure that which tasks are easier to do are done by the lower AI models, but the check will be done by the higher AI models. And the tester of this project should be with a new session. This will be also a new sub-agent. Make a hook that after some few new things added, it will be pushed to the GitHub. If multiple agents are working, they will work in a separate branch if they are doing separate works. And if all of them are passes, then they will merge it to the main branch. Make sure the tester will also have a clear session. It will be a sub-agent. The new feature finder will be a new AI model with a new session. It will also be a sub-agent. The bug finder will also be a new AI agent with a clear session. It will also be the sub-agent. And if any thing occur that AI isn't sure about, it shouldn't do any guessing work. It should ask the human first. And if the human isn't enough to give a solution, then it will create a pool of agents that will discuss among them, grill their answers, and based on that, they will take the decision. There will be no yes guys. And before the session limit ends, make sure that any of the AI agents running the task will make a git commit. And make sure it will note down what it has done before it has stopped, because if I add a new AI agent or new AI model, it should be able to run the task after the task has been done till then. 
+
+**Outcome:** Designed and added full multi-agent orchestration architecture in [docs/17-multi-agent-orchestration.md](../plan/17-multi-agent-orchestration.md); updated [AGENTS.md](../../AGENTS.md), [README.md](../README.md), [docs/15-ai-workflow-and-skills.md](../plan/15-ai-workflow-and-skills.md), and [docs/16-risks-and-open-decisions.md](../plan/16-risks-and-open-decisions.md); installed 3 new workspace skills (`orchestrator-workflow`, `adversarial-council`, `session-handoff`); implemented Git auto-push hook [`.githooks/post-commit`](../../.githooks/post-commit) and Antigravity lifecycle hooks in [`.agents/hooks.json`](../../.agents/hooks.json); created [`HANDOFF.md`](../trackers/HANDOFF.md), [`STATUS.md`](../trackers/STATUS.md), [`prompts/`](./README.md), and [`scripts/export_ai_session.py`](../../app/scripts/export_ai_session.py); exported session transcript and committed cleanly to `main`.
+
+---
+
+### P-005 · 2026-12-15 14:12 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Finish all the tasks that have been given on the prompt and the task that has been left from the previous prompt. Make sure you add a to-do where you can track all the things. 
+
+**Outcome:** Audited every requirement from P-001–P-004, created the master checklist at [`TODO.md`](../trackers/TODO.md) covering Phases 0–6, all `FR-*`/`NFR-*`/`XF-*` IDs, open blockers, benchmarks, autoresearch tracks, and submission items; linked `TODO.md` into [`README.md`](../README.md), [`AGENTS.md`](../../AGENTS.md), [`HANDOFF.md`](../trackers/HANDOFF.md), [`STATUS.md`](../trackers/STATUS.md), and [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py); updated [`docs/15-ai-workflow-and-skills.md`](../plan/15-ai-workflow-and-skills.md) Session 1 tool list, verified 0 broken links, re-exported Session 1 transcript, and committed to `main`.
+
+---
+
+### P-006 · 2026-12-15 14:13 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> https://github.com/SHTasinIn this GitHub profile, the repository has been created. 
+
+**Outcome:** Located public empty repository `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` via GitHub MCP (`search_repositories`), configured `origin` via [`scripts/setup-git.sh`](../../app/scripts/setup-git.sh), and attempted `git push -u origin main`. Push returned HTTP 403 (`Permission denied to hacksawn`) because local `gh` CLI is currently authenticated only as `hacksawn`; updated [`HANDOFF.md`](../trackers/HANDOFF.md), [`TODO.md`](../trackers/TODO.md), and [`docs/16-risks-and-open-decisions.md`](../plan/16-risks-and-open-decisions.md) with exact instructions to switch/login as `SHTasin` and push.
+
+---
+
+### P-007 · 2026-12-15 14:15 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Make MD files, hooks, and other things that an AI agent needs to start the work and don't need to remember him everything when it starts. And you can also find Agents that is needed to complete the job. You can add the agents on a folder and make MD files according to them to use them in the project. 
+
+**Outcome:** Created zero-reminder cross-tool startup files ([`BOOT.md`](../trackers/BOOT.md), [`GEMINI.md`](../../GEMINI.md), [`CLAUDE.md`](../../CLAUDE.md), [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md)); built a complete 12-agent specialist roster in [`agents/`](../agents/README.md) (`01-orchestrator-gemini-neon` through `12-adversarial-council`) with copy-pasteable system prompts, model tiers, and clean-session contracts; added 3 new hooks ([`.agents/hooks/pre-tool-safety.py`](../../.agents/hooks/pre-tool-safety.py), [`.agents/hooks/prompt-log-guard.py`](../../.agents/hooks/prompt-log-guard.py), [`.githooks/pre-commit`](../../.githooks/pre-commit)); upgraded `SessionStart` hook to inject the agent roster; smoke-tested all hooks, verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-008 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Also add the guardrails for the project, all the cybersecurity tests, and also make Files for deployment. The guidelines for deployment: it will be deployed using only the free version of services. 
+
+**Outcome:** Created hard guardrails and 11-suite cybersecurity test architecture ([`docs/18-guardrails-and-cybersecurity.md`](../plan/18-guardrails-and-cybersecurity.md), [`SECURITY.md`](../trackers/SECURITY.md), [`security/rls-matrix.md`](../security/rls-matrix.md), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml), [`security/financial-security-cases.md`](../security/financial-security-cases.md), [`scripts/security/check-headers.mjs`](../../app/scripts/security/check-headers.mjs)) and complete 100% free-tier-only deployment & CI/CD files ([`docs/19-free-tier-deployment.md`](../plan/19-free-tier-deployment.md), [`.env.example`](../../app/.env.example), [`vercel.json`](../../app/vercel.json), [`render.yaml`](../../app/render.yaml), [`Dockerfile`](../../app/Dockerfile), [`.dockerignore`](../../app/.dockerignore), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, [`.github/dependabot.yml`](../../.github/dependabot.yml)); validated all configs, verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-009 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Write down all the test cases that will be checked for testing the websites. Think like you are the senior tester of a company which has experience about 20 years. 
+
+**Outcome:** Authored the 20-year Principal QA Master Website Test Case Suite at [`docs/20-master-test-cases.md`](../plan/20-master-test-cases.md) (126 numbered release-gated test cases `TC-AUTH-001` through `TC-NFR-011` across auth/RBAC, catalog/search/PDP, multi-tab/multi-seller cart, checkout/webhooks/races, order state machine, seller/admin portals, Realtime messaging, Haat Concierge/visual search/Agent API, reviews/wishlist, responsive/bilingual/a11y, and perf/load/scale/security, linked to the 20 LLM red-team + 10 financial + 14-table RLS security matrices); wired directly into [`agents/07-tester-qa.md`](../agents/07-tester-qa.md), [`README.md`](../README.md), [`BOOT.md`](../trackers/BOOT.md), [`HANDOFF.md`](../trackers/HANDOFF.md), and [`TODO.md`](../trackers/TODO.md); verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-010 · 2026-12-15 14:19 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> This whole thing should be done for the Bangladesh market. And you also make an MD file for what is left to do. In that, we will track records of what things have not been done yet. 
+
+**Outcome:** Locked Haat specifically for the **Bangladesh market** in [`docs/21-bangladesh-market-spec.md`](../plan/21-bangladesh-market-spec.md) (BDT `৳` primary, COD + SSLCommerz bKash/Nagad/Rocket upgraded to Must in [`docs/03-requirements.md`](../plan/03-requirements.md), 8 Divisions / 64 Districts / 495 Upazilas static geo data, Banglish search & Concierge support, BD courier zones, Eid/Pohela Boishakh retail calendar, `Asia/Dhaka` timezone, Singapore low-latency hosting) and created [`REMAINING.md`](../trackers/REMAINING.md) tracking all 63 remaining unfinished tasks with burn-down summary; wired `REMAINING.md` into [`AGENTS.md`](../../AGENTS.md), [`BOOT.md`](../trackers/BOOT.md), [`README.md`](../README.md), [`HANDOFF.md`](../trackers/HANDOFF.md), [`TODO.md`](../trackers/TODO.md), and [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py); verified links & hook, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-011 · 2026-12-15 14:28 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> I have another account signed in in my GitHub CLI. I want to switch to another account so that I can push my git to the GitHub. Can you help me on that? 
+
+**Outcome:** Verified `gh` CLI v2.102.0 supports multi-account login & `gh auth switch --user`, and provided exact terminal steps to add `SHTasin` alongside `hacksawn`, switch active accounts cleanly, and push `main` to GitHub.
+
+---
+
+### P-012 · 2026-12-15 14:30 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> For the website design, I don't want it to be a generic AI design. I want it to be like the real websites. You can make AI-generated videos and images using Gemini and Flow and add them to this website. Make sure that the website looks more human-to-them. Before making the full frontend, you should give me a demo so that I know what will be done. For the images and the video, you do proper web search and market research before building those images and videos. After doing the market research, set them in the MD file and based on that, you will do the future works. And for the website assets brand color, you can make an MD file that all the AI agents will follow. 
+
+**Outcome:** Conducted live web & market research on real Bangladeshi lifestyle/craft stores (Aarong, Aranya, Sailor, Daraz BD), 2026 human-editorial authenticity trends, and Google Flow (Veo) + Gemini image/video web-performance best practices; authored [`docs/22-visual-media-market-research.md`](../plan/22-visual-media-market-research.md) (shot list, prompt blueprints, `ffmpeg` compression pipeline, `Save-Data` / `prefers-reduced-motion` rules) and [`BRAND_ASSETS.md`](../trackers/BRAND_ASSETS.md) (canonical 60/25/10/5 brand color palette, forbidden AI-slop blacklist, human-to-human copy rules, asset directory); synchronized [`docs/09-design-system.md`](../plan/09-design-system.md), [`agents/04-ui-craftsman.md`](../agents/04-ui-craftsman.md), and `design-review`; added mandatory **Phase 1.5 Pre-Frontend Visual Demo Gate** across [`docs/14-roadmap.md`](../plan/14-roadmap.md), [`REMAINING.md`](../trackers/REMAINING.md) (66 items), [`TODO.md`](../trackers/TODO.md), [`AGENTS.md`](../../AGENTS.md), and `SessionStart` hook; verified links/counts, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-013 · 2026-12-15 14:32 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> After you done all of the things you make eval of your plans that you have made. You will find the gaps, make a proposal, and discuss with your council for what to do, which will be the best option to add. You look at every aspect of it. You make sure that it will be easy for the customers, for the admins, or the maintainers, or anyone who will interact with this website. You make sure that everything is dockerized so that when we pull the docker image, just simply running it will make the whole website fully runnable. There should be nothing like it only works on my device. 
+
+**Outcome:** Convened the 4-seat Adversarial Decision Council ("No Yes Guys" — Systems Architect, Devil's Advocate, Pragmatist, Security Critic in brand-new `pro` sessions) across Blind Round 1 and Anonymized Cross-Grilling Round 2; recorded full verdict & dissent in [`docs/decisions/DEC-001-plan-eval-and-docker-portability.md`](../decisions/DEC-001-plan-eval-and-docker-portability.md) and [`docs/23-plan-evaluation-and-docker-guide.md`](../plan/23-plan-evaluation-and-docker-guide.md); adopted **ADR-008** in [`docs/10-tech-stack-and-adrs.md`](../plan/10-tech-stack-and-adrs.md) (unified Postgres 16 + Auth.js v5 + cursor realtime + fail-closed Docker demo mode); hardened [`docs/06-data-model.md`](../plan/06-data-model.md), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml) (`RT-21`), and encrypted CI backups; shipped complete pull-and-run Docker & GHCR stack ([`Dockerfile`](../../app/Dockerfile), [`Dockerfile.allinone`](../../app/Dockerfile.allinone), [`docker-compose.yml`](../../docker-compose.yml), [`docker-compose.ghcr.yml`](../../docker-compose.ghcr.yml), [`scripts/docker-entrypoint.sh`](../../app/scripts/docker-entrypoint.sh), [`scripts/docker-allinone-entrypoint.sh`](../../app/scripts/docker-allinone-entrypoint.sh), [`.github/workflows/docker-publish.yml`](../../.github/workflows/docker-publish.yml)); fixed all cross-doc contradictions & `stop-checkpoint.py` `fullyIdle` handling; verified all configs/YAML/links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-014 · 2026-12-15 14:50 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Also, make a md file for what has gone wrong before. It will be listed there so that in the future works, we don't do the same mistake again. It will be a learning phase for the AI. 
+
+**Outcome:** Created AI mistake log and continuous learning memory at [`LESSONS_LEARNED.md`](../trackers/LESSONS_LEARNED.md) pre-populated with 9 real Phase 0 mistakes & never-again rules (`L-001`–`L-009`: `edit_file` non-unique target duplication, `stop-checkpoint.py` `fullyIdle` bug, archived handoff link breakage, cross-doc hex/payment drift, Docker Supabase lock-in, column-level RLS & PgBouncer leaks, guest tracking deadlock & unencrypted CI dumps, `gh` account mismatch, and Vercel Hobby cron / Supabase 7-day pause traps); wired `LESSONS_LEARNED.md` into [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py), [`AGENTS.md`](../../AGENTS.md), [`BOOT.md`](../trackers/BOOT.md), [`GEMINI.md`](../../GEMINI.md), [`CLAUDE.md`](../../CLAUDE.md), [`README.md`](../README.md), [`HANDOFF.md`](../trackers/HANDOFF.md), and [`TODO.md`](../trackers/TODO.md); verified hook + 0 broken links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-015 · 2026-12-15 14:51 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> And we will introduce some insane features that have come to the industry right now, which will be mind-bending, like adding AI dress trial or something like that. It doesn't have to be exactly that I have said. You do the market research and then add it to the plan. Make sure they are very efficient to run on a low-end device without a graphics card. And if you want to use anything from the cloud, make sure they are free to use. 
+
+**Outcome:** Conducted live 2026 market & free-tier API research on cutting-edge low-end-CPU / zero-GPU e-commerce features; discovered Gemini Image-Editing API lacks a free tier (logged as `L-010` in [`LESSONS_LEARNED.md`](../trackers/LESSONS_LEARNED.md)) and architected 5 \$0 free-cloud, zero-GPU features in [`docs/24-mind-bending-features-research.md`](../plan/24-mind-bending-features-research.md): **AI Virtual Dress Trial** (`XF-17`, free HF ZeroGPU `CatVTON` + `<canvas>` resize + 4 BD presets + 2D offline fallback), **AI *Dor-Dam* BD Bargain & Bundle Negotiator** (`XF-18`, Gemini Flash Free + server-enforced floor price), **Voice-First Bangla/English Shopping** (`XF-19`, native Web Speech API `bn-BD`), **"See It in Your Dhaka Room" 2D Visualizer + Gemini Vision Stylist** (`XF-20`, 60fps zero-WebGL canvas), and **South Asian Smart Fit Predictor** (`XF-21`); integrated into [`docs/03-requirements.md`](../plan/03-requirements.md), [`docs/06-data-model.md`](../plan/06-data-model.md), [`docs/20-master-test-cases.md`](../plan/20-master-test-cases.md) (`TC-AI-014..018`), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml) (`RT-22`, `RT-23`), [`REMAINING.md`](../trackers/REMAINING.md) (72 items), [`TODO.md`](../trackers/TODO.md), [`README.md`](../README.md), [`BOOT.md`](../trackers/BOOT.md), and [`HANDOFF.md`](../trackers/HANDOFF.md); verified all YAML/counts/links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-016 · 2026-12-15 14:54 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Make all the md files live in a folder, and the coding files will live inside of a folder. 
+
+**Outcome:** Reorganized the entire repository cleanly via `git mv` into two top-level separation zones: **`docs/`** (all Markdown files — `plan/01..24`, `trackers/{BOOT,BRAND_ASSETS,HANDOFF,STATUS,TODO,REMAINING,LESSONS_LEARNED,SECURITY}.md`, `agents/`, `prompts/`, `autoresearch/`, `security/`, `decisions/`, `handoffs/`, `proposals/`, `benchmarks/`, `proposal/`, plus [`docs/README.md`](../README.md)) and **`app/`** (all coding, scripts, Dockerfiles, `.env.example`, `vercel.json`, `render.yaml`, with zero `.md` files inside `app/`); kept only minimal tool-required root auto-loaders (`README.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`) and root `docker-compose*.yml`; updated all Antigravity hooks, Git hooks, GitHub Actions workflows, and rewrote 262 relative Markdown links (74 Markdown files verified with 0 broken links); smoke-tested hooks/YAML/scripts, exported Session 1, and committed cleanly to `main`.

@@ -36,7 +36,7 @@ def main() -> None:
         return
 
     workspace = payload.get("cwd") or (payload.get("workspacePaths") or [os.getcwd()])[0]
-    log_path = Path(workspace) / "prompts" / "PROMPTS_LOG.md"
+    log_path = Path(workspace) / "docs" / "prompts" / "PROMPTS_LOG.md"
     if log_path.is_file():
         existing = " ".join(log_path.read_text(encoding="utf-8", errors="replace").split())
         if snippet in existing:
@@ -49,7 +49,7 @@ def main() -> None:
                 "systemMessage": {
                     "systemMessage": (
                         "[HAAT PROMPT-LOG GUARD] Remember AGENTS.md Rule 1: append this turn's "
-                        "user prompt VERBATIM to prompts/PROMPTS_LOG.md now, and fill in its "
+                        "user prompt VERBATIM to docs/prompts/PROMPTS_LOG.md now, and fill in its "
                         "1-3 line Outcome before ending the turn."
                     )
                 }

@@ -9,7 +9,7 @@ Faculty grade this project partly on the AI process. The prompt log must be comp
 
 ## At the start of each turn
 
-1. Open `prompts/PROMPTS_LOG.md`.
+1. Open `docs/prompts/PROMPTS_LOG.md`.
 2. Append a new entry at the end using this template. Increment the number from the last entry.
 
    ```markdown
@@ -31,16 +31,16 @@ Replace `_pending_` with 1–3 lines: what was produced or changed, with relativ
 ## At the end of a session (or on request)
 
 ```bash
-python3 scripts/export_ai_session.py --latest
+python3 app/scripts/export_ai_session.py --latest
 # or a specific conversation:
-python3 scripts/export_ai_session.py --conversation <conversation-id>
+python3 app/scripts/export_ai_session.py --conversation <conversation-id>
 ```
 
 This writes:
-- `prompts/sessions/<date>_<conversation-id>.md` (readable: prompts, responses, tool-call summaries)
-- `prompts/sessions/raw/<date>_<conversation-id>.jsonl` (raw transcript copy for authenticity)
+- `docs/prompts/sessions/<date>_<conversation-id>.md` (readable: prompts, responses, tool-call summaries)
+- `docs/prompts/sessions/raw/<date>_<conversation-id>.jsonl` (raw transcript copy for authenticity)
 
-Then add or update the row for the session in the table in `prompts/README.md`.
+Then add or update the row for the session in the table in `docs/prompts/README.md`.
 
 ## Rules
 

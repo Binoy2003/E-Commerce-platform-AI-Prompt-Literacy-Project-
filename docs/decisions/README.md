@@ -1,6 +1,6 @@
 # Decisions Log (Adversarial Decision Council)
 
-Decisions made when the human delegates an ambiguous question to the 4-agent **Adversarial Decision Council ("No Yes Guys")** are recorded here as `DEC-NNN-<slug>.md`. Architectural decisions are also mirrored into [`docs/10-tech-stack-and-adrs.md`](../10-tech-stack-and-adrs.md).
+Decisions made when the human delegates an ambiguous question to the 4-agent **Adversarial Decision Council ("No Yes Guys")** are recorded here as `DEC-NNN-<slug>.md`. Architectural decisions are also mirrored into [`docs/10-tech-stack-and-adrs.md`](../plan/10-tech-stack-and-adrs.md).
 
 ## Template (`DEC-NNN-<slug>.md`)
 
