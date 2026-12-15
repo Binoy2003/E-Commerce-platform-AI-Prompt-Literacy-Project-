@@ -51,6 +51,11 @@ def main() -> None:
         print(json.dumps({"decision": "stop"}))
         return
 
+    # Skip handoff commit guard inside read-only / delegated subagents (parent owns workspace commits)
+    if payload.get("parentConversationId") or payload.get("isSubagent"):
+        print(json.dumps({"decision": "stop"}))
+        return
+
     if not (root / ".git").exists():
         print(json.dumps({"decision": "stop"}))
         return

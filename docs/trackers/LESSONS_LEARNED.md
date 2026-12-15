@@ -84,3 +84,9 @@
 - **Root cause:** Shallow JSON traversal instead of recursive redaction across arbitrary nested dict/list structures.
 - **Fix applied:** Replaced shallow redaction in [`app/scripts/export_ai_session.py`](../../app/scripts/export_ai_session.py) with recursive `redact_recursive()` so every nested dict/list string in exported transcripts is guaranteed secret-free.
 - **Never-again rule (for all AI agents):** Always implement secret redaction recursively on nested JSON/object payloads, and rely on `.githooks/pre-commit` as a mandatory verification gate (never `--no-verify`).
+
+### L-012 · 2026-12-15 · Phase 1 · Category: Hooks / Sub-Agents
+- **What went wrong:** `.agents/hooks/stop-checkpoint.py` triggered `[HAAT HANDOFF GUARD]` on delegated `image-generator` subagents when the parent orchestrator had active uncommitted work in the workspace, even though `image-generator` has no shell/git tools.
+- **Root cause:** `stop-checkpoint.py` checked `fullyIdle` but did not skip delegated subagent sessions (`parentConversationId` / `isSubagent`).
+- **Fix applied:** Added a subagent guard in [`.agents/hooks/stop-checkpoint.py`](../../.agents/hooks/stop-checkpoint.py) so read-only / delegated subagents stop cleanly while the parent orchestrator retains strict end-of-turn commit enforcement.
+- **Never-again rule (for all AI agents):** Any workspace `Stop` hook that inspects git state MUST distinguish between the top-level orchestrator and delegated child subagents.

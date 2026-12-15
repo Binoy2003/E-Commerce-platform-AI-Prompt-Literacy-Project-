@@ -1,0 +1,517 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { signIn, signOut } from "next-auth/react";
+import { MapPin, ShieldCheck, Trash2, UserCheck } from "lucide-react";
+import { Link } from "@/i18n/routing";
+import {
+  getDivisions,
+  getDistrictsByDivision,
+  getUpazilasByDistrict,
+} from "@/lib/bd-geo";
+import { BrandWordmark } from "./BrandWordmark";
+import { LocaleSwitcher } from "./LocaleSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
+
+interface AddressRecord {
+  id: string;
+  label: string;
+  recipientName: string;
+  phone: string;
+  line1: string;
+  division: string;
+  district: string;
+  upazila: string;
+  postcode: string;
+  isDefault: boolean;
+}
+
+export function AccountPortal({
+  locale,
+  user,
+  isIsolatedDemo,
+}: {
+  locale: "en" | "bn";
+  user: { id: string; email?: string | null; name?: string | null; role: string } | null;
+  isIsolatedDemo: boolean;
+}) {
+  const t = useTranslations("account");
+  const divisions = getDivisions();
+
+  const [mode, setMode] = useState<"signin" | "register">("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  // BD Address Book state
+  const [addresses, setAddresses] = useState<AddressRecord[]>([]);
+  const [label, setLabel] = useState("Home");
+  const [recipientName, setRecipientName] = useState(user?.name ?? "");
+  const [addrPhone, setAddrPhone] = useState("+8801711000000");
+  const [line1, setLine1] = useState("");
+  const [division, setDivision] = useState("Dhaka");
+  const [district, setDistrict] = useState("Dhaka");
+  const [upazila, setUpazila] = useState("Dhanmondi");
+  const [postcode, setPostcode] = useState("1209");
+
+  const districts = getDistrictsByDivision(division);
+  const upazilas = getUpazilasByDistrict(division, district);
+
+  const loadAddresses = useCallback(async () => {
+    if (!user) return;
+    const res = await fetch("/api/account/addresses");
+    if (res.ok) {
+      const data = (await res.json()) as { addresses: AddressRecord[] };
+      setAddresses(data.addresses);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    void loadAddresses();
+  }, [loadAddresses]);
+
+  async function handleAuthSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+
+    try {
+      if (mode === "register") {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fullName, email, password, phone, locale }),
+        });
+        const data = (await res.json()) as { title?: string };
+        if (!res.ok) {
+          setErrorMsg(data.title ?? "Registration failed");
+          setBusy(false);
+          return;
+        }
+      }
+
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      });
+
+      if (result?.error) {
+        setErrorMsg("Invalid email or password.");
+      } else {
+        window.location.reload();
+      }
+    } catch {
+      setErrorMsg("Network error while signing in.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleDemoPersona(personaEmail: string) {
+    setBusy(true);
+    setErrorMsg(null);
+    const result = await signIn("demo-persona", {
+      email: personaEmail,
+      redirect: false,
+    });
+    if (result?.error) {
+      setErrorMsg("Demo persona sign-in requires PostgreSQL seeded in isolated demo mode.");
+      setBusy(false);
+      return;
+    }
+    window.location.reload();
+  }
+
+  async function handleAddAddress(e: React.FormEvent) {
+    e.preventDefault();
+    setErrorMsg(null);
+    setStatusMsg(null);
+    const res = await fetch("/api/account/addresses", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        label,
+        recipientName,
+        phone: addrPhone,
+        line1,
+        division,
+        district,
+        upazila,
+        postcode,
+        isDefault: addresses.length === 0,
+      }),
+    });
+    const data = (await res.json()) as { title?: string };
+    if (!res.ok) {
+      setErrorMsg(data.title ?? "Failed to save address");
+      return;
+    }
+    setLine1("");
+    setStatusMsg("Address saved under PostgreSQL RLS.");
+    await loadAddresses();
+  }
+
+  async function handleDeleteAddress(id: string) {
+    const res = await fetch(`/api/account/addresses?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      await loadAddresses();
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-bg text-ink">
+      <header className="border-b border-border bg-bg/95">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+          <BrandWordmark locale={locale} />
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/"
+              className="text-xs font-medium text-ink-muted hover:text-ink transition-colors"
+            >
+              &larr; {locale === "bn" ? "হাটে ফিরুন" : "Back to Storefront"}
+            </Link>
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <h1 className="font-display text-3xl font-medium text-ink">{t("title")}</h1>
+        <p className="mt-1.5 text-sm text-ink-muted">{t("subtitle")}</p>
+
+        {errorMsg && (
+          <div className="mt-6 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
+            {errorMsg}
+          </div>
+        )}
+        {statusMsg && (
+          <div className="mt-6 rounded-lg border border-success/40 bg-success/10 px-4 py-3 text-sm text-success">
+            {statusMsg}
+          </div>
+        )}
+
+        {/* Isolated Demo Persona Switcher (ONLY rendered when HAAT_DEMO_MODE=isolated) */}
+        {isIsolatedDemo && (
+          <section className="mt-8 rounded-2xl border border-border bg-surface-warm/80 p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
+              <ShieldCheck className="h-4 w-4" />
+              {t("demoSwitchTitle")}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2.5">
+              {[
+                { email: "ayesha@haat.demo", label: t("demoCustomer") },
+                { email: "karim@haat.demo", label: t("demoSeller") },
+                { email: "admin@haat.demo", label: t("demoAdmin") },
+              ].map((persona) => (
+                <button
+                  key={persona.email}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => handleDemoPersona(persona.email)}
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-border bg-surface px-4 text-xs font-medium text-ink transition-colors hover:border-primary hover:bg-bg"
+                >
+                  <UserCheck className="h-3.5 w-3.5 text-primary" />
+                  {persona.label}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {!user ? (
+          <section className="mt-8 max-w-md rounded-2xl border border-border bg-surface p-6">
+            <div className="flex gap-2 border-b border-border pb-4">
+              <button
+                type="button"
+                onClick={() => setMode("signin")}
+                className={`min-h-[40px] flex-1 rounded-md text-xs font-medium ${
+                  mode === "signin"
+                    ? "bg-primary text-primary-fg"
+                    : "bg-surface-warm text-ink-muted"
+                }`}
+              >
+                {t("signInTitle")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("register")}
+                className={`min-h-[40px] flex-1 rounded-md text-xs font-medium ${
+                  mode === "register"
+                    ? "bg-primary text-primary-fg"
+                    : "bg-surface-warm text-ink-muted"
+                }`}
+              >
+                {t("registerTitle")}
+              </button>
+            </div>
+
+            <form onSubmit={handleAuthSubmit} className="mt-5 space-y-4">
+              {mode === "register" && (
+                <>
+                  <div>
+                    <label className="block text-xs font-medium text-ink">
+                      {t("fullName")}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-ink">
+                      {t("phone")}
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="+8801711223344"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                    />
+                  </div>
+                </>
+              )}
+
+              <div>
+                <label className="block text-xs font-medium text-ink">
+                  {t("email")}
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-ink">
+                  {t("password")}
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={busy}
+                className="min-h-[44px] w-full rounded-md bg-primary px-4 text-sm font-medium text-primary-fg hover:bg-primary-hover"
+              >
+                {mode === "signin" ? t("signInBtn") : t("registerBtn")}
+              </button>
+            </form>
+          </section>
+        ) : (
+          <div className="mt-8 grid gap-8 lg:grid-cols-12">
+            {/* Signed-in Profile Card */}
+            <section className="rounded-2xl border border-border bg-surface p-6 lg:col-span-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-success font-semibold">
+                    Role: {user.role}
+                  </p>
+                  <h2 className="mt-1 font-display text-2xl font-medium text-ink">
+                    {user.name ?? user.email}
+                  </h2>
+                  <p className="text-xs text-ink-muted">{user.email}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void signOut({ callbackUrl: `/${locale}/account` })}
+                  className="min-h-[40px] rounded-md border border-border px-3.5 text-xs font-medium text-ink hover:bg-surface-warm"
+                >
+                  {t("signOutBtn")}
+                </button>
+              </div>
+
+              <h3 className="mt-8 font-display text-lg font-medium text-ink">
+                {t("addressesTitle")}
+              </h3>
+              <ul className="mt-3 space-y-3">
+                {addresses.map((addr) => (
+                  <li
+                    key={addr.id}
+                    className="flex items-start justify-between gap-3 rounded-xl border border-border bg-bg p-3.5 text-xs"
+                  >
+                    <div>
+                      <p className="font-semibold text-ink">
+                        <MapPin className="mr-1 inline h-3.5 w-3.5 text-accent" />
+                        {addr.label} · {addr.recipientName}
+                      </p>
+                      <p className="mt-1 text-ink-muted">{addr.line1}</p>
+                      <p className="text-ink-muted">
+                        {addr.upazila}, {addr.district}, {addr.division} — {addr.postcode}
+                      </p>
+                      <p className="mt-0.5 text-ink-muted">{addr.phone}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteAddress(addr.id)}
+                      aria-label="Delete address"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-ink-muted hover:bg-danger/10 hover:text-danger"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </li>
+                ))}
+                {addresses.length === 0 && (
+                  <li className="text-xs text-ink-muted">
+                    No saved Bangladesh delivery addresses yet.
+                  </li>
+                )}
+              </ul>
+            </section>
+
+            {/* Add Bangladesh Division -> District -> Upazila Address Form */}
+            <section className="rounded-2xl border border-border bg-surface p-6 lg:col-span-7">
+              <h2 className="font-display text-xl font-medium text-ink">
+                {t("addAddress")}
+              </h2>
+              <form onSubmit={handleAddAddress} className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-medium text-ink">{t("label")}</label>
+                  <input
+                    type="text"
+                    required
+                    value={label}
+                    onChange={(e) => setLabel(e.target.value)}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-ink">{t("fullName")}</label>
+                  <input
+                    type="text"
+                    required
+                    value={recipientName}
+                    onChange={(e) => setRecipientName(e.target.value)}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-ink">{t("phone")}</label>
+                  <input
+                    type="tel"
+                    required
+                    value={addrPhone}
+                    onChange={(e) => setAddrPhone(e.target.value)}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-ink">{t("postcode")}</label>
+                  <input
+                    type="text"
+                    required
+                    pattern="\d{4}"
+                    value={postcode}
+                    onChange={(e) => setPostcode(e.target.value)}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-ink">Division</label>
+                  <select
+                    value={division}
+                    onChange={(e) => {
+                      const nextDiv = e.target.value;
+                      setDivision(nextDiv);
+                      const nextDist = getDistrictsByDivision(nextDiv)[0]?.name_en ?? "";
+                      setDistrict(nextDist);
+                      const nextUpa = getUpazilasByDistrict(nextDiv, nextDist)[0] ?? "";
+                      setUpazila(nextUpa);
+                    }}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  >
+                    {divisions.map((div) => (
+                      <option key={div.name_en} value={div.name_en}>
+                        {locale === "bn" ? div.name_bn : div.name_en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-ink">District</label>
+                  <select
+                    value={district}
+                    onChange={(e) => {
+                      const nextDist = e.target.value;
+                      setDistrict(nextDist);
+                      const nextUpa = getUpazilasByDistrict(division, nextDist)[0] ?? "";
+                      setUpazila(nextUpa);
+                    }}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  >
+                    {districts.map((dist) => (
+                      <option key={dist.name_en} value={dist.name_en}>
+                        {locale === "bn" ? dist.name_bn : dist.name_en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-ink">Upazila / Thana</label>
+                  <select
+                    value={upazila}
+                    onChange={(e) => setUpazila(e.target.value)}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  >
+                    {upazilas.map((u) => (
+                      <option key={u} value={u}>
+                        {u}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-medium text-ink">{t("line1")}</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="House 18, Road 9/A, Dhanmondi"
+                    value={line1}
+                    onChange={(e) => setLine1(e.target.value)}
+                    className="mt-1 min-h-[42px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    className="min-h-[44px] rounded-md bg-primary px-6 text-sm font-medium text-primary-fg hover:bg-primary-hover"
+                  >
+                    {t("addAddress")}
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

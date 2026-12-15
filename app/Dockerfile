@@ -37,7 +37,9 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/docker-entrypoint.sh ./scripts/docker-entrypoint.sh
-RUN chmod +x ./scripts/docker-entrypoint.sh
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/db-bootstrap.mjs ./scripts/db-bootstrap.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/src/db/migrations ./src/db/migrations
+RUN chmod +x ./scripts/docker-entrypoint.sh ./scripts/db-bootstrap.mjs
 
 USER nextjs
 EXPOSE 3000
