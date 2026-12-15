@@ -89,3 +89,13 @@
 > Make MD files, hooks, and other things that an AI agent needs to start the work and don't need to remember him everything when it starts. And you can also find Agents that is needed to complete the job. You can add the agents on a folder and make MD files according to them to use them in the project. 
 
 **Outcome:** Created zero-reminder cross-tool startup files ([`BOOT.md`](../BOOT.md), [`GEMINI.md`](../GEMINI.md), [`CLAUDE.md`](../CLAUDE.md), [`.github/copilot-instructions.md`](../.github/copilot-instructions.md)); built a complete 12-agent specialist roster in [`agents/`](../agents/README.md) (`01-orchestrator-gemini-neon` through `12-adversarial-council`) with copy-pasteable system prompts, model tiers, and clean-session contracts; added 3 new hooks ([`.agents/hooks/pre-tool-safety.py`](../.agents/hooks/pre-tool-safety.py), [`.agents/hooks/prompt-log-guard.py`](../.agents/hooks/prompt-log-guard.py), [`.githooks/pre-commit`](../.githooks/pre-commit)); upgraded `SessionStart` hook to inject the agent roster; smoke-tested all hooks, verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-008 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Also add the guardrails for the project, all the cybersecurity tests, and also make Files for deployment. The guidelines for deployment: it will be deployed using only the free version of services. 
+
+**Outcome:** Created hard guardrails and 11-suite cybersecurity test architecture ([`docs/18-guardrails-and-cybersecurity.md`](../docs/18-guardrails-and-cybersecurity.md), [`SECURITY.md`](../SECURITY.md), [`security/rls-matrix.md`](../security/rls-matrix.md), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml), [`security/financial-security-cases.md`](../security/financial-security-cases.md), [`scripts/security/check-headers.mjs`](../scripts/security/check-headers.mjs)) and complete 100% free-tier-only deployment & CI/CD files ([`docs/19-free-tier-deployment.md`](../docs/19-free-tier-deployment.md), [`.env.example`](../.env.example), [`vercel.json`](../vercel.json), [`render.yaml`](../render.yaml), [`Dockerfile`](../Dockerfile), [`.dockerignore`](../.dockerignore), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, [`.github/dependabot.yml`](../.github/dependabot.yml)); validated all configs, verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.

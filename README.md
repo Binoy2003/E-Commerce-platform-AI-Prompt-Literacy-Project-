@@ -42,6 +42,8 @@
 | 15 | [AI Workflow, Skills & Tools](./docs/15-ai-workflow-and-skills.md) | Skills used and needed, plugins, MCP servers, the prompt-logging protocol |
 | 16 | [Risks & Open Decisions](./docs/16-risks-and-open-decisions.md) | What needs your input, risk register |
 | 17 | [Multi-Agent Orchestration, Hooks & Handoffs](./docs/17-multi-agent-orchestration.md) | Gemini Neon orchestrator, model tiering, clean-session QA/bug/feature sub-agents, adversarial council ("no yes guys"), Git & Antigravity hooks, handoff continuity |
+| 18 | [Guardrails & Cybersecurity Test Suite](./docs/18-guardrails-and-cybersecurity.md) | AI/OWASP/cost/dev guardrails (`G-*`) and 11-suite free cybersecurity test program (`SEC-01`–`SEC-11`) |
+| 19 | [Free-Tier-Only Deployment Guide](./docs/19-free-tier-deployment.md) | \$0 stack (Vercel Hobby, Supabase Free + 5-day keep-alive, Gemini Free, GitHub Actions CI/Security/Backups, Render/Docker fallback) |
 
 **Other folders & root files**
 
@@ -53,7 +55,9 @@
 - [`autoresearch/`](./autoresearch/) — `program.md` files for each autonomous optimization track
 - [`.agents/skills/`](./.agents/skills/) — 7 project-specific agent skills installed in this workspace
 - [`.agents/hooks.json`](./.agents/hooks.json) & [`.githooks/`](./.githooks/) — automated `SessionStart` context injection, `PreInvocation` prompt-log & session-limit guards, `PreToolUse` safety guard, `Stop` auto-checkpoint, Git `pre-commit` secret block, and Git `post-commit` auto-push hook
-- [`scripts/`](./scripts/) — session export (`export_ai_session.py`) and Git/hook setup (`setup-git.sh`)
+- [`SECURITY.md`](./SECURITY.md) & [`security/`](./security/rls-matrix.md) — security policy, RLS access matrix (`SEC-05`), 20 LLM red-team attack cases (`SEC-10`), financial/webhook security specs (`SEC-07`), and HTTP header verifier ([`scripts/security/check-headers.mjs`](./scripts/security/check-headers.mjs))
+- Deployment files (100% free tier): [`.env.example`](./.env.example), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`Dockerfile`](./Dockerfile), [`.github/workflows/`](./.github/workflows/ci.yml) (`ci.yml`, `security.yml`, `keepalive-and-backup.yml`), and [`.github/dependabot.yml`](./.github/dependabot.yml)
+- [`scripts/`](./scripts/) — session export (`export_ai_session.py`), Git/hook setup (`setup-git.sh`), and security header checker (`security/check-headers.mjs`)
 
 ---
 

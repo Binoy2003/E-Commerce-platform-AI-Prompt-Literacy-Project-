@@ -22,7 +22,9 @@
 | [`STATUS.md`](./STATUS.md) | Phase & parallel branch merge-gate tracker |
 | [`AGENTS.md`](./AGENTS.md) | Mandatory rules for every AI agent & model |
 | [`agents/`](./agents/README.md) | **12 ready-to-use specialist agent blueprints** (Orchestrator, Builders, Verifier, Tester, Bug Finder, Feature Finder, Autoresearch, Benchmark, Adversarial Council) |
-| [`docs/01`–`17`](./README.md) | Complete architecture, data model, API, sitemap, design system, ADRs, benchmarks, orchestration |
+| [`docs/01`–`19`](./README.md) | Complete architecture, data model, API, sitemap, design system, ADRs, benchmarks, orchestration, guardrails & cybersecurity (`18`), and \$0 free-tier deployment (`19`) |
+| [`security/`](./security/rls-matrix.md) & [`SECURITY.md`](./SECURITY.md) | RLS security matrix (`SEC-05`), 20 OWASP LLM red-team tests (`SEC-10`), financial/webhook security cases (`SEC-07`), and `scripts/security/check-headers.mjs` |
+| Deployment (`$0` free tier) | [`.env.example`](./.env.example), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`Dockerfile`](./Dockerfile), `.github/workflows/{ci,security,keepalive-and-backup}.yml` |
 | [`autoresearch/`](./autoresearch/README.md) | 3 Karpathy-style autonomous optimization tracks (`search-relevance`, `concierge-prompt`, `storefront-perf`) |
 | [`prompts/`](./prompts/README.md) | Verbatim prompt log (`PROMPTS_LOG.md`), reusable templates (`templates.md`), exported session transcripts (`sessions/`) |
 | [`.agents/skills/`](./.agents/skills/) | 7 installed workspace skills (`log-ai-session`, `orchestrator-workflow`, `adversarial-council`, `session-handoff`, `autoresearch-loop`, `benchmark-runner`, `design-review`) |

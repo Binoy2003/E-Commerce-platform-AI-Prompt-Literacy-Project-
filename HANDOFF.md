@@ -2,7 +2,7 @@
 
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), and [`AGENTS.md`](./AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 14:26 (+06:00)
+- **Last updated:** 2026-12-15 14:32 (+06:00)
 - **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 0 — Planning COMPLETE** (ready to push to GitHub & begin Phase 1 once user confirms open decisions)
@@ -16,8 +16,11 @@
 
 1. **Verbatim brief conversion:**
    - [E-Commerce_Platform_Project_Proposal-v2.md](./E-Commerce_Platform_Project_Proposal-v2.md) converted verbatim from the PDF.
-2. **Full 17-document planning suite (`docs/01`–`docs/17`):**
-   - Vision & positioning (`01`), 2026 market/agentic-commerce research (`02`), MoSCoW requirements & FR/NFR/XF traceability (`03`), Headline feature Haat Concierge + Agent-Ready Storefront (`04`), C4 system architecture (`05`), Postgres/Drizzle/pgvector/RLS data model (`06`), Server actions + UCP/ACP-inspired Agent API (`07`), Sitemap & IA (`08`), "Modern Haat" design system (`09`), Tech stack & ADRs (`10`), 11-dimension benchmarking plan (`11`), Karpathy-adapted CPU autoresearch plan (`12`), Testing/OWASP/reliability (`13`), 6-week roadmap & scope-cut ladder (`14`), AI workflow/skills/plugins (`15`), Risks & open decisions (`16`), and Multi-agent orchestration/model-tiering/hooks/handoff protocol (`17`).
+2. **Full 19-document planning suite (`docs/01`–`docs/19`):**
+   - Vision & positioning (`01`), 2026 market/agentic-commerce research (`02`), MoSCoW requirements & FR/NFR/XF traceability (`03`), Headline feature Haat Concierge + Agent-Ready Storefront (`04`), C4 system architecture (`05`), Postgres/Drizzle/pgvector/RLS data model (`06`), Server actions + UCP/ACP-inspired Agent API (`07`), Sitemap & IA (`08`), "Modern Haat" design system (`09`), Tech stack & ADRs (`10`), 11-dimension benchmarking plan (`11`), Karpathy-adapted CPU autoresearch plan (`12`), Testing/OWASP/reliability (`13`), 6-week roadmap & scope-cut ladder (`14`), AI workflow/skills/plugins (`15`), Risks & open decisions (`16`), Multi-agent orchestration/model-tiering/hooks/handoff protocol (`17`), Guardrails & cybersecurity test suite (`18`), and \$0 Free-Tier-Only Deployment Guide (`19`).
+3. **Guardrails, Cybersecurity Test Suite & Free-Tier Deployment Files:**
+   - [`SECURITY.md`](./SECURITY.md), [`security/rls-matrix.md`](./security/rls-matrix.md), [`security/llm-redteam-cases.yaml`](./security/llm-redteam-cases.yaml), [`security/financial-security-cases.md`](./security/financial-security-cases.md), [`scripts/security/check-headers.mjs`](./scripts/security/check-headers.mjs).
+   - 100% Free-Tier deployment files: [`.env.example`](./.env.example), [`vercel.json`](./vercel.json), [`render.yaml`](./render.yaml), [`Dockerfile`](./Dockerfile), [`.dockerignore`](./.dockerignore), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, and [`.github/dependabot.yml`](./.github/dependabot.yml).
 3. **Karpathy-adapted Autoresearch tracks (`autoresearch/`):**
    - `autoresearch/README.md`, `search-relevance/program.md`, `concierge-prompt/program.md`, `storefront-perf/program.md`.
 4. **7 Workspace Skills (`.agents/skills/`):**

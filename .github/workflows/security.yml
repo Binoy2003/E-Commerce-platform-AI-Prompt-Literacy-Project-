@@ -1,0 +1,78 @@
+name: Cybersecurity Suite (100% Free Open-Source Tools)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly Monday 04:00 UTC full security sweep
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Haat deployment URL for header & OWASP ZAP baseline scan (Haat URLs ONLY)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  secret-scan:
+    name: SEC-01 Secret Scanning (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  dependency-audit:
+    name: SEC-02 Dependency Vulnerability Audit (pnpm audit)
+    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm audit --audit-level=high
+
+  codeql:
+    name: SEC-03 SAST (GitHub CodeQL — Free for Public Repos)
+    if: ${{ hashFiles('package.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3
+
+  headers-and-dast:
+    name: SEC-04 HTTP Headers & SEC-09 OWASP ZAP Baseline (Haat URL Only)
+    if: ${{ inputs.target_url != '' || secrets.DEPLOY_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify HTTP Security Headers (SEC-04)
+        env:
+          TARGET_URL: ${{ inputs.target_url || secrets.DEPLOY_URL }}
+        run: node scripts/security/check-headers.mjs "$TARGET_URL"
+
+      - name: OWASP ZAP Baseline Scan (SEC-09 — Haat Deployment Only)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ inputs.target_url || secrets.DEPLOY_URL }}
+          allow_issue_writing: false
+          fail_action: false

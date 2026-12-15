@@ -1,0 +1,46 @@
+name: Free-Tier Keep-Alive & Weekly DB Backup ($0 Reliability)
+
+on:
+  schedule:
+    # Every 5 days at 02:30 UTC — prevents Supabase Free Tier 7-day auto-pause
+    - cron: "30 2 */5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  supabase-keepalive:
+    name: Ping /api/health (Prevent Supabase Free Auto-Pause)
+    if: ${{ secrets.DEPLOY_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health check ping
+        env:
+          DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
+        run: |
+          curl -fsS --max-time 20 "${DEPLOY_URL%/}/api/health"
+          echo "Keep-alive ping succeeded."
+
+  weekly-db-backup:
+    name: Weekly Encrypted-in-Transit pg_dump Backup (NFR-REL-02)
+    if: ${{ secrets.DATABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Dump Postgres schema & data
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          STAMP=$(date -u +%Y-%m-%d_%H%M)
+          pg_dump "$DATABASE_URL" --no-owner --no-privileges | gzip > "haat-backup-${STAMP}.sql.gz"
+          ls -lh "haat-backup-${STAMP}.sql.gz"
+
+      - name: Upload 30-day private backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: haat-pg-backup-${{ github.run_id }}
+          path: haat-backup-*.sql.gz
+          retention-days: 30

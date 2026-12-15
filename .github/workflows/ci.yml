@@ -1,0 +1,97 @@
+name: CI — Docs, Quality, Tests & Build (Free GitHub Actions)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-and-hooks:
+    name: Docs Links & Hook Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify internal Markdown links
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          root = Path(".").resolve()
+          broken = []
+          md_files = [p for p in root.rglob("*.md") if ".git" not in p.parts and "prompts/sessions" not in str(p)]
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+          for md in sorted(md_files):
+              text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8"), flags=re.DOTALL)
+              for m in link_re.finditer(text):
+                  t = m.group(1).strip()
+                  if t.startswith(("http://", "https://", "mailto:", "#", "file://")):
+                      continue
+                  tp = t.split("#")[0]
+                  if tp and not (md.parent / tp).resolve().exists():
+                      broken.append((str(md.relative_to(root)), t))
+          print(f"Checked {len(md_files)} markdown files. Broken links: {len(broken)}")
+          assert not broken, broken
+          PY
+
+      - name: Validate hooks.json and Python scripts
+        run: |
+          python3 -m json.tool .agents/hooks.json > /dev/null
+          python3 -m py_compile .agents/hooks/*.py scripts/export_ai_session.py
+          node --check scripts/security/check-headers.mjs
+
+  app-quality:
+    name: Lint, Typecheck, Tests & Build
+    if: ${{ hashFiles('package.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test --run
+
+      - name: Production build
+        run: pnpm build
+        env:
+          SKIP_ENV_VALIDATION: "1"
+
+  e2e-and-a11y:
+    name: Playwright E2E, Axe A11y & Lighthouse CI
+    needs: app-quality
+    if: ${{ hashFiles('playwright.config.ts') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          EMAIL_DRY_RUN: "true"
