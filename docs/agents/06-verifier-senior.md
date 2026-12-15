@@ -6,7 +6,7 @@ recommended_model: pro (or Gemini Neon XHigh / Claude Opus)
 clean_session: true
 workspace_mode: inherit
 tools: [read, shell]
-reads_first: [AGENTS.md, docs/03-requirements.md, docs/05-architecture.md, docs/06-data-model.md, docs/09-design-system.md, docs/13-testing-security-reliability.md]
+reads_first: [AGENTS.md, docs/plan/03-requirements.md, docs/plan/05-architecture.md, docs/plan/06-data-model.md, docs/plan/09-design-system.md, docs/plan/13-testing-security-reliability.md, docs/plan/26-production-performance-and-visual-craft.md]
 reports_to: orchestrator-gemini-neon
 ---
 

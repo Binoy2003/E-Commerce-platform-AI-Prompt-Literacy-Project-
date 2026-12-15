@@ -189,3 +189,13 @@
 > We will be also selling the API of our platform. Make plans for that too. 
 
 **Outcome:** Designed the **Commercial API Platform & Monetization Blueprint** at [`docs/plan/25-api-monetization-platform.md`](../plan/25-api-monetization-platform.md) covering 5 productized BD Commerce/Agentic/Geo/AI/Webhook APIs (`/api/v1/*`, `/api/agent/v1/*`), 4 BDT/USD tiers (Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999 / Enterprise via SSLCommerz Sandbox, Stripe Billing Test & offline Docker billing simulator), Scalar OpenAPI 3.1 `/developers` + tabbed `/developers/dashboard`, timing-safe SHA-256 `api_keys` with 24h rotation, zero-cost Postgres `UNLOGGED` RPM + monthly quota metering (`RateLimit-*` headers), and HMAC-SHA256 signed outbound webhooks with DNS/private-IP anti-SSRF protection; integrated into [`03-requirements.md`](../plan/03-requirements.md) (`XF-22`–`XF-25`), [`06-data-model.md`](../plan/06-data-model.md) (7 API/webhook tables), [`20-master-test-cases.md`](../plan/20-master-test-cases.md) (`TC-API-001`–`008`, now 139 `TC-*` cases), [`REMAINING.md`](../trackers/REMAINING.md) (76 items), [`TODO.md`](../trackers/TODO.md), [`HANDOFF.md`](../trackers/HANDOFF.md), [`BOOT.md`](../trackers/BOOT.md), [`docs/README.md`](../README.md), and [`README.md`](../../README.md); verified all counts/links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-018 · 2026-12-15 14:57 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> Make the whole production very performance-centric and visual attractive also. 
+
+**Outcome:** Authored the **Production Performance & Visual Craft Charter** at [`docs/plan/26-production-performance-and-visual-craft.md`](../plan/26-production-performance-and-visual-craft.md) and created CI-enforced Lighthouse budgets at [`app/lighthouserc.json`](../../app/lighthouserc.json) (Mobile 4G Perf ≥ 90 / stretch ≥ 95, LCP < 2.0s / stretch ≤ 1.6s, CLS < 0.05, INP < 150ms, Storefront JS ≤ 120 KB gzip, locale-conditional Bengali font loading, lazy hover macro-weave images, GPU-only `transform`/`opacity` micro-interactions, native View Transitions, zero-FOUC dark mode, `haat_anon` read pool + ISR `revalidateTag`); wired into [`04-ui-craftsman.md`](../agents/04-ui-craftsman.md), [`06-verifier-senior.md`](../agents/06-verifier-senior.md), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), and trackers; validated JSON/YAML/links (0 `.md` in `app/`, 0 broken links), exported Session 1, and committed cleanly to `main`.

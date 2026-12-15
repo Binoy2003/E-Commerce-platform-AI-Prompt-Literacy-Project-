@@ -45,6 +45,8 @@ jobs:
       - name: Validate hooks.json and Python scripts
         run: |
           python3 -m json.tool .agents/hooks.json > /dev/null
+          python3 -m json.tool app/lighthouserc.json > /dev/null
+          python3 -m json.tool app/vercel.json > /dev/null
           python3 -m py_compile .agents/hooks/*.py app/scripts/export_ai_session.py
           node --check app/scripts/security/check-headers.mjs
 

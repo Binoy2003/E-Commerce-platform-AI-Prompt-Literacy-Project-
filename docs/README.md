@@ -10,7 +10,7 @@
 |---|---|
 | [`proposal/`](./proposal/E-Commerce_Platform_Project_Proposal-v2.md) | Verbatim Markdown conversion of the course project brief |
 | [`trackers/`](./trackers/BOOT.md) | Live continuity & governance files: [`BOOT.md`](./trackers/BOOT.md), [`HANDOFF.md`](./trackers/HANDOFF.md), [`REMAINING.md`](./trackers/REMAINING.md), [`TODO.md`](./trackers/TODO.md), [`STATUS.md`](./trackers/STATUS.md), [`BRAND_ASSETS.md`](./trackers/BRAND_ASSETS.md), [`LESSONS_LEARNED.md`](./trackers/LESSONS_LEARNED.md), [`SECURITY.md`](./trackers/SECURITY.md) |
-| [`plan/`](./plan/01-vision-and-concept.md) | Complete 25-document architecture, Bangladesh market, QA, cybersecurity, Docker, mind-bending features, and Commercial API Platform suite (`01`–`25`) |
+| [`plan/`](./plan/01-vision-and-concept.md) | Complete 26-document architecture, Bangladesh market, QA, cybersecurity, Docker, mind-bending features, Commercial API Platform, and Production Performance & Visual Craft suite (`01`–`26`) |
 | [`agents/`](./agents/README.md) | All 12 specialist AI agent blueprints (Orchestrator, Builders, Verifier, Clean-Session Tester, Bug Finder, Different-Model Feature Finder, Autoresearch, Benchmark, Adversarial Council) |
 | [`prompts/`](./prompts/README.md) | Verbatim prompts log (`PROMPTS_LOG.md`), reusable templates (`templates.md`), and exported AI session transcripts (`sessions/`) for faculty review |
 | [`autoresearch/`](./autoresearch/README.md) | Karpathy-adapted autonomous optimization tracks (`search-relevance`, `concierge-prompt`, `storefront-perf`) |

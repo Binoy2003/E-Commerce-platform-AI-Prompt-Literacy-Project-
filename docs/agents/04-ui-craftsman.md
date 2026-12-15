@@ -6,7 +6,7 @@ recommended_model: inherit
 clean_session: true
 workspace_mode: branch
 tools: [read, write, shell, browser]
-reads_first: [AGENTS.md, BRAND_ASSETS.md, docs/22-visual-media-market-research.md, docs/08-sitemap-and-ia.md, docs/09-design-system.md, .agents/skills/design-review/SKILL.md]
+reads_first: [AGENTS.md, docs/trackers/BRAND_ASSETS.md, docs/plan/22-visual-media-market-research.md, docs/plan/26-production-performance-and-visual-craft.md, docs/plan/08-sitemap-and-ia.md, docs/plan/09-design-system.md, .agents/skills/design-review/SKILL.md]
 reports_to: orchestrator-gemini-neon
 ---
 

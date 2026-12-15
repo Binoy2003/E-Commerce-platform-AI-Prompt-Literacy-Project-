@@ -24,7 +24,7 @@
 - [x] Convert project brief PDF verbatim to Markdown ([E-Commerce_Platform_Project_Proposal-v2.md](../proposal/E-Commerce_Platform_Project_Proposal-v2.md))
 - [x] Research Andrej Karpathy's `karpathy/autoresearch` (`README.md` + `program.md`) and adapt for CPU hardware ([docs/12-autoresearch-plan.md](../plan/12-autoresearch-plan.md))
 - [x] Research 2026 e-commerce trends, agentic commerce (UCP/ACP), conversion/abandonment & Core Web Vitals benchmarks ([docs/02-market-research.md](../plan/02-market-research.md))
-- [x] Write full 25-document planning suite ([docs/plan/01](../plan/01-vision-and-concept.md) through [docs/plan/25](../plan/25-api-monetization-platform.md)) incl. Council Eval (`DEC-001`, `ADR-008`), pull-and-run Docker/GHCR, 5 Zero-GPU Mind-Bending Features (`XF-17`–`XF-21`), and Commercial API Monetization Platform (`XF-22`–`XF-25`)
+- [x] Write full 26-document planning suite ([docs/plan/01](../plan/01-vision-and-concept.md) through [docs/plan/26](../plan/26-production-performance-and-visual-craft.md)) incl. Council Eval (`DEC-001`, `ADR-008`), pull-and-run Docker/GHCR, 5 Zero-GPU Mind-Bending Features (`XF-17`–`XF-21`), Commercial API Platform (`XF-22`–`XF-25`), and Production Performance & Visual Craft Charter (`app/lighthouserc.json`)
 - [x] Create canonical Brand Colors, Assets & Anti-AI-Slop Bible ([BRAND_ASSETS.md](./BRAND_ASSETS.md)) enforced across all 12 agents & `design-review`
 - [x] Create AI Mistake Log & Continuous Learning Memory ([LESSONS_LEARNED.md](./LESSONS_LEARNED.md) — pre-populated with 10 real Phase 0 learnings `L-001`–`L-010` and auto-injected on `SessionStart`)
 - [x] Create live unfinished-backlog tracker ([REMAINING.md](./REMAINING.md) — 76 remaining tasks tracked with burn-down counts)
