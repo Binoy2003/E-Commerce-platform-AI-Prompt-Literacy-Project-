@@ -53,6 +53,7 @@
 
 - [`BOOT.md`](./BOOT.md) — 1-page zero-reminder cold-start guide for any new AI session or model (paired with auto-loaded [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md), and [`.github/copilot-instructions.md`](./.github/copilot-instructions.md))
 - [`agents/`](./agents/README.md) — **12 specialist AI agent blueprints** (Orchestrator, Builders, UI Craftsman, AI Concierge Engineer, Verifier, Clean-Session Tester, Bug Finder, Different-Model Feature Finder, Autoresearch, Benchmark, and Adversarial Council)
+- [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) — **AI mistake log & learning memory** (`L-001`–`L-009`+, auto-injected at startup so future AI agents never repeat past errors)
 - [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) — **mandatory brand color palette, typography, human-to-human copy, media directory, and Anti-AI-Slop rules** followed by every AI agent
 - [`REMAINING.md`](./REMAINING.md) — **live "what is left to do" record** (contains ONLY unfinished tasks + burn-down count; remove items as you finish them)
 - [`TODO.md`](./TODO.md) — complete historical checklist (both done `[x]` and pending `[ ]`) across every phase, blocker, QA gate, autoresearch track, benchmark, and submission deliverable

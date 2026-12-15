@@ -18,6 +18,7 @@
 | Path | What it is |
 |---|---|
 | [`HANDOFF.md`](./HANDOFF.md) | **START HERE:** Exact stop point, completed work, blockers, and next commands |
+| [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) | **AI Mistake Log & Learning Memory** — real past errors (`L-001`–`L-009`+) and strict never-again rules (auto-injected on `SessionStart`; append every new failure!) |
 | [`BRAND_ASSETS.md`](./BRAND_ASSETS.md) | **Canonical Brand Colors & Anti-AI-Slop Bible** — exact light/dark hex tokens, 60/25/10/5 balance, typography, human voice, Gemini/Flow media rules (mandatory for all agents) |
 | [`REMAINING.md`](./REMAINING.md) | **Exact remaining backlog** — ONLY what is NOT done yet (with burn-down counts; prune completed items immediately) |
 | [`TODO.md`](./TODO.md) | Master historical checklist across Phases 0–6, all `FR-*`/`NFR-*`/`XF-*` IDs, benchmarks, autoresearch |

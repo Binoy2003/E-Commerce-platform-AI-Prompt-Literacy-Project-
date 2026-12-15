@@ -40,7 +40,7 @@ Full spec: [`docs/17-multi-agent-orchestration.md`](./docs/17-multi-agent-orches
 ## 4. Session-limit protection, Git commits & Handoff continuity
 
 1. **Commit before stopping:** Before any session limit ends (or before pausing/handing off), EVERY active agent MUST make a git commit on its branch (e.g. `wip(handoff): <summary> [push]`). Never leave completed or in-progress work uncommitted.
-2. **Write the handoff & update task trackers:** Update [`HANDOFF.md`](./HANDOFF.md), [`STATUS.md`](./STATUS.md), [`TODO.md`](./TODO.md), and [`REMAINING.md`](./REMAINING.md) (remove completed items from `REMAINING.md` and update its burn-down counts) with:
+2. **Write the handoff & update trackers + mistake memory:** Update [`HANDOFF.md`](./HANDOFF.md), [`STATUS.md`](./STATUS.md), [`TODO.md`](./TODO.md), [`REMAINING.md`](./REMAINING.md) (remove completed items and update burn-down counts), and whenever ANY bug, hook failure, doc drift, security flaw, or mistake occurs, log an `L-NNN` entry in [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) so no future AI agent repeats it:
    - What was completed (files, commit hashes, passing checks)
    - What is in progress or blocked
    - Exact next steps and verification commands so a **new AI agent or different model** can continue immediately from where you stopped.

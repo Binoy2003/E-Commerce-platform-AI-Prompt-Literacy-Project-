@@ -47,9 +47,10 @@ def main() -> None:
     recent = run_git(root, "log", "-n", "3", "--oneline")
     dirty = run_git(root, "status", "--short")
 
-    handoff = read_snippet(root / "HANDOFF.md", 2400)
-    status = read_snippet(root / "STATUS.md", 1000)
-    remaining = read_snippet(root / "REMAINING.md", 1800)
+    handoff = read_snippet(root / "HANDOFF.md", 2200)
+    status = read_snippet(root / "STATUS.md", 900)
+    remaining = read_snippet(root / "REMAINING.md", 1600)
+    lessons = read_snippet(root / "LESSONS_LEARNED.md", 1800)
 
     parts = [
         "[HAAT CONTINUITY CONTEXT — injected on SessionStart]",
@@ -65,6 +66,8 @@ def main() -> None:
         parts.append("--- STATUS.md ---\n" + status)
     if remaining:
         parts.append("--- REMAINING.md (unfinished work) ---\n" + remaining)
+    if lessons:
+        parts.append("--- LESSONS_LEARNED.md (DO NOT REPEAT THESE MISTAKES) ---\n" + lessons)
     parts.append(
         "--- Specialist Agents (agents/) ---\n"
         "01-orchestrator-gemini-neon | 02-builder-lite (flash) | 03-builder-fullstack | "

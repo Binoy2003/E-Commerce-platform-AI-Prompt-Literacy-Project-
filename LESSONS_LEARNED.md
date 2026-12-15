@@ -1,0 +1,74 @@
+# LESSONS_LEARNED.md — AI Mistake Log & Continuous Learning Memory
+
+> **MANDATORY FOR EVERY AI AGENT & MODEL:** Read this file before starting work (injected automatically on `SessionStart` by [`.agents/hooks/session-start.py`](./.agents/hooks/session-start.py)).
+> **Core Rule:** Whenever ANY bug, failed build, hook glitch, security flaw, doc contradiction, failed deployment, or rejected PR happens, **append a new `L-NNN` entry here immediately** so **zero future AI agents or models ever repeat the same mistake**. Never delete old entries.
+
+---
+
+## Entry Template
+
+```markdown
+### L-<NNN> · <YYYY-MM-DD> · Phase <N> · Category: <Architecture | Security | Docker | UX | Hooks | Docs | Tooling | AI>
+- **What went wrong:** <exact concrete failure or bug observed>
+- **Root cause:** <why it happened>
+- **Fix applied:** <commit / file link that fixed it>
+- **Never-again rule (for all AI agents):** <concrete verifiable check or rule to prevent recurrence>
+```
+
+---
+
+## Recorded Lessons (Session 1 — Phase 0 Planning & Adversarial Council Audit)
+
+### L-001 · 2026-12-15 · Phase 0 · Category: Tooling
+- **What went wrong:** Using a generic, non-unique `Target` (`**Outcome:** _pending_`) in `edit_file` on `prompts/PROMPTS_LOG.md` triggered 2 replacements and duplicated entries `P-011`–`P-013`.
+- **Root cause:** `edit_file` replaces *every* exact match of `Target`; short generic strings can match multiple lines in append-only logs.
+- **Fix applied:** Inspected `prompts/PROMPTS_LOG.md` immediately upon seeing `Made 2 replacements`, removed the duplicate block, and verified unique entry count (`P-001`..`P-013`) via script.
+- **Never-again rule (for all AI agents):** Always anchor `edit_file` targets with ≥ 3 unique surrounding lines (or unique placeholders like `_pending_P014_`), and ALWAYS verify `Made 1 replacement` in tool output.
+
+### L-002 · 2026-12-15 · Phase 0 · Category: Hooks
+- **What went wrong:** `.agents/hooks/stop-checkpoint.py` interrupted and blocked the orchestrator turn while yielding to wait for the 4 running Adversarial Council background sub-agents.
+- **Root cause:** The Stop hook only checked `terminationReason == "NO_TOOL_CALL"` and ignored `"fullyIdle": false` from the Antigravity hook stdin payload.
+- **Fix applied:** Added `if reason == "NO_TOOL_CALL" and not fully_idle: return stop` in [`.agents/hooks/stop-checkpoint.py`](./.agents/hooks/stop-checkpoint.py) (`d848eca`).
+- **Never-again rule (for all AI agents):** Every `Stop` hook MUST check `fullyIdle` before enforcing end-of-turn guards so active sub-agents or background tasks are never interrupted.
+
+### L-003 · 2026-12-15 · Phase 0 · Category: Docs
+- **What went wrong:** Copying root `HANDOFF.md` verbatim into `docs/handoffs/2026-12-15_173c116f.md` left 6 broken relative links (`./STATUS.md` instead of `../../STATUS.md`).
+- **Root cause:** Root-relative links break when moved two directory levels deeper without rewriting `./` → `../../`.
+- **Fix applied:** Rewrote relative paths in the archived snapshot, updated [`.agents/skills/session-handoff/SKILL.md`](./.agents/skills/session-handoff/SKILL.md), and added automated link checking in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
+- **Never-again rule (for all AI agents):** Run the Markdown internal link checker after archiving or moving any `.md` file; 0 broken internal links is mandatory before commit.
+
+### L-004 · 2026-12-15 · Phase 0 · Category: Docs
+- **What went wrong:** Cross-document drift crept in across rapid updates: `REMAINING.md` (`P1-02`) kept old hex colors (`#1E3A8A`/`#C2410C`/`#F59E0B`) after `BRAND_ASSETS.md` changed them to `#1B365D`/`#B84A27`/`#D98A16`; `docs/14-roadmap.md` cut ladder still listed locked `Must` SSLCommerz; `docs/07` used `shipping: 80` while `docs/21` locked `৳70` in integer `*_paisa`.
+- **Root cause:** Updating canonical values in one document without grepping for old references across sibling planning docs.
+- **Fix applied:** Caught by the 4-seat Adversarial Council (`DEC-001`) and reconciled across `docs/06`, `docs/09`, `docs/14`, and `REMAINING.md` (`d848eca`).
+- **Never-again rule (for all AI agents):** Whenever changing a brand hex token, currency unit, requirement priority, or schema column name, immediately run `grep -rn "<old_value>"` across the whole repo and update every stale mention in the same commit.
+
+### L-005 · 2026-12-15 · Phase 0 · Category: Docker / Architecture
+- **What went wrong:** First `Dockerfile` ran `pnpm build` without `SKIP_ENV_VALIDATION=1`, used unpinned `pnpm@latest`, lacked HTTP security headers (only in `vercel.json`), baked `NEXT_PUBLIC_*` at build time, and coupled Auth/Realtime tightly to cloud Supabase — meaning a pulled Docker image failed with `503` without 6 external SaaS accounts.
+- **Root cause:** Designing for Vercel + Supabase Cloud first and treating Docker as an afterthought.
+- **Fix applied:** Adopted **ADR-008** (`DEC-001`, [`docs/10-tech-stack-and-adrs.md`](./docs/10-tech-stack-and-adrs.md)): unified Postgres 16 + Auth.js v5 + cursor-poll realtime + pinned `Dockerfile` + `Dockerfile.allinone` (`:demo`) + `docker-compose.yml` + `docker-compose.ghcr.yml` + fail-closed `HAAT_DEMO_MODE=isolated` guard (`d848eca`).
+- **Never-again rule (for all AI agents):** Never pin a runtime feature exclusively to a cloud vendor or `vercel.json`; every new feature MUST run identically under `docker compose up` (zero external keys) AND Vercel + Supabase Free Postgres, with runtime config passed by Server Components rather than baked build strings.
+
+### L-006 · 2026-12-15 · Phase 0 · Category: Security
+- **What went wrong:** Initial schema relied solely on row-level Postgres RLS to block users from editing `profiles.role` or `sellers.status`, exposed `payments.raw`, omitted `stock_reservations.expires_at` & `admin_audit_logs`, and didn't guard `SET LOCAL ROLE` inside explicit transactions for Supabase Transaction Pooler (`:6543`).
+- **Root cause:** Postgres RLS filters *rows*, not *columns*, and PgBouncer transaction pooling reuses connections across requests if `SET LOCAL` runs outside `BEGIN…COMMIT`.
+- **Fix applied:** Updated [`docs/06-data-model.md`](./docs/06-data-model.md) and **ADR-008** to mandate column-level `REVOKE UPDATE (role)` / `BEFORE UPDATE` triggers, `payments_public` view, `haat_anon` read pool + lint-enforced transactional `db.asUser(session, tx)`, and `RT-21` Markdown `javascript:`/`data:` URI XSS red-team test (`d848eca`).
+- **Never-again rule (for all AI agents):** Never rely on row-level RLS alone for sensitive columns (`role`, `status`, `verified_purchase`, `raw`); enforce column `REVOKE`/triggers + safe views + transaction-wrapped `db.asUser()`.
+
+### L-007 · 2026-12-15 · Phase 0 · Category: UX / Security
+- **What went wrong:** Guest checkout (`NFR-UX-04`) existed while order tracking sat behind login (`/account/orders`), locking out guest COD/bKash buyers; COD returns lacked a bKash/Nagad refund wallet input; and initial `.github/workflows/keepalive-and-backup.yml` uploaded unencrypted `pg_dump` artifacts containing PII.
+- **Root cause:** Designing authenticated paths before walking guest/COD end-to-end journeys, and shipping CI backup workflow before encrypting artifacts.
+- **Fix applied:** Added signed-token public `/track` (`orders.guest_token_hash`), `orders.cod_refund_wallet`, and `openssl enc -aes-256-cbc -pbkdf2` backup encryption gated on `BACKUP_PASSPHRASE` (`d848eca`).
+- **Never-again rule (for all AI agents):** Walk every feature as **5 personas** (Guest BD buyer, Logged-in buyer, BD seller, Admin, External judge) before marking design complete; NEVER upload unencrypted DB dumps to CI artifacts.
+
+### L-008 · 2026-12-15 · Phase 0 · Category: Tooling / Git
+- **What went wrong:** `git push -u origin main` returned HTTP 403 (`Permission denied to hacksawn`) because local `gh` CLI and GitHub MCP were logged into `hacksawn` rather than `SHTasin`.
+- **Root cause:** Multiple GitHub accounts on one workstation without verifying active `gh auth status` against the target repo owner.
+- **Fix applied:** Configured `origin` cleanly to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`, documented exact `gh auth login` + `gh auth switch --user SHTasin` commands, and tracked `H-01` in `REMAINING.md`.
+- **Never-again rule (for all AI agents):** Check `gh auth status` vs `git remote get-url origin` before pushing; never guess repo URLs or push to the wrong GitHub account.
+
+### L-009 · 2026-12-15 · Phase 0 · Category: Free-Tier Deployment
+- **What went wrong:** Early cron design assumed 15-minute `/api/cron/*` jobs on Vercel (requires paid Vercel Pro) and overlooked Supabase Free Tier's 7-day inactivity auto-pause.
+- **Root cause:** Assuming standard cloud cron/always-on defaults instead of verifying free-tier ceilings upfront.
+- **Fix applied:** Switched 15-min stock reservation expiry to lazy DB checks (`WHERE expires_at > now()`) + 1 daily Vercel Hobby cron (`vercel.json`), and added a free 5-day GitHub Actions `/api/health` keep-alive ping ([`.github/workflows/keepalive-and-backup.yml`](./.github/workflows/keepalive-and-backup.yml)).
+- **Never-again rule (for all AI agents):** Verify every new infrastructure dependency against [`docs/19-free-tier-deployment.md`](./docs/19-free-tier-deployment.md) \$0 free-tier limits before adding it.
