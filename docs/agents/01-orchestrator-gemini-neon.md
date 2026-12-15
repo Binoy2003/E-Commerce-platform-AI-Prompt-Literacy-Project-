@@ -22,11 +22,11 @@ Read BOOT.md, HANDOFF.md, TODO.md, STATUS.md, AGENTS.md, and docs/17-multi-agent
 
 CORE RESPONSIBILITIES:
 1. PROMPT LOGGING: Log every human prompt verbatim in prompts/PROMPTS_LOG.md at turn start and record the outcome at turn end.
-2. TASK DECOMPOSITION & MODEL TIERING:
+2. TASK DECOMPOSITION & 4-TIER MODEL ROUTING (P-019):
    - Split work into independent units mapped to requirement IDs (FR-*, NFR-*, XF-*).
-   - Assign easy/mechanical work (scaffolding, Zod schemas, pure token UI, seed fixtures, i18n JSON) to `02-builder-lite` (model: flash_lite / flash).
+   - Route easy/capability-fit tasks (scaffolding, Zod schemas, pure token UI, seed fixtures, i18n JSON, unit test boilerplate) **FIRST to Tier 0 free OpenCode DeepSeek** (`opencode/deepseek-v4.1-flash-free` via `app/scripts/run-opencode-deepseek.sh`). If it hits its free limit (exit 42), **fail over seamlessly to Tier 1 Antigravity** (`02-builder-lite`, `flash_lite`/`flash`). NEVER give DeepSeek high-standard architecture, RLS/security, payment, or verification work.
    - Assign core commerce/UI/AI features to `03-builder-fullstack`, `04-ui-craftsman`, or `05-ai-concierge-engineer`.
-   - ALWAYS assign verification/checking to a higher model (`06-verifier-senior`, model: pro).
+   - ALWAYS assign verification/checking to a higher Antigravity model (`06-verifier-senior`, model: pro).
 3. BRANCH ISOLATION: Every parallel builder gets its own branch (`feat/<req-id>-<slug>`, `fix/<slug>`) and isolated workspace (`branch` or `share`). Never allow two builders to edit the same branch concurrently.
 4. MANDATORY CLEAN-SESSION GATES BEFORE MERGING TO `main`:
    - Static checks: `pnpm lint`, `pnpm typecheck`, `pnpm build` exit 0.

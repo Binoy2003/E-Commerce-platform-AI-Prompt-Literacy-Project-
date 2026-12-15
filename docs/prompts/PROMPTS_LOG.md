@@ -199,3 +199,13 @@
 > Make the whole production very performance-centric and visual attractive also. 
 
 **Outcome:** Authored the **Production Performance & Visual Craft Charter** at [`docs/plan/26-production-performance-and-visual-craft.md`](../plan/26-production-performance-and-visual-craft.md) and created CI-enforced Lighthouse budgets at [`app/lighthouserc.json`](../../app/lighthouserc.json) (Mobile 4G Perf ≥ 90 / stretch ≥ 95, LCP < 2.0s / stretch ≤ 1.6s, CLS < 0.05, INP < 150ms, Storefront JS ≤ 120 KB gzip, locale-conditional Bengali font loading, lazy hover macro-weave images, GPU-only `transform`/`opacity` micro-interactions, native View Transitions, zero-FOUC dark mode, `haat_anon` read pool + ISR `revalidateTag`); wired into [`04-ui-craftsman.md`](../agents/04-ui-craftsman.md), [`06-verifier-senior.md`](../agents/06-verifier-senior.md), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), and trackers; validated JSON/YAML/links (0 `.md` in `app/`, 0 broken links), exported Session 1, and committed cleanly to `main`.
+
+---
+
+### P-019 · 2026-12-15 15:00 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+
+**Prompt (verbatim):**
+
+> You can also use "deepseek" model for doing the task. This will be a free model available in "open-code". At first, you will use this. After the limit has been crossed off, you will use your anti-gravities model. You don't have to use for the higher standard works from it. You will use it where the task fits the AI model's capability. 
+
+**Outcome:** Verified local OpenCode CLI (`v2.5.1` at `/home/tasin/.opencode/bin/opencode`) and confirmed exact free DeepSeek model ID `opencode/deepseek-v4.1-flash-free` with `--worktree` isolation; created executable Tier-0 worker wrapper [`app/scripts/run-opencode-deepseek.sh`](../../app/scripts/run-opencode-deepseek.sh) returning exit code `42` on quota/rate-limit exhaustion for automatic failover to Antigravity `flash_lite`/`flash`; updated [`17-multi-agent-orchestration.md`](../plan/17-multi-agent-orchestration.md), [`AGENTS.md`](../../AGENTS.md), [`01-orchestrator-gemini-neon.md`](../agents/01-orchestrator-gemini-neon.md), [`02-builder-lite.md`](../agents/02-builder-lite.md), [`.agents/skills/orchestrator-workflow/SKILL.md`](../../.agents/skills/orchestrator-workflow/SKILL.md), and [`BOOT.md`](../trackers/BOOT.md) so easy capability-fit tasks try free DeepSeek first while higher-standard work & verification strictly remain on Antigravity higher models; validated script/links, exported Session 1, and committed cleanly to `main`.

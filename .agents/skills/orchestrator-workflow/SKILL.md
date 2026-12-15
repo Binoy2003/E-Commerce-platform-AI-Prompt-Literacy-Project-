@@ -11,11 +11,11 @@ Full architecture: `docs/17-multi-agent-orchestration.md`.
 
 Before writing code yourself, split the milestone into independent work units and classify each unit:
 
-| Task complexity | Model tier (`invoke_subagent.Model`) | Examples |
+| Task complexity | Model tier & failover (`P-019`) | Examples |
 |---|---|---|
-| **Easy / mechanical** | `flash_lite` or `flash` | Zod schemas, Drizzle table boilerplate, pure UI components from existing tokens, seed scripts, i18n JSON, unit test scaffolding |
-| **Moderate / integration** | `inherit` (or standard mid-tier) | Multi-file server actions, checkout flows, Realtime wiring, complex filters |
-| **Verification / high-stakes** | `pro` (or Gemini Neon XHigh / frontier) | Code review of every Tier 1–2 branch, RLS policies, webhook security, AI tool safety, merge-gate sign-off |
+| **Easy / mechanical / capability-fit** | **Tier 0 FIRST:** OpenCode CLI `opencode/deepseek-v4.1-flash-free` (`./app/scripts/run-opencode-deepseek.sh <worktree> "<prompt>"`) → **on limit (`exit 42`), fail over to Tier 1:** Antigravity `flash_lite` or `flash` | Zod schemas, Drizzle table boilerplate, pure UI components from existing tokens, seed scripts, i18n JSON, unit test scaffolding |
+| **Moderate / integration** | **Tier 2:** Antigravity `inherit` (standard mid-tier) | Multi-file server actions, checkout flows, Realtime cursor polling, complex filters |
+| **High-standard / verification** | **Tier 3:** Antigravity `pro` (or Gemini Neon XHigh / frontier) — NEVER routed to DeepSeek or Tier 1 | Code review of every Tier 0–2 branch, RLS policies, webhook security, AI tool safety, merge-gate sign-off |
 
 Never assign verification/review to a lower model.
 

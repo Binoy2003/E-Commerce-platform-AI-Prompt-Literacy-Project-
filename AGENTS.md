@@ -13,7 +13,7 @@
 
 ## 2. Multi-Agent Orchestration & Model Tiering
 Full spec: [`docs/plan/17-multi-agent-orchestration.md`](./docs/plan/17-multi-agent-orchestration.md) · Roster: [`docs/agents/README.md`](./docs/agents/README.md) · Cold-start: [`docs/trackers/BOOT.md`](./docs/trackers/BOOT.md).
-- **Gemini Neon** is Main Orchestrator. Route easy tasks to **lower models** (`flash_lite`/`flash`); **all checks/reviews** MUST use **higher models** (`pro`/frontier).
+- **Gemini Neon** is Main Orchestrator. For easy/capability-fit tasks, route **FIRST to free OpenCode DeepSeek** (`opencode/deepseek-v4.1-flash-free` via `app/scripts/run-opencode-deepseek.sh`); once its free limit is hit (`exit 42`), **fail over to Antigravity lower models** (`flash_lite`/`flash`). **ALL higher-standard work & checks/reviews** MUST use **Antigravity higher models** (`pro`/frontier).
 - **Clean-session sub-agents** (NEVER reuse builder context): **Tester** (`docs/agents/07-tester-qa.md`), **Bug Finder** (`docs/agents/08-bug-finder-security.md`), and **different-model New Feature Finder** (`docs/agents/09-feature-finder.md`).
 - **Parallel tasks = separate branches.** Merge to `main` ONLY after lint + typecheck + build + Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1).
 

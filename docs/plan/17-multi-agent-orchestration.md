@@ -47,18 +47,19 @@ flowchart TD
 
 ---
 
-## 2. Model Tiering Policy (Build Cheap, Verify Strong)
+## 2. Model Tiering Policy (Free OpenCode DeepSeek First → Antigravity Failover → Verify Strong)
 
-To maximize quality per token budget, simpler implementation tasks are delegated to **lower AI models**, while **checking, verification, and sign-off** are always performed by **higher AI models**.
+To maximize quality per quota budget (`P-019`), **easy and capability-matched tasks run FIRST on the free OpenCode DeepSeek model** (`opencode/deepseek-v4.1-flash-free` via [`app/scripts/run-opencode-deepseek.sh`](../../app/scripts/run-opencode-deepseek.sh)). Once its free limit is exhausted (exit code `42` / HTTP `429`), the orchestrator **seamlessly fails over to Antigravity's lower models** (`flash_lite` / `flash`). **Higher-standard work and ALL verification/review passes** ALWAYS use Antigravity's higher models (`pro` / Gemini Neon XHigh / Claude Opus).
 
-| Tier | Subagent `Model` setting | Typical models | Assigned work |
+| Tier | Execution Engine & Model | Assigned Work (Capability Fit) | Failover / Gate Rule |
 |---|---|---|---|
-| **Tier 1 — Lower / Fast** | `flash_lite` or `flash` | Lightweight fast models | Scaffolding, Zod schemas, simple UI components using existing tokens, seed data fixtures, unit test boilerplate, i18n message JSON, docs formatting |
-| **Tier 2 — Standard** | `inherit` (standard) | Gemini Neon (Medium) / equivalent | Multi-file feature work, server actions, Drizzle queries, Realtime wiring, Playwright journeys |
-| **Tier 3 — Higher / Frontier** | `pro` (or Orchestrator XHigh / Opus) | Gemini Neon (XHigh) / Pro / Claude Opus | **Every verification pass** on Tier 1–2 output, architectural decisions, RLS/security checks, Concierge tool safety, merge-gate sign-off, Council synthesis |
+| **Tier 0 — Primary Free Worker (TRY FIRST)** | **OpenCode CLI (`v2.5.1`) → `opencode/deepseek-v4.1-flash-free`** (`--worktree <name>`) | Well-scoped, capability-fit tasks: scaffolding, Zod schemas, Drizzle boilerplate, pure `BRAND_ASSETS.md` token UI components, `en`/`bn` i18n JSON, seed fixtures, unit test boilerplate, mechanical refactors | On quota/rate-limit hit (`exit 42`), **immediately fail over to Tier 1 (Antigravity `flash_lite`/`flash`)**. **NEVER** assign security/RLS, payments, architecture, or verification here. |
+| **Tier 1 — Antigravity Lower / Fast (Failover)** | Antigravity `Model: "flash_lite"` or `"flash"` | Takes over Tier-0/Tier-1 builder tasks once OpenCode DeepSeek's free limit is reached | Mandatory Tier 3 verification before merge |
+| **Tier 2 — Antigravity Standard** | Antigravity `Model: "inherit"` (standard) | Multi-file commerce integration, server actions, Drizzle/RLS queries, checkout & webhooks, editorial UI polish (`03`, `04`, `05`) | Mandatory Tier 3 verification before merge |
+| **Tier 3 — Antigravity Higher / Frontier (High-Standard Work)** | **Gemini Neon (Orchestrator)** & `Model: "pro"` / Claude Opus | **ALL high-standard work & verification:** Orchestration, architecture, **every verification pass** (`06-verifier-senior`), RLS/security & payment audit, adversarial bug hunting (`08-bug-finder-security`), different-model feature scouting (`09`), Concierge safety, Adversarial Council (`12`), merge-gate sign-off | Final merge gate to `main` |
 
 > [!IMPORTANT]
-> **Mandatory Rule:** No code written by a Tier 1 (lower) model may be merged without passing a Tier 3 (higher) model verification pass **and** a clean-session Tester pass.
+> **Mandatory Rule:** No code written by Tier 0 (OpenCode DeepSeek) or Tier 1–2 builders may be merged to `main` without passing a Tier 3 Higher-Model Verifier (`06-verifier-senior`) **and** a brand-new clean-session Tester (`07-tester-qa`) + Bug Finder (`08-bug-finder-security`, 0 P0/P1).
 
 ---
 

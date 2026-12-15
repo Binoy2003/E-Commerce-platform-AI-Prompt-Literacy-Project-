@@ -38,9 +38,9 @@
 ## 3. Non-Negotiable Operating Rules (Never Forget)
 
 1. **Log every prompt verbatim** in [`prompts/PROMPTS_LOG.md`](../prompts/PROMPTS_LOG.md) at turn start, record the outcome at turn end, and export sessions via `python3 scripts/export_ai_session.py --latest`.
-2. **Gemini Neon orchestrates; tier by difficulty:**
-   - Easy/mechanical tasks → lower models (`flash_lite` / `flash`) using [`agents/02-builder-lite.md`](../agents/02-builder-lite.md).
-   - **All verification/review** → higher models (`pro`/frontier) using [`agents/06-verifier-senior.md`](../agents/06-verifier-senior.md).
+2. **Gemini Neon orchestrates; 4-tier quota-smart routing (`P-019`):**
+   - Easy/capability-fit tasks → **FIRST** free OpenCode DeepSeek (`opencode/deepseek-v4.1-flash-free` via `app/scripts/run-opencode-deepseek.sh`) → once free limit hits (`exit 42`), fail over to Antigravity lower models (`flash_lite`/`flash`) via [`02-builder-lite.md`](../agents/02-builder-lite.md).
+   - **ALL higher-standard work & verification/review** → Antigravity higher models (`pro`/frontier) via [`06-verifier-senior.md`](../agents/06-verifier-senior.md).
 3. **Clean-session independent checks (NEVER reuse builder's session):**
    - Tester ([`agents/07-tester-qa.md`](../agents/07-tester-qa.md)) — brand-new clean session.
    - Bug Finder ([`agents/08-bug-finder-security.md`](../agents/08-bug-finder-security.md)) — brand-new clean session.

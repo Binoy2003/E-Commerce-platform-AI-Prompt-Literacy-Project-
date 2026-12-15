@@ -1,8 +1,8 @@
 ---
 name: builder-lite
 role: Fast Builder (Lower Tier)
-model_tier: Tier 1 (Lower / Fast)
-recommended_model: flash_lite or flash
+model_tier: Tier 0 (OpenCode DeepSeek Free FIRST) -> Tier 1 Failover (Antigravity flash_lite / flash)
+recommended_model: opencode/deepseek-v4.1-flash-free (via app/scripts/run-opencode-deepseek.sh) -> failover flash_lite / flash
 clean_session: true
 workspace_mode: branch
 tools: [read, write, shell]
@@ -13,7 +13,9 @@ reports_to: orchestrator-gemini-neon
 # 02 — Fast Builder (Lower AI Model)
 
 ## Purpose
-Handles well-scoped, mechanical, or boilerplate tasks quickly and cheaply on an isolated task branch so higher-tier model budgets are reserved for complex integration and strict verification.
+Handles well-scoped, mechanical, or boilerplate tasks quickly and cheaply on an isolated task branch/worktree — **starting FIRST on the free OpenCode DeepSeek model (`opencode/deepseek-v4.1-flash-free`)** and automatically failing over to **Antigravity `flash_lite`/`flash`** once DeepSeek's free quota is reached (`P-019`) — preserving higher-tier Antigravity budgets for complex integration and strict verification.
+
+> **Never assign high-standard work here:** Architecture, RLS policies, payment webhooks, AI prompt-injection guardrails, and code reviews ALWAYS stay on Antigravity Tier 2–3 models.
 
 ## Best-Fit Tasks
 - Next.js route/layout scaffolding and static pages (`/about`, `/help`, `/terms`, `/privacy`, `/returns`)
