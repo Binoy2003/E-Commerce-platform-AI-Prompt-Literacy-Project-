@@ -2095,3 +2095,150 @@
 >    - **Recommended minimal fix:** Add size assertions for `brand/`, `*-poster.webp`, and `.mp4` files plus a regex check rejecting `<script`, `on[a-z]+\s*=`, `<foreignObject`, `<!ENTITY`, `javascript:`, or `https?://` (outside `xmlns`) in `public/assets/**/*.svg`.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-089 · 2026-12-16 09:50 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Verifier #2 (P-025 Final) · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are Clean-Session Higher-Model Verifier #2 (06-verifier-senior, read-only).
+> Read docs/agents/06-verifier-senior.md and docs/trackers/BRAND_ASSETS.md first.
+>
+> Verify commit `ef00864` and the full P-025 Phase 1.5 Complete Assets diff (`git diff 045f3ea..ef00864 -- app/src app/messages app/next.config.ts app/scripts/security app/package.json docs/trackers/LESSONS_LEARNED.md`), EXPLICITLY IGNORING concurrent session files (`app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`).
+>
+> Confirm every prior P1, P2, and P3 finding is cleanly resolved with ZERO regressions:
+> 1. P1-1: `app/src/app/globals.css:84-85` has CSS `var()` fallbacks on `--font-fraunces`, `--font-noto-serif-bn`, `--font-inter`, `--font-hind-siliguri` so `/en` (where Bengali vars aren't mounted) never triggers CSS IACVT. Verify compiled CSS in `app/.next/static/css/` too if present.
+> 2. P1-2 & P2-5: `app/src/db/migrations/0003_demo_seed_assets_and_makers.sql` exists, is idempotent (`ON CONFLICT DO NOTHING`), matches `db-bootstrap.mjs` `demo_seed` guard, inserts the 4 macro product images, adds approved seller `Banik Brass Workshop`, and aligns `demo-catalog.ts` & DB attribution for `dhamrai-lost-wax-brass-lamp`.
+> 3. P2-1 & Security P3-4: `app/scripts/security/check-assets-budget.mjs` enforces all raster/video/poster/brand/empty-state caps, `.webm`/`.mp4`/`-poster.webp` trio pairing, SVG active-content safety, and `statSync().isFile()`.
+> 4. P2-2: `VisualDemoStorefront.tsx` provides an accessible >=44px Pause/Play toggle for Maker documentary videos (WCAG 2.2 SC 2.2.2).
+> 5. P2-3: `VisualDemoStorefront.tsx` uses `<picture>` + `getImageProps` art direction for the hero poster (eliminating mobile LCP double-download).
+> 6. P2-4: `app/src/app/[locale]/layout.tsx` sets safe `metadataBase`.
+> 7. Security P3-1, P3-2, P3-3: `app/next.config.ts` sets `headers()` on `/assets/:path*` and `/assets/:path*.svg` (sandbox CSP), and `app/src/middleware.ts` tightens `font-src 'self'` (both public & private) and normalizes repeated slashes before `isPrivateRoute` & `/api/`.
+> 8. Run read-only checks (`pnpm --dir app run check:assets`, `pnpm --dir app run check:no-hex`, `pnpm --dir app run lint`, `pnpm --dir app exec tsc --noEmit --incremental false`, zero `.md` in `app/`).
+>
+> Do NOT modify any files or git state. Return a concise verdict starting with `VERIFIER: PASS` or `VERIFIER: FAIL`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-090 · 2026-12-16 09:50 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session QA Tester #2 (P-025 Final) · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are Clean-Session QA Tester #2 (07-tester-qa). Read docs/agents/07-tester-qa.md first.
+> Do NOT modify any files, do NOT touch git commits/branches, and DO NOT touch `app/scripts/colab/qwen4_vllm_server.py`.
+>
+> Re-verify commit `ef00864` on the live Docker stack (`http://127.0.0.1:3005` & Postgres 16 `127.0.0.1:5433`) and sandboxed checks:
+> 1. Sandboxed: `pnpm --dir app run check:assets`, `pnpm --dir app run check:no-hex`, `pnpm --dir app run typecheck`, `pnpm --dir app run lint` (must be 0 errors AND 0 warnings), `pnpm --dir app run test:run` (19/19), `SKIP_ENV_VALIDATION=1 pnpm --dir app build` (offline).
+> 2. Live (`BypassSandbox` only after confirming loopback fails in sandbox):
+>    - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` (7/7)
+>    - Verify `/en` & `/bn` have `font-src 'self'` (no `fonts.gstatic.com`), `metadataBase` `http://localhost:3005/assets/brand/og-image.webp`, `<picture>` with `(max-width: 767px)`, `Banik Brass Workshop`, 100% CSP nonces, 0 leaked headers, and in headless Chromium (`--headless --dump-dom` or CSS check) verify `/en` computed body/heading fonts are NOT broken by CSS IACVT!
+>    - Verify `/en//account` gets strict private CSP (no `posthog.com`), `/assets/brand/logo-en.svg` returns `nosniff`, `DENY`, and `sandbox` CSP, and all 45/45 assets return HTTP 200.
+>
+> Return a concise report starting with `TESTER: PASS` or `TESTER: FAIL`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-091 · 2026-12-16 09:52 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: PASS
+>
+> Verified commit `ef00864` and the full P-025 diff (`045f3ea..ef00864` across `app/src`, `app/messages`, `app/next.config.ts`, `app/scripts/security`, `app/package.json`, `docs/trackers/LESSONS_LEARNED.md`), excluding the concurrent Colab worker files. All prior P1, P2, and P3 findings are cleanly resolved with zero regressions.
+>
+> ### Checklist Verification
+> 1. **P1-1 (`app/src/app/globals.css:84-85`, `app/.next/static/css/f6a4b807ac35baff.css`):**
+>    - `--font-display` and `--font-sans` now declare explicit `var()` fallbacks (`var(--font-fraunces, Georgia), var(--font-noto-serif-bn, Georgia), Georgia, serif` and `var(--font-inter, system-ui), var(--font-hind-siliguri, system-ui), system-ui, sans-serif`).
+>    - Verified in compiled `app/.next/static/css/f6a4b807ac35baff.css` (`@layer theme` and `.font-display`/`.font-sans`) and `831bebaf2b09f3dc.css` (`next/font/local` classes) with zero `fonts.googleapis.com` / `fonts.gstatic.com` references in `app/src` or `.next/static/css`. `/en` routes no longer trigger CSS IACVT when Bengali font classes are omitted.
+> 2. **P1-2 & P2-5 (`app/src/db/migrations/0003_demo_seed_assets_and_makers.sql`, `app/src/modules/catalog/demo-catalog.ts`):**
+>    - `0003_demo_seed_assets_and_makers.sql` exists, uses `demo_seed` naming matching `app/scripts/db-bootstrap.mjs:58` (`shouldSeedDemo` gate), and is idempotent (`ON CONFLICT DO NOTHING` on `users`, `profiles`, `sellers`, `product_images`).
+>    - Seeds approved seller `Banik Brass Workshop` (`বণিক কাঁসা-পিতল কর্মশালা`), updates `dhamrai-lost-wax-brass-lamp` (`95555555-...`) `seller_id` to `54444444-...`, and inserts the 4 macro images (`jessore-kantha-throw-macro.webp`, `sylhet-tea-terracotta-macro.webp`, `dhamrai-brass-lamp-macro.webp`, `sundarbans-honey-jar-macro.webp`).
+>    - Matches `demo-catalog.ts:172-173`, `app/messages/{en,bn}.json`, `VisualDemoStorefront.tsx` Concierge replies, and keeps `rls.integration.test.ts` invariants intact (6 active products, 0 non-approved visible sellers).
+> 3. **P2-1 & Security P3-4 (`app/scripts/security/check-assets-budget.mjs`):**
+>    - Enforces per-directory raster, SVG, poster, and video byte caps; `.webm` + `.mp4` + `-poster.webp` trio pairing (`checkVideoTrios`); active-content SVG sanitization (`<script`, `on*=`, `<foreignObject`, `<!ENTITY`, `javascript:`, external URLs); and `fs.existsSync(diskPath) && fs.statSync(diskPath).isFile()` across all `/assets/...` source references.
+>    - Inspected all 8 `.svg` files under `app/public/assets/{brand,empty-states}/` directly: clean vector/text markup only.
+> 4. **P2-2 (`app/src/components/VisualDemoStorefront.tsx:224-232,921-941`):**
+>    - Maker documentary section includes an accessible `min-h-[44px]` Pause/Play toggle (`type="button"`, `aria-pressed={!makersPlaying}`, bilingual labels) controlling all `makerVideoRefs.current`, gated by `allowVideo && makersVisible` (`IntersectionObserver` + `prefers-reduced-motion`/`Save-Data` guard).
+> 5. **P2-3 (`app/src/components/VisualDemoStorefront.tsx:235-256,517-558`):**
+>    - Uses native `<picture>` with Next.js `getImageProps` (`priority: true`, `sizes: "100vw"`) for mobile (`720x1280`) vs desktop (`1920x1080`) hero posters plus viewport-keyed `<video>` sources, preventing mobile LCP double-download.
+> 6. **P2-4 (`app/src/app/[locale]/layout.tsx:52-61`):**
+>    - `resolveMetadataBase()` wraps `new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")` in `try/catch`, safely falling back to `http://localhost:3000` on empty/invalid values.
+> 7. **Security P3-1, P3-2, P3-3 (`app/next.config.ts:17-36`, `app/src/middleware.ts:22,38,68-76`):**
+>    - `next.config.ts` sets `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` on `/assets/:path*`, and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox` on `/assets/:path*.svg`. Verified compiled regexes in `app/.next/routes-manifest.json:15-40`.
+>    - `middleware.ts` enforces `font-src 'self'` on both public and private CSP headers and normalizes repeated slashes (`pathname.replace(/\/+/g, "/")`) before `isPrivateRoute` and `/api/` checks.
+>    - Confirmed all 4 static `.svg` `<Image>` usages (`VisualDemoStorefront.tsx`, `AccountPortal.tsx`, `not-found.tsx`) include `unoptimized`.
+>
+> ### Static Gates Run (Read-Only)
+> - `pnpm --dir app run check:assets` -> PASS (`All 45 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 62 source asset references verified.`)
+> - `pnpm --dir app run check:no-hex` -> PASS (`0 raw hex colors found across app/src/**/*.{ts,tsx}.`)
+> - `pnpm --dir app run lint` -> PASS (exit 0)
+> - `pnpm --dir app exec tsc --noEmit --incremental false` -> PASS (exit 0)
+> - `find app -name '*.md' -not -path 'app/node_modules/*' -not -path 'app/.next/*'` -> `0` `.md` files
+>
+> ### Top 3 Highest-Risk Areas Inspected
+> 1. **CSS Font Fallback & Locale-Conditional Loading (`globals.css`, `[locale]/layout.tsx`, `.next/static/css/`):** Inspected both source and compiled Tailwind v4 `@theme inline` CSS to confirm `--font-display` and `--font-sans` cannot go IACVT on `/en` when Bengali font variables are unmounted.
+> 2. **Idempotent DB Seeding & Production Guard (`0003_demo_seed_assets_and_makers.sql`, `db-bootstrap.mjs`, `rls.integration.test.ts`):** Verified `demo_seed` filename gating skips production, `ON CONFLICT` statements make `0003` safe on both fresh and pre-seeded volumes, and `seller_id` reassignment preserves RLS matrix counts.
+> 3. **Middleware Path Normalization & Asset CSP (`middleware.ts`, `next.config.ts`, `routes-manifest.json`):** Verified `normalizedPath` closes `//account` / `//api/` bypass vectors, `font-src 'self'` matches `next/font/local` hosting, and Next's compiled header regex matches nested `/assets/**/*.svg`.
+>
+> ### Non-Blocking P3 Observation
+> - `P3` | `app/src/components/VisualDemoStorefront.tsx:922-940`: The maker films toggle updates both its text label (`Pause` ↔ `Play`) and `aria-pressed={!makersPlaying}`; keeping a stable label when using `aria-pressed` (or omitting `aria-pressed` when flipping the verb) avoids screen readers announcing `"Play workshop films, pressed"`. Not a blocker.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-092 · 2026-12-16 09:53 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: PASS
+>
+> Verified commit `ef00864` (`feat/p1-5-complete-assets`) cleanly with zero file modifications and zero git changes.
+>
+> ### 1. Sandboxed Static, Lint, Build & Unit Checks (All Exit 0)
+> - `pnpm --dir app run check:assets` → `PASS: All 45 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 62 source asset references verified.`
+> - `pnpm --dir app run check:no-hex` → `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> - `pnpm --dir app run typecheck` → `0` errors (`tsc --noEmit`).
+> - `pnpm --dir app run lint` → `0` errors, `0` warnings (`eslint .`).
+> - `pnpm --dir app run test:run` → `3 passed | 1 skipped (4)` test files, `19 passed | 7 skipped (26)` tests (`bd-geo` 3/3, `demo-guard` 7/7, `format` 9/9; `rls.integration.test.ts` skipped as expected without `RUN_RLS_TESTS=1`).
+> - `SKIP_ENV_VALIDATION=1 pnpm --dir app build` → Exit `0` (`Next.js 15.5.29`, compiled in `5.9s`, lint/typecheck passed, `10/10` static routes generated).
+>
+> ### 2. Live Docker Stack & PostgreSQL 16 Verification
+> *(Confirmed loopback blocked in sandbox first: `curl 127.0.0.1:3005` exited `7`; `127.0.0.1:5433` threw `ECONNREFUSED`.)*
+> - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` → `1 passed (1)` file, `7 passed (7)` tests (`SEC-05` full peer-tenant RLS matrix).
+> - `/api/health` → HTTP `200`, `{"status":"ok","service":"haat-web","mode":"isolated_demo","checks":{"database":"ok","latencyMs":1}}`.
+> - `/en` & `/bn` (HTTP `200`):
+>   - CSP has `font-src 'self'` and zero `fonts.gstatic.com` references in headers or HTML.
+>   - `metadataBase` renders `http://localhost:3005/assets/brand/og-image.webp` in both `og:image` and `twitter:image`.
+>   - `<picture>` includes `<source media="(max-width: 767px)" ...>` in SSR HTML on both routes.
+>   - Maker attribution renders `Banik Brass Workshop` (`/en`) and `বণিক কাঁসা-পিতল কর্মশালা` (`/bn`).
+>   - CSP nonces: `27/27` `<script>` tags on `/en`, `27/27` on `/bn`, and `26/26` on `/en/account` carry the exact response CSP nonce (`0` missing/mismatched).
+>   - `0` leaked headers (`x-powered-by`, `x-middleware-*`, `x-nonce` absent).
+> - Headless Chromium (`Chromium 159.0.8154.58`) DOM & CSS check on `/en` and `/bn`:
+>   - `/en` CSS IACVT check PASS: `--font-noto-serif-bn` and `--font-hind-siliguri` are unset (`""`), while `--font-display` resolves to `"fraunces","fraunces Fallback",Georgia,serif,Georgia,Georgia,serif` and `--font-sans` resolves to `"inter","inter Fallback",system-ui,sans-serif,system-ui,system-ui,sans-serif`; `document.body` computed `fontFamily` starts with `inter` (`loaded`) and `h1` computed `fontFamily` starts with `fraunces` (`loaded`).
+>   - `/bn`: `fraunces`, `inter`, `notoSerifBengali`, and `hindSiliguri` (`400`, `500`, `600`) all `loaded`, computed `body` and `h1` font families resolved properly.
+>   - Mobile (`390x844`) `/en` and `/bn` `<picture> <img>` `currentSrc` loads `/_next/image?url=%2Fassets%2Fvideos%2Fhero-eid-mobile-poster.webp&w=828&q=75`; desktop (`1280x800`) loads `hero-eid-poster.webp&w=1920&q=75`.
+>   - WCAG maker pause control: scrolling `#makers` into view renders `Pause workshop films` (`/en`) and `কর্মশালার ভিডিও বিরতি` (`/bn`) with `aria-pressed="false"`; clicking toggles `aria-pressed="true"` and pauses maker videos.
+>   - `0` console errors, `0` runtime exceptions, `0` HTTP `>= 400` responses.
+> - `/en//account` & private CSP:
+>   - Note: raw unfollowed `GET /en//account` receives Next.js's built-in `308 Permanent Redirect` to `/en/account` (standard Next.js slash normalization before middleware, 308 hop has no CSP header); following redirects (`fetch('/en//account')` / `/bn//account` / `/en/account`) returns HTTP `200` with strict private CSP (`connect-src 'self' https://api.stripe.com https://sandbox.sslcommerz.com` — no `posthog.com`, `img-src 'self' data: blob:`).
+> - SVG & Asset checks:
+>   - `/assets/brand/logo-en.svg` (and all 8 SVGs under `/assets/`) return HTTP `200` with `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`.
+>   - All `45/45` files in `app/public/assets/` return HTTP `200`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-093 · 2026-12-16 09:54 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note from Tester #2 (`07-tester-qa`): My `TESTER: PASS` report was delivered above. However, the repository Stop hook (`[HAAT HANDOFF GUARD]`) blocked subagent turn termination because 3 pre-existing uncommitted files remain on `feat/p1-5-complete-assets` (`app/scripts/colab/qwen4_vllm_server.py`, `docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`). Per your explicit constraint ("Do NOT modify any files, do NOT touch git commits/branches, and DO NOT touch `app/scripts/colab/qwen4_vllm_server.py`"), I am leaving all files and git state untouched and reporting this block.
+
+**Dispatch Status:** `dispatched`

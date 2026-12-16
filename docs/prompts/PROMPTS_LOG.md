@@ -268,7 +268,7 @@
 
 > put all the assests on the project
 
-**Outcome:** _pending_P025_
+**Outcome:** Populated and wired all **45/45** planned visual assets under `app/public/assets/` (`brand/` SVGs + `1200×630` `og-image.webp`, 5 illustrated category banners, 3 documentary maker stills + lazy 4:5 WebM/MP4 loops including newly generated Dhamrai Brass artisan & Handicrafts photography, 12 product hero+macro WebPs so all 6 products have hover-macro inspection, 9:16 mobile hero video + `<picture>` LCP art direction, and 4 Nakshi Kantha empty-state SVGs), migrated all 4 font families (`Fraunces`, `Inter`, `Noto Serif Bengali`, `Hind Siliguri`) to 6 self-hosted `next/font/local` WOFF2s (`L-014`) for 100% offline builds, added `0003_demo_seed_assets_and_makers.sql` (Banik Brass attribution + macro rows), localized `[...rest]` 404, WCAG maker pause toggle, tightened CSP `font-src 'self'` + `/assets/*.svg` sandbox headers, and hardened `check-assets-budget.mjs`; rebuilt live Docker (`http://localhost:3005`, `45/45` HTTP 200, `7/7` RLS, `19/19` unit, Chromium 159 font/mobile checks) and passed all 3 clean-session gates (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`) on `feat/p1-5-complete-assets` (merge to `main` paused to avoid bundling concurrent session `4a5187bf`'s unverified `P-029`–`P-031` Colab worker commits).
 
 ---
 
@@ -312,16 +312,6 @@
 
 ---
 
-### P-025 · 2026-12-15 18:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
-
-**Prompt (verbatim):**
-
-> put all the assests on the project
-
-**Outcome:** _pending_P025_
-
----
-
 ### P-030 · 2026-12-15 20:21 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
 
 **Prompt (verbatim):**
@@ -329,3 +319,13 @@
 > will the model will be downloaded to the drive and colab will be using it so that i dont have to download it again and again?
 
 **Outcome:** Yes. Reworked the weight caching in `app/scripts/colab/qwen4_vllm_server.py`. The first session downloads from Hugging Face to the local SSD and starts serving, then copies the weights to `MyDrive/haat-models/<repo>/` in the background, writing a `.haat-complete` marker last. Later sessions copy from Drive to the local SSD with no re-download, and vLLM always loads from the local SSD rather than reading through the Drive mount. This replaces the earlier HF_HOME-on-Drive approach, which depended on symlinks.
+
+---
+
+### P-031 · 2026-12-15 20:25 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+
+**Prompt (verbatim):**
+
+> so can we make it like this after running this script one time it will download all the things of it in drive and fully setup it and when we run colab again it will auto fetch it from drive and run it so it dont have to download anything more. so we can save our time... and it will have its full context
+
+**Outcome:** _pending_P031_

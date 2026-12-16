@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 19:57 (+06:00) · **Current Phase:** Phase 1 Core Foundation & Phase 1.5 Pre-Frontend Visual Demo MERGED TO `main` (`0 P0, 0 P1`, live on `http://localhost:3005/en`) → **Awaiting Human Visual Sign-Off (`P1.5-03`)** & `SHTasin` GitHub Push (`H-01`)
+**Last updated:** 2026-12-16 09:55 (+06:00) · **Current Phase:** Phase 1 Core Foundation (`main`) & Phase 1.5 Complete 45-Asset Visual Demo (`feat/p1-5-complete-assets` `ef00864`, `VERIFIER`/`TESTER`/`BUG_FINDER` PASS, live on `http://localhost:3005/en`) → **Awaiting Human Visual Sign-Off (`P1.5-03`)**, Branch Split/Merge Confirmation (`P-025` vs `P-029`–`P-031`), & `SHTasin` GitHub Push (`H-01`)
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Human Sign-Off Gate (1 item)
 
-*Completed & live at `http://localhost:3005/en` & `http://localhost:3005/bn`: `P1.5-01` (11 bespoke 35mm BD WebP editorial/product photos all within 80 KB / 140 KB budgets + WebM/MP4 hero film loop + Frame-0 poster) and `P1.5-02` (interactive anti-AI-slop clickable Visual Demo with live Postgres 16 RLS data, macro weave hover, BD District delivery estimator, Concierge Approve-gated drawer, Bag drawer, Light/Dark, EN/BN, and Auth/Account portal).*
+*Completed, verified (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), & live at `http://localhost:3005/en` & `http://localhost:3005/bn`: `P1.5-01` (all **45/45** planned `BRAND_ASSETS.md` assets — brand SVGs + `1200×630` OG, 5 category banners, 3 documentary maker stills + lazy 4:5 loops with WCAG pause toggle, 6×2 hero/macro product WebPs, 16:9 desktop & 9:16 mobile hero videos with `<picture>` LCP art direction, 4 Nakshi Kantha empty-state SVGs — plus 6 self-hosted offline `next/font/local` WOFF2 fonts) and `P1.5-02` (interactive anti-AI-slop clickable Visual Demo with live Postgres 16 RLS data + `0003_demo_seed_assets_and_makers.sql`, macro weave hover on all 6 products, BD District delivery estimator, Concierge Approve-gated drawer, Bag drawer, localized 404, Light/Dark, EN/BN, and Auth/Account portal).*
 
 - [ ] **P1.5-03** (**Human Visual Sign-Off Gate**): Human inspects live Demo (`http://localhost:3005/en` & `/bn`), approves the visual design & optional Scout #1 features ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md): `XF-26`–`XF-29`), and unlocks Phase 2 full frontend implementation.
 
