@@ -339,3 +339,13 @@
 > on the prompt logs for main agent and sub agents add the harness name and the model name it has used. and i have told you to use opencode and cline where possible are you doing that?
 
 **Outcome:** Backfilled explicit `Harness` and transcript-verified exact `Model` names across all 32 main entries in [`PROMPTS_LOG.md`](./PROMPTS_LOG.md) and all 93 sub-agent entries in [`SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (0 unresolved), upgraded [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py), [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py), [`.agents/skills/log-ai-session/SKILL.md`](../../.agents/skills/log-ai-session/SKILL.md), and the 3 OpenCode/Cline wrapper scripts (`run-opencode-deepseek.sh`, `run-opencode-qwen-colab.sh`, `run-cline-free.sh`) to log `Harness` + exact `Model` automatically (plus fixed OpenCode `--worktree=`), gave an honest answer confirming OpenCode/Cline were not yet invoked in `P-024`/`P-025`, verified BOTH `/home/tasin/.opencode/bin/opencode` (`v2.5.1` with `opencode/deepseek-v4.1-flash-free`) and `/usr/bin/cline` (`v3.0.76`) ARE installed on the host (hidden inside sandbox), and recorded [`L-015`](../trackers/LESSONS_LEARNED.md) + updated [`HANDOFF.md`](../trackers/HANDOFF.md).
+
+---
+
+### P-033 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (High)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> we have to save tokens. we be running out of tokens soon
+
+**Outcome:** Activated **Token-Saver Mode** in [`AGENTS.md`](../../AGENTS.md) and [`HANDOFF.md`](../trackers/HANDOFF.md): offload all builder/coding/test/seed/i18n/doc work first to free external workers (Colab Qwen4 → OpenCode DeepSeek Free → Cline CLI Free), restrict Antigravity strictly to lean orchestration and verification (short line-range reads, concise responses, no redundant full-file reads, batched verification on minor diffs), and recommended `/compact` or a fresh session via `HANDOFF.md` to drop accumulated context overhead.
