@@ -81,8 +81,8 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
 
-  --font-display: var(--font-fraunces), var(--font-noto-serif-bn), Georgia, serif;
-  --font-sans: var(--font-inter), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-display: var(--font-fraunces, Georgia), var(--font-noto-serif-bn, Georgia), Georgia, serif;
+  --font-sans: var(--font-inter, system-ui), var(--font-hind-siliguri, system-ui), system-ui, sans-serif;
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);

@@ -1864,3 +1864,234 @@
 > Note: Stop hook blocked my subagent termination due to existing uncommitted files on `feat/p1-5-complete-assets` (`PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `app/public/assets/...`). As an image-generation subagent, I have no file-edit or shell/git tools to update trackers or commit.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-083 · 2026-12-16 09:36 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Verifier (P-025 Assets) · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Higher-Model Verifier (06-verifier-senior, read-only).
+> Read docs/agents/06-verifier-senior.md, docs/trackers/BRAND_ASSETS.md, and .agents/skills/design-review/SKILL.md first.
+>
+> Your scope is strictly the P-025 Phase 1.5 Complete Assets, self-hosted next/font/local WOFF2 fonts, and localized 404 changes on branch `feat/p1-5-complete-assets` relative to `main` (`045f3ea`).
+> EXPLICITLY IGNORE `app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`, and uncommitted edits to `app/scripts/colab/qwen4_vllm_server.py` (those belong to a concurrent session P-026..P-031).
+>
+> Inspect:
+> 1. `git diff 045f3ea..HEAD -- app/src app/messages app/scripts/security app/package.json docs/trackers/LESSONS_LEARNED.md`
+> 2. Inventory & file sizes of all 45 files under `app/public/assets/` against BRAND_ASSETS.md Section 5 exact byte caps (products <=80 KB, editorial <=140 KB, hero poster <=120 KB, desktop hero WebM <=2.2 MB, mobile hero WebM <=1.0 MB, maker loops WebM <=1.2 MB, empty-state SVGs <=8 KB).
+> 3. All 6 self-hosted WOFF2 files in `app/src/app/fonts/` and `app/src/app/[locale]/layout.tsx` (verify valid WOFF2, locale-conditional Bengali loading, `preload: false` on Bengali fonts, OG/Twitter `/assets/brand/og-image.webp`).
+> 4. Storefront wiring in `VisualDemoStorefront.tsx`, `not-found.tsx`, `[...rest]/page.tsx`, `AccountPortal.tsx`, `demo-catalog.ts`, `0002_demo_seed.sql`, `messages/{en,bn}.json` — verify zero raw hex colors, WCAG 2.2 AA touch targets/alt texts, `unoptimized` on static SVGs, reduced-motion / Save-Data / IntersectionObserver video guards, and zero `.md` files in `app/`.
+> 5. Check `app/scripts/security/check-assets-budget.mjs` for any loopholes or missed asset paths.
+>
+> Do NOT modify any files or git state. Return a concise structured verdict starting with `VERIFIER: PASS` or `VERIFIER: FAIL`, with any P0/P1/P2 findings listed with exact file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-084 · 2026-12-16 09:36 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session QA Tester (P-025 Assets) · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session QA Tester (07-tester-qa). Read docs/agents/07-tester-qa.md first.
+> Do NOT modify any files, do NOT touch git commits/branches, and DO NOT touch `app/scripts/colab/qwen4_vllm_server.py` (belongs to another session).
+>
+> Independently execute and report exact command outputs for the P-025 Complete Assets + Self-Hosted Fonts + Localized 404 verification:
+> 1. Run sandboxed static checks:
+>    - `pnpm --dir app run check:assets`
+>    - `pnpm --dir app run check:no-hex`
+>    - `pnpm --dir app run typecheck`
+>    - `pnpm --dir app run lint`
+>    - `pnpm --dir app run test:run`
+>    - `SKIP_ENV_VALIDATION=1 pnpm --dir app build` (verify 100% offline build works without external network!)
+>    - `find app -name '*.md' -not -path '*/node_modules/*' -not -path '*/.next/*'` (must be 0)
+> 2. Verify the live running Docker stack at `http://127.0.0.1:3005` and PostgreSQL 16 at `127.0.0.1:5433` (try sandboxed first, use BypassSandbox only if loopback fails):
+>    - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` (must pass 7/7)
+>    - HTTP GET `/api/health` (200, database ok), `/en`, `/bn`, `/en/account` (200, 100% of `<script>` tags carry exact CSP nonce, 0 leaked `x-middleware-*` headers, Postgres 16 RLS Live catalog, OG image, 5 category banners, 3 makers including Dhamrai Brass, all 6 product macros present)
+>    - HTTP GET `/en/nonexistent-qa-check` and `/bn/nonexistent-qa-check` (404, renders branded not-found with `/assets/empty-states/empty-search.svg` and `unoptimized`)
+>    - HTTP HEAD on EVERY SINGLE file under `app/public/assets/` (must confirm 45/45 return HTTP 200 with exact matching Content-Length)
+>    - HTTP GET `/_next/image?url=%2Fassets%2Fproducts%2Fdhamrai-brass-lamp-macro.webp&w=640&q=75` (200, image/*)
+>    - Check `app/messages/en.json` and `app/messages/bn.json` have identical key trees (0 missing keys).
+>
+> Return a concise structured QA report starting with `TESTER: PASS` or `TESTER: FAIL`, listing exact pass/fail counts for every check and any bugs found.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-085 · 2026-12-16 09:36 (+06:00) · Engine: `antigravity:invoke_subagent` · Model: `pro` · Role: Clean-Session Security Hunter (P-025 Assets) · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Security Bug Finder (08-bug-finder-security, read-only).
+> Read docs/agents/08-bug-finder-security.md and docs/plan/13-security-guardrails.md first.
+>
+> Your scope is strictly the P-025 Phase 1.5 Complete Assets, self-hosted WOFF2 fonts, and localized 404 changes on `feat/p1-5-complete-assets` vs `main` (`045f3ea`).
+> EXPLICITLY IGNORE `app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`, and uncommitted edits to `app/scripts/colab/qwen4_vllm_server.py` (those belong to concurrent session P-026..P-031).
+>
+> Perform an adversarial security audit of:
+> 1. All 9 SVG files under `app/public/assets/` (`brand/*.svg`, `empty-states/*.svg`): check for `<script>`, `onload`/`onerror`, external `<image href>`, `foreignObject`, XML entity bombs, or active content; verify `next.config.ts` does NOT enable `dangerouslyAllowSVG`, and static SVGs safely pass `unoptimized`.
+> 2. `app/src/middleware.ts` & `app/src/app/[locale]/layout.tsx` & `app/src/app/[locale]/[...rest]/page.tsx`: check CSP directives (`font-src`, `media-src`, `img-src`, `script-src` nonce propagation), open redirect risks, path traversal, or `x-middleware-*` header leaks on `/en`, `/bn`, and 404 catch-all routes.
+> 3. `app/src/components/VisualDemoStorefront.tsx`, `app/src/components/AccountPortal.tsx`, `app/src/app/[locale]/not-found.tsx`: check for XSS, unsafe `dangerouslySetInnerHTML`, untrusted URL interpolation, DoS via media loading, or privacy leaks.
+> 4. `app/src/db/migrations/0002_demo_seed.sql` & `app/scripts/security/check-assets-budget.mjs`: check SQL injection / RLS bypass / seed tampering / script safety.
+> 5. Verify no secrets, credentials, or unintended metadata leaked inside `app/public/assets/` or `app/src/app/fonts/`.
+>
+> Do NOT modify any files. Return a concise security report starting with `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: FAIL` with exact severity classifications (P0/P1/P2/P3) and file:line references.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-086 · 2026-12-16 09:40 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: FAIL
+>
+> Scope verified: `feat/p1-5-complete-assets` (`045f3ea..HEAD`), excluding concurrent Colab worker files (`app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`).
+>
+> ### Static Checks Run (Read-Only Sandbox)
+> - `pnpm check:assets` -> **PASS** (45 files under `app/public/assets/`, 58 refs verified)
+> - `pnpm check:no-hex` -> **PASS** (0 raw hex colors in `app/src/**/*.{ts,tsx}`)
+> - `pnpm lint` (`eslint .`) -> **PASS** (0 errors/warnings)
+> - `pnpm exec tsc --noEmit --incremental false` -> **PASS** (`tsconfig.tsbuildinfo` write skipped; default `pnpm typecheck` & `vitest` & `pnpm build` hit `EROFS: read-only file system` in this read-only verifier sandbox, so `pnpm build` and runtime rendering were NOT executed here)
+> - Off-brand Tailwind / `rgb`/`hsl` grep across `app/src/` -> **PASS** (only `globals.css` token defs)
+> - `.md` files inside `app/` (excluding `node_modules`) -> **PASS** (0 files)
+>
+> ---
+>
+> ### Defects Found
+>
+> | Severity | Location | Rule / Issue | Required Fix |
+> |---|---|---|---|
+> | **P1** | `app/src/app/[locale]/layout.tsx:109-112` & `app/src/app/globals.css:84-85` | **CSS `var()` IACVT breaks all fonts on `/en` routes.** On `locale !== "bn"`, `layout.tsx` omits `notoSerifBengali.variable` (`--font-noto-serif-bn`) and `hindSiliguri.variable` (`--font-hind-siliguri`) from `<html>`. Because `globals.css` defines `--font-display: var(--font-fraunces), var(--font-noto-serif-bn), Georgia, serif;` and `--font-sans: var(--font-inter), var(--font-hind-siliguri), system-ui, sans-serif;` without fallback arguments inside `var(...)` (and Tailwind v4 `@theme inline` inlines those into `.font-display`/`.font-sans` in compiled CSS `bdf61d345faf7604.css`), the entire `font-family` declarations become **invalid at computed-value time** on `/en` (and in `global-error.tsx`), dropping Fraunces, Inter, and system fallbacks down to browser default Times/serif. | In `app/src/app/globals.css:84-85`, add `var()` fallbacks on all optional font vars (e.g., `--font-display: var(--font-fraunces, Georgia), var(--font-noto-serif-bn, Georgia), Georgia, serif;` and `--font-sans: var(--font-inter, system-ui), var(--font-hind-siliguri, system-ui), system-ui, sans-serif;`). |
+> | **P1** | `app/src/db/migrations/0002_demo_seed.sql:216-223` & `app/scripts/db-bootstrap.mjs:63-77` | **In-place edit of applied seed migration.** Four new `macro` `product_images` rows (`83333333...2`–`86666666...2`) were appended to `0002_demo_seed.sql`, which `db-bootstrap.mjs` records in `public._haat_migrations` and skips on subsequent boots. Existing Docker/Postgres volumes (including the live `:5433` instance) will keep `macroImage: undefined` for products 3–6 when `catalogSource === "postgres_rls"`. | Add an idempotent `0003_demo_macro_images.sql` migration (with `ON CONFLICT (id) DO NOTHING`) or document/execute a DB re-seed step on existing volumes. |
+> | **P2** | `app/scripts/security/check-assets-budget.mjs:18-34,53-62` | **Asset budget & reference guard loopholes.** (1) `videos/hero-eid-mobile-poster.webp` (120 KB cap) and `videos/makers/*-poster.webp` are unchecked. (2) `products/` and `editorial/` only enforce caps on `.webp`, letting `.avif`/`.png`/`.jpg` bypass. (3) `.mp4` fallbacks and `brand/og-image.webp` have no caps, and `.webm`/`.mp4`/poster pairing is unchecked. (4) `fs.existsSync(diskPath)` at line 58 returns `true` for directories (e.g. partial template literal `/assets/products/`), instead of `fs.statSync(diskPath).isFile()`, and `.mjs`/`.json` files under `src/` are skipped. | Expand `checkBudget` to cover mobile/maker posters, `.avif`/all raster images in `products/` & `editorial/`, `brand/og-image.webp`, `.mp4` caps + media-trio pairing, and verify `statSync(diskPath).isFile()`. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:958-972` | **WCAG 2.2 SC 2.2.2 (Pause, Stop, Hide).** Hero video has a 44×44 Pause/Play button (`lines 611-620`), but the 3 below-the-fold Maker documentary `<video autoPlay loop>` reels have no pause/stop control for users with vestibular/attention needs who don't enable OS `prefers-reduced-motion`. | Add a pause/play toggle on the Makers section or individual reels (or wire them to a shared ambient-motion pause state). |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:151-152,480-495` | **Mobile LCP double-download on hero poster.** `isMobileViewport` initializes to `false` for SSR/hydration (`hero-eid-poster.webp`, 115.5 KB, `priority`), then `useEffect` switches `src` to `hero-eid-mobile-poster.webp` (87.6 KB), causing mobile clients to preload/fetch the desktop poster first and swap post-hydration. | Render responsive CSS visibility (`md:hidden` / `hidden md:block`) or `<picture>` art direction instead of post-hydration `src` swap. |
+> | **P2** | `app/src/app/[locale]/layout.tsx:52-79` | **Missing `metadataBase` for relative OG/Twitter URLs.** `openGraph.images` and `twitter.images` use relative `/assets/brand/og-image.webp` without `metadataBase`, causing Next.js to warn and default social card URLs to `http://localhost:3000`. | Set `metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")` in `metadata`. |
+> | **P2** | `app/src/modules/catalog/demo-catalog.ts:172-173` & `0002_demo_seed.sql:145` vs `VisualDemoStorefront.tsx:332-336` | **Maker attribution mismatch.** The 3rd Maker card and Concierge attribute `dhamrai-lost-wax-brass-lamp` to `Banik Brass Workshop` (`বণিক কাঁসা-পিতল কর্মশালা`), while `demo-catalog.ts` and `0002_demo_seed.sql` still display `Padma Kantha Guild` on the product card. | Align `makerEn`/`makerBn` (and optionally a Banik Brass Workshop seller row in seed) when updating demo data. |
+>
+> ---
+>
+> ### Verification Summary of Requested Checklists
+> 1. **Asset inventory & sizes (`app/public/assets/`):** All **45** files verified on disk (`brand/`: 5, `editorial/`: 9, `products/`: 12, `empty-states/`: 4, `videos/`: 15). All byte caps in `BRAND_ASSETS.md` Section 5 hold today:
+>    - `products/*.webp`: 25.7 KB–75.5 KB (`<= 80 KB`)
+>    - `editorial/*.webp`: 43.4 KB–134.1 KB (`<= 140 KB`)
+>    - `hero-eid-poster.webp`: 115.5 KB (`<= 120 KB`), `hero-eid-mobile-poster.webp`: 87.6 KB
+>    - `hero-eid-desktop.webm`: 352.2 KB (`<= 2.2 MB`), `hero-eid-mobile.webm`: 259.3 KB (`<= 1.0 MB`), `makers/*.webm`: 184.3–294.7 KB (`<= 1.2 MB`)
+>    - `empty-states/*.svg`: 422–569 B (`<= 8 KB`)
+>    - `brand/og-image.webp`: 76.9 KB (`1200x630` VP8 WebP). Note: `brand/logo-en.svg`, `brand/logo-bn.svg`, and `editorial/hero-eid-dhaka.webp` are currently unreferenced in `app/src/` (BrandWordmark uses inline HTML+SVG; hero uses `hero-eid-poster.webp`).
+> 2. **Self-hosted WOFF2 fonts (`app/src/app/fonts/`):** All 6 files have valid `wOF2` signatures and exact header lengths (`fraunces-latin.woff2`, `inter-latin.woff2`, `noto-serif-bengali.woff2` verified variable `fvar`; `hind-siliguri-{400,500,600}.woff2` static weights). `preload: false` is correctly set on Bengali fonts in `layout.tsx`, and OG/Twitter point to `/assets/brand/og-image.webp` — but **blocked by P1 CSS IACVT bug above** on `/en`.
+> 3. **Storefront wiring & a11y:** Localized 404 (`[locale]/[...rest]/page.tsx` -> `[locale]/not-found.tsx`) + `messages/{en,bn}.json` `errors` & `makers.dhamrai*` keys are clean. Static `.svg` `<Image>` components in `not-found.tsx:14`, `AccountPortal.tsx:455`, and `VisualDemoStorefront.tsx:1244,1406` all pass `unoptimized` with `alt=""`. Touch targets on interactive buttons/links/inputs in cards, drawers, modal, and 404 meet `>= 44px` (`h-11 w-11` / `min-h-[44px]`). Hero & Maker videos honor `prefers-reduced-motion`, `Save-Data`, slow network (`slow-2g`/`2g`/`3g`), and `IntersectionObserver` (`rootMargin: "150px"`).
+>
+> **Next step before re-verification:** Fix the two P1 items (`globals.css` `var()` fallbacks + `0003_demo_macro_images.sql`), address desired P2 hardening items, and run `pnpm lint && pnpm typecheck && SKIP_ENV_VALIDATION=1 pnpm build && pnpm check:assets && pnpm check:no-hex` in a writable shell.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-087 · 2026-12-16 09:41 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: PASS
+>
+> Independent Clean-Session QA verification completed on branch `feat/p1-5-complete-assets` with zero file modifications and zero git mutations (`app/scripts/colab/qwen4_vllm_server.py` untouched).
+>
+> ### 1. Sandboxed Static & Offline Build Checks (All 7/7 Passed)
+> - `pnpm --dir app run check:assets` -> exit `0`: `PASS: All 45 assets in public/assets/ within BRAND_ASSETS.md budgets; 58 source asset references verified.`
+> - `pnpm --dir app run check:no-hex` -> exit `0`: `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> - `pnpm --dir app run typecheck` (`tsc --noEmit`) -> exit `0`
+> - `pnpm --dir app run lint` (`eslint .`) -> exit `0`
+> - `pnpm --dir app run test:run` -> exit `0`: `3 passed | 1 skipped (4)` test files, `19 passed | 7 skipped (26)` unit tests (`bd-geo.test.ts` 3/3, `demo-guard.test.ts` 7/7, `format.test.ts` 9/9; `rls.integration.test.ts` 7 skipped without `RUN_RLS_TESTS=1`).
+> - `SKIP_ENV_VALIDATION=1 pnpm --dir app build` -> exit `0`: 100% offline `next build` succeeded (`Generating static pages (10/10)`), zero external network calls.
+> - `find app -name '*.md' -not -path '*/node_modules/*' -not -path '*/.next/*'` -> exit `0`, `0` files found.
+>
+> ### 2. PostgreSQL 16 RLS Integration Tests (7/7 Passed)
+> - Sandboxed run failed as expected due to loopback restriction (`connect ECONNREFUSED 127.0.0.1:5433`).
+> - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` (`BypassSandbox: true`) -> exit `0`: `1 passed (1)` file, `7 passed (7)` tests (`src/db/__tests__/rls.integration.test.ts`).
+>
+> ### 3. Live Docker Stack (`http://127.0.0.1:3005`) & i18n Checks (All Passed)
+> *(Sandboxed loopback failed with `curl: (7) Failed to connect to 127.0.0.1:3005`; verified with `BypassSandbox: true`.)*
+> - `GET /api/health`: HTTP `200`, `{"status":"ok","service":"haat-web","mode":"isolated_demo","timezone":"Asia/Dhaka","checks":{"database":"ok","latencyMs":1}}`, `0` `x-middleware-*` headers, security headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`) present, `x-powered-by` absent.
+> - `GET /en`: HTTP `200`, `27/27` `<script>` tags carry exact CSP nonce, `0` `x-middleware-*` headers, `0` `fonts.googleapis.com` / `fonts.gstatic.com` CSS refs, self-hosted preloaded `.woff2` files return HTTP `200`, `Postgres 16 RLS Live` badge present, `og:image` (`/assets/brand/og-image.webp`), all `5` category banners (`cat-fashion`, `cat-home`, `cat-handicrafts`, `cat-food`, `cat-gifting`), `3` makers including Dhamrai Brass (`maker-tangail-loom`, `maker-jessore-kantha`, `maker-dhamrai-brass`), and all `6` product hero + `6` product macro `.webp` paths present (macro `<img>` tags lazy-mount on card hover/focus in `VisualDemoStorefront.tsx`).
+> - `GET /bn`: HTTP `200`, `27/27` `<script>` tags carry exact CSP nonce, `0` `x-middleware-*` headers, `0` external Google Fonts refs, `PostgreSQL 16 RLS লাইভ`, OG image, `5` category banners, `3` makers including Dhamrai Brass, and all `6` product macros present.
+> - `GET /en/account`: HTTP `200`, `26/26` `<script>` tags carry exact CSP nonce, `0` `x-middleware-*` headers, `0` external Google Fonts refs.
+> - `GET /en/nonexistent-qa-check` & `GET /bn/nonexistent-qa-check`: HTTP `404`, `17/17` `<script>` tags carry exact CSP nonce on both, `0` `x-middleware-*` headers. Verified via raw RSC flight payload AND headless Chromium (`--headless --dump-dom`) that both hydrate the branded `<main>` with `<img src="/assets/empty-states/empty-search.svg">` (`unoptimized: true`, not routed via `/_next/image`), localized English/Bengali headings/body, and `/en` / `/bn` return links (Bengali 404 also applies the 4 font variable classes including `notoSerifBengali` and `hindSiliguri`).
+> - `HEAD` on all `app/public/assets/` files: `45/45` returned HTTP `200` with exact matching `Content-Length` against local `stat.size`.
+> - `GET /_next/image?url=%2Fassets%2Fproducts%2Fdhamrai-brass-lamp-macro.webp&w=640&q=75`: HTTP `200`, `content-type: image/jpeg`, `38509` bytes.
+> - `app/messages/en.json` vs `app/messages/bn.json`: `132` leaf keys each, `0` missing keys, `0` structural tree diffs.
+>
+> ### Non-Blocking Informational Observations (0 P0/P1 Bugs)
+> - Because `app/src/app/[locale]/layout.tsx` reads `await headers()` and `[locale]/[...rest]/page.tsx` invokes `notFound()`, Next.js 15 streams 404 responses with an initial `<html id="__next_error__">` shell and hydrates the localized `notFound` boundary client-side from `self.__next_f` (verified rendering cleanly in headless Chromium).
+> - `og:image` / `twitter:image` meta tags render `http://localhost:3000/assets/brand/og-image.webp` due to the container's default `NEXT_PUBLIC_APP_URL` (`localhost:3000` vs mapped host port `3005`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-088 · 2026-12-16 09:41 (+06:00) · Engine: `antigravity:send_message` · Model: `existing-subagent` · Role: follow-up message · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: PASS (0 P0, 0 P1) — 0 P0, 0 P1, 0 P2, 4 P3
+>
+> Scope audited: `feat/p1-5-complete-assets` vs `main` (`045f3ea`) for P-025 Phase 1.5 complete assets, self-hosted WOFF2 fonts, and localized 404 changes (colab/P-026..P-031 files excluded). Read-only checks run: `eslint .`, `check-design-tokens.mjs`, `check-assets-budget.mjs` (45 assets, 58 refs PASS), SVG/RIFF/WOFF2/MP4 binary/metadata scan.
+>
+> ---
+>
+> ### Attack Vectors Probed & Verified Safe (0 P0, 0 P1)
+>
+> 1. **SVG Active-Content & Next Image Config (`app/public/assets/{brand,empty-states}/*.svg`, `app/next.config.ts:10-13`, `app/.next/images-manifest.json:35-39`):**
+>    - Verified all 8 static `.svg` files on disk under `app/public/assets/` (`brand/{favicon,logo-bn,logo-en,pattern-kantha}.svg`, `empty-states/{empty-cart,empty-messages,empty-orders,empty-search}.svg`) plus inline SVG in `app/src/components/BrandWordmark.tsx:13-27`.
+>    - Zero `<script>`, `onload`/`onerror`/event handlers, `<foreignObject>`, `<image>`, `<use>`, `xlink:href`/`href`, `<!DOCTYPE>`/`<!ENTITY>` XML entity bombs, CSS `<style>`, or `javascript:`/`data:` URIs.
+>    - `app/next.config.ts:10-13` keeps `dangerouslyAllowSVG` unset (`false` confirmed in `app/.next/images-manifest.json:35`), with `unoptimized` false in standard mode (`HAAT_DEMO_MODE !== "isolated"`).
+>    - Every static `.svg` rendered via `next/image` (`app/src/components/VisualDemoStorefront.tsx:1239-1245,1401-1407`, `app/src/components/AccountPortal.tsx:450-457`, `app/src/app/[locale]/not-found.tsx:9-16`) explicitly sets `unoptimized`.
+>
+> 2. **CSP, Nonce Propagation, Open Redirects, Path Traversal & Header Leakage (`app/src/middleware.ts`, `app/src/app/[locale]/layout.tsx`, `app/src/app/[locale]/[...rest]/page.tsx`, `app/src/app/[locale]/not-found.tsx`):**
+>    - `middleware.ts:15-46` enforces `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `media-src 'self' blob:` (public) / `default-src 'self'` (private), and all 7 security headers (`Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `x-powered-by` deleted).
+>    - `middleware.ts:81-83,93-102` overwrites any client-supplied `x-nonce` / `content-security-policy` / `x-middleware-request-x-nonce` / `x-middleware-request-content-security-policy` before and after `intlMiddleware` (skipping override headers on redirects where `location` is present). Verified in `app/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:378-404` (`next@15.5.29`, post-CVE-2025-29927) that `x-middleware-override-headers` and `x-middleware-request-*` are consumed and deleted prior to `resHeaders`.
+>    - `layout.tsx:106,117` reads `x-nonce` via `await headers()` (forcing dynamic rendering for `[locale]` and `[locale]/[...rest]`, confirmed in `app/.next/prerender-manifest.json` where only `/` and `/_not-found` are prerendered) and applies `nonce={nonce}` to the static `THEME_INIT_SCRIPT` string (`layout.tsx:90`).
+>    - Verified `next-intl` v4.0.2 `sanitizePathname` (`app/node_modules/next-intl/dist/esm/production/middleware/utils.js:1`) converts `\` to `%5C`, strips control whitespace, and collapses `/+` to `/`, mitigating `//evil.com` and `/\evil.com` open redirects.
+>    - `[locale]/[...rest]/page.tsx:3-5` triggers `notFound()` inside `[locale]/layout.tsx`, rendering localized `app/src/app/[locale]/not-found.tsx` with valid CSP + nonce.
+>
+> 3. **Frontend XSS, URL Interpolation, Media DoS & Privacy (`VisualDemoStorefront.tsx`, `AccountPortal.tsx`, `not-found.tsx`):**
+>    - Zero `dangerouslySetInnerHTML` (aside from static `THEME_INIT_SCRIPT` in `layout.tsx:117`), zero `innerHTML`, zero `eval`/`new Function`.
+>    - User-entered Concierge queries (`VisualDemoStorefront.tsx:296-374,1262`), auth/address fields, and server `data.title` errors (`AccountPortal.tsx:104,193,259`) are rendered strictly as React text nodes. `AccountPortal.tsx:215` uses `encodeURIComponent(id)`; demo personas (`AccountPortal.tsx:271-295`) are gated on `isIsolatedDemo` plus server-side `assertSafeRuntimeMode()` + `DEMO_PERSONA_EMAILS` (`app/src/lib/auth.ts:106-111`).
+>    - Media loading (`VisualDemoStorefront.tsx:150-187,496-529,730-768,958-972`): honors `prefers-reduced-motion: reduce`, `navigator.connection.saveData`, and `slow-2g`/`2g`/`3g`; uses `IntersectionObserver` + `preload="none"` for Maker loops, mobile-specific hero video/poster under `768px`, and hover/focus lazy-mounting (`loadedMacroIds`) for macro weaves. All media served from `'self'`.
+>
+> 4. **Seed SQL, RLS & Budget Script (`app/src/db/migrations/0002_demo_seed.sql`, `app/scripts/security/check-assets-budget.mjs`):**
+>    - `0002_demo_seed.sql:210-224` uses static parameterized-free `INSERT ... ON CONFLICT (id) DO NOTHING` literals referencing existing `/assets/products/*-macro.webp` files; compatible with `0000_init.sql:149-157` and protected by `FORCE ROW LEVEL SECURITY` (`0001_rls.sql:361-390`). `app/scripts/db-bootstrap.mjs:16-30,58-61` gates demo seeding on `HAAT_DEMO_MODE=isolated` or `HAAT_SEED_DEMO=1` and fails closed if `VERCEL_ENV` is `production`/`preview`, `sk_live_*`, or `SSLCOMMERZ_SANDBOX=false`.
+>
+> 5. **Secrets & Binary Metadata Scan (`app/public/assets/`, `app/src/app/fonts/`):**
+>    - All 26 `.webp` files have valid `RIFF....WEBP` headers with `VP8 ` chunks only (0 `EXIF`/`XMP`/`ICCP` metadata chunks).
+>    - All 6 `.woff2` files have valid `wOF2` headers (`length === fileSize`) with zero embedded paths/secrets/URLs.
+>    - All 5 `.mp4` and 5 `.webm` files have valid `ftypisom` / WebM headers; only standard `Lavf63.16.100` / `x264` encoder metadata (`http://www.videolan.org/x264.html`) present—zero local paths, credentials, or PII.
+>
+> ---
+>
+> ### Findings (Minor Hardening / Defense-in-Depth)
+>
+> 1. **P3 — Missing HTTP security headers on `/assets/*` and matcher-excluded 404 paths in standalone/Docker (`app/src/middleware.ts:107-112`, `app/vercel.json:6-30`):**
+>    - **Root cause:** `config.matcher` excludes `assets/`, `favicon.ico`, `robots.txt`, and `sitemap.xml` from `middleware.ts`. On standalone/Docker (`next start`), static SVGs under `/assets/*.svg` and missing paths like `/assets/missing.svg`, `/favicon.ico`, `/robots.txt`, `/sitemap.xml` (which fall through to static `/_not-found.html`) are served without `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options`, or HSTS; even on Vercel, `vercel.json` omits `Content-Security-Policy` on `/assets/*.svg`. (Not currently exploitable because all 8 SVGs on disk are verified active-content-free.)
+>    - **Repro:** `curl -i http://localhost:3005/assets/brand/logo-en.svg` or `curl -i http://localhost:3005/robots.txt` shows missing middleware security headers.
+>    - **Recommended minimal fix:** Add a `headers()` rule in `app/next.config.ts` applying `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` to `/assets/:path*`, and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox` to `/assets/:path*.svg`.
+>
+> 2. **P3 — Legacy `https://fonts.gstatic.com` (and `data:`) retained in CSP `font-src` (`app/src/middleware.ts:22,38`):**
+>    - **Root cause:** After switching fonts to self-hosted `next/font/local` (`app/src/app/[locale]/layout.tsx:11-50`), `buildCsp()` still allows `https://fonts.gstatic.com` and `data:` in `font-src`.
+>    - **Repro:** Inspect `Content-Security-Policy` response header on `/en` or `/en/account`.
+>    - **Recommended minimal fix:** Tighten `font-src` in `app/src/middleware.ts:22,38` to `"font-src 'self'"`.
+>
+> 3. **P3 — `isPrivateRoute` tested before collapsing repeated slashes (`app/src/middleware.ts:69-70`):**
+>    - **Root cause:** `isPrivateRoute` checks raw `request.nextUrl.pathname` (`/^\/(?:(?:en|bn)\/)?(?:account|seller|admin|auth|checkout|developers)/`), whereas `next-intl` `sanitizePathname` collapses `//` before internal routing. Requests like `/en//account` receive the wider public CSP (`img-src` / `connect-src` allowing `*.supabase.co`, `*.stripe.com`, `us.i.posthog.com`) instead of the stricter private-route CSP (`script-src` remains equally strict).
+>    - **Repro:** Request `GET /en//account` and inspect `Content-Security-Policy`.
+>    - **Recommended minimal fix:** Normalize `const normalizedPath = pathname.replace(/\/+/g, "/");` before evaluating `isPrivateRoute` and `/api/`.
+>
+> 4. **P3 — `check-assets-budget.mjs` omits caps for `brand/`, `.mp4`, maker/mobile posters, and SVG active-content assertions (`app/scripts/security/check-assets-budget.mjs:18-34`):**
+>    - **Root cause:** `checkBudget()` checks `products/*.webp`, `editorial/*.webp`, `hero-eid-poster.webp`, `*.webm`, and `empty-states/*.svg`, but skips `brand/*`, `videos/**/*.mp4`, `videos/hero-eid-mobile-poster.webp`, `videos/makers/*-poster.webp`, and does not scan `.svg` files for active XML/HTML tags (`<script`, `on*`, `<foreignObject`, `<!ENTITY`).
+>    - **Repro:** Inspect `checkBudget()` in `app/scripts/security/check-assets-budget.mjs:18-34`.
+>    - **Recommended minimal fix:** Add size assertions for `brand/`, `*-poster.webp`, and `.mp4` files plus a regex check rejecting `<script`, `on[a-z]+\s*=`, `<foreignObject`, `<!ENTITY`, `javascript:`, or `https?://` (outside `xmlns`) in `public/assets/**/*.svg`.
+
+**Dispatch Status:** `dispatched`

@@ -49,7 +49,16 @@ const hindSiliguri = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
+function resolveMetadataBase(): URL {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000");
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
 export const metadata: Metadata = {
+  metadataBase: resolveMetadataBase(),
   title: {
     default: "Haat (হাট) — Handpicked from Bangladesh's finest makers",
     template: "%s · Haat (হাট)",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import {
   ArrowRight,
@@ -141,9 +141,11 @@ export function VisualDemoStorefront({
   const flashTimerRef = useRef<number | null>(null);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const makerVideoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const makersSectionRef = useRef<HTMLElement | null>(null);
   const [allowVideo, setAllowVideo] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [makersPlaying, setMakersPlaying] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [makersVisible, setMakersVisible] = useState(false);
 
@@ -164,6 +166,7 @@ export function VisualDemoStorefront({
     if (!prefersReduced && !saveData && !slowNet) {
       setAllowVideo(true);
       setVideoPlaying(true);
+      setMakersPlaying(true);
     }
 
     return () => mobileMq.removeEventListener("change", onMqChange);
@@ -217,6 +220,40 @@ export function VisualDemoStorefront({
       setVideoPlaying(true);
     }
   }
+
+  function toggleMakerVideos() {
+    const next = !makersPlaying;
+    for (const el of makerVideoRefs.current) {
+      if (!el) continue;
+      if (next) void el.play();
+      else el.pause();
+    }
+    setMakersPlaying(next);
+  }
+
+  // Native <picture> art direction via Next.js getImageProps prevents mobile LCP double-download
+  const heroAlt =
+    locale === "bn"
+      ? "ঢাকার ঐতিহ্যবাহী বারান্দায় টাঙ্গাইল জামদানি শাড়ি পরিহিতা নারী"
+      : "Bangladeshi woman wearing handwoven Tangail Jamdani saree in a sunlit Dhaka heritage verandah";
+  const {
+    props: { srcSet: mobileHeroPosterSrcSet },
+  } = getImageProps({
+    alt: heroAlt,
+    width: 720,
+    height: 1280,
+    priority: true,
+    sizes: "100vw",
+    src: "/assets/videos/hero-eid-mobile-poster.webp",
+  });
+  const { props: desktopHeroPosterProps } = getImageProps({
+    alt: heroAlt,
+    width: 1920,
+    height: 1080,
+    priority: true,
+    sizes: "100vw",
+    src: "/assets/videos/hero-eid-poster.webp",
+  });
 
   const [messages, setMessages] = useState<ConciergeMessage[]>([
     {
@@ -477,22 +514,14 @@ export function VisualDemoStorefront({
         <section className="relative overflow-hidden border-b border-border bg-surface-warm">
           <div className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[640px] flex items-center">
             <div className="absolute inset-0">
-              <Image
-                src={
-                  isMobileViewport
-                    ? "/assets/videos/hero-eid-mobile-poster.webp"
-                    : "/assets/videos/hero-eid-poster.webp"
-                }
-                alt={
-                  locale === "bn"
-                    ? "ঢাকার ঐতিহ্যবাহী বারান্দায় টাঙ্গাইল জামদানি শাড়ি পরিহিতা নারী"
-                    : "Bangladeshi woman wearing handwoven Tangail Jamdani saree in a sunlit Dhaka heritage verandah"
-                }
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-right md:object-center"
-              />
+              <picture className="absolute inset-0 block h-full w-full">
+                <source media="(max-width: 767px)" srcSet={mobileHeroPosterSrcSet} />
+                <img
+                  {...desktopHeroPosterProps}
+                  alt={heroAlt}
+                  className="h-full w-full object-cover object-right md:object-center"
+                />
+              </picture>
               {allowVideo && (
                 <video
                   key={isMobileViewport ? "mobile-hero" : "desktop-hero"}
@@ -877,16 +906,39 @@ export function VisualDemoStorefront({
           className="kantha-texture mt-20 border-y border-border bg-surface-warm/80 py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
-                {tMakers("eyebrow")}
-              </p>
-              <h2 className="mt-1 font-display text-3xl font-medium text-ink sm:text-4xl">
-                {tMakers("title")}
-              </h2>
-              <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                {tMakers("subtitle")}
-              </p>
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
+                  {tMakers("eyebrow")}
+                </p>
+                <h2 className="mt-1 font-display text-3xl font-medium text-ink sm:text-4xl">
+                  {tMakers("title")}
+                </h2>
+                <p className="mt-3 text-sm text-ink-muted leading-relaxed">
+                  {tMakers("subtitle")}
+                </p>
+              </div>
+              {allowVideo && makersVisible && (
+                <button
+                  type="button"
+                  onClick={toggleMakerVideos}
+                  aria-pressed={!makersPlaying}
+                  className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink transition-colors hover:bg-bg"
+                >
+                  {makersPlaying ? (
+                    <Pause className="h-3.5 w-3.5 text-primary" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5 text-primary" />
+                  )}
+                  {makersPlaying
+                    ? locale === "bn"
+                      ? "কর্মশালার ভিডিও বিরতি"
+                      : "Pause workshop films"
+                    : locale === "bn"
+                      ? "কর্মশালার ভিডিও চালান"
+                      : "Play workshop films"}
+                </button>
+              )}
             </div>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -942,7 +994,7 @@ export function VisualDemoStorefront({
                       ? "ধামরাইয়ের কারিগর হাতে পেটানো পিতলের পাত্র তৈরি করছেন"
                       : "Master Dhamrai artisan hand-hammering an antique brass vessel over wooden anvil",
                 },
-              ].map((maker) => (
+              ].map((maker, idx) => (
                 <article
                   key={maker.name}
                   className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
@@ -957,7 +1009,10 @@ export function VisualDemoStorefront({
                     />
                     {allowVideo && makersVisible && (
                       <video
-                        autoPlay
+                        ref={(el) => {
+                          makerVideoRefs.current[idx] = el;
+                        }}
+                        autoPlay={makersPlaying}
                         muted
                         loop
                         playsInline
