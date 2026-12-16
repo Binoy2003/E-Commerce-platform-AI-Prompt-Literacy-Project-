@@ -81,11 +81,12 @@ cat >"$CFG_FILE" <<JSON
 }
 JSON
 
+OPENCODE_VER="$("$OPENCODE_BIN" --version 2>/dev/null | head -n1 || echo "opencode")"
 MODEL="colab/$QWEN_COLAB_MODEL"
-echo "[qwen-colab] Launching Tier-0 Colab worker ($MODEL, ctx=$QWEN_COLAB_CONTEXT) in worktree '$WORKTREE_NAME'..."
+echo "[qwen-colab] Launching Tier-0 Colab worker ($MODEL, ctx=$QWEN_COLAB_CONTEXT) via $OPENCODE_VER in worktree '$WORKTREE_NAME'..."
 OPENCODE_CONFIG="$CFG_FILE" "$OPENCODE_BIN" run \
   --model "$MODEL" \
-  --worktree "$WORKTREE_NAME" \
+  --worktree="$WORKTREE_NAME" \
   --auto \
   "$TASK_PROMPT" >"$LOG_FILE" 2>&1
 STATUS=$?
@@ -99,8 +100,8 @@ if [ "$STATUS" -ne 0 ] && grep -qiE '(502|503|504|530|bad gateway|tunnel|connect
 fi
 
 python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
-  --engine "opencode-cli" \
-  --model "$MODEL (vLLM on Colab A100 80GB)" \
+  --harness "OpenCode CLI ($OPENCODE_VER · Colab A100 vLLM)" \
+  --model "$MODEL (Qwen4-35B-A3B on Colab A100 80GB)" \
   --role "Tier-0 Colab Qwen Builder ($WORKTREE_NAME)" \
   --target "worktree:$WORKTREE_NAME" \
   --status "$DISPATCH_STATE" \

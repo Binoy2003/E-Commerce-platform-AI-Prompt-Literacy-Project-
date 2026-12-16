@@ -33,10 +33,11 @@ fi
 LOG_FILE="$(mktemp -t haat-opencode-XXXXXX.log)"
 trap 'rm -f "$LOG_FILE"' EXIT
 
-echo "[opencode-deepseek] Launching Tier-0A free worker ($MODEL) in worktree '$WORKTREE_NAME'..."
+OPENCODE_VER="$("$OPENCODE_BIN" --version 2>/dev/null | head -n1 || echo "opencode")"
+echo "[opencode-deepseek] Launching Tier-0A free worker ($MODEL) via $OPENCODE_VER in worktree '$WORKTREE_NAME'..."
 "$OPENCODE_BIN" run \
   --model "$MODEL" \
-  --worktree "$WORKTREE_NAME" \
+  --worktree="$WORKTREE_NAME" \
   --auto \
   "$TASK_PROMPT" >"$LOG_FILE" 2>&1
 STATUS=$?
@@ -50,7 +51,7 @@ if [ "$STATUS" -ne 0 ] && grep -qiE '(429|rate[ _-]?limit|quota|limit exceeded|t
 fi
 
 python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
-  --engine "opencode-cli" \
+  --harness "OpenCode CLI ($OPENCODE_VER)" \
   --model "$MODEL" \
   --role "Tier-0A Builder ($WORKTREE_NAME)" \
   --target "worktree:$WORKTREE_NAME" \

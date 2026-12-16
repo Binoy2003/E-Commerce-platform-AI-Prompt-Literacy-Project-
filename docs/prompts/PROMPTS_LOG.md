@@ -9,7 +9,7 @@
 ## Entry Template
 
 ```markdown
-### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Session `<conversation-id>` · Model: <human-readable model name>
+### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Harness: `<harness name>` · Model: `<human-readable model name (model-id)>` · Session `<conversation-id>`
 
 **Prompt (verbatim):**
 
@@ -20,7 +20,7 @@
 
 ---
 
-### P-001 · 2026-12-15 13:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (Medium)
+### P-001 · 2026-12-15 13:52 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (Medium) (gemini-4-neon-medium)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -30,7 +30,7 @@
 
 ---
 
-### P-002 · 2026-12-15 13:58 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Claude Opus 5.5 (High)
+### P-002 · 2026-12-15 13:58 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -42,7 +42,7 @@
 
 ---
 
-### P-003 · 2026-12-15 14:01 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-003 · 2026-12-15 14:01 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -52,7 +52,7 @@
 
 ---
 
-### P-004 · 2026-12-15 14:12 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-004 · 2026-12-15 14:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -62,7 +62,7 @@
 
 ---
 
-### P-005 · 2026-12-15 14:12 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-005 · 2026-12-15 14:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -72,7 +72,7 @@
 
 ---
 
-### P-006 · 2026-12-15 14:13 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-006 · 2026-12-15 14:13 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -82,7 +82,7 @@
 
 ---
 
-### P-007 · 2026-12-15 14:15 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-007 · 2026-12-15 14:15 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -92,7 +92,7 @@
 
 ---
 
-### P-008 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-008 · 2026-12-15 14:16 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -102,7 +102,7 @@
 
 ---
 
-### P-009 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-009 · 2026-12-15 14:16 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -112,7 +112,7 @@
 
 ---
 
-### P-010 · 2026-12-15 14:19 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-010 · 2026-12-15 14:19 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -122,7 +122,7 @@
 
 ---
 
-### P-011 · 2026-12-15 14:28 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-011 · 2026-12-15 14:28 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -132,7 +132,7 @@
 
 ---
 
-### P-012 · 2026-12-15 14:30 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-012 · 2026-12-15 14:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -142,7 +142,7 @@
 
 ---
 
-### P-013 · 2026-12-15 14:32 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-013 · 2026-12-15 14:32 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -152,7 +152,7 @@
 
 ---
 
-### P-014 · 2026-12-15 14:50 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-014 · 2026-12-15 14:50 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -162,7 +162,7 @@
 
 ---
 
-### P-015 · 2026-12-15 14:51 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-015 · 2026-12-15 14:51 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -172,7 +172,7 @@
 
 ---
 
-### P-016 · 2026-12-15 14:54 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-016 · 2026-12-15 14:54 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -182,7 +182,7 @@
 
 ---
 
-### P-017 · 2026-12-15 14:56 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-017 · 2026-12-15 14:56 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -192,7 +192,7 @@
 
 ---
 
-### P-018 · 2026-12-15 14:57 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-018 · 2026-12-15 14:57 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -202,7 +202,7 @@
 
 ---
 
-### P-019 · 2026-12-15 15:00 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-019 · 2026-12-15 15:00 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -212,7 +212,7 @@
 
 ---
 
-### P-020 · 2026-12-15 15:02 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-020 · 2026-12-15 15:02 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -222,7 +222,7 @@
 
 ---
 
-### P-021 · 2026-12-15 15:04 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-021 · 2026-12-15 15:04 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -232,7 +232,7 @@
 
 ---
 
-### P-022 · 2026-12-15 15:07 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-022 · 2026-12-15 15:07 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -242,7 +242,7 @@
 
 ---
 
-### P-023 · 2026-12-15 15:11 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-023 · 2026-12-15 15:11 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -252,7 +252,7 @@
 
 ---
 
-### P-024 · 2026-12-15 18:46 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-024 · 2026-12-15 18:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -262,7 +262,7 @@
 
 ---
 
-### P-025 · 2026-12-15 18:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-025 · 2026-12-15 18:52 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -272,7 +272,7 @@
 
 ---
 
-### P-026 · 2026-12-15 20:08 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+### P-026 · 2026-12-15 20:08 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
 
 **Prompt (verbatim):**
 
@@ -282,7 +282,7 @@
 
 ---
 
-### P-027 · 2026-12-15 20:10 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+### P-027 · 2026-12-15 20:10 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
 
 **Prompt (verbatim):**
 
@@ -292,7 +292,7 @@
 
 ---
 
-### P-028 · 2026-12-15 20:12 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+### P-028 · 2026-12-15 20:12 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
 
 **Prompt (verbatim):**
 
@@ -302,7 +302,7 @@
 
 ---
 
-### P-029 · 2026-12-15 20:15 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+### P-029 · 2026-12-15 20:15 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
 
 **Prompt (verbatim):**
 
@@ -312,7 +312,7 @@
 
 ---
 
-### P-030 · 2026-12-15 20:21 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+### P-030 · 2026-12-15 20:21 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
 
 **Prompt (verbatim):**
 
@@ -322,10 +322,20 @@
 
 ---
 
-### P-031 · 2026-12-15 20:25 (+06:00) · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378` · Model: Claude Opus 5.5 (High)
+### P-031 · 2026-12-15 20:25 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
 
 **Prompt (verbatim):**
 
 > so can we make it like this after running this script one time it will download all the things of it in drive and fully setup it and when we run colab again it will auto fetch it from drive and run it so it dont have to download anything more. so we can save our time... and it will have its full context
 
 **Outcome:** _pending_P031_
+
+---
+
+### P-032 · 2026-12-15 18:55 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> on the prompt logs for main agent and sub agents add the harness name and the model name it has used. and i have told you to use opencode and cline where possible are you doing that?
+
+**Outcome:** Backfilled explicit `Harness` and transcript-verified exact `Model` names across all 32 main entries in [`PROMPTS_LOG.md`](./PROMPTS_LOG.md) and all 93 sub-agent entries in [`SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (0 unresolved), upgraded [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py), [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py), [`.agents/skills/log-ai-session/SKILL.md`](../../.agents/skills/log-ai-session/SKILL.md), and the 3 OpenCode/Cline wrapper scripts (`run-opencode-deepseek.sh`, `run-opencode-qwen-colab.sh`, `run-cline-free.sh`) to log `Harness` + exact `Model` automatically (plus fixed OpenCode `--worktree=`), gave an honest answer confirming OpenCode/Cline were not yet invoked in `P-024`/`P-025`, verified BOTH `/home/tasin/.opencode/bin/opencode` (`v2.5.1` with `opencode/deepseek-v4.1-flash-free`) and `/usr/bin/cline` (`v3.0.76`) ARE installed on the host (hidden inside sandbox), and recorded [`L-015`](../trackers/LESSONS_LEARNED.md) + updated [`HANDOFF.md`](../trackers/HANDOFF.md).
