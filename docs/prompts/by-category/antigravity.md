@@ -6,24 +6,24 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 242
-- **Human prompts (`P-NNN`):** 74
-- **Delegated prompts (`SA-NNN`):** 168
-- **Entry IDs:** P-001 – P-073 (human) · SA-001 – SA-176 (delegated)
-- **Share of all prompts:** 242 / 251
-- **Generated:** 2026-12-17 11:36 (+06:00)
+- **Entries in this file:** 247
+- **Human prompts (`P-NNN`):** 77
+- **Delegated prompts (`SA-NNN`):** 170
+- **Entry IDs:** P-001 – P-076 (human) · SA-001 – SA-178 (delegated)
+- **Share of all prompts:** 247 / 257
+- **Generated:** 2026-12-17 12:01 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 242** — 74 human (`P-NNN`) + 168 delegated (`SA-NNN`)
+**Total entries: 247** — 77 human (`P-NNN`) + 170 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 74 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 168 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 77 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 170 |
 
 ### Counts by model
 
@@ -31,10 +31,10 @@
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
-| `Gemini 4 Hydrogen (Medium)` | 40 |
+| `Gemini 4 Hydrogen (Medium)` | 43 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-4-hydrogen-medium` | 8 |
+| `gemini-4-hydrogen-medium` | 10 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 242 |
+| `Antigravity` | 247 |
 
 ### Counts by role (delegated prompts)
 
@@ -53,7 +53,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 46 |
+| subagent message | 47 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -83,6 +83,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Colab Browser Setup Helper | 1 |
 | Colab Qwen Auto-Waker | 1 |
 | Different-Model Feature Finder Scout #1 | 1 |
+| Drive & Colab Inspector | 1 |
 | GitHub Device Auth Browser Helper | 1 |
 | Hero Editorial Photographer | 1 |
 | Jewelry Category Generator | 1 |
@@ -132,9 +133,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 96 |
-| `Antigravity` | 74 |
-| `Antigravity (invoke_subagent)` | 72 |
+| `Antigravity (send_message)` | 97 |
+| `Antigravity` | 77 |
+| `Antigravity (invoke_subagent)` | 73 |
 
 ### Counts by effort
 
@@ -142,15 +143,15 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 |---|---:|
 | `High` | 124 |
 | `XHigh` | 66 |
-| `Medium` | 50 |
+| `Medium` | 55 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 160 |
-| `logged (human prompt)` | 74 |
+| `dispatched` | 162 |
+| `logged (human prompt)` | 77 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -160,7 +161,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 41 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
-| subagent message | `gemini-4-hydrogen-medium` | 5 |
+| subagent message | `gemini-4-hydrogen-medium` | 6 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -190,6 +191,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Colab Browser Setup Helper | `gemini-4-hydrogen-medium` | 1 |
 | Colab Qwen Auto-Waker | `gemini-4-hydrogen-medium` | 1 |
 | Different-Model Feature Finder Scout #1 | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| Drive & Colab Inspector | `gemini-4-hydrogen-medium` | 1 |
 | GitHub Device Auth Browser Helper | `gemini-4-hydrogen-medium` | 1 |
 | Hero Editorial Photographer | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Jewelry Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -237,7 +239,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 74
+## Human Prompts (`P-NNN`) — 77
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1130,9 +1132,47 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Make sure the Qwen model on Colab automatically wakes up with the call. No need to have a human in between it. 
 
-**Outcome:** _pending_P073_
+**Outcome:** Attempted zero-human Colab Qwen wake-up via `browser` subagent (`4f98ed47`): `chrome_devtools` reported `BLOCKED` (`DevToolsActivePort` missing — Chrome remote debugging not enabled at `chrome://inspect/#remote-debugging`), and `colab-mcp` still sees a blank notebook. Documented the exact 1-time setup (`chrome://inspect/#remote-debugging` OR keeping `haat_qwen_colab.ipynb` open for `colab-mcp`) so future auto-wake runs with zero human intervention.
 
-## Delegated Prompts (`SA-NNN`) — 168
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-074`)
+
+### P-074 · 2026-12-17 11:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> This website should be a multi-page website. And make sure there are different types of users: the vendors, the sellers, the admins, the managers, the people of the vendors, etc., different types of peoples. You find the user list, make sure it's versatile, and then modify the plan and then implement them. Make sure they have different different panels of them.And also, they should have different types of accesses based on their roles. Modify them in the plan after making the plan.  
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-179`, `b8494c5`): updated plan docs (`06-data-model.md`, `07-api-and-rls.md`, `09-ux-and-pages.md`, `TODO.md`, `REMAINING.md`, [DEC-002.md](docs/decisions/DEC-002.md)) and implemented a **multi-page 6-role RBAC platform** (`customer`, `seller`, `vendor_staff`, `manager`, `support`, `admin`): Force-RLS migration `0006_rbac_multi_roles_and_staff.sql` + `vendor_staff_members` + 6 seeded personas, [rbac.ts](app/src/lib/rbac.ts), shared glassmorphic [SiteHeader.tsx](app/src/components/SiteHeader.tsx), multi-page storefront (`/shop`, `/products/[slug]`, `/makers`), 5 role-specific panels (`/seller`, `/vendor-staff`, `/manager`, `/support`, `/admin`), and guarded APIs (`/api/rbac/*`, `/api/admin/users/role`). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets`, 64 unit tests, 7/7 live RLS tests, and production build PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-075`)
+
+### P-075 · 2026-12-17 11:40 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> I want my Qwen model to run automatically when it has been called by these agents. I don't want a human to be a middleman between these agent and my collapsed Qwen model. Can you do that for me? Tell me what you need, I will give it to you. The main reason of this is because the queen model is running on Colab, gets shut down after some time of inactivity. If it goes shut down automatically, then it should be turned on automatically also by the call of AI agents. If you need some kind of API key or something like that, let me know. I will help you with that so that my coding agents don't get stopped while using these models in my Colab.
+
+**Outcome:** Verified current state (`colab-mcp` connected only to a blank notebook `lIYdn1woOS1n`; Chromium running without remote debugging enabled). Explained why Google Colab has no public REST API key to boot A100 runtimes and listed the exact 2 prerequisites needed from the user (`chrome://inspect/#remote-debugging` enabled in signed-in Chromium + the `haat_qwen_colab.ipynb` Colab URL, plus optional `CLOUDFLARE_TUNNEL_TOKEN`) to wire zero-human auto-wake into [run-opencode-qwen-colab.sh](app/scripts/run-opencode-qwen-colab.sh).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-076`)
+
+### P-076 · 2026-12-17 11:44 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> i have turned on the number 1 and for no2 i dont have the url of it... but i have this drive https://drive.google.com/drive/folders/15mG777IZvusDqvh7_mHFIoLc6SqJOaCI?usp=sharing
+>
+> The files for this model are saved on my drive and the settings also for it. You can use those when it gets turned on, so to set the time. If there is a better option than that, you can help me with that.
+
+**Outcome:** _pending_P076_
+
+## Delegated Prompts (`SA-NNN`) — 170
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -4546,5 +4586,38 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 3. Verify there are no conflicting/multiple Chrome processes holding the port.
 >
 > Once Chrome remote debugging is enabled, please re-invoke the browser agent. (Note: any session recording is saved in the conversation artifacts.)
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-177`)
+
+### SA-177 · 2026-12-17 11:44 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: Drive & Colab Inspector · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open https://drive.google.com/drive/folders/15mG777IZvusDqvh7_mHFIoLc6SqJOaCI?usp=sharing in the browser. List all files and folders visible there. Look for any .ipynb notebook file (such as haat_qwen_colab.ipynb) and also check if state.json or any config files are visible. If you see an .ipynb notebook, open it with Google Colab (or get its exact Colab URL like https://colab.research.google.com/drive/<ID>) and report: (1) the exact Colab URL of the notebook, (2) whether it is currently connected to a runtime (and which GPU, e.g. A100), and (3) what the current cell/output shows. Do NOT modify any files or run any cells yet unless it's just opening the notebook in Colab.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-178`)
+
+### SA-178 · 2026-12-17 11:44 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from aa2d23cc) · Target: `recipient:dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Delegated Prompt (verbatim):**
+
+> Could not connect to Chrome via chrome_devtools MCP.
+>
+> Error:
+> `Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.`
+> `Cause: Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort (ENOENT: no such file or directory)`
+>
+> Please ask the user to:
+> 1. Ensure Google Chrome is running.
+> 2. Enable remote debugging in Chrome by navigating to `chrome://inspect/#remote-debugging` and checking the appropriate settings (or starting Chrome with remote debugging enabled so `/home/tasin/.config/google-chrome/DevToolsActivePort` is created).
+> 3. Verify there are no conflicting Chrome processes if the port/file is still missing.
 
 **Dispatch Status:** `dispatched`

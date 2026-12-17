@@ -6,54 +6,54 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 7
+- **Entries in this file:** 8
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 7
-- **Entry IDs:** — (human) · SA-128 – SA-174 (delegated)
-- **Share of all prompts:** 7 / 251
-- **Generated:** 2026-12-17 11:36 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 8
+- **Entry IDs:** — (human) · SA-128 – SA-179 (delegated)
+- **Share of all prompts:** 8 / 257
+- **Generated:** 2026-12-17 12:01 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 7** — 0 human (`P-NNN`) + 7 delegated (`SA-NNN`)
+**Total entries: 8** — 0 human (`P-NNN`) + 8 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 7 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 8 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 7 |
+| `opencode/deepseek-v4.1-flash-free` | 8 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 7 |
+| `OpenCode` | 8 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1)` | 7 |
+| `OpenCode CLI (opencode v2.5.1)` | 8 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 7 |
+| `Default` | 8 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 7 |
+| `completed (exit 0)` | 8 |
 
 ## Human Prompts (`P-NNN`) — 0
 
@@ -61,7 +61,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 7
+## Delegated Prompts (`SA-NNN`) — 8
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -178,5 +178,24 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 3) Update app/scripts/categorize_prompts.py so it parses BOTH docs/prompts/SUBAGENT_PROMPTS_LOG.md AND docs/prompts/PROMPTS_LOG.md (tagging each entry's Harness: OpenCode, Cline, Qwen, Antigravity) so docs/prompts/by-category/{opencode,qwen-colab,cline,antigravity}.md include ALL prompts for that harness/model (human + delegated) with clear sections & counts, and regenerate docs/prompts/by-category/.
 > 4) Add .clinerules (for Cline CLI/extension) and opencode.json (pointing instructions to AGENTS.md + prompt logging rule using app/scripts/log-human-prompt.py) at repo root so OpenCode, Cline, and Qwen automatically follow AGENTS.md and log every prompt into PROMPTS_LOG.md + by-category/.
 > 5) Test app/scripts/categorize_prompts.py and app/scripts/log-human-prompt.py --help (without polluting real logs). Do NOT edit docs/prompts/PROMPTS_LOG.md directly with fake entries.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-179`)
+
+### SA-179 · 2026-12-17 11:57 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-multipage-rbac) · Target: `worktree:p1-5-multipage-rbac`
+
+**Delegated Prompt (verbatim):**
+
+> Transform Haat into a true multi-page website with a versatile 6-role RBAC system, updated plan docs, role-specific panels, and Postgres Force-RLS enforcement:
+> 1) PLAN FIRST: Inspect docs/plan/06-data-model.md, 07-api-and-rls.md, 09-ux-and-pages.md, and docs/trackers/TODO.md + REMAINING.md. Update them and create docs/decisions/DEC-002.md documenting:
+>    - 6 versatile roles: 'customer' (Buyer), 'seller' (Vendor/Workshop Owner), 'vendor_staff' (Vendor Staff / People of the Vendor, scoped to assigned seller_id), 'manager' (Operations & Catalog Manager), 'support' (Customer & Order Support Agent), 'admin' (Super Admin).
+>    - Exact permission matrix & panel routes: /shop, /products/[slug], /makers, /account, /seller (Owner), /seller/products/new, /vendor-staff (Vendor Staff), /manager (Operations Manager), /support (Support Desk), /admin (Super Admin).
+> 2) DB & RLS: Inspect app/src/db/schema.ts, 0000_init.sql, 0001_rls.sql, 0002_demo_seed.sql, app/src/lib/auth.ts. Create idempotent migration app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql extending users.role check constraint to include vendor_staff, manager, support; adding vendor_staff_members table with ENABLE+FORCE ROW LEVEL SECURITY; updating RLS policies so vendor_staff can update inventory for their assigned seller_id only, manager can moderate products/view orders, support can view orders/dev_email_inbox; and seeding demo personas rafiq@haat.demo (vendor_staff), nadia@haat.demo (manager), tariq@haat.demo (support). Apply to ecommerceproject-postgres-1 and record in _haat_migrations.
+> 3) RBAC & AUTH: Update app/src/db/schema.ts, app/src/lib/auth.ts, create app/src/lib/rbac.ts (role matrix, panel routes, permission helpers), and update AccountPortal.tsx Demo Persona Switcher to include all 6 roles with 1-click switch + link to each role's panel.
+> 4) MULTI-PAGE UI & PANELS: Extract shared glassmorphic SiteHeader.tsx (links: Home, Shop, Makers, Account, Role Panel) and Footer.tsx. Implement /[locale]/shop (full 108-product catalog), /[locale]/products/[slug] (dedicated PDP), /[locale]/makers, /[locale]/seller, /[locale]/vendor-staff, /[locale]/manager, /[locale]/support, and /[locale]/admin, plus role-guarded API routes (/api/rbac/staff-stock, /api/rbac/moderate-product, /api/admin/users/role) using Zod + auth() + asUser(). Add EN/BN keys in messages/en.json & bn.json (0 raw hex colors, smooth motion classes).
+> 5) VERIFY: Write unit tests for rbac.ts, run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
 
 **Dispatch Status:** `completed (exit 0)`
