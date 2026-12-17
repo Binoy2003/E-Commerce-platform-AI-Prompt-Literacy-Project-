@@ -812,3 +812,13 @@
 > Do everything yourself. Every time I have to press allow for the debugging thing on Chrome. I don't want to do that every time. Can you make that thing also automated?
 
 **Outcome:** Updated [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) to auto-launch and connect to a dedicated Chromium profile (`~/.config/chromium-colab-qwen` on `--remote-debugging-port=9223`), which eliminates Chrome's per-connection "Allow remote debugging?" popup permanently (verified `/json/version` responds without any prompt) while keeping `DevToolsActivePort` as fallback. Note: sign into Google once in that dedicated Chromium window when it first opens.
+
+---
+
+### P-079 · 2026-12-17 12:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> so it will do the task automatically write?
+
+**Outcome:** Confirmed the full zero-human auto-wake flow: once signed into Google once in the dedicated ~/.config/chromium-colab-qwen profile, run-opencode-qwen-colab.sh -> wake-qwen-colab.mjs automatically wakes Colab A100, syncs app/.env.qwen-colab, and runs Qwen tasks with zero Allow popups.

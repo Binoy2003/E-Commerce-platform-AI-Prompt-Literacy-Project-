@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 249
-- **Human prompts (`P-NNN`):** 79
+- **Entries in this file:** 250
+- **Human prompts (`P-NNN`):** 80
 - **Delegated prompts (`SA-NNN`):** 170
-- **Entry IDs:** P-001 – P-078 (human) · SA-001 – SA-178 (delegated)
-- **Share of all prompts:** 249 / 261
-- **Generated:** 2026-12-17 12:10 (+06:00)
+- **Entry IDs:** P-001 – P-079 (human) · SA-001 – SA-178 (delegated)
+- **Share of all prompts:** 250 / 263
+- **Generated:** 2026-12-17 12:12 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 249** — 79 human (`P-NNN`) + 170 delegated (`SA-NNN`)
+**Total entries: 250** — 80 human (`P-NNN`) + 170 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 79 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 80 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 170 |
 
 ### Counts by model
@@ -31,7 +31,7 @@
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
-| `Gemini 4 Hydrogen (Medium)` | 45 |
+| `Gemini 4 Hydrogen (Medium)` | 46 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 249 |
+| `Antigravity` | 250 |
 
 ### Counts by role (delegated prompts)
 
@@ -134,7 +134,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Harness | Entries |
 |---|---:|
 | `Antigravity (send_message)` | 97 |
-| `Antigravity` | 79 |
+| `Antigravity` | 80 |
 | `Antigravity (invoke_subagent)` | 73 |
 
 ### Counts by effort
@@ -143,7 +143,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 |---|---:|
 | `High` | 124 |
 | `XHigh` | 66 |
-| `Medium` | 57 |
+| `Medium` | 58 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -151,7 +151,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 162 |
-| `logged (human prompt)` | 79 |
+| `logged (human prompt)` | 80 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -239,7 +239,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 79
+## Human Prompts (`P-NNN`) — 80
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1195,6 +1195,18 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > Do everything yourself. Every time I have to press allow for the debugging thing on Chrome. I don't want to do that every time. Can you make that thing also automated?
 
 **Outcome:** Updated [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) to auto-launch and connect to a dedicated Chromium profile (`~/.config/chromium-colab-qwen` on `--remote-debugging-port=9223`), which eliminates Chrome's per-connection "Allow remote debugging?" popup permanently (verified `/json/version` responds without any prompt) while keeping `DevToolsActivePort` as fallback. Note: sign into Google once in that dedicated Chromium window when it first opens.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-079`)
+
+### P-079 · 2026-12-17 12:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> so it will do the task automatically write?
+
+**Outcome:** Confirmed the full zero-human auto-wake flow: once signed into Google once in the dedicated ~/.config/chromium-colab-qwen profile, run-opencode-qwen-colab.sh -> wake-qwen-colab.mjs automatically wakes Colab A100, syncs app/.env.qwen-colab, and runs Qwen tasks with zero Allow popups.
 
 ## Delegated Prompts (`SA-NNN`) — 170
 

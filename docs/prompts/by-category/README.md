@@ -4,9 +4,9 @@
 
 This folder splits every recorded prompt — human main-harness prompts (`P-NNN`) and delegated sub-agent / CLI worker prompts (`SA-NNN`) — into one Markdown file per harness category, with clear Human and Delegated sections and counts. Every entry keeps its original header fields and verbatim prompt text.
 
-- **Total prompts:** 261 (79 human `P-NNN` + 182 delegated `SA-NNN`)
-- **Human prompt IDs:** P-001 – P-078 · **Delegated prompt IDs:** SA-001 – SA-181
-- **Generated:** 2026-12-17 12:10 (+06:00)
+- **Total prompts:** 263 (80 human `P-NNN` + 183 delegated `SA-NNN`)
+- **Human prompt IDs:** P-001 – P-079 · **Delegated prompt IDs:** SA-001 – SA-182
+- **Generated:** 2026-12-17 12:12 (+06:00)
 - **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
@@ -15,9 +15,9 @@ This folder splits every recorded prompt — human main-harness prompts (`P-NNN`
 |---|---|---|---:|---:|---:|---|---|
 | OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 0 | 9 | 9 | — (P) · SA-128 – SA-180 (SA) | `opencode/deepseek-v4.1-flash-free` |
 | Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 3 | 3 | — (P) · SA-100 – SA-181 (SA) | `colab/qwen3.5-35b-a3b-int4` |
-| Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 0 | 0 | — (P) · — (SA) | — |
-| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 79 | 170 | 249 | P-001 – P-078 (P) · SA-001 – SA-178 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
-| **Total** | — | — | **79** | **182** | **261** | P-001 – P-078 (P) · SA-001 – SA-181 (SA) | — |
+| Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 1 | 1 | — (P) · SA-182 (SA) | `cline-default-free` |
+| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 80 | 170 | 250 | P-001 – P-079 (P) · SA-001 – SA-178 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
+| **Total** | — | — | **80** | **183** | **263** | P-001 – P-079 (P) · SA-001 – SA-182 (SA) | — |
 
 ## Category breakdown
 
@@ -47,26 +47,33 @@ All prompts for the Qwen harness — Qwen3.5-35B-A3B served by vLLM on Colab A10
 |---|---:|
 | `colab/qwen3.5-35b-a3b-int4` | 3 |
 
-### Cline (Tier-0B) — `cline.md` (0 total: 0 human + 0 delegated)
+### Cline (Tier-0B) — `cline.md` (1 total: 0 human + 1 delegated)
 
 All prompts for the Cline harness — human main-harness prompts and delegated free Cline CLI worker prompts (Tier-0B). See [`cline.md`](./cline.md).
 
-_No entries yet._
+| Source | Entries | Entry IDs |
+|---|---:|---|
+| Human prompts (`P-NNN`) | 0 | — |
+| Delegated prompts (`SA-NNN`) | 1 | SA-182 |
 
-### Antigravity (human + sub-agents) — `antigravity.md` (249 total: 79 human + 170 delegated)
+| Model | Entries |
+|---|---:|
+| `cline-default-free` | 1 |
+
+### Antigravity (human + sub-agents) — `antigravity.md` (250 total: 80 human + 170 delegated)
 
 All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`) plus sub-agent prompts sent via `invoke_subagent` and `send_message` (`SA-NNN`: Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies). See [`antigravity.md`](./antigravity.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
-| Human prompts (`P-NNN`) | 79 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+71 more) |
+| Human prompts (`P-NNN`) | 80 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+72 more) |
 | Delegated prompts (`SA-NNN`) | 170 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+162 more) |
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
-| `Gemini 4 Hydrogen (Medium)` | 45 |
+| `Gemini 4 Hydrogen (Medium)` | 46 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
