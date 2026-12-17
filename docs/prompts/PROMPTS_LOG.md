@@ -663,21 +663,41 @@
 
 ---
 
-### P-064 · 2026-12-17 09:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+### P-065 · 2026-12-17 09:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Prompt (verbatim):**
 
-> Okay, the website looks cool, but I need more products and more categories in it and need more images of products. And for the logo, you use some AI images there. Make the header and footer portion glass style. Make it more attractive. And after doing that, you give me the second thing that you need me. 
+> Add smooth animation to the whole UI. 
 
-**Outcome:** Generated 10 new AI images via `image-generator` (AI brand logo + 3 category banners + 6 products), converted to 16 compressed WebP assets (`a81344c`), and offloaded coding/SQL/UI to OpenCode DeepSeek (`SA-128`, `34e93f5`, after Colab Qwen `exit 42`): added `0004_demo_seed_more_catalog.sql` (8 categories, 12 products with hero+macro), AI logo in [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx), and token-only glassmorphism header/footer in [globals.css](app/src/app/globals.css)/[Footer.tsx](app/src/components/Footer.tsx). Rebuilt & verified live Docker stack on `:3005` (`lint`, `typecheck`, `check:no-hex`, `check:assets`, 37 unit tests PASS).
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-129`, `c16182c`, after Colab Qwen `exit 42`): added token-driven GPU-accelerated motion system in [globals.css](app/src/app/globals.css) (`--ease-haat`, `--dur-fast/med/slow`, stagger/scroll reveals, drawer/modal/toast entrances, badge float/shimmer, press/focus micro-interactions, and `prefers-reduced-motion: reduce` fallback) across [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx), [Footer.tsx](app/src/components/Footer.tsx), [AccountPortal.tsx](app/src/components/AccountPortal.tsx), [ThemeToggle.tsx](app/src/components/ThemeToggle.tsx), [LocaleSwitcher.tsx](app/src/components/LocaleSwitcher.tsx), and [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx). Rebuilt live Docker stack on `:3005`; `lint`, `typecheck`, `check:no-hex`, `check:assets`, and 37 unit tests PASS.
+
+---
+
+### P-065 · 2026-12-17 09:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Add smooth animation to the whole UI. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-129`, `c16182c`, after Colab Qwen `exit 42`): added token-driven GPU-accelerated motion system in [globals.css](app/src/app/globals.css) (`--ease-haat`, `--dur-fast/med/slow`, stagger/scroll reveals, drawer/modal/toast entrances, badge float/shimmer, press/focus micro-interactions, and `prefers-reduced-motion: reduce` fallback) across [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx), [Footer.tsx](app/src/components/Footer.tsx), [AccountPortal.tsx](app/src/components/AccountPortal.tsx), [ThemeToggle.tsx](app/src/components/ThemeToggle.tsx), [LocaleSwitcher.tsx](app/src/components/LocaleSwitcher.tsx), and [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx). Rebuilt live Docker stack on `:3005`; `lint`, `typecheck`, `check:no-hex`, `check:assets`, and 37 unit tests PASS.
+
+---
+
+### P-065 · 2026-12-17 09:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Add smooth animation to the whole UI. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-129`, `c16182c`, after Colab Qwen `exit 42`): added token-driven GPU-accelerated motion system in [globals.css](app/src/app/globals.css) (`--ease-haat`, `--dur-fast/med/slow`, stagger/scroll reveals, drawer/modal/toast entrances, badge float/shimmer, press/focus micro-interactions, and `prefers-reduced-motion: reduce` fallback) across [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx), [Footer.tsx](app/src/components/Footer.tsx), [AccountPortal.tsx](app/src/components/AccountPortal.tsx), [ThemeToggle.tsx](app/src/components/ThemeToggle.tsx), [LocaleSwitcher.tsx](app/src/components/LocaleSwitcher.tsx), and [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx). Rebuilt live Docker stack on `:3005`; `lint`, `typecheck`, `check:no-hex`, `check:assets`, and 37 unit tests PASS.
 
 
 ---
 
-### P-064 · 2026-12-17 09:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+### P-065 · 2026-12-17 09:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Prompt (verbatim):**
 
-> Okay, the website looks cool, but I need more products and more categories in it and need more images of products. And for the logo, you use some AI images there. Make the header and footer portion glass style. Make it more attractive. And after doing that, you give me the second thing that you need me. 
+> Add smooth animation to the whole UI. 
 
-**Outcome:** Generated 10 new AI images via `image-generator` (AI brand logo + 3 category banners + 6 products), converted to 16 compressed WebP assets (`a81344c`), and offloaded coding/SQL/UI to OpenCode DeepSeek (`SA-128`, `34e93f5`, after Colab Qwen `exit 42`): added `0004_demo_seed_more_catalog.sql` (8 categories, 12 products with hero+macro), AI logo in [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx), and token-only glassmorphism header/footer in [globals.css](app/src/app/globals.css)/[Footer.tsx](app/src/components/Footer.tsx). Rebuilt & verified live Docker stack on `:3005` (`lint`, `typecheck`, `check:no-hex`, `check:assets`, 37 unit tests PASS).
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-129`, `c16182c`, after Colab Qwen `exit 42`): added token-driven GPU-accelerated motion system in [globals.css](app/src/app/globals.css) (`--ease-haat`, `--dur-fast/med/slow`, stagger/scroll reveals, drawer/modal/toast entrances, badge float/shimmer, press/focus micro-interactions, and `prefers-reduced-motion: reduce` fallback) across [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx), [Footer.tsx](app/src/components/Footer.tsx), [AccountPortal.tsx](app/src/components/AccountPortal.tsx), [ThemeToggle.tsx](app/src/components/ThemeToggle.tsx), [LocaleSwitcher.tsx](app/src/components/LocaleSwitcher.tsx), and [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx). Rebuilt live Docker stack on `:3005`; `lint`, `typecheck`, `check:no-hex`, `check:assets`, and 37 unit tests PASS.
