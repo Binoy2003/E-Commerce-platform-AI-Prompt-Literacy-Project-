@@ -1,7 +1,7 @@
 import "server-only";
 import { eq, and } from "drizzle-orm";
 import { asUser } from "@/db";
-import { orders, products, shipments, payments, productVariants } from "@/db/schema";
+import { orders, shipments, payments } from "@/db/schema";
 import crypto from "node:crypto";
 
 export interface OrderItemRow {
@@ -115,7 +115,6 @@ export async function trackOrder(
         trackingNumber: shipments.trackingNo,
         status: shipments.status,
         estimatedDelivery: shipments.eta,
-        currentLocation: "Dhaka Warehouse",
       })
       .from(shipments)
       .where(eq(shipments.orderId, orderRow.id))
@@ -159,7 +158,7 @@ export async function trackOrder(
         trackingNumber: shipmentRow.trackingNumber ?? "",
         status: shipmentRow.status,
         estimatedDelivery: shipmentRow.estimatedDelivery,
-        currentLocation: shipmentRow.currentLocation ?? "Dhaka Warehouse",
+        currentLocation: "Dhaka Warehouse",
       } : undefined,
       payment: paymentRow ? {
         id: paymentRow.id,
