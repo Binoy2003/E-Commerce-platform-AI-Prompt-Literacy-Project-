@@ -4,6 +4,7 @@ export interface DemoVariant {
   sku: string;
   labelEn: string;
   labelBn: string;
+  options?: Record<string, string>;
   pricePaisa: number;
   stockCount: number;
 }
@@ -67,19 +68,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     compareAtPaisa: 480_000,
     rating: 4.9,
     reviewCount: 42,
-    stockCount: 6,
+    stockCount: 29,
     heroImage: "/assets/products/jamdani-saree-hero.webp",
     macroImage: "/assets/products/jamdani-saree-macro.webp",
     altEn: "Handwoven kora and indigo Tangail Jamdani saree draped over teak rail",
     altBn: "কাঠের রেলে ঝোলানো টাঙ্গাইল কোরা ও নীল জামদানি শাড়ি",
-    variants: [
-      {
-        sku: "HAAT-JAM-01",
-        labelEn: "12 Haat + Unstitched Blouse Piece",
-        labelBn: "১২ হাত + ব্লাউজ পিস",
-        pricePaisa: 420_000,
-        stockCount: 6,
-      },
+        variants: [
+      { sku: "HAAT-JAM-01", labelEn: "12 Haat + Unstitched Blouse Piece", labelBn: "১২ হাত + ব্লাউজ পিস", options: {"weave": "84-count cotton"}, pricePaisa: 420000, stockCount: 6 },
+      { sku: "HAAT-JAM-V2", labelEn: "Crimson-Gold Border", labelBn: "লাল-সোনালি পাড়", options: {"color": "Crimson-Gold"}, pricePaisa: 445000, stockCount: 7 },
+      { sku: "HAAT-JAM-V4", labelEn: "Indigo-Ivory Border", labelBn: "নীল-আইভরি পাড়", options: {"color": "Indigo-Ivory"}, pricePaisa: 420000, stockCount: 11 },
+      { sku: "HAAT-JAM-V6", labelEn: "Emerald-Brass Border", labelBn: "সবুজ-পিতল পাড়", options: {"color": "Emerald-Brass"}, pricePaisa: 455000, stockCount: 5 },
     ],
   },
   {
@@ -100,15 +98,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     pricePaisa: 245_000,
     rating: 4.85,
     reviewCount: 29,
-    stockCount: 18,
+    stockCount: 27,
     heroImage: "/assets/products/eid-panjabi-hero.webp",
     macroImage: "/assets/products/eid-panjabi-macro.webp",
     altEn: "Deep Bengal indigo cotton Panjabi with Nakshi Kantha collar embroidery",
     altBn: "নকশী কাঁথা কাজের গাঢ় নীল সুতির ঈদ পাঞ্জাবি",
-    variants: [
-      { sku: "HAAT-PAN-M", labelEn: "Size 40 (M)", labelBn: "সাইজ ৪০ (এম)", pricePaisa: 245_000, stockCount: 11 },
-      { sku: "HAAT-PAN-L", labelEn: "Size 42 (L)", labelBn: "সাইজ ৪২ (এল)", pricePaisa: 245_000, stockCount: 2 },
-      { sku: "HAAT-PAN-XL", labelEn: "Size 44 (XL)", labelBn: "সাইজ ৪৪ (এক্সএল)", pricePaisa: 255_000, stockCount: 5 },
+        variants: [
+      { sku: "HAAT-PAN-L", labelEn: "Size 42 (L)", labelBn: "সাইজ ৪২ (এল)", options: {"size": "42"}, pricePaisa: 245000, stockCount: 2 },
+      { sku: "HAAT-PAN-M", labelEn: "Size 40 (M)", labelBn: "সাইজ ৪০ (এম)", options: {"size": "40"}, pricePaisa: 245000, stockCount: 11 },
+      { sku: "HAAT-PAN-XL", labelEn: "Size 44 (XL)", labelBn: "সাইজ ৪৪ (এক্সএল)", options: {"size": "44"}, pricePaisa: 255000, stockCount: 5 },
+      { sku: "HAAT-PAN-V4", labelEn: "Size 38 (S)", labelBn: "সাইজ ৩৮ (এস)", options: {"size": "38"}, pricePaisa: 235000, stockCount: 9 },
     ],
   },
   {
@@ -130,19 +129,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     compareAtPaisa: 410_000,
     rating: 4.95,
     reviewCount: 37,
-    stockCount: 4,
+    stockCount: 22,
     heroImage: "/assets/products/jessore-kantha-throw.webp",
     macroImage: "/assets/products/jessore-kantha-throw-macro.webp",
     altEn: "Jessore Nakshi Kantha cotton throw draped on a cane chair",
     altBn: "বেতের চেয়ারে রাখা যশোরের নকশী কাঁথা থ্রো",
-    variants: [
-      {
-        sku: "HAAT-KAN-01",
-        labelEn: "Throw (150 × 210 cm)",
-        labelBn: "থ্রো (১৫০ × ২১০ সেমি)",
-        pricePaisa: 360_000,
-        stockCount: 4,
-      },
+        variants: [
+      { sku: "HAAT-KAN-01", labelEn: "Throw (150 × 210 cm)", labelBn: "থ্রো (১৫০ × ২১০ সেমি)", options: {"size": "Throw"}, pricePaisa: 360000, stockCount: 4 },
+      { sku: "HAAT-KAN-V2", labelEn: "Single (135 × 190 cm)", labelBn: "সিঙ্গেল (১৩৫ × ১৯০ সেমি)", options: {"size": "Single"}, pricePaisa: 306000, stockCount: 8 },
+      { sku: "HAAT-KAN-V4", labelEn: "Queen (200 × 230 cm)", labelBn: "কুইন (২০০ × ২৩০ সেমি)", options: {"size": "Queen"}, pricePaisa: 450000, stockCount: 6 },
+      { sku: "HAAT-KAN-V6", labelEn: "King (240 × 260 cm)", labelBn: "কিং (২৪০ × ২৬০ সেমি)", options: {"size": "King"}, pricePaisa: 533000, stockCount: 4 },
     ],
   },
   {
@@ -163,19 +159,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     pricePaisa: 165_000,
     rating: 4.88,
     reviewCount: 19,
-    stockCount: 18,
+    stockCount: 41,
     heroImage: "/assets/products/sylhet-tea-terracotta.webp",
     macroImage: "/assets/products/sylhet-tea-terracotta-macro.webp",
     altEn: "Dhamrai terracotta teapot and cup with steaming Sylhet tea",
     altBn: "ধামরাইয়ের পোড়ামাটির কেটলি ও কাপে সিলেটের চা",
-    variants: [
-      {
-        sku: "HAAT-TEA-01",
-        labelEn: "Kettle + 2 Cups + 250g Tea",
-        labelBn: "কেটলি + ২ কাপ + ২৫০ গ্রাম চা",
-        pricePaisa: 165_000,
-        stockCount: 18,
-      },
+        variants: [
+      { sku: "HAAT-TEA-01", labelEn: "Kettle + 2 Cups + 250g Tea", labelBn: "কেটলি + ২ কাপ + ২৫০ গ্রাম চা", options: {"set": "3-piece"}, pricePaisa: 165000, stockCount: 18 },
+      { sku: "HAAT-TEA-V2", labelEn: "Smoked Black Clay Finish", labelBn: "স্মোকড কালো মাটির ফিনিশ", options: {"finish": "Smoked Black Clay"}, pricePaisa: 180000, stockCount: 10 },
+      { sku: "HAAT-TEA-V4", labelEn: "Hand-Glazed Rim Edition", labelBn: "হাতে গ্লেজ করা সংস্করণ", options: {"finish": "Hand-Glazed"}, pricePaisa: 190000, stockCount: 7 },
+      { sku: "HAAT-TEA-V6", labelEn: "Gift-Boxed Edition", labelBn: "গিফট বক্স সংস্করণ", options: {"finish": "Natural Terracotta", "edition": "Gift-Boxed"}, pricePaisa: 200000, stockCount: 6 },
     ],
   },
   {
@@ -196,19 +189,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     pricePaisa: 285_000,
     rating: 4.91,
     reviewCount: 14,
-    stockCount: 3,
+    stockCount: 29,
     heroImage: "/assets/products/dhamrai-brass-lamp.webp",
     macroImage: "/assets/products/dhamrai-brass-lamp-macro.webp",
     altEn: "Hand-beaten Dhamrai antique brass oil lamp on warm sand ledge",
     altBn: "ধামরাইয়ের হাতে পেটানো পিতলের প্রদীপ",
-    variants: [
-      {
-        sku: "HAAT-BRS-01",
-        labelEn: "Table Size (22 cm)",
-        labelBn: "টেবিল সাইজ (২২ সেমি)",
-        pricePaisa: 285_000,
-        stockCount: 3,
-      },
+        variants: [
+      { sku: "HAAT-BRS-01", labelEn: "Table Size (22 cm)", labelBn: "টেবিল সাইজ (২২ সেমি)", options: {"finish": "Antique Brass"}, pricePaisa: 285000, stockCount: 3 },
+      { sku: "HAAT-BRS-V2", labelEn: "Burnished Gold Brass", labelBn: "পালিশ করা সোনালি পিতল", options: {"finish": "Burnished Brass"}, pricePaisa: 305000, stockCount: 9 },
+      { sku: "HAAT-BRS-V4", labelEn: "Antique Smoked Brass", labelBn: "প্রাচীন স্মোকড পিতল", options: {"finish": "Antique Brass"}, pricePaisa: 285000, stockCount: 12 },
+      { sku: "HAAT-BRS-V6", labelEn: "Gift-Boxed Heritage Edition", labelBn: "গিফট বক্স হেরিটেজ সংস্করণ", options: {"finish": "Antique Brass", "edition": "Gift-Boxed"}, pricePaisa: 325000, stockCount: 5 },
     ],
   },
   {
@@ -229,19 +219,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     pricePaisa: 115_000,
     rating: 4.96,
     reviewCount: 63,
-    stockCount: 25,
+    stockCount: 69,
     heroImage: "/assets/products/sundarbans-honey-jar.webp",
     macroImage: "/assets/products/sundarbans-honey-jar-macro.webp",
     altEn: "Raw golden Sundarbans Kholisha honey jar with wooden dipper",
     altBn: "সুন্দরবনের খাঁটি খলিশা মধুর কাঁচের জার",
-    variants: [
-      {
-        sku: "HAAT-HNY-500",
-        labelEn: "500g Glass Jar + Neem Dipper",
-        labelBn: "৫০০ গ্রাম জার + নিম ডিপার",
-        pricePaisa: 115_000,
-        stockCount: 25,
-      },
+        variants: [
+      { sku: "HAAT-HNY-500", labelEn: "500g Glass Jar + Neem Dipper", labelBn: "৫০০ গ্রাম জার + নিম ডিপার", options: {"weight": "500g"}, pricePaisa: 115000, stockCount: 25 },
+      { sku: "HAAT-HNY-V2", labelEn: "250g Travel Jar/Pack", labelBn: "২৫০ গ্রাম জার/প্যাক", options: {"weight": "250g"}, pricePaisa: 67000, stockCount: 22 },
+      { sku: "HAAT-HNY-V4", labelEn: "1kg Family Pack", labelBn: "১ কেজি পারিবারিক প্যাক", options: {"weight": "1kg"}, pricePaisa: 216000, stockCount: 14 },
+      { sku: "HAAT-HNY-V6", labelEn: "1kg Gift-Boxed Edition", labelBn: "১ কেজি গিফট বক্স সংস্করণ", options: {"weight": "1kg", "edition": "Gift-Boxed"}, pricePaisa: 239000, stockCount: 8 },
     ],
   },
   {
@@ -263,19 +250,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     compareAtPaisa: 350_000,
     rating: 4.89,
     reviewCount: 24,
-    stockCount: 9,
+    stockCount: 33,
     heroImage: "/assets/products/muslin-shawl-hero.webp",
     macroImage: "/assets/products/muslin-shawl-macro.webp",
     altEn: "Handspun Dhaka muslin cotton shawl draped over a sunlit cane rail",
     altBn: "রৌদ্রোজ্জ্বল বেতের রেলে ঝোলানো ঢাকাই মসলিন সুতির শাল",
-    variants: [
-      {
-        sku: "HAAT-MSL-01",
-        labelEn: "Handspun Muslin Shawl (200 × 70 cm)",
-        labelBn: "হাতে বোনা মসলিন শাল (২০০ × ৭০ সেমি)",
-        pricePaisa: 315_000,
-        stockCount: 9,
-      },
+        variants: [
+      { sku: "HAAT-MSL-01", labelEn: "Handspun Muslin Shawl (200 × 70 cm)", labelBn: "হাতে বোনা মসলিন শাল (২০০ × ৭০ সেমি)", options: {"size": "200x70cm"}, pricePaisa: 315000, stockCount: 9 },
+      { sku: "HAAT-MSL-V2", labelEn: "Indigo-Ivory Weave", labelBn: "নীল-আইভরি বুনন", options: {"color": "Indigo-Ivory"}, pricePaisa: 315000, stockCount: 10 },
+      { sku: "HAAT-MSL-V4", labelEn: "Crimson-Gold Border", labelBn: "লাল-সোনালি পাড়", options: {"color": "Crimson-Gold"}, pricePaisa: 330000, stockCount: 6 },
+      { sku: "HAAT-MSL-V6", labelEn: "Emerald-Brass Border", labelBn: "সবুজ-পিতল পাড়", options: {"color": "Emerald-Brass"}, pricePaisa: 335000, stockCount: 8 },
     ],
   },
   {
@@ -297,19 +281,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     compareAtPaisa: 165_000,
     rating: 4.87,
     reviewCount: 31,
-    stockCount: 14,
+    stockCount: 39,
     heroImage: "/assets/products/terracotta-tea-set-hero.webp",
     macroImage: "/assets/products/terracotta-tea-set-macro.webp",
     altEn: "Hand-thrown Dhamrai terracotta teapot and four cups on a warm table",
     altBn: "উষ্ণ টেবিলে ধামরাইয়ের হাতে গড়া পোড়ামাটির কেটলি ও চারটি কাপ",
-    variants: [
-      {
-        sku: "HAAT-TER-01",
-        labelEn: "Kettle + 4 Terracotta Cups",
-        labelBn: "কেটলি + ৪ পোড়ামাটির কাপ",
-        pricePaisa: 145_000,
-        stockCount: 14,
-      },
+        variants: [
+      { sku: "HAAT-TER-01", labelEn: "Kettle + 4 Terracotta Cups", labelBn: "কেটলি + ৪ পোড়ামাটির কাপ", options: {"set": "5-piece"}, pricePaisa: 145000, stockCount: 14 },
+      { sku: "HAAT-TER-V2", labelEn: "Smoked Black Clay Finish", labelBn: "স্মোকড কালো মাটির ফিনিশ", options: {"finish": "Smoked Black Clay"}, pricePaisa: 157000, stockCount: 11 },
+      { sku: "HAAT-TER-V4", labelEn: "Hand-Glazed Rim Finish", labelBn: "হাতে গ্লেজ করা কিনারা", options: {"finish": "Hand-Glazed"}, pricePaisa: 167000, stockCount: 8 },
+      { sku: "HAAT-TER-V6", labelEn: "Gift-Boxed Artisan Edition", labelBn: "গিফট বক্স কারু সংস্করণ", options: {"finish": "Natural Kiln-Fired", "edition": "Gift-Boxed"}, pricePaisa: 175000, stockCount: 6 },
     ],
   },
   {
@@ -331,19 +312,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     compareAtPaisa: 145_000,
     rating: 4.93,
     reviewCount: 47,
-    stockCount: 16,
+    stockCount: 45,
     heroImage: "/assets/products/nakshi-cushion-set-hero.webp",
     macroImage: "/assets/products/nakshi-cushion-set-macro.webp",
     altEn: "Pair of hand-stitched Nakshi Kantha cotton cushion covers on a linen sofa",
     altBn: "লিনেন সোফায় রাখা হাতে সেলাই করা নকশী কাঁথা কুশন কভারের জোড়া",
-    variants: [
-      {
-        sku: "HAAT-KNC-02",
-        labelEn: "2 Covers (16 × 16 in)",
-        labelBn: "২টি কভার (১৬ × ১৬ ইঞ্চি)",
-        pricePaisa: 125_000,
-        stockCount: 16,
-      },
+        variants: [
+      { sku: "HAAT-KNC-02", labelEn: "2 Covers (16 × 16 in)", labelBn: "২টি কভার (১৬ × ১৬ ইঞ্চি)", options: {"set": "2-piece"}, pricePaisa: 125000, stockCount: 16 },
+      { sku: "HAAT-KNC-V2", labelEn: "Single Cover (45 × 45 cm)", labelBn: "একটি কভার (৪৫ × ৪৫ সেমি)", options: {"size": "45x45cm"}, pricePaisa: 69000, stockCount: 14 },
+      { sku: "HAAT-KNC-V4", labelEn: "Large Pair (50 × 50 cm)", labelBn: "বড় জোড়া (৫০ × ৫০ সেমি)", options: {"size": "50x50cm", "set": "2-piece"}, pricePaisa: 153000, stockCount: 9 },
+      { sku: "HAAT-KNC-V6", labelEn: "Set of 4 Covers", labelBn: "৪টি কভারের সেট", options: {"set": "4-piece"}, pricePaisa: 235000, stockCount: 6 },
     ],
   },
   {
@@ -365,19 +343,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     compareAtPaisa: 440_000,
     rating: 4.94,
     reviewCount: 21,
-    stockCount: 6,
+    stockCount: 30,
     heroImage: "/assets/products/kansa-thali-set-hero.webp",
     macroImage: "/assets/products/kansa-thali-set-macro.webp",
     altEn: "Hand-beaten Dhamrai kansa thali with four matching bowls on muslin cloth",
     altBn: "মসলিনের ওপর রাখা হাতে পেটানো ধামরাইয়ের কাঁসার থালি ও চারটি বাটি",
-    variants: [
-      {
-        sku: "HAAT-KNS-05",
-        labelEn: "Thali + 4 Bowls (5-piece)",
-        labelBn: "থালি + ৪ বাটি (৫ পিস)",
-        pricePaisa: 385_000,
-        stockCount: 6,
-      },
+        variants: [
+      { sku: "HAAT-KNS-05", labelEn: "Thali + 4 Bowls (5-piece)", labelBn: "থালি + ৪ বাটি (৫ পিস)", options: {"set": "5-piece"}, pricePaisa: 385000, stockCount: 6 },
+      { sku: "HAAT-KNS-V2", labelEn: "Burnished Mirror Kansa", labelBn: "মিরর-পালিশ কাঁসা", options: {"finish": "Burnished Kansa"}, pricePaisa: 410000, stockCount: 8 },
+      { sku: "HAAT-KNS-V4", labelEn: "Antique Hammered Patina", labelBn: "প্রাচীন হাতুড়ি-নকশা ফিনিশ", options: {"finish": "Antique Patina"}, pricePaisa: 385000, stockCount: 11 },
+      { sku: "HAAT-KNS-V6", labelEn: "Gift-Boxed Velvet Edition", labelBn: "ভেলভেট গিফট বক্স সংস্করণ", options: {"finish": "Burnished Kansa", "edition": "Gift-Boxed"}, pricePaisa: 430000, stockCount: 5 },
     ],
   },
   {
@@ -398,19 +373,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     pricePaisa: 185_000,
     rating: 4.86,
     reviewCount: 18,
-    stockCount: 12,
+    stockCount: 34,
     heroImage: "/assets/products/shitalpati-mat-hero.webp",
     macroImage: "/assets/products/shitalpati-mat-macro.webp",
     altEn: "Sylhet hand-braided shitalpati cooling mat unrolled on a teak floor",
     altBn: "সেগুন কাঠের মেঝেতে পাতা সিলেটের হাতে বোনা শীতলপাটি মাদুর",
-    variants: [
-      {
-        sku: "HAAT-SHP-01",
-        labelEn: "Single Mat (180 × 90 cm)",
-        labelBn: "একটি মাদুর (১৮০ × ৯০ সেমি)",
-        pricePaisa: 185_000,
-        stockCount: 12,
-      },
+        variants: [
+      { sku: "HAAT-SHP-01", labelEn: "Single Mat (180 × 90 cm)", labelBn: "একটি মাদুর (১৮০ × ৯০ সেমি)", options: {"size": "180x90cm"}, pricePaisa: 185000, stockCount: 12 },
+      { sku: "HAAT-SHP-V2", labelEn: "Double (180 × 150 cm)", labelBn: "ডাবল (১৮০ × ১৫০ সেমি)", options: {"size": "Double"}, pricePaisa: 268000, stockCount: 7 },
+      { sku: "HAAT-SHP-V4", labelEn: "Large Family (210 × 180 cm)", labelBn: "বড় পারিবারিক (২১০ × ১৮০ সেমি)", options: {"size": "Large"}, pricePaisa: 342000, stockCount: 5 },
+      { sku: "HAAT-SHP-V6", labelEn: "Standard + Jute Carry Sleeve", labelBn: "স্ট্যান্ডার্ড + পাটের কভার", options: {"size": "Standard", "edition": "With Sleeve"}, pricePaisa: 210000, stockCount: 10 },
     ],
   },
   {
@@ -432,19 +404,16 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     compareAtPaisa: 340_000,
     rating: 4.9,
     reviewCount: 28,
-    stockCount: 7,
+    stockCount: 30,
     heroImage: "/assets/products/leather-satchel-hero.webp",
     macroImage: "/assets/products/leather-satchel-macro.webp",
     altEn: "Artisanal full-grain leather satchel with brass buckles on a wooden bench",
     altBn: "কাঠের বেঞ্চে পিতলের বাকলসহ কারুশিল্পীদের তৈরি চামড়ার স্যাচেল",
-    variants: [
-      {
-        sku: "HAAT-LTH-01",
-        labelEn: "Full-Grain Satchel (14-inch laptop)",
-        labelBn: "ফুল-গ্রেইন স্যাচেল (১৪ ইঞ্চি ল্যাপটপ)",
-        pricePaisa: 295_000,
-        stockCount: 7,
-      },
+        variants: [
+      { sku: "HAAT-LTH-01", labelEn: "Full-Grain Satchel (14-inch laptop)", labelBn: "ফুল-গ্রেইন স্যাচেল (১৪ ইঞ্চি ল্যাপটপ)", options: {"size": "14-inch"}, pricePaisa: 295000, stockCount: 7 },
+      { sku: "HAAT-LTH-V2", labelEn: "Espresso Brown", labelBn: "এসপ্রেসো বাদামি", options: {"color": "espresso"}, pricePaisa: 295000, stockCount: 10 },
+      { sku: "HAAT-LTH-V4", labelEn: "Jet Black", labelBn: "জেট কালো", options: {"color": "black"}, pricePaisa: 305000, stockCount: 8 },
+      { sku: "HAAT-LTH-V6", labelEn: "Gift-Boxed + Beeswax Balm", labelBn: "গিফট বক্স + বিসওয়াক্স বাম", options: {"color": "tan", "edition": "Gift-Boxed"}, pricePaisa: 325000, stockCount: 5 },
     ],
   },
 ];

@@ -1,9 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Home, LayoutGrid, ShieldCheck, Store, UserRound } from "lucide-react";
+import { Home, LayoutGrid, ShieldCheck, ShoppingBag, Store, UserRound } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
+import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -21,6 +22,7 @@ export function SiteHeader({
 }) {
   const tNav = useTranslations("nav");
   const tRoles = useTranslations("roles");
+  const { bagCount, setBagOpen } = useBag();
 
   const role = isHaatRole(userRole) ? userRole : null;
   const panelRoute = role ? getPanelRouteForRole(role) : "/account";
@@ -83,6 +85,18 @@ export function SiteHeader({
           </Link>
           <LocaleSwitcher />
           <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setBagOpen(true)}
+            aria-label={tNav("cart")}
+            className="haat-press relative inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-3.5 text-xs font-medium text-primary-fg hover:bg-primary-hover"
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">{tNav("cart")}</span>
+            <span className="tabular-price rounded-full bg-surface/20 px-1.5 py-0.5 text-[11px] font-semibold">
+              {bagCount}
+            </span>
+          </button>
         </div>
       </div>
 

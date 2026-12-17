@@ -79,13 +79,15 @@ export async function getFeaturedStorefrontProducts(): Promise<{
           sku: productVariants.sku,
           labelEn: productVariants.labelEn,
           labelBn: productVariants.labelBn,
+          options: productVariants.options,
           pricePaisa: productVariants.pricePaisa,
           onHand: inventory.onHand,
           reserved: inventory.reserved,
         })
         .from(productVariants)
         .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
-        .where(inArray(productVariants.productId, productIds));
+        .where(inArray(productVariants.productId, productIds))
+        .orderBy(asc(productVariants.pricePaisa), asc(productVariants.sku));
 
       return activeProducts.map((p): DemoProduct => {
         const pImgs = imgs.filter((i) => i.productId === p.id);
@@ -99,6 +101,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
                 sku: v.sku,
                 labelEn: v.labelEn,
                 labelBn: v.labelBn,
+                options: v.options,
                 pricePaisa: v.pricePaisa,
                 stockCount: Math.max(0, (v.onHand ?? 0) - (v.reserved ?? 0)),
               }))
@@ -221,13 +224,15 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
           sku: productVariants.sku,
           labelEn: productVariants.labelEn,
           labelBn: productVariants.labelBn,
+          options: productVariants.options,
           pricePaisa: productVariants.pricePaisa,
           onHand: inventory.onHand,
           reserved: inventory.reserved,
         })
         .from(productVariants)
         .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
-        .where(eq(productVariants.productId, row.id));
+        .where(eq(productVariants.productId, row.id))
+        .orderBy(asc(productVariants.pricePaisa), asc(productVariants.sku));
 
       const heroImg = imgs.find((i) => i.kind === "hero") ?? imgs[0];
       const macroImg = imgs.find((i) => i.kind === "macro");
@@ -237,6 +242,7 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
               sku: v.sku,
               labelEn: v.labelEn,
               labelBn: v.labelBn,
+              options: v.options,
               pricePaisa: v.pricePaisa,
               stockCount: Math.max(0, (v.onHand ?? 0) - (v.reserved ?? 0)),
             }))

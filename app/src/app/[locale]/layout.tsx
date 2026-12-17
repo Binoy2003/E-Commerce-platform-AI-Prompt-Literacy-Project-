@@ -6,6 +6,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import localFont from "next/font/local";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { BagProvider } from "@/components/BagContext";
+import { BagDrawer } from "@/components/BagDrawer";
 import "../globals.css";
 
 // Self-hosted OFL Google Fonts (zero build/runtime dependency on fonts.googleapis.com; L-014)
@@ -120,6 +122,8 @@ export default async function LocaleLayout({
       ? `${fraunces.variable} ${inter.variable} ${notoSerifBengali.variable} ${hindSiliguri.variable}`
       : `${fraunces.variable} ${inter.variable}`;
 
+  const safeLocale = locale === "bn" ? "bn" : "en";
+
   return (
     <html lang={locale} suppressHydrationWarning className={fontClasses}>
       <head>
@@ -127,7 +131,10 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased selection:bg-primary selection:text-primary-fg">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          {children}
+          <BagProvider>
+            {children}
+            <BagDrawer locale={safeLocale} />
+          </BagProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -4,9 +4,9 @@
 
 This folder splits every recorded prompt — human main-harness prompts (`P-NNN`) and delegated sub-agent / CLI worker prompts (`SA-NNN`) — into one Markdown file per harness category, with clear Human and Delegated sections and counts. Every entry keeps its original header fields and verbatim prompt text.
 
-- **Total prompts:** 263 (80 human `P-NNN` + 183 delegated `SA-NNN`)
-- **Human prompt IDs:** P-001 – P-079 · **Delegated prompt IDs:** SA-001 – SA-182
-- **Generated:** 2026-12-17 12:12 (+06:00)
+- **Total prompts:** 265 (80 human `P-NNN` + 185 delegated `SA-NNN`)
+- **Human prompt IDs:** P-001 – P-079 · **Delegated prompt IDs:** SA-001 – SA-184
+- **Generated:** 2026-12-17 12:18 (+06:00)
 - **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
@@ -16,8 +16,8 @@ This folder splits every recorded prompt — human main-harness prompts (`P-NNN`
 | OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 0 | 9 | 9 | — (P) · SA-128 – SA-180 (SA) | `opencode/deepseek-v4.1-flash-free` |
 | Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 3 | 3 | — (P) · SA-100 – SA-181 (SA) | `colab/qwen3.5-35b-a3b-int4` |
 | Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 1 | 1 | — (P) · SA-182 (SA) | `cline-default-free` |
-| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 80 | 170 | 250 | P-001 – P-079 (P) · SA-001 – SA-178 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
-| **Total** | — | — | **80** | **183** | **263** | P-001 – P-079 (P) · SA-001 – SA-182 (SA) | — |
+| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 80 | 172 | 252 | P-001 – P-079 (P) · SA-001 – SA-184 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
+| **Total** | — | — | **80** | **185** | **265** | P-001 – P-079 (P) · SA-001 – SA-184 (SA) | — |
 
 ## Category breakdown
 
@@ -60,19 +60,19 @@ All prompts for the Cline harness — human main-harness prompts and delegated f
 |---|---:|
 | `cline-default-free` | 1 |
 
-### Antigravity (human + sub-agents) — `antigravity.md` (250 total: 80 human + 170 delegated)
+### Antigravity (human + sub-agents) — `antigravity.md` (252 total: 80 human + 172 delegated)
 
 All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`) plus sub-agent prompts sent via `invoke_subagent` and `send_message` (`SA-NNN`: Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies). See [`antigravity.md`](./antigravity.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
 | Human prompts (`P-NNN`) | 80 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+72 more) |
-| Delegated prompts (`SA-NNN`) | 170 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+162 more) |
+| Delegated prompts (`SA-NNN`) | 172 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+164 more) |
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 49 |
 | `Gemini 4 Hydrogen (Medium)` | 46 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
@@ -85,7 +85,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 
 | Role (delegated) | Entries |
 |---|---:|
-| subagent message | 47 |
+| subagent message | 48 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -130,6 +130,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 | Maker Photographer - Dhamrai Brass | 1 |
 | Maker Story Photographer - Kantha | 1 |
 | Maker Story Photographer - Loom | 1 |
+| Multi-Variant Catalog Builder | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
 | Product 2 Generator | 1 |

@@ -6,31 +6,31 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 250
+- **Entries in this file:** 252
 - **Human prompts (`P-NNN`):** 80
-- **Delegated prompts (`SA-NNN`):** 170
-- **Entry IDs:** P-001 – P-079 (human) · SA-001 – SA-178 (delegated)
-- **Share of all prompts:** 250 / 263
-- **Generated:** 2026-12-17 12:12 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 172
+- **Entry IDs:** P-001 – P-079 (human) · SA-001 – SA-184 (delegated)
+- **Share of all prompts:** 252 / 265
+- **Generated:** 2026-12-17 12:18 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 250** — 80 human (`P-NNN`) + 170 delegated (`SA-NNN`)
+**Total entries: 252** — 80 human (`P-NNN`) + 172 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 80 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 170 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 172 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 49 |
 | `Gemini 4 Hydrogen (Medium)` | 46 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 250 |
+| `Antigravity` | 252 |
 
 ### Counts by role (delegated prompts)
 
@@ -53,7 +53,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 47 |
+| subagent message | 48 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -98,6 +98,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Photographer - Dhamrai Brass | 1 |
 | Maker Story Photographer - Kantha | 1 |
 | Maker Story Photographer - Loom | 1 |
+| Multi-Variant Catalog Builder | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
 | Product 2 Generator | 1 |
@@ -133,15 +134,15 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 97 |
+| `Antigravity (send_message)` | 98 |
 | `Antigravity` | 80 |
-| `Antigravity (invoke_subagent)` | 73 |
+| `Antigravity (invoke_subagent)` | 74 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 124 |
+| `High` | 126 |
 | `XHigh` | 66 |
 | `Medium` | 58 |
 | `Default` | 2 |
@@ -150,7 +151,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 162 |
+| `dispatched` | 164 |
 | `logged (human prompt)` | 80 |
 | `completed` | 8 |
 
@@ -158,7 +159,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 41 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 42 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-4-hydrogen-medium` | 6 |
@@ -206,6 +207,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Photographer - Dhamrai Brass | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Maker Story Photographer - Kantha | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Maker Story Photographer - Loom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Multi-Variant Catalog Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 2 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -1208,7 +1210,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Confirmed the full zero-human auto-wake flow: once signed into Google once in the dedicated ~/.config/chromium-colab-qwen profile, run-opencode-qwen-colab.sh -> wake-qwen-colab.mjs automatically wakes Colab A100, syncs app/.env.qwen-colab, and runs Qwen tasks with zero Allow popups.
 
-## Delegated Prompts (`SA-NNN`) — 170
+## Delegated Prompts (`SA-NNN`) — 172
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -4655,5 +4657,70 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 1. Ensure Google Chrome is running.
 > 2. Enable remote debugging in Chrome by navigating to `chrome://inspect/#remote-debugging` and checking the appropriate settings (or starting Chrome with remote debugging enabled so `/home/tasin/.config/google-chrome/DevToolsActivePort` is created).
 > 3. Verify there are no conflicting Chrome processes if the port/file is still missing.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-183`)
+
+### SA-183 · 2026-12-17 12:12 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Multi-Variant Catalog Builder · Target: `type:builder-lite workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Add rich, category-appropriate multiple variants (colors, sizes, weights, finishes) to EVERY product in the 108-product catalog AND make them interactive in every product modal & PDP:
+> 1) DB MIGRATION: Create idempotent app/src/db/migrations/0007_multi_variants_catalog.sql that adds 2-3 additional realistic variants + inventory rows to all 108 active products (so every product has 3-4 total variants with distinct SKU, bilingual EN/BN label, options jsonb, BDT price_paisa adjustment, and stock):
+>    - Sarees/Shawls/Dupattas/Stoles -> Color/Border variants (e.g., Crimson-Gold, Indigo-Ivory, Emerald-Brass)
+>    - Panjabi/Kurta/Apparel -> Size variants (S, M, L, XL)
+>    - Kantha/Bedspreads/Mats/Throws -> Size variants (Single, Queen, King / Standard, Large)
+>    - Tea/Honey/Jaggery/Oil/Rice/Food -> Weight/Pack variants (250g, 500g, 1kg or 500ml, 1L)
+>    - Brass/Kansa/Terracotta/Pottery/Jewelry/Leather/Gifting -> Finish/Edition variants (e.g., Antique Brass, Burnished Kansa, Gift-Boxed)
+>    Use a clean SQL or Python generator to build 0007_multi_variants_catalog.sql (idempotent ON CONFLICT DO NOTHING), apply it to ecommerceproject-postgres-1 (BypassSandbox: true), and record it in _haat_migrations.
+> 2) FALLBACK & QUERIES: Update app/src/modules/catalog/demo-catalog.ts & demo-catalog-expanded.ts so static fallback products also include 3-4 matching variants per product. Verify queries.ts returns all variants ordered cleanly with stock.
+> 3) UI (MODAL + PDP + BAG): Inspect VisualDemoStorefront.tsx, ShopCatalog.tsx, and ProductDetailView.tsx. Ensure every product quick-view modal AND the dedicated PDP (/products/[slug]) renders interactive variant chips (showing color/size/weight/finish), updates the displayed BDT price & stock count dynamically when clicked, and adds the selected variant to the Bag drawer.
+> 4) VERIFY: Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-184`)
+
+### SA-184 · 2026-12-17 12:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 934253b3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Completed multi-variant catalog expansion and interactive modal/PDP/Bag integration across all 108 active products.
+>
+> ### Summary of Changes
+>
+> 1. **Idempotent DB Migration (`app/src/db/migrations/0007_multi_variants_catalog.sql`)**:
+>    - Added 304 category-appropriate variants + matching `inventory` rows across all 108 active products (so every active product has 4 total variants in PostgreSQL: `min = 4, max = 4, count = 108`; `total_variants = 433, total_inventory = 433`, including the 1 existing draft product).
+>    - Categories mapped to realistic options (`options` JSONB, distinct SKUs, bilingual EN/BN labels, BDT `price_paisa` adjustments, and `on_hand` stock):
+>      - Sarees / Shawls / Dupattas / Stoles / Phanek / Gamcha -> Color/Border & Pack variants (e.g., `Crimson-Gold Border`, `Indigo-Ivory Border`, `Emerald-Brass Border`).
+>      - Panjabi / Kurta / Chappal Sandals -> Size variants (`Size 38 (S)` / `Size 38 (EU)` added to complete S/M/L/XL and 38/40/42/44).
+>      - Kantha / Bedspreads / Throws / Cushions / Mats / Baskets / Runners -> Size & Set variants (`Single`, `Double`, `Queen`, `King`, `Small`/`Medium`/`Large`).
+>      - Tea / Honey / Jaggery / Oil / Rice / Pantry -> Weight/Volume/Pack variants (`250g`/`500g`/`1kg`, `500ml`/`1L`/`2L`/`5L`).
+>      - Brass / Kansa / Terracotta / Pottery / Jewelry / Leather / Gifting -> Finish, Size & Edition variants (`Burnished Kansa`, `Antique Brass`, `Smoked Black Clay`, `Hand-Glazed`, `Saddle Tan`, `Espresso Brown`, `Jet Black`, `Gift-Boxed`).
+>    - Applied twice to `ecommerceproject-postgres-1` cleanly (`INSERT 0 304` on first pass, `INSERT 0 0` on second pass for idempotency) and recorded `0007_multi_variants_catalog.sql` in `public._haat_migrations`.
+>
+> 2. **Static Fallback & Queries**:
+>    - Updated `DemoVariant` in `app/src/modules/catalog/demo-catalog.ts` with optional `options?: Record<string, string>` and updated all 108 products across `app/src/modules/catalog/demo-catalog.ts` and `app/src/modules/catalog/demo-catalog-expanded.ts` to include all 4 variants per product with recalculated `stockCount`.
+>    - Updated `getFeaturedStorefrontProducts()` and `getStorefrontProductBySlug()` in `app/src/modules/catalog/queries.ts` to include `productVariants.options` and order variants deterministically by `asc(productVariants.pricePaisa), asc(productVariants.sku)`.
+>    - Strengthened `app/src/modules/catalog/__tests__/demo-catalog.test.ts` to assert 3–4 variants per product, bilingual labels, positive prices, and exact `stockCount` sums across all 108 products.
+>
+> 3. **UI (Quick-View Modal + Dedicated PDP + Shared Bag Drawer)**:
+>    - Added `app/src/lib/bd-delivery.ts`, `app/src/components/BagContext.tsx` (`BagProvider`, `useBag`), and `app/src/components/BagDrawer.tsx` (`BagDrawer`, mounted in `app/src/app/[locale]/layout.tsx`), plus a Bag trigger button with live count in `app/src/components/SiteHeader.tsx`.
+>    - Added reusable `app/src/components/ProductQuickViewModal.tsx` with interactive variant chips (showing label, BDT price, and stock count), live BDT price/SKU/stock updates, BD delivery zone shipping estimates, `"Add to Bag"` action opening `BagDrawer`, and a link to `/products/[slug]`.
+>    - Updated `app/src/components/VisualDemoStorefront.tsx` and `app/src/components/ShopCatalog.tsx` to use `useBag()`, display variant counts (`catalog.optionsCount` added to `app/messages/en.json` and `app/messages/bn.json`), and open `ProductQuickViewModal`.
+>    - Updated `app/src/components/ProductDetailView.tsx` (`/products/[slug]`) with BD delivery estimator and an `"Add to Bag"` button wired to `useBag()` (`addToBag` + `setBagOpen(true)`).
+>
+> ### Verification (`cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run`)
+> - `pnpm lint`: PASS (exit 0)
+> - `pnpm typecheck`: PASS (exit 0)
+> - `pnpm check:no-hex`: PASS (`0 raw hex colors found across app/src/**/*.{ts,tsx}`)
+> - `pnpm check:assets`: PASS (`All 254 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 504 source asset references verified`)
+> - `pnpm test:run`: PASS (`6 passed | 1 skipped (7)` test files; `64 passed | 7 skipped (71)` tests — `src/db/__tests__/rls.integration.test.ts` skipped in default unit run; `src/modules/catalog/__tests__/demo-catalog.test.ts` 3/3 passed).
+> - `docs/prompts/PROMPTS_LOG.md` was NOT edited.
 
 **Dispatch Status:** `dispatched`

@@ -9,11 +9,9 @@ import {
   LayoutGrid,
   MapPin,
   MessageSquare,
-  Minus,
   PackagePlus,
   Pause,
   Play,
-  Plus,
   Search,
   Send,
   ShieldCheck,
@@ -31,24 +29,13 @@ import {
   type DemoCategory,
   type DemoProduct,
 } from "@/modules/catalog/demo-catalog";
-import {
-  BD_FREE_SHIPPING_THRESHOLD_PAISA,
-  estimateBdShippingPaisa,
-  formatPaisaToBdt,
-} from "@/lib/format";
+import { formatPaisaToBdt } from "@/lib/format";
 import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
+import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { ProductQuickViewModal } from "./ProductQuickViewModal";
 import { ThemeToggle } from "./ThemeToggle";
-
-interface BagItem {
-  product: DemoProduct;
-  sku: string;
-  variantLabel: string;
-  unitPricePaisa: number;
-  maxStock: number;
-  qty: number;
-}
 
 interface ConciergeMessage {
   id: string;
@@ -57,53 +44,6 @@ interface ConciergeMessage {
   suggestedProduct?: DemoProduct;
   approved?: boolean;
 }
-
-const DEMO_BD_DISTRICTS: Array<{
-  division: string;
-  district: string;
-  upazila?: string;
-  labelEn: string;
-  labelBn: string;
-}> = [
-  {
-    division: "Dhaka",
-    district: "Dhaka",
-    upazila: "Dhanmondi",
-    labelEn: "Dhaka Metro (Dhanmondi / Gulshan / Uttara)",
-    labelBn: "ঢাকা মেট্রো (ধানমন্ডি / গুলশান / উত্তরা)",
-  },
-  {
-    division: "Dhaka",
-    district: "Dhaka",
-    upazila: "Savar",
-    labelEn: "Savar / Gazipur (Dhaka Suburb)",
-    labelBn: "সাভার / গাজীপুর (ঢাকা উপশহর)",
-  },
-  {
-    division: "Chattogram",
-    district: "Chattogram",
-    labelEn: "Chattogram City",
-    labelBn: "চট্টগ্রাম শহর",
-  },
-  {
-    division: "Sylhet",
-    district: "Sylhet",
-    labelEn: "Sylhet City",
-    labelBn: "সিলেট শহর",
-  },
-  {
-    division: "Rajshahi",
-    district: "Rajshahi",
-    labelEn: "Rajshahi",
-    labelBn: "রাজশাহী",
-  },
-  {
-    division: "Khulna",
-    district: "Jashore",
-    labelEn: "Khulna / Jashore",
-    labelBn: "খুলনা / যশোর",
-  },
-];
 
 const PRODUCT_PAGE_SIZE = 12;
 
@@ -138,20 +78,15 @@ export function VisualDemoStorefront({
   const tMakers = useTranslations("makers");
   const tPdp = useTranslations("pdp");
   const tCon = useTranslations("concierge");
-  const tBag = useTranslations("bag");
 
+  const { bagCount, setBagOpen, addToBag } = useBag();
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PRODUCT_PAGE_SIZE);
-  const [bag, setBag] = useState<BagItem[]>([]);
-  const [bagOpen, setBagOpen] = useState(false);
   const [conciergeOpen, setConciergeOpen] = useState(false);
   const [conciergeInput, setConciergeInput] = useState("");
   const [heroPrompt, setHeroPrompt] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<DemoProduct | null>(null);
-  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
-  const [showMacroInModal, setShowMacroInModal] = useState(false);
-  const [deliveryIdx, setDeliveryIdx] = useState(0);
   const [addedFlashId, setAddedFlashId] = useState<string | null>(null);
   // Lazy-mount macro weave images ONLY when hovered/focused (docs/plan/26)
   const [loadedMacroIds, setLoadedMacroIds] = useState<Record<string, boolean>>({});
@@ -210,13 +145,11 @@ export function VisualDemoStorefront({
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      if (selectedProduct) setSelectedProduct(null);
-      else if (conciergeOpen) setConciergeOpen(false);
-      else if (bagOpen) setBagOpen(false);
+      if (conciergeOpen) setConciergeOpen(false);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedProduct, conciergeOpen, bagOpen]);
+  }, [conciergeOpen]);
 
   useEffect(() => {
     return () => {
@@ -296,63 +229,11 @@ export function VisualDemoStorefront({
     setVisibleCount(PRODUCT_PAGE_SIZE);
   }, [categoryFilter, searchQuery]);
 
-  const activeDelivery = DEMO_BD_DISTRICTS[deliveryIdx] ?? DEMO_BD_DISTRICTS[0]!;
-  const deliveryEstimate = estimateBdShippingPaisa(
-    activeDelivery.division,
-    activeDelivery.district,
-    activeDelivery.upazila
-  );
-
-  const bagCount = bag.reduce((sum, item) => sum + item.qty, 0);
-  const bagSubtotal = bag.reduce((sum, item) => sum + item.unitPricePaisa * item.qty, 0);
-  const bagShipping =
-    bagSubtotal === 0 || bagSubtotal >= BD_FREE_SHIPPING_THRESHOLD_PAISA
-      ? 0
-      : deliveryEstimate.feePaisa;
-  const freeShippingRemaining = Math.max(0, BD_FREE_SHIPPING_THRESHOLD_PAISA - bagSubtotal);
-
-  function addToBag(product: DemoProduct, variantIdx = 0) {
-    const variant = product.variants[variantIdx] ?? product.variants[0];
-    if (!variant || variant.stockCount <= 0) return;
-    const variantLabel = locale === "bn" ? variant.labelBn : variant.labelEn;
-
-    setBag((prev) => {
-      const existing = prev.find((i) => i.sku === variant.sku);
-      if (existing) {
-        return prev.map((i) =>
-          i.sku === variant.sku
-            ? { ...i, qty: Math.min(i.maxStock, i.qty + 1) }
-            : i
-        );
-      }
-      return [
-        ...prev,
-        {
-          product,
-          sku: variant.sku,
-          variantLabel,
-          unitPricePaisa: variant.pricePaisa,
-          maxStock: variant.stockCount,
-          qty: 1,
-        },
-      ];
-    });
-
+  function handleAddToBag(product: DemoProduct, variantIdx?: number) {
+    if (!addToBag(product, variantIdx)) return;
     setAddedFlashId(product.id);
     if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
     flashTimerRef.current = window.setTimeout(() => setAddedFlashId(null), 1400);
-  }
-
-  function updateBagQty(sku: string, delta: number) {
-    setBag((prev) =>
-      prev
-        .map((item) => {
-          const nextQty = item.qty + delta;
-          if (nextQty <= 0) return { ...item, qty: 0 };
-          return { ...item, qty: Math.min(Math.max(1, item.maxStock), nextQty) };
-        })
-        .filter((item) => item.qty > 0)
-    );
   }
 
   function handleConciergeAsk(rawQuery: string) {
@@ -436,14 +317,11 @@ export function VisualDemoStorefront({
   }
 
   function approveConciergeProposal(msgId: string, product: DemoProduct) {
-    addToBag(product, 0);
+    handleAddToBag(product);
     setMessages((prev) =>
       prev.map((m) => (m.id === msgId ? { ...m, approved: true } : m))
     );
   }
-
-  const activeVariant =
-    selectedProduct?.variants[selectedVariantIdx] ?? selectedProduct?.variants[0];
 
   return (
     <div className="min-h-screen bg-bg text-ink pb-20 md:pb-0">
@@ -844,8 +722,7 @@ export function VisualDemoStorefront({
               const maker = locale === "bn" ? product.makerBn : product.makerEn;
               const alt = locale === "bn" ? product.altBn : product.altEn;
               const isJustAdded = addedFlashId === product.id;
-              const firstVariantStock = product.variants[0]?.stockCount ?? 0;
-              const outOfStock = firstVariantStock <= 0;
+              const outOfStock = !product.variants.some((v) => v.stockCount > 0);
 
               return (
                 <article
@@ -864,11 +741,7 @@ export function VisualDemoStorefront({
                 >
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedProduct(product);
-                      setSelectedVariantIdx(0);
-                      setShowMacroInModal(false);
-                    }}
+                    onClick={() => setSelectedProduct(product)}
                     className="relative aspect-[4/5] w-full overflow-hidden bg-surface-warm text-left"
                   >
                     <Image
@@ -894,6 +767,11 @@ export function VisualDemoStorefront({
                       <span className="rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
                         {origin}
                       </span>
+                      {product.variants.length > 1 && (
+                        <span className="rounded-full border border-border bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-primary">
+                          {tCatalog("optionsCount", { count: product.variants.length })}
+                        </span>
+                      )}
                       {product.compareAtPaisa && (
                         <span className="haat-shimmer rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg">
                           {locale === "bn" ? "উৎসবের ছাড়" : "Festive Edit"}
@@ -922,11 +800,7 @@ export function VisualDemoStorefront({
                     <h3 className="mt-2 font-display text-lg font-medium leading-snug text-ink">
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedProduct(product);
-                          setSelectedVariantIdx(0);
-                          setShowMacroInModal(false);
-                        }}
+                        onClick={() => setSelectedProduct(product)}
                         className="text-left hover:text-primary transition-colors"
                       >
                         {title}
@@ -969,7 +843,7 @@ export function VisualDemoStorefront({
                       <button
                         type="button"
                         disabled={outOfStock}
-                        onClick={() => addToBag(product, 0)}
+                        onClick={() => handleAddToBag(product)}
                         className={`haat-press flex-1 min-h-[44px] rounded-md bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50 ${
                           isJustAdded ? "haat-pop" : ""
                         }`}
@@ -978,11 +852,7 @@ export function VisualDemoStorefront({
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedProduct(product);
-                          setSelectedVariantIdx(0);
-                          setShowMacroInModal(false);
-                        }}
+                        onClick={() => setSelectedProduct(product)}
                         className="haat-press min-h-[44px] rounded-md border border-border bg-surface px-3.5 text-xs font-medium text-ink hover:bg-surface-warm"
                       >
                         {tCatalog("quickView")}
@@ -1173,191 +1043,11 @@ export function VisualDemoStorefront({
       </main>
 
       {/* PDP Quick-Inspect Modal */}
-      {selectedProduct && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={locale === "bn" ? selectedProduct.titleBn : selectedProduct.titleEn}
-          className="haat-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ backgroundColor: "var(--overlay-scrim)" }}
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div
-            className="haat-modal relative grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-border bg-surface shadow-xl md:grid-cols-12"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProduct(null)}
-              aria-label={tPdp("close")}
-              className="haat-icon-btn absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-surface-warm"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="relative min-h-[360px] overflow-hidden bg-surface-warm md:col-span-6 md:min-h-[480px]">
-              <Image
-                src={selectedProduct.heroImage}
-                alt={locale === "bn" ? selectedProduct.altBn : selectedProduct.altEn}
-                fill
-                sizes="(max-width: 768px) 100vw, 448px"
-                className={`haat-media-fade object-cover ${
-                  showMacroInModal && selectedProduct.macroImage ? "opacity-0" : "opacity-100"
-                }`}
-              />
-              {selectedProduct.macroImage && (
-                <Image
-                  src={selectedProduct.macroImage}
-                  alt={locale === "bn" ? `${selectedProduct.altBn} — সূক্ষ্ম বুনন` : `${selectedProduct.altEn} — macro weave`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 448px"
-                  className={`haat-media-fade object-cover ${
-                    showMacroInModal ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              )}
-              {selectedProduct.macroImage && (
-                <div className="absolute bottom-4 left-4 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowMacroInModal(false)}
-                    className={`haat-press min-h-[44px] rounded-full px-4 text-xs font-medium ${
-                      !showMacroInModal
-                        ? "bg-primary text-primary-fg"
-                        : "bg-surface/90 text-ink"
-                    }`}
-                  >
-                    {tPdp("viewFull")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowMacroInModal(true)}
-                    className={`haat-press min-h-[44px] rounded-full px-4 text-xs font-medium ${
-                      showMacroInModal
-                        ? "bg-primary text-primary-fg"
-                        : "bg-surface/90 text-ink"
-                    }`}
-                  >
-                    {tPdp("viewMacro")}
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-6">
-              <div>
-                <p className="text-xs font-medium text-accent">
-                  {tPdp("origin")}:{" "}
-                  {locale === "bn" ? selectedProduct.craftOriginBn : selectedProduct.craftOriginEn}
-                </p>
-                <h2 className="mt-1 font-display text-2xl font-medium text-ink">
-                  {locale === "bn" ? selectedProduct.titleBn : selectedProduct.titleEn}
-                </h2>
-                <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                  {locale === "bn"
-                    ? selectedProduct.descriptionBn
-                    : selectedProduct.descriptionEn}
-                </p>
-
-                <div className="mt-4 flex items-baseline gap-3">
-                  <span className="tabular-price text-2xl font-semibold text-ink">
-                    {formatPaisaToBdt(
-                      activeVariant?.pricePaisa ?? selectedProduct.pricePaisa,
-                      locale
-                    )}
-                  </span>
-                  {selectedProduct.compareAtPaisa && (
-                    <span className="tabular-price text-sm text-ink-muted line-through">
-                      {formatPaisaToBdt(selectedProduct.compareAtPaisa, locale)}
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-xs font-medium text-ink">{tPdp("selectSize")}</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {selectedProduct.variants.map((v, idx) => (
-                      <button
-                        key={v.sku}
-                        type="button"
-                        disabled={v.stockCount <= 0}
-                        onClick={() => setSelectedVariantIdx(idx)}
-                        className={`haat-press min-h-[44px] rounded-md border px-3.5 text-xs font-medium disabled:opacity-45 ${
-                          selectedVariantIdx === idx
-                            ? "border-primary bg-primary text-primary-fg"
-                            : "border-border bg-surface text-ink hover:bg-surface-warm"
-                        }`}
-                      >
-                        {locale === "bn" ? v.labelBn : v.labelEn}
-                      </button>
-                    ))}
-                  </div>
-                  {activeVariant && (
-                    <p className="mt-2 text-xs text-ink-muted">
-                      {activeVariant.stockCount <= 3
-                        ? tCatalog("lowStock", { count: activeVariant.stockCount })
-                        : tCatalog("inStock")}
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-6 rounded-xl border border-border bg-surface-warm/70 p-4">
-                  <label
-                    htmlFor="bd-delivery-zone"
-                    className="flex items-center gap-1.5 text-xs font-medium text-ink"
-                  >
-                    <Truck className="h-4 w-4 text-primary" />
-                    {tPdp("deliveryTo")}
-                  </label>
-                  <select
-                    id="bd-delivery-zone"
-                    value={deliveryIdx}
-                    onChange={(e) => setDeliveryIdx(Number(e.target.value))}
-                    className="haat-field mt-2 min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-xs text-ink"
-                  >
-                    {DEMO_BD_DISTRICTS.map((d, i) => (
-                      <option key={`${d.district}-${d.upazila ?? "all"}`} value={i}>
-                        {locale === "bn" ? d.labelBn : d.labelEn}
-                      </option>
-                    ))}
-                  </select>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="text-ink-muted">
-                      {tPdp("eta", { days: deliveryEstimate.etaDays })}
-                    </span>
-                    {(activeVariant?.pricePaisa ?? selectedProduct.pricePaisa) >=
-                    BD_FREE_SHIPPING_THRESHOLD_PAISA ? (
-                      <span className="font-medium text-success">
-                        {tPdp("freeShippingUnlocked")}
-                      </span>
-                    ) : (
-                      <span className="tabular-price font-medium text-ink">
-                        {tPdp("shippingFee")}:{" "}
-                        {formatPaisaToBdt(deliveryEstimate.feePaisa, locale)}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 flex gap-3 pt-4 border-t border-border">
-                <button
-                  type="button"
-                  disabled={!activeVariant || activeVariant.stockCount <= 0}
-                  onClick={() => {
-                    addToBag(selectedProduct, selectedVariantIdx);
-                    setSelectedProduct(null);
-                    setBagOpen(true);
-                  }}
-                  className="haat-press flex-1 min-h-[46px] rounded-md bg-primary px-5 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
-                >
-                  {tPdp("addToBag")}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <ProductQuickViewModal
+        locale={locale}
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
 
       {/* Calm Editorial Haat Concierge Side Drawer */}
       {conciergeOpen && (
@@ -1509,175 +1199,6 @@ export function VisualDemoStorefront({
                 {tCon("send")}
               </button>
             </form>
-          </div>
-        </div>
-      )}
-
-      {/* Slide-Over Bag Drawer */}
-      {bagOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={tBag("title")}
-          className="haat-backdrop fixed inset-0 z-50 flex justify-end"
-          style={{ backgroundColor: "var(--overlay-scrim)" }}
-          onClick={() => setBagOpen(false)}
-        >
-          <div
-            className="haat-drawer flex h-full w-full max-w-md flex-col border-l border-border bg-bg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-border bg-surface p-5">
-              <h2 className="font-display text-xl font-medium text-ink">
-                {tBag("title")} ({bagCount})
-              </h2>
-              <button
-                type="button"
-                onClick={() => setBagOpen(false)}
-                aria-label={tPdp("close")}
-                className="haat-icon-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-surface-warm"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {bag.length > 0 && (
-              <div className="border-b border-border bg-surface-warm/70 px-5 py-3 text-xs">
-                {freeShippingRemaining === 0 ? (
-                  <p className="font-medium text-success">
-                    {tPdp("freeShippingUnlocked")}
-                  </p>
-                ) : (
-                  <p className="text-ink-muted">
-                    {locale === "bn"
-                      ? `আরো ${formatPaisaToBdt(freeShippingRemaining, "bn")} যোগ করলেই ফ্রি ডেলিভারি!`
-                      : `Add ${formatPaisaToBdt(freeShippingRemaining, "en")} more to unlock free delivery.`}
-                  </p>
-                )}
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border">
-                  <div
-                    className="haat-progress h-full rounded-full bg-success"
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.round((bagSubtotal / BD_FREE_SHIPPING_THRESHOLD_PAISA) * 100)
-                      )}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="flex-1 overflow-y-auto p-5">
-              {bag.length === 0 ? (
-                <div className="haat-anim-reveal flex h-full flex-col items-center justify-center text-center">
-                  <Image
-                    src="/assets/empty-states/empty-cart.svg"
-                    alt=""
-                    width={96}
-                    height={96}
-                    unoptimized
-                  />
-                  <p className="mt-4 font-display text-lg font-medium text-ink">
-                    {tBag("emptyTitle")}
-                  </p>
-                  <p className="mt-2 max-w-xs text-xs text-ink-muted">
-                    {tBag("emptySubtitle")}
-                  </p>
-                </div>
-              ) : (
-                <ul className="haat-stagger space-y-4">
-                  {bag.map((item) => (
-                    <li
-                      key={item.sku}
-                      className="flex gap-3.5 rounded-xl border border-border bg-surface p-3.5"
-                    >
-                      <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
-                        <Image
-                          src={item.product.heroImage}
-                          alt={locale === "bn" ? item.product.altBn : item.product.altEn}
-                          fill
-                          sizes="64px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between">
-                        <div>
-                          <p className="text-sm font-medium text-ink">
-                            {locale === "bn" ? item.product.titleBn : item.product.titleEn}
-                          </p>
-                          <p className="text-xs text-ink-muted">{item.variantLabel}</p>
-                        </div>
-                        <div className="mt-2 flex items-center justify-between">
-                          <div className="inline-flex items-center rounded-md border border-border">
-                            <button
-                              type="button"
-                              aria-label={locale === "bn" ? "পরিমাণ কমান" : "Decrease quantity"}
-                              onClick={() => updateBagQty(item.sku, -1)}
-                              className="haat-press inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-warm"
-                            >
-                              <Minus className="h-3.5 w-3.5" />
-                            </button>
-                            <span className="tabular-price px-2.5 text-xs font-medium">
-                              {item.qty}
-                            </span>
-                            <button
-                              type="button"
-                              disabled={item.qty >= item.maxStock}
-                              aria-label={locale === "bn" ? "পরিমাণ বাড়ান" : "Increase quantity"}
-                              onClick={() => updateBagQty(item.sku, 1)}
-                              className="haat-press inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-warm disabled:opacity-40"
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                          <span className="tabular-price text-sm font-semibold text-ink">
-                            {formatPaisaToBdt(item.unitPricePaisa * item.qty, locale)}
-                          </span>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {bag.length > 0 && (
-              <div className="border-t border-border bg-surface p-5">
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between text-ink-muted">
-                    <span>{tBag("subtotal")}</span>
-                    <span className="tabular-price">
-                      {formatPaisaToBdt(bagSubtotal, locale)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-ink-muted">
-                    <span>
-                      {tBag("shipping")} (
-                      {locale === "bn" ? activeDelivery.labelBn : activeDelivery.district})
-                    </span>
-                    <span className="tabular-price font-medium text-success">
-                      {bagShipping === 0
-                        ? tBag("freeLabel")
-                        : formatPaisaToBdt(bagShipping, locale)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between border-t border-border pt-2 font-semibold text-ink">
-                    <span>{tBag("total")}</span>
-                    <span className="tabular-price">
-                      {formatPaisaToBdt(bagSubtotal + bagShipping, locale)}
-                    </span>
-                  </div>
-                </div>
-                <p className="mt-2 text-[11px] text-ink-muted">{tBag("noSurpriseFees")}</p>
-                <Link
-                  href="/account"
-                  className="haat-press mt-4 inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-fg hover:bg-primary-hover"
-                >
-                  {tBag("checkoutBtn")}
-                </Link>
-              </div>
-            )}
           </div>
         </div>
       )}

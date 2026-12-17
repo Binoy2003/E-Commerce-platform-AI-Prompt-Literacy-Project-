@@ -22,10 +22,19 @@ describe("Expanded 100+ catalog static fallback", () => {
     expect(new Set(ALL_DEMO_PRODUCTS.map((p) => p.categorySlug))).toEqual(categorySlugs);
   });
 
-  it("every product has variants with positive stock and verified local WebP images", () => {
+  it("every product has 3-4 realistic variants with positive stock, bilingual labels, and verified local WebP images", () => {
     for (const product of ALL_DEMO_PRODUCTS) {
-      expect(product.variants.length).toBeGreaterThan(0);
-      expect(product.stockCount).toBeGreaterThan(0);
+      expect(product.variants.length, product.slug).toBeGreaterThanOrEqual(3);
+      expect(product.variants.length, product.slug).toBeLessThanOrEqual(4);
+      const sumStock = product.variants.reduce((sum, v) => sum + v.stockCount, 0);
+      expect(product.stockCount, product.slug).toBe(sumStock);
+      expect(product.stockCount, product.slug).toBeGreaterThan(0);
+      for (const variant of product.variants) {
+        expect(variant.labelEn.trim().length, variant.sku).toBeGreaterThan(0);
+        expect(variant.labelBn.trim().length, variant.sku).toBeGreaterThan(0);
+        expect(variant.pricePaisa, variant.sku).toBeGreaterThan(0);
+        expect(variant.stockCount, variant.sku).toBeGreaterThanOrEqual(0);
+      }
       expect(product.heroImage).toMatch(/^\/assets\/products\/.+\.webp$/);
       expect(product.macroImage).toMatch(/^\/assets\/products\/.+\.webp$/);
     }

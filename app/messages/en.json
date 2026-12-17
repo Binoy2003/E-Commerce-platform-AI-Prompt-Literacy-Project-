@@ -73,7 +73,8 @@
     "resultsCount": "Showing {shown} of {total} pieces",
     "loadMore": "Load more pieces",
     "noResults": "No pieces match your search.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "optionsCount": "{count} options"
   },
   "makers": {
     "eyebrow": "Meet the Makers",

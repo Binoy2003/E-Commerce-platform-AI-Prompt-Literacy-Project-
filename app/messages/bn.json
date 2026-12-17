@@ -73,7 +73,8 @@
     "resultsCount": "{total}টির মধ্যে {shown}টি পণ্য দেখানো হচ্ছে",
     "loadMore": "আরও পণ্য দেখুন",
     "noResults": "আপনার খোঁজের সাথে কোনো পণ্য মেলেনি।",
-    "clearFilters": "ফিল্টার মুছুন"
+    "clearFilters": "ফিল্টার মুছুন",
+    "optionsCount": "{count}টি ধরন"
   },
   "makers": {
     "eyebrow": "কারিগরদের গল্প",

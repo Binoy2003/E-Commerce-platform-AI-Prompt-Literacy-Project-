@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
@@ -8,13 +8,20 @@ import {
   CheckCircle2,
   MapPin,
   ShieldCheck,
+  ShoppingBag,
   Star,
   Truck,
   ZoomIn,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { formatPaisaToBdt } from "@/lib/format";
+import { DEMO_BD_DISTRICTS } from "@/lib/bd-delivery";
+import {
+  BD_FREE_SHIPPING_THRESHOLD_PAISA,
+  estimateBdShippingPaisa,
+  formatPaisaToBdt,
+} from "@/lib/format";
 import type { DemoProduct } from "@/modules/catalog/demo-catalog";
+import { useBag } from "./BagContext";
 
 export function ProductDetailView({
   locale,
@@ -25,11 +32,20 @@ export function ProductDetailView({
 }) {
   const t = useTranslations("pdp");
   const tCatalog = useTranslations("catalog");
+  const { addToBag, setBagOpen, deliveryIdx, setDeliveryIdx } = useBag();
   const [variantIdx, setVariantIdx] = useState(() => {
     const firstInStock = product.variants.findIndex((v) => v.stockCount > 0);
     return firstInStock >= 0 ? firstInStock : 0;
   });
   const [showMacro, setShowMacro] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
+  const flashRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (flashRef.current !== null) window.clearTimeout(flashRef.current);
+    };
+  }, []);
 
   const activeVariant = product.variants[variantIdx] ?? product.variants[0];
   const title = locale === "bn" ? product.titleBn : product.titleEn;
@@ -43,6 +59,12 @@ export function ProductDetailView({
   const activeStock = activeVariant?.stockCount ?? 0;
   const displayImage =
     showMacro && product.macroImage ? product.macroImage : product.heroImage;
+  const activeDelivery = DEMO_BD_DISTRICTS[deliveryIdx] ?? DEMO_BD_DISTRICTS[0]!;
+  const deliveryEstimate = estimateBdShippingPaisa(
+    activeDelivery.division,
+    activeDelivery.district,
+    activeDelivery.upazila
+  );
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
@@ -163,7 +185,7 @@ export function ProductDetailView({
               <span className="tabular-price font-display text-3xl font-medium text-ink">
                 {formatPaisaToBdt(activePrice, locale)}
               </span>
-              {product.compareAtPaisa && (
+              {product.compareAtPaisa && product.compareAtPaisa > activePrice && (
                 <span className="tabular-price text-sm text-ink-muted line-through">
                   {formatPaisaToBdt(product.compareAtPaisa, locale)}
                 </span>
@@ -221,13 +243,65 @@ export function ProductDetailView({
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-              <Link
-                href="/shop"
-                className="haat-press inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-fg hover:bg-primary-hover"
+            <div className="mt-5 rounded-xl border border-border bg-surface-warm/70 p-4">
+              <label
+                htmlFor="pdp-bd-delivery-zone"
+                className="flex items-center gap-1.5 text-xs font-medium text-ink"
               >
-                {t("browseAll")}
-              </Link>
+                <Truck className="h-4 w-4 text-primary" aria-hidden="true" />
+                {t("deliveryTo")}
+              </label>
+              <select
+                id="pdp-bd-delivery-zone"
+                value={deliveryIdx}
+                onChange={(e) => setDeliveryIdx(Number(e.target.value))}
+                className="haat-field mt-2 min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-xs text-ink"
+              >
+                {DEMO_BD_DISTRICTS.map((d, i) => (
+                  <option
+                    key={`${d.district}-${d.upazila ?? "all"}`}
+                    value={i}
+                  >
+                    {locale === "bn" ? d.labelBn : d.labelEn}
+                  </option>
+                ))}
+              </select>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-ink-muted">
+                  {t("eta", { days: deliveryEstimate.etaDays })}
+                </span>
+                {activePrice >= BD_FREE_SHIPPING_THRESHOLD_PAISA ? (
+                  <span className="font-medium text-success">
+                    {t("freeShippingUnlocked")}
+                  </span>
+                ) : (
+                  <span className="tabular-price font-medium text-ink">
+                    {t("shippingFee")}:{" "}
+                    {formatPaisaToBdt(deliveryEstimate.feePaisa, locale)}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <button
+                type="button"
+                disabled={!activeVariant || activeStock <= 0}
+                onClick={() => {
+                  if (addToBag(product, variantIdx)) {
+                    setJustAdded(true);
+                    if (flashRef.current !== null) window.clearTimeout(flashRef.current);
+                    flashRef.current = window.setTimeout(() => setJustAdded(false), 1400);
+                    setBagOpen(true);
+                  }
+                }}
+                className={`haat-press inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50 ${
+                  justAdded ? "haat-pop" : ""
+                }`}
+              >
+                <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                {justAdded ? t("addedToBag") : t("addToBag")}
+              </button>
               <Link
                 href="/makers"
                 className="haat-press inline-flex min-h-[48px] items-center justify-center rounded-md border border-border bg-surface px-5 text-sm font-medium text-ink hover:border-primary hover:bg-surface-warm"

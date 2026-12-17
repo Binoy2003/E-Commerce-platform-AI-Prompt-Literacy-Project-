@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
@@ -18,6 +18,8 @@ import {
   type DemoCategory,
   type DemoProduct,
 } from "@/modules/catalog/demo-catalog";
+import { useBag } from "./BagContext";
+import { ProductQuickViewModal } from "./ProductQuickViewModal";
 
 const PAGE_SIZE = 12;
 
@@ -32,9 +34,27 @@ export function ShopCatalog({
 }) {
   const t = useTranslations("shop");
   const tCatalog = useTranslations("catalog");
+  const tPdp = useTranslations("pdp");
+  const { addToBag } = useBag();
   const [categorySlug, setCategorySlug] = useState("all");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [selectedProduct, setSelectedProduct] = useState<DemoProduct | null>(null);
+  const [addedFlashId, setAddedFlashId] = useState<string | null>(null);
+  const flashTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+    };
+  }, []);
+
+  function handleQuickAdd(product: DemoProduct) {
+    if (!addToBag(product)) return;
+    setAddedFlashId(product.id);
+    if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+    flashTimerRef.current = window.setTimeout(() => setAddedFlashId(null), 1400);
+  }
 
   const filtered = useMemo(
     () => filterDemoProducts(products, categorySlug, query),
@@ -163,14 +183,18 @@ export function ShopCatalog({
                 locale === "bn" ? product.craftOriginBn : product.craftOriginEn;
               const maker = locale === "bn" ? product.makerBn : product.makerEn;
               const alt = locale === "bn" ? product.altBn : product.altEn;
+              const isJustAdded = addedFlashId === product.id;
+              const hasStock = product.variants.some((v) => v.stockCount > 0);
               return (
                 <article
                   key={product.id}
                   className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
                 >
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="relative block aspect-[4/5] overflow-hidden bg-surface-warm"
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProduct(product)}
+                    aria-label={`${tCatalog("quickView")}: ${title}`}
+                    className="relative block aspect-[4/5] w-full overflow-hidden bg-surface-warm text-left"
                   >
                     <Image
                       src={product.heroImage}
@@ -192,10 +216,19 @@ export function ShopCatalog({
                         className="haat-media-fade object-cover opacity-0 group-hover:opacity-100"
                       />
                     )}
-                    <span className="absolute left-3 top-3 rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
-                      {origin}
-                    </span>
-                  </Link>
+                    <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                      <span className="rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
+                        {origin}
+                      </span>
+                      {product.variants.length > 1 && (
+                        <span className="rounded-full border border-border bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-primary">
+                          {tCatalog("optionsCount", {
+                            count: product.variants.length,
+                          })}
+                        </span>
+                      )}
+                    </div>
+                  </button>
 
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
@@ -226,7 +259,7 @@ export function ShopCatalog({
                         </span>
                       )}
                     </div>
-                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3 text-[11px]">
+                    <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">
                       <span
                         className={
                           product.stockCount <= 0
@@ -246,11 +279,30 @@ export function ShopCatalog({
                       </span>
                       <Link
                         href={`/products/${product.slug}`}
-                        className="haat-press inline-flex min-h-[40px] items-center gap-1 font-semibold text-primary hover:text-primary-hover"
+                        className="haat-press inline-flex min-h-[36px] items-center gap-1 font-semibold text-primary hover:text-primary-hover"
                       >
                         {t("viewPiece")}
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </Link>
+                    </div>
+                    <div className="mt-3 flex items-center gap-2 border-t border-border pt-3">
+                      <button
+                        type="button"
+                        disabled={!hasStock}
+                        onClick={() => handleQuickAdd(product)}
+                        className={`haat-press flex-1 min-h-[44px] rounded-md bg-primary px-3 text-xs font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50 ${
+                          isJustAdded ? "haat-pop" : ""
+                        }`}
+                      >
+                        {isJustAdded ? tPdp("addedToBag") : tCatalog("addToBag")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(product)}
+                        className="haat-press min-h-[44px] rounded-md border border-border bg-surface px-3 text-xs font-medium text-ink hover:bg-surface-warm"
+                      >
+                        {tCatalog("quickView")}
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -271,6 +323,12 @@ export function ShopCatalog({
           </div>
         )}
       </section>
+
+      <ProductQuickViewModal
+        locale={locale}
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
     </main>
   );
 }
