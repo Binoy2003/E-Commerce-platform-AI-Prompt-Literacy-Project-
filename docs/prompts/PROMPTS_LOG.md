@@ -753,6 +753,16 @@
 
 ---
 
+### P-074 · 2026-12-17 11:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> This website should be a multi-page website. And make sure there are different types of users: the vendors, the sellers, the admins, the managers, the people of the vendors, etc., different types of peoples. You find the user list, make sure it's versatile, and then modify the plan and then implement them. Make sure they have different different panels of them.And also, they should have different types of accesses based on their roles. Modify them in the plan after making the plan.  
+
+**Outcome:** _pending_P074_
+
+---
+
 ### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Prompt (verbatim):**
@@ -761,3 +771,12 @@
 
 **Outcome:** Checked Colab via `colab-mcp` (`open_colab_browser_connection: true`, `get_cells` shows a blank/new notebook). Explained that `qwen4_vllm_server.py` auto-unassigns after `QWEN_IDLE_TIMEOUT_S=900` (15m idle) and `colab-mcp` cannot switch GPU runtime types or open Drive notebooks; gave the exact 2-step wake-up (`MyDrive/haat-qwen/haat_qwen_colab.ipynb` on A100 High-RAM) so we can read `QWEN_COLAB_*` via `colab-mcp` and keep Qwen as our primary worker.
 
+---
+
+### P-075 · 2026-12-17 11:40 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> I want my Qwen model to run automatically when it has been called by these agents. I don't want a human to be a middleman between these agent and my collapsed Qwen model. Can you do that for me? Tell me what you need, I will give it to you. The main reason of this is because the queen model is running on Colab, gets shut down after some time of inactivity. If it goes shut down automatically, then it should be turned on automatically also by the call of AI agents. If you need some kind of API key or something like that, let me know. I will help you with that so that my coding agents don't get stopped while using these models in my Colab.
+
+**Outcome:** Verified current state (`colab-mcp` connected only to a blank notebook `lIYdn1woOS1n`; Chromium running without remote debugging enabled). Explained why Google Colab has no public REST API key to boot A100 runtimes and listed the exact 2 prerequisites needed from the user (`chrome://inspect/#remote-debugging` enabled in signed-in Chromium + the `haat_qwen_colab.ipynb` Colab URL, plus optional `CLOUDFLARE_TUNNEL_TOKEN`) to wire zero-human auto-wake into [run-opencode-qwen-colab.sh](app/scripts/run-opencode-qwen-colab.sh).
