@@ -36,6 +36,7 @@ import {
   estimateBdShippingPaisa,
   formatPaisaToBdt,
 } from "@/lib/format";
+import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -126,10 +127,11 @@ export function VisualDemoStorefront({
   categories?: DemoCategory[];
   catalogSource: "postgres_rls" | "static_fallback";
   isIsolatedDemo: boolean;
-  userRole?: "customer" | "seller" | "admin" | null;
+  userRole?: HaatRole | null;
 }) {
   const tBrand = useTranslations("brand");
   const tNav = useTranslations("nav");
+  const tRoles = useTranslations("roles");
   const tHero = useTranslations("hero");
   const tCat = useTranslations("categories");
   const tCatalog = useTranslations("catalog");
@@ -485,12 +487,12 @@ export function VisualDemoStorefront({
               aria-label={locale === "bn" ? "মূল নেভিগেশন" : "Main navigation"}
               className="hidden md:flex items-center gap-6 text-sm text-ink-muted"
             >
-              <a href="#collections" className="hover:text-ink transition-colors">
-                {tNav("collections")}
-              </a>
-              <a href="#makers" className="hover:text-ink transition-colors">
+              <Link href="/shop" className="hover:text-ink transition-colors">
+                {tNav("shop")}
+              </Link>
+              <Link href="/makers" className="hover:text-ink transition-colors">
                 {tNav("makers")}
-              </a>
+              </Link>
               <button
                 type="button"
                 onClick={() => setConciergeOpen(true)}
@@ -506,14 +508,16 @@ export function VisualDemoStorefront({
           </div>
 
           <div className="flex items-center gap-2.5">
-            {(userRole === "seller" || userRole === "admin") && (
+            {isHaatRole(userRole) && (
               <Link
-                href="/seller/products/new"
-                aria-label={tNav("sellerPanel")}
+                href={getPanelRouteForRole(userRole)}
+                aria-label={`${tNav("rolePanel")}: ${tRoles(userRole)}`}
                 className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-primary/40 bg-surface px-3 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
               >
                 <PackagePlus className="h-4 w-4" />
-                <span className="hidden lg:inline">{tNav("sellerPanel")}</span>
+                <span className="hidden lg:inline">
+                  {tNav("rolePanel")} · {tRoles(userRole)}
+                </span>
               </Link>
             )}
             <LocaleSwitcher />
@@ -1683,21 +1687,20 @@ export function VisualDemoStorefront({
         aria-label={locale === "bn" ? "মোবাইল নেভিগেশন" : "Mobile quick actions"}
         className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-4 border-t border-border bg-surface/95 backdrop-blur-sm md:hidden"
       >
-        <a
-          href="#collections"
+        <Link
+          href="/shop"
           className="haat-press flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
         >
           <LayoutGrid className="h-4 w-4 text-primary" />
-          {tNav("collections")}
-        </a>
-        <button
-          type="button"
-          onClick={() => setConciergeOpen(true)}
+          {tNav("shop")}
+        </Link>
+        <Link
+          href="/makers"
           className="haat-press flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
         >
-          <MessageSquare className="h-4 w-4 text-marigold" />
-          {tNav("concierge")}
-        </button>
+          <MapPin className="h-4 w-4 text-marigold" />
+          {tNav("makers")}
+        </Link>
         <button
           type="button"
           onClick={() => setBagOpen(true)}

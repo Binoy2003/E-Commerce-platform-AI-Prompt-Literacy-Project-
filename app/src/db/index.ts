@@ -2,8 +2,9 @@ import "server-only";
 import { sql } from "drizzle-orm";
 import { rawDb } from "./raw";
 import * as schema from "./schema";
+import type { HaatRole as RbacRole } from "@/lib/rbac";
 
-export type HaatRole = "anon" | "customer" | "seller" | "admin";
+export type HaatRole = "anon" | RbacRole;
 
 export interface DbSessionContext {
   userId: string;

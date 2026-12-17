@@ -152,9 +152,255 @@ export async function getFeaturedStorefrontProducts(): Promise<{
 }
 
 /**
+ * Loads a single active storefront product by slug via the read-only `haat_anon`
+ * RLS pool (returns null for drafts/unknown slugs outside static demo fallback).
+ */
+export async function getStorefrontProductBySlug(slug: string): Promise<{
+  product: DemoProduct | null;
+  source: "postgres_rls" | "static_fallback";
+}> {
+  const normalized = slug.trim().toLowerCase();
+  if (!normalized || normalized.length > 140) {
+    return { product: null, source: "static_fallback" };
+  }
+
+  if (process.env.SKIP_ENV_VALIDATION === "1") {
+    return {
+      product: ALL_DEMO_PRODUCTS.find((item) => item.slug === normalized) ?? null,
+      source: "static_fallback",
+    };
+  }
+
+  try {
+    const product = await asAnon(async (tx) => {
+      const [row] = await tx
+        .select({
+          id: products.id,
+          slug: products.slug,
+          titleEn: products.titleEn,
+          titleBn: products.titleBn,
+          descriptionEn: products.descriptionEn,
+          descriptionBn: products.descriptionBn,
+          craftOriginEn: products.craftOriginEn,
+          craftOriginBn: products.craftOriginBn,
+          basePricePaisa: products.basePricePaisa,
+          compareAtPaisa: products.compareAtPaisa,
+          ratingAvg: products.ratingAvg,
+          ratingCount: products.ratingCount,
+          categorySlug: categories.slug,
+          makerEn: sellers.name,
+          makerBn: sellers.nameBn,
+        })
+        .from(products)
+        .innerJoin(sellers, eq(sellers.id, products.sellerId))
+        .innerJoin(categories, eq(categories.id, products.categoryId))
+        .where(
+          and(
+            eq(products.slug, normalized),
+            eq(products.status, "active"),
+            eq(sellers.status, "approved")
+          )
+        )
+        .limit(1);
+
+      if (!row) return null;
+
+      const imgs = await tx
+        .select({
+          url: productImages.url,
+          kind: productImages.kind,
+          altEn: productImages.altEn,
+          altBn: productImages.altBn,
+        })
+        .from(productImages)
+        .where(eq(productImages.productId, row.id))
+        .orderBy(asc(productImages.position));
+
+      const vars = await tx
+        .select({
+          sku: productVariants.sku,
+          labelEn: productVariants.labelEn,
+          labelBn: productVariants.labelBn,
+          pricePaisa: productVariants.pricePaisa,
+          onHand: inventory.onHand,
+          reserved: inventory.reserved,
+        })
+        .from(productVariants)
+        .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
+        .where(eq(productVariants.productId, row.id));
+
+      const heroImg = imgs.find((i) => i.kind === "hero") ?? imgs[0];
+      const macroImg = imgs.find((i) => i.kind === "macro");
+      const mappedVariants =
+        vars.length > 0
+          ? vars.map((v) => ({
+              sku: v.sku,
+              labelEn: v.labelEn,
+              labelBn: v.labelBn,
+              pricePaisa: v.pricePaisa,
+              stockCount: Math.max(0, (v.onHand ?? 0) - (v.reserved ?? 0)),
+            }))
+          : [
+              {
+                sku: row.slug.toUpperCase(),
+                labelEn: "Standard",
+                labelBn: "স্ট্যান্ডার্ড",
+                pricePaisa: row.basePricePaisa,
+                stockCount: 0,
+              },
+            ];
+
+      return {
+        id: row.id,
+        slug: row.slug,
+        categoryKey: mapCategorySlugToKey(row.categorySlug),
+        categorySlug: row.categorySlug,
+        titleEn: row.titleEn,
+        titleBn: row.titleBn,
+        descriptionEn: row.descriptionEn,
+        descriptionBn: row.descriptionBn,
+        craftOriginEn: row.craftOriginEn,
+        craftOriginBn: row.craftOriginBn,
+        makerEn: row.makerEn,
+        makerBn: row.makerBn,
+        pricePaisa: row.basePricePaisa,
+        compareAtPaisa: row.compareAtPaisa ?? undefined,
+        rating: Number(row.ratingAvg),
+        reviewCount: row.ratingCount,
+        stockCount: mappedVariants.reduce((sum, v) => sum + v.stockCount, 0),
+        heroImage: heroImg?.url ?? "/assets/products/jamdani-saree-hero.webp",
+        macroImage: macroImg?.url,
+        altEn: heroImg?.altEn ?? row.titleEn,
+        altBn: heroImg?.altBn ?? row.titleBn,
+        variants: mappedVariants,
+      } satisfies DemoProduct;
+    });
+
+    if (product) {
+      return { product, source: "postgres_rls" };
+    }
+    const fallback =
+      ALL_DEMO_PRODUCTS.find((item) => item.slug === normalized) ?? null;
+    return { product: fallback, source: fallback ? "static_fallback" : "postgres_rls" };
+  } catch (err) {
+    console.error("[catalog/queries] Failed to query product by slug:", err);
+    return {
+      product: ALL_DEMO_PRODUCTS.find((item) => item.slug === normalized) ?? null,
+      source: "static_fallback",
+    };
+  }
+}
+
+/**
  * Loads all storefront categories via the read-only `haat_anon` RLS pool and
  * merges their localized DB labels with the canonical editorial banner manifest.
  */
+export interface StorefrontMaker {
+  id: string;
+  slug: string;
+  nameEn: string;
+  nameBn: string;
+  regionEn: string;
+  regionBn: string;
+  bioEn: string;
+  bioBn: string;
+  ratingAvg: number;
+  status: string;
+}
+
+const FALLBACK_MAKERS: StorefrontMaker[] = [
+  {
+    id: "51111111-1111-4111-8111-111111111111",
+    slug: "karim-handloom-tangail",
+    nameEn: "Karim Handloom Collective",
+    nameBn: "করিম হ্যান্ডলুম কালেক্টিভ",
+    regionEn: "Delduar, Tangail",
+    regionBn: "দেলদুয়ার, টাঙ্গাইল",
+    bioEn:
+      "Third-generation Jamdani and breathable kora cotton weavers using natural Bengal indigo and madder dyes.",
+    bioBn:
+      "তিন প্রজন্মের জামদানি ও কোরা সুতির তাঁতি — প্রাকৃতিক নীল ও মঞ্জিষ্ঠা রঙে হাতে বোনা।",
+    ratingAvg: 4.92,
+    status: "approved",
+  },
+  {
+    id: "52222222-2222-4222-8222-222222222222",
+    slug: "padma-kantha-jessore",
+    nameEn: "Padma Kantha Guild",
+    nameBn: "পদ্মা নকশী কাঁথা সংঘ",
+    regionEn: "Jhikargacha, Jashore",
+    regionBn: "ঝিকরগাছা, যশোর",
+    bioEn:
+      "14 women artisans hand-stitching heirloom Nakshi Kantha throws, clayware pairings, and regional gifts.",
+    bioBn:
+      "ঝিকরগাছার ১৪ জন নারী শিল্পীর হাতে সেলাই করা নকশী কাঁথা ও ঐতিহ্যবাহী কারুশিল্প।",
+    ratingAvg: 4.95,
+    status: "approved",
+  },
+  {
+    id: "54444444-4444-4444-8444-444444444444",
+    slug: "banik-brass-dhamrai",
+    nameEn: "Banik Brass Workshop",
+    nameBn: "বণিক কাঁসা-পিতল কর্মশালা",
+    regionEn: "Dhamrai, Dhaka",
+    regionBn: "ধামরাই, ঢাকা",
+    bioEn:
+      "Fourth-generation Dhamrai metalworkers keeping the 400-year-old lost-wax brass casting and hand-hammered patina craft alive.",
+    bioBn:
+      "ধামরাইয়ের ৪০০ বছরের ঐতিহ্যবাহী মোম-ছাঁচ ও হাতে পেটানো কাঁসা-পিতলের কারিগর — চার প্রজন্ম ধরে।",
+    ratingAvg: 4.91,
+    status: "approved",
+  },
+];
+
+/**
+ * Loads identity-verified approved workshops via the read-only `haat_anon` RLS pool.
+ */
+export async function getApprovedSellers(): Promise<{
+  makers: StorefrontMaker[];
+  source: "postgres_rls" | "static_fallback";
+}> {
+  if (process.env.SKIP_ENV_VALIDATION === "1") {
+    return { makers: FALLBACK_MAKERS, source: "static_fallback" };
+  }
+
+  try {
+    const rows = await asAnon((tx) =>
+      tx
+        .select({
+          id: sellers.id,
+          slug: sellers.slug,
+          nameEn: sellers.name,
+          nameBn: sellers.nameBn,
+          regionEn: sellers.regionEn,
+          regionBn: sellers.regionBn,
+          bioEn: sellers.bioEn,
+          bioBn: sellers.bioBn,
+          ratingAvg: sellers.ratingAvg,
+          status: sellers.status,
+        })
+        .from(sellers)
+        .orderBy(asc(sellers.createdAt))
+        .limit(50)
+    );
+
+    if (rows.length === 0) {
+      return { makers: FALLBACK_MAKERS, source: "static_fallback" };
+    }
+
+    return {
+      makers: rows.map((row) => ({
+        ...row,
+        ratingAvg: Number(row.ratingAvg),
+      })),
+      source: "postgres_rls",
+    };
+  } catch (err) {
+    console.error("[catalog/queries] Failed to query approved sellers:", err);
+    return { makers: FALLBACK_MAKERS, source: "static_fallback" };
+  }
+}
+
 export async function getFeaturedStorefrontCategories(): Promise<{
   categories: DemoCategory[];
   source: "postgres_rls" | "static_fallback";

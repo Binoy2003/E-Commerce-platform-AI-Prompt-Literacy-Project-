@@ -68,7 +68,7 @@ export default function middleware(request: NextRequest) {
   const normalizedPath = pathname.replace(/\/+/g, "/");
   const nonce = generateNonce();
   const isPrivateRoute =
-    /^\/(?:(?:en|bn)\/)?(?:account|seller|admin|auth|checkout|developers)/.test(normalizedPath);
+    /^\/(?:(?:en|bn)\/)?(?:account|seller|admin|vendor-staff|manager|support|auth|checkout|developers)/.test(normalizedPath);
   const csp = buildCsp(nonce, isPrivateRoute);
 
   if (normalizedPath.startsWith("/api/")) {

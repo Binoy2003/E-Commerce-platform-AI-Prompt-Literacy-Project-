@@ -11,9 +11,12 @@ import {
   getDistrictsByDivision,
   getUpazilasByDistrict,
 } from "@/lib/bd-geo";
-import { BrandWordmark } from "./BrandWordmark";
-import { LocaleSwitcher } from "./LocaleSwitcher";
-import { ThemeToggle } from "./ThemeToggle";
+import {
+  DEMO_PERSONAS,
+  getPanelRouteForRole,
+  isHaatRole,
+} from "@/lib/rbac";
+import { SiteHeader } from "./SiteHeader";
 
 interface AddressRecord {
   id: string;
@@ -39,7 +42,10 @@ export function AccountPortal({
   isIsolatedDemo: boolean;
 }) {
   const t = useTranslations("account");
+  const tRoles = useTranslations("roles");
   const divisions = getDivisions();
+  const roleLabel = isHaatRole(user?.role) ? tRoles(user.role) : user?.role ?? "";
+  const panelRoute = getPanelRouteForRole(user?.role);
 
   const [mode, setMode] = useState<"signin" | "register">("signin");
   const [email, setEmail] = useState("");
@@ -231,21 +237,7 @@ export function AccountPortal({
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <header className="haat-glass border-b">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <BrandWordmark locale={locale} />
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/"
-              className="haat-press inline-flex min-h-[44px] items-center text-xs font-medium text-ink-muted hover:text-ink"
-            >
-              &larr; {locale === "bn" ? "হাটে ফিরুন" : "Back to Storefront"}
-            </Link>
-            <LocaleSwitcher />
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <SiteHeader locale={locale} userRole={isHaatRole(user?.role) ? user.role : null} active="account" />
 
       <main className="haat-stagger mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <h1 className="font-display text-3xl font-medium text-ink">{t("title")}</h1>
@@ -269,28 +261,50 @@ export function AccountPortal({
         )}
 
         {isIsolatedDemo && (
-          <section className="mt-8 rounded-2xl border border-border bg-surface-warm/80 p-5">
+          <section className="haat-anim-fade-up mt-8 rounded-2xl border border-border bg-surface-warm/80 p-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
               <ShieldCheck className="h-4 w-4" />
               {t("demoSwitchTitle")}
             </div>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {[
-                { email: "ayesha@haat.demo", label: t("demoCustomer") },
-                { email: "karim@haat.demo", label: t("demoSeller") },
-                { email: "admin@haat.demo", label: t("demoAdmin") },
-              ].map((persona) => (
-                <button
-                  key={persona.email}
-                  type="button"
-                  disabled={busy}
-                  onClick={() => handleDemoPersona(persona.email)}
-                  className="haat-press inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-surface px-4 text-xs font-medium text-ink hover:border-primary hover:bg-bg disabled:opacity-50"
-                >
-                  <UserCheck className="h-3.5 w-3.5 text-primary" />
-                  {persona.label}
-                </button>
-              ))}
+            <p className="mt-1.5 text-xs text-ink-muted">{t("demoSwitchHint")}</p>
+            <div className="haat-stagger mt-4 grid gap-3 sm:grid-cols-2">
+              {DEMO_PERSONAS.map((persona) => {
+                const isCurrent =
+                  Boolean(user?.email) &&
+                  user?.email?.toLowerCase() === persona.email.toLowerCase();
+                return (
+                  <div
+                    key={persona.email}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3.5"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-ink">
+                        {locale === "bn" ? persona.nameBn : persona.nameEn}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-ink-muted">
+                        {tRoles(persona.role)} · {persona.email}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => handleDemoPersona(persona.email)}
+                        className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-bg px-3 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm disabled:opacity-50"
+                      >
+                        <UserCheck className="h-3.5 w-3.5 text-primary" />
+                        {isCurrent ? t("activePersona") : t("switchPersona")}
+                      </button>
+                      <Link
+                        href={persona.panelRoute}
+                        className="haat-press inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-fg hover:bg-primary-hover"
+                      >
+                        {t("openPanel")}
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}
@@ -398,7 +412,7 @@ export function AccountPortal({
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-success font-semibold">
-                    {locale === "bn" ? "ভূমিকা" : "Role"}: {user.role}
+                    {locale === "bn" ? "ভূমিকা" : "Role"}: {roleLabel}
                   </p>
                   <h2 className="mt-1 font-display text-2xl font-medium text-ink">
                     {user.name ?? user.email}
@@ -414,24 +428,22 @@ export function AccountPortal({
                 </button>
               </div>
 
-              {(user.role === "seller" || user.role === "admin") && (
-                <Link
-                  href="/seller/products/new"
-                  className="haat-press mt-6 flex items-start gap-3 rounded-xl border border-primary/30 bg-bg p-4 text-xs hover:border-primary"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                    <PackagePlus className="h-4 w-4" />
+              <Link
+                href={panelRoute}
+                className="haat-press mt-6 flex items-start gap-3 rounded-xl border border-primary/30 bg-bg p-4 text-xs hover:border-primary"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                  <PackagePlus className="h-4 w-4" />
+                </span>
+                <span>
+                  <span className="block font-semibold text-ink">
+                    {t("rolePanelLink")} · {roleLabel}
                   </span>
-                  <span>
-                    <span className="block font-semibold text-ink">
-                      {t("sellerPanelLink")}
-                    </span>
-                    <span className="mt-1 block text-ink-muted">
-                      {t("sellerPanelBody")}
-                    </span>
+                  <span className="mt-1 block text-ink-muted">
+                    {t("rolePanelBody")}
                   </span>
-                </Link>
-              )}
+                </span>
+              </Link>
 
               <h3 className="mt-8 font-display text-lg font-medium text-ink">
                 {t("addressesTitle")}

@@ -4,7 +4,10 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-17 09:31 (+06:00) · **Current Phase:** Phase 1 Core Foundation (`main`, pushed to `origin/main`) & Phase 1.5 Complete 45-Asset Visual Demo (`feat/p1-5-complete-assets` `ef00864`, `VERIFIER`/`TESTER`/`BUG_FINDER` PASS) → **Awaiting Human Visual Sign-Off (`P1.5-03`)** & Branch Split/Merge Confirmation (`P-025` vs `P-029`–`P-031`)
+**Last updated:** 2026-12-17 12:05 (+06:00) · **Current Phase:** Phase 1 Core Foundation & Phase 1.5 Complete 45-Asset Visual Demo delivered; **Phase 1.6 Multi-Page Storefront + 6-Role RBAC (`DEC-002`) delivered** on branch `p1-5-multipage-rbac` (migration `0006`, panels `/seller`, `/vendor-staff`, `/manager`, `/support`, `/admin`, storefront `/shop`, `/products/[slug]`, `/makers`; lint/typecheck/no-hex/assets/64 unit tests/7 RLS tests PASS) → **Awaiting Human Visual Sign-Off (`P1.5-03`)** & Branch Split/Merge Confirmation (`P-025` vs `P-029`–`P-031`)
+
+
+> **Completed & removed from this backlog (Phase 1.6 — `DEC-002`):** six-role RBAC schema/migration `0006` with Force-RLS `vendor_staff_members`, shared `SiteHeader`/`Footer`, multi-page storefront (`/shop`, `/products/[slug]`, `/makers`), all six role panels + guarded `/seller/products/new`, six-persona account switcher, and Zod/`auth()`/`asUser()` guarded RBAC API routes. Details checked off in [`TODO.md`](./TODO.md).
 
 ---
 

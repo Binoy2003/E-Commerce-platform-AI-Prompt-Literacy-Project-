@@ -66,6 +66,19 @@
 
 ---
 
+## ✅ Phase 1.6 — Multi-Page Storefront & 6-Role RBAC (`DEC-002`)
+
+*Merged migration: `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql` · Decision record: [DEC-002](../decisions/DEC-002.md)*
+
+- [x] Extend authoritative `profiles.role` to six roles (`customer`, `seller`, `vendor_staff`, `manager`, `support`, `admin`) with Drizzle enum, Auth.js session typing, and pure `src/lib/rbac.ts` permission matrix/panel routes
+- [x] Add `vendor_staff_members` (ENABLE + FORCE RLS) scoping vendor staff to an assigned `seller_id`, plus `haat_is_vendor_staff_for()` helper, manager moderation/order-read policies, support order + `dev_email_inbox` read policies, and admin role-update grant
+- [x] Seed demo personas `rafiq@haat.demo` (`vendor_staff` → Karim Handloom), `nadia@haat.demo` (`manager`), `tariq@haat.demo` (`support`) and make migration 0006 idempotent/recorded in `_haat_migrations`
+- [x] Build shared glassmorphic `SiteHeader` + updated `Footer` and multi-page storefront: `/shop` (108+ catalog with craft filters/search/load-more), `/products/[slug]` PDP, `/makers` verified directory
+- [x] Build role panels: `/seller`, guarded `/seller/products/new`, `/vendor-staff` scoped inventory editor, `/manager` moderation + orders, `/support` read-only orders + dev inbox, `/admin` role manager + audit timeline
+- [x] Extend `/account` persona switcher to all 6 roles with one-click switching and panel links
+- [x] Add guarded API routes `POST /api/rbac/staff-stock`, `POST /api/rbac/moderate-product`, `POST /api/admin/users/role` (Zod + `auth()` + `asUser()` RLS)
+- [x] Add EN/BN message keys, 14 RBAC unit tests, update docs `06`–`09`/`DEC-002`, and verify lint + typecheck + `check:no-hex` + `check:assets` + 64 unit tests + 7/7 RLS integration tests
+
 ## ⬜ Phase 2 — Core Commerce (Weeks 2–3)
 
 *Recommended parallel branches: `feat/p2-catalog-search`, `feat/p2-cart-checkout`, `feat/p2-orders-reviews`*

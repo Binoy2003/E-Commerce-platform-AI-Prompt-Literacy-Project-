@@ -2,70 +2,37 @@
 
 All user-facing routes are locale-prefixed: `/en/...` and `/bn/...` (the default is chosen from `Accept-Language`).
 
-## 1. Visual sitemap
+## 1. Visual sitemap (`DEC-002` multi-page IA)
 
 ```mermaid
 flowchart TD
-    Home["/ Home"]
+    Home["/ — Home (editorial storefront)"]
+    Shop["/shop — 108+ full catalog, search & craft filters"]
+    PDP["/products/[slug] — product detail page"]
+    Makers["/makers — verified workshop directory"]
+    Account["/account — customer account + 6-persona switcher"]
 
-    subgraph Store["Storefront (public)"]
-        Shop["/shop — all products"]
-        Cat["/c/[...slug] — category"]
-        PDP["/p/[slug] — product"]
-        Search["/search?q= — results"]
-        Visual["/search/visual — photo search"]
-        Seller["/s/[sellerSlug] — seller storefront"]
-        Concierge["/concierge — full-page AI concierge"]
-        Cart["/cart"]
-        Checkout["/checkout — address → payment → review"]
-        Success["/checkout/success/[orderNo]"]
+    subgraph RolePanels["Role panels (RBAC guarded)"]
+        Seller["/seller — Seller Studio"]
+        SellerNew["/seller/products/new — publish new piece"]
+        Vendor["/vendor-staff — assigned-seller inventory"]
+        Manager["/manager — catalog moderation + orders"]
+        Support["/support — support orders + dev mailbox"]
+        Admin["/admin — six-role admin console + audit"]
     end
 
-    subgraph Account["Customer account (auth)"]
-        Acc["/account — overview"]
-        Orders["/account/orders"]
-        Order["/account/orders/[orderNo] — tracking timeline"]
-        Msgs["/account/messages"]
-        Thread["/account/messages/[id]"]
-        Wish["/account/wishlist"]
-        Addr["/account/addresses"]
-        Prof["/account/profile"]
-    end
-
-    subgraph SellerArea["Seller dashboard (role: seller)"]
-        SDash["/seller — analytics"]
-        SProd["/seller/products"]
-        SNew["/seller/products/new — incl. AI listing from photo"]
-        SEdit["/seller/products/[id]"]
-        SInv["/seller/inventory"]
-        SOrd["/seller/orders"]
-        SMsg["/seller/messages"]
-        SSet["/seller/settings"]
-        SOnb["/sell — become a seller (public landing + onboarding)"]
-    end
-
-    subgraph AdminArea["Admin console (role: admin)"]
-        ADash["/admin — GMV, funnel, benchmarks"]
-        ASel["/admin/sellers — approvals"]
-        AProd["/admin/products — moderation"]
-        AOrd["/admin/orders"]
-        ASup["/admin/support — inbox"]
-        AAg["/admin/agents — API clients and keys"]
-        AConc["/admin/concierge — sessions, eval scores"]
-    end
-
-    subgraph AuthPages["Auth"]
+    subgraph AuthPages["Auth (existing)"]
         Login["/login"]
         Register["/register"]
         Reset["/reset-password"]
     end
 
-    subgraph Info["Info and developer"]
-        About["/about — the Haat story"]
-        Dev["/developers — Agent API docs"]
-        HowBuilt["/how-we-built-it — process showcase (prompts, autoresearch, benchmarks)"]
+    subgraph Info["Info and developer (existing/planned)"]
+        About["/about"]
+        Dev["/developers"]
+        HowBuilt["/how-we-built-it"]
         Legal["/terms, /privacy, /returns"]
-        Help["/help — FAQ"]
+        Help["/help"]
     end
 
     subgraph Machine["Machine-readable"]
@@ -76,30 +43,34 @@ flowchart TD
         Feed["/api/agent/v1/feed.json"]
     end
 
-    Home --> Shop & Cat & Search & Concierge & Seller & About
-    Cat --> PDP
-    Search --> PDP
-    Visual --> PDP
-    PDP --> Cart --> Checkout --> Success --> Order
+    Home --> Shop & Makers & Account
+    Shop --> PDP
+    PDP --> Makers
+    Makers --> Shop
+    Account --> Seller & Vendor & Manager & Support & Admin
+    Seller --> SellerNew
     Home --> Login & Register
-    Acc --> Orders --> Order
-    Acc --> Msgs --> Thread
-    Acc --> Wish & Addr & Prof
-    SOnb --> SDash
-    SDash --> SProd --> SNew & SEdit
-    SDash --> SInv & SOrd & SMsg & SSet
-    ADash --> ASel & AProd & AOrd & ASup & AAg & AConc
 ```
 
-> [!TIP]
-> `/how-we-built-it` is a public page that turns the prompt log, autoresearch `results.tsv` charts and benchmark tables into a visual story. It directly targets the "show how it was built" judging criterion.
+### Role-to-panel route matrix
+
+| Role | Landing route | Additional guarded routes |
+|---|---|---|
+| `customer` | `/account` | None (storefront only) |
+| `seller` | `/seller` | `/seller/products/new` |
+| `vendor_staff` | `/vendor-staff` | `/account` |
+| `manager` | `/manager` | `/account` |
+| `support` | `/support` | `/account` |
+| `admin` | `/admin` | All panel routes above |
+
+Unauthorized panel requests render the localized `RoleRestricted` screen (one-click persona switch in isolated demo mode); authorization is re-checked server-side with `canAccessPanel` and enforced in Postgres via RLS.
 
 ## 2. Global navigation
 
 | Zone | Contents |
 |---|---|
-| Header (desktop) | Logo · category mega-menu · search bar (typeahead + camera icon for visual search) · Concierge button ✨ · language/currency switch · wishlist · account · cart drawer |
-| Header (mobile) | Logo · search · cart; bottom tab bar: Home, Shop, Concierge ✨, Messages, Account |
+| Header (desktop) | Shared `SiteHeader`: Logo · Home · Shop · Makers · Account · Role Panel (links to the signed-in role's landing panel) · language switch · theme toggle |
+| Header (mobile) | Logo · Role Panel icon · language/theme; horizontally scrollable secondary row: Home, Shop, Makers, Account, Role Panel. Home storefront also keeps its bottom tab bar (Home, Shop, Makers, Concierge, Account). |
 | Footer | About, Sell on Haat, Developers, How we built it, Help, Legal, socials, payment badges |
 | Floating | Concierge bubble on every storefront page (collapsible) |
 
@@ -138,7 +109,7 @@ flowchart LR
 
 ## 4. URL and SEO conventions
 
-- Human-readable slugs: `/en/p/blush-tant-cotton-saree-nakshi-house`.
+- Human-readable slugs: `/en/products/blush-tant-cotton-saree-nakshi-house`; `/en/shop` lists the full active catalog; `/en/makers` lists approved workshops.
 - Canonical URLs; `hreflang` alternates for en/bn.
 - Faceted filter URLs use query params and are `noindex` except for curated combinations.
 - `sitemap.xml` is generated from the database (products, categories, sellers) and split into a sitemap index when it exceeds 50k URLs.
@@ -146,4 +117,4 @@ flowchart LR
 
 ## 5. Page inventory (for estimation)
 
-About 43 page routes: storefront 11 (including home), account 8, seller 9, admin 7, auth 3, info 5 (the legal pages share one template), plus the machine-readable endpoints.
+Delivered multi-page RBAC routes: home, `/shop`, `/products/[slug]`, `/makers`, `/account`, `/seller`, `/seller/products/new`, `/vendor-staff`, `/manager`, `/support`, `/admin`, plus auth and machine-readable endpoints. Longer-term inventory (category tree, cart/checkout, messaging, developer portal) remains in [`REMAINING.md`](../trackers/REMAINING.md).

@@ -36,18 +36,23 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
               <li>
-                <a href="#collections" className="inline-block transition-colors hover:text-ink">
-                  {nav("collections")}
-                </a>
+                <Link href="/shop" className="inline-block transition-colors hover:text-ink">
+                  {t("shopAll")}
+                </Link>
               </li>
               <li>
-                <a href="#makers" className="inline-block transition-colors hover:text-ink">
+                <Link href="/makers" className="inline-block transition-colors hover:text-ink">
                   {nav("makers")}
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/account" className="inline-block transition-colors hover:text-ink">
                   {nav("account")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/seller" className="inline-block transition-colors hover:text-ink">
+                  {t("sellerPortal")}
                 </Link>
               </li>
             </ul>
