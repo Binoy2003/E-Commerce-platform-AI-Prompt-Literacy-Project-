@@ -550,3 +550,13 @@
 > and will it use it again on the next session? so it dont have to waste time?
 
 **Outcome:** Checked `/content/drive/MyDrive/haat-qwen` via `colab-mcp` and caught that `drive.mount()` inside the detached `subprocess.Popen` had skipped Drive backup. Immediately ran the Drive backup from the IPython kernel cell (`state.json`, `cloudflared`, `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, and `models/Qwen3.5-35B-A3B-GPTQ-Int4` — 3 items copying now while `idle_watchdog.py` waits for `DRIVE SAVE DONE`), and patched [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) with `if not os.path.ismount("/content/drive"):` so future runs reuse the mounted Drive cleanly with zero internet re-downloads.
+
+---
+
+### P-054 · 2026-12-17 09:22 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> and i also see that the notebook has not been saved... so that it can be used in future... and can you now save all the things on the drive? so that i dont have to waste the compute
+
+**Outcome:** Saved the reusable Colab notebook [`haat_qwen_colab.ipynb`](../../app/scripts/colab/qwen4_vllm_server.py) directly to Google Drive (`/content/drive/MyDrive/Colab Notebooks/haat_qwen_colab.ipynb` and `/content/drive/MyDrive/haat-qwen/haat_qwen_colab.ipynb`) along with the latest `qwen4_vllm_server.py` (13,831 bytes, `6ca4967`), `state.json`, `cloudflared` (39M), `venv-py3.13.tar` (8.9G), and `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`. Confirmed `models/Qwen3.5-35B-A3B-GPTQ-Int4` (22.74 GiB) is actively copying to Drive while `idle_watchdog.py` (`PID 10512`) waits for `DRIVE SAVE DONE` before auto-unassigning the runtime.
