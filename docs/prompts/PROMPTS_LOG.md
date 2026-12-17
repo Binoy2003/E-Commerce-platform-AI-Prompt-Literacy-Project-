@@ -650,3 +650,34 @@
 > You update the MD file and make sure you do as much as job done by the Qwen model. You should less spend your token unless it's very necessary. 
 
 **Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-063`) to enforce Strict Qwen-First & Token-Saver Mode: offload as much work as possible to Colab Qwen (`app/scripts/run-opencode-qwen-colab.sh`) first and restrict Antigravity token spend strictly to lean orchestration and necessary final verification.
+
+---
+
+### P-064 · 2026-12-17 09:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, the website looks cool, but I need more products and more categories in it and need more images of products. And for the logo, you use some AI images there. Make the header and footer portion glass style. Make it more attractive. And after doing that, you give me the second thing that you need me. 
+
+**Outcome:** Generated 10 new AI images via `image-generator` (AI brand logo + 3 category banners + 6 products), converted to 16 compressed WebP assets (`a81344c`), and offloaded coding/SQL/UI to OpenCode DeepSeek (`SA-128`, `34e93f5`, after Colab Qwen `exit 42`): added `0004_demo_seed_more_catalog.sql` (8 categories, 12 products with hero+macro), AI logo in [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx), and token-only glassmorphism header/footer in [globals.css](app/src/app/globals.css)/[Footer.tsx](app/src/components/Footer.tsx). Rebuilt & verified live Docker stack on `:3005` (`lint`, `typecheck`, `check:no-hex`, `check:assets`, 37 unit tests PASS).
+
+---
+
+### P-064 · 2026-12-17 09:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, the website looks cool, but I need more products and more categories in it and need more images of products. And for the logo, you use some AI images there. Make the header and footer portion glass style. Make it more attractive. And after doing that, you give me the second thing that you need me. 
+
+**Outcome:** Generated 10 new AI images via `image-generator` (AI brand logo + 3 category banners + 6 products), converted to 16 compressed WebP assets (`a81344c`), and offloaded coding/SQL/UI to OpenCode DeepSeek (`SA-128`, `34e93f5`, after Colab Qwen `exit 42`): added `0004_demo_seed_more_catalog.sql` (8 categories, 12 products with hero+macro), AI logo in [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx), and token-only glassmorphism header/footer in [globals.css](app/src/app/globals.css)/[Footer.tsx](app/src/components/Footer.tsx). Rebuilt & verified live Docker stack on `:3005` (`lint`, `typecheck`, `check:no-hex`, `check:assets`, 37 unit tests PASS).
+
+
+---
+
+### P-064 · 2026-12-17 09:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, the website looks cool, but I need more products and more categories in it and need more images of products. And for the logo, you use some AI images there. Make the header and footer portion glass style. Make it more attractive. And after doing that, you give me the second thing that you need me. 
+
+**Outcome:** Generated 10 new AI images via `image-generator` (AI brand logo + 3 category banners + 6 products), converted to 16 compressed WebP assets (`a81344c`), and offloaded coding/SQL/UI to OpenCode DeepSeek (`SA-128`, `34e93f5`, after Colab Qwen `exit 42`): added `0004_demo_seed_more_catalog.sql` (8 categories, 12 products with hero+macro), AI logo in [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx), and token-only glassmorphism header/footer in [globals.css](app/src/app/globals.css)/[Footer.tsx](app/src/components/Footer.tsx). Rebuilt & verified live Docker stack on `:3005` (`lint`, `typecheck`, `check:no-hex`, `check:assets`, 37 unit tests PASS).
