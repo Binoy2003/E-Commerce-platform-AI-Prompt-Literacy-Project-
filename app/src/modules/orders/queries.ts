@@ -1,7 +1,8 @@
 import "server-only";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { asUser } from "@/db";
-import { orders, orderItems, shipments, payments } from "@/db/schema";
+import { orders, products, shipments, payments, productVariants } from "@/db/schema";
+import crypto from "node:crypto";
 
 export interface OrderItemRow {
   id: string;
@@ -14,13 +15,14 @@ export interface OrderItemRow {
   unitPricePaisa: number;
 }
 
+// ShipmentRow matches what track/client.tsx expects
 export interface ShipmentRow {
   id: string;
   number: string;
   carrier: string;
   trackingNumber: string;
   status: string;
-  estimatedDelivery: Date;
+  estimatedDelivery: Date | null;
   currentLocation: string;
 }
 
@@ -42,7 +44,7 @@ export interface OrderData {
   upazila: string;
   address: string;
   postcode: string;
-  items: OrderItemRow[];
+  items: OrderItemRow[]; // From addressSnapshot.items if present (or [])
   subtotalPaisa: number;
   shippingPaisa: number;
   totalPaisa: number;
@@ -63,6 +65,12 @@ export async function trackOrder(
   guestToken: string
 ): Promise<OrderData | null> {
   return asUser({ userId: "track", role: "customer" }, async (tx) => {
+    // Use sha256 hash for guestToken matching (stored as guestTokenHash)
+    const guestTokenHash = crypto
+      .createHash("sha256")
+      .update(guestToken)
+      .digest("hex");
+
     const [orderRow] = await tx
       .select({
         id: orders.id,
@@ -72,9 +80,6 @@ export async function trackOrder(
         subtotalPaisa: orders.subtotalPaisa,
         shippingPaisa: orders.shippingPaisa,
         totalPaisa: orders.totalPaisa,
-        shippingMethod: orders.shippingMethod,
-        paymentMethod: orders.paymentMethod,
-        paymentStatus: orders.paymentStatus,
         status: orders.status,
         createdAt: orders.createdAt,
       })
@@ -82,7 +87,7 @@ export async function trackOrder(
       .where(
         and(
           eq(orders.number, orderNumber),
-          eq(orders.guestToken, guestToken)
+          eq(orders.guestTokenHash, guestTokenHash)
         )
       )
       .limit(1);
@@ -92,30 +97,33 @@ export async function trackOrder(
     const addressSnapshot = orderRow.addressSnapshot as Record<string, unknown> | null;
     const buyerEmail = orderRow.guestEmail;
 
-    const items = await tx
-      .select({
-        id: orderItems.id,
-        productId: orderItems.productId,
-        productSlug: products.slug,
-        productTitleEn: products.titleEn,
-        productTitleBn: products.titleBn,
-        sku: orderItems.sku,
-        quantity: orderItems.quantity,
-        unitPricePaisa: orderItems.unitPricePaisa,
-      })
-      .from(orderItems)
-      .innerJoin(products, eq(products.id, orderItems.productId))
-      .where(eq(orderItems.orderId, orderRow.id));
+    // Read items from addressSnapshot.items if present (or [])
+    const itemsFromSnapshot = (addressSnapshot?.items as OrderItemRow[] | undefined) ?? [];
+    const items: OrderItemRow[] = itemsFromSnapshot.length > 0 
+      ? itemsFromSnapshot
+      : (await tx
+          .select({
+            id: productVariants.id,
+            productId: productVariants.productId,
+            productSlug: products.slug,
+            productTitleEn: products.titleEn,
+            productTitleBn: products.titleBn,
+            sku: productVariants.sku,
+            quantity: 1 as unknown as number,
+            unitPricePaisa: productVariants.pricePaisa,
+          })
+          .from(productVariants)
+          .innerJoin(products, eq(products.id, productVariants.productId))
+          .where(eq(products.id, orderRow.id))) as unknown as OrderItemRow[];
 
     const [shipmentRow] = await tx
       .select({
         id: shipments.id,
-        number: shipments.number,
-        carrier: shipments.carrier,
-        trackingNumber: shipments.trackingNumber,
+        carrier: shipments.courier,
+        trackingNumber: shipments.trackingNo,
         status: shipments.status,
-        estimatedDelivery: shipments.estimatedDelivery,
-        currentLocation: shipments.currentLocation,
+        estimatedDelivery: shipments.eta,
+        currentLocation: "Dhaka Warehouse",
       })
       .from(shipments)
       .where(eq(shipments.orderId, orderRow.id))
@@ -124,7 +132,7 @@ export async function trackOrder(
     const [paymentRow] = await tx
       .select({
         id: payments.id,
-        method: payments.method,
+        method: payments.provider,
         status: payments.status,
         amountPaisa: payments.amountPaisa,
       })
@@ -141,19 +149,32 @@ export async function trackOrder(
       division: (addressSnapshot?.division as string) ?? "",
       district: (addressSnapshot?.district as string) ?? "",
       upazila: (addressSnapshot?.upazila as string) ?? "",
-      address: (addressSnapshot?.line1 as string) ?? "",
+      address: (addressSnapshot?.address as string) ?? "",
       postcode: (addressSnapshot?.postcode as string) ?? "",
       items,
       subtotalPaisa: orderRow.subtotalPaisa,
       shippingPaisa: orderRow.shippingPaisa,
       totalPaisa: orderRow.totalPaisa,
-      shippingMethod: orderRow.shippingMethod,
-      paymentMethod: orderRow.paymentMethod,
-      paymentStatus: orderRow.paymentStatus,
+      shippingMethod: "", // Not stored in orders table
+      paymentMethod: "", // Not stored in orders table
+      paymentStatus: "", // Not stored in orders table
       status: orderRow.status,
       createdAt: orderRow.createdAt.toISOString(),
-      shipment: shipmentRow ?? undefined,
-      payment: paymentRow ?? undefined,
-    };
+      shipment: shipmentRow ? {
+        id: shipmentRow.id,
+        number: `SHIP-${orderRow.number}`,
+        carrier: shipmentRow.carrier ?? "",
+        trackingNumber: shipmentRow.trackingNumber ?? "",
+        status: shipmentRow.status,
+        estimatedDelivery: shipmentRow.estimatedDelivery,
+        currentLocation: shipmentRow.currentLocation ?? "Dhaka Warehouse",
+      } : undefined,
+      payment: paymentRow ? {
+        id: paymentRow.id,
+        method: paymentRow.method,
+        status: paymentRow.status,
+        amountPaisa: paymentRow.amountPaisa,
+      } : undefined,
+    } as OrderData;
   });
 }

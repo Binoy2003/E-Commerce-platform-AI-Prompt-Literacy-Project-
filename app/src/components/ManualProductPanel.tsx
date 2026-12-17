@@ -61,10 +61,9 @@ const FIELD_CLASS =
 
 export function ManualProductPanel({
   locale,
-  user,
 }: {
   locale: "en" | "bn";
-  user: PanelUser | null;
+  _user?: PanelUser | null;
 }) {
   const t = useTranslations("sellerPanel");
 

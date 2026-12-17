@@ -5,14 +5,15 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Check, ShieldCheck, Truck } from "lucide-react";
-import { DEMO_BD_DISTRICTS, DEMO_BD_UPAZILAS } from "@/lib/bd-delivery";
+import { DEMO_BD_DISTRICTS } from "@/lib/bd-delivery";
+import { getUpazilasByDistrict } from "@/lib/bd-geo";
 import { estimateBdShippingPaisa } from "@/lib/format";
 import { formatPaisaToBdt, BD_FREE_SHIPPING_THRESHOLD_PAISA } from "@/lib/format";
 import { useBag } from "@/components/BagContext";
 
-interface SessionUser {
+export interface SessionUser {
   id: string;
-  email: string;
+  email?: string | null;
   name?: string | null;
   role?: string;
 }
@@ -44,12 +45,12 @@ export function CheckoutView({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
-  const [guestToken, setGuestToken] = useState<string | null>(null);
+  const [guestToken, setGuestToken] = useState<string>("");
 
   // Pre-fill if user is logged in
   useEffect(() => {
     if (sessionUser && sessionUser.email) {
-      setFormData((prev) => ({ ...prev, email: sessionUser.email }));
+      setFormData((prev) => ({ ...prev, email: sessionUser.email || "" }));
     }
   }, [sessionUser]);
 
@@ -92,6 +93,7 @@ export function CheckoutView({
       (d) => d.district === formData.district
     );
     if (!districtObj) return 0;
+    // Note: getUpazilasByDistrict(formData.district) is available for validation
     const est = estimateBdShippingPaisa(
       districtObj.division,
       districtObj.district,
@@ -396,8 +398,8 @@ export function CheckoutView({
                     } bg-bg px-3 text-sm text-ink`}
                   >
                     <option value="">Select upazila</option>
-                    {formData.district &&
-                      DEMO_BD_UPAZILAS[formData.district]?.map((u) => (
+                    {formData.district && formData.division &&
+                      getUpazilasByDistrict(formData.division, formData.district).map((u) => (
                         <option key={u} value={u}>
                           {u}
                         </option>

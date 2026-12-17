@@ -3,55 +3,7 @@
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Clock, Package, Truck, XCircle } from "lucide-react";
 import { formatPaisaToBdt } from "@/lib/format";
-
-interface OrderItem {
-  productId: string;
-  productSlug: string;
-  productTitleEn: string;
-  productTitleBn: string;
-  sku: string;
-  quantity: number;
-  unitPricePaisa: number;
-}
-
-interface Shipment {
-  number: string;
-  carrier: string;
-  trackingNumber: string;
-  status: string;
-  estimatedDelivery: string;
-  currentLocation: string;
-}
-
-interface Payment {
-  method: string;
-  status: string;
-  amountPaisa: number;
-}
-
-interface OrderData {
-  id: string;
-  number: string;
-  buyerEmail: string;
-  recipientName: string;
-  phone: string;
-  division: string;
-  district: string;
-  upazila: string;
-  address: string;
-  postcode: string;
-  items: OrderItem[];
-  subtotalPaisa: number;
-  shippingPaisa: number;
-  totalPaisa: number;
-  shippingMethod: string;
-  paymentMethod: string;
-  paymentStatus: string;
-  status: string;
-  createdAt: string;
-  shipment?: Shipment;
-  payment?: Payment;
-}
+import type { OrderData } from "@/modules/orders/queries";
 
 const STATUS_STEPS = [
   { key: "pending", labelEn: "Order Placed", labelBn: "অর্ডার করা হয়েছে", icon: Clock },
@@ -307,9 +259,11 @@ export function TrackView({
               <div>
                 <p className="text-ink-muted">{tTrack("estimatedDelivery")}</p>
                 <p className="font-medium text-ink">
-                  {new Date(orderData.shipment.estimatedDelivery).toLocaleDateString(
-                    locale === "bn" ? "bn-BD" : "en-GB"
-                  )}
+                  {orderData.shipment.estimatedDelivery
+                    ? new Date(orderData.shipment.estimatedDelivery).toLocaleDateString(
+                        locale === "bn" ? "bn-BD" : "en-GB"
+                      )
+                    : "TBD"}
                 </p>
               </div>
             </div>

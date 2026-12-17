@@ -41,7 +41,7 @@ export default async function NewSellerProductPage({
     <>
       <ManualProductPanel
         locale={safeLocale}
-        user={
+        _user={
           session?.user
             ? {
                 id: session.user.id,

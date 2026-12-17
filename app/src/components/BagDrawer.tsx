@@ -11,7 +11,7 @@ import {
   estimateBdShippingPaisa,
   formatPaisaToBdt,
 } from "@/lib/format";
-import { useBag } from "./BagContext";
+import { useBag, type BagItem } from "./BagContext";
 
 export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
   const tBag = useTranslations("bag");

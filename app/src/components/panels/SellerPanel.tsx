@@ -160,7 +160,7 @@ export function SellerPanel({
                           {product.stockCount}
                         </p>
                       </div>
-                      {product.status === "active" && (
+                      {product.status === "active" && data.seller?.slug && (
                         <Link
                           href={`/shop?maker=${data.seller.slug}`}
                           className="haat-press inline-flex min-h-[40px] items-center rounded-md border border-border bg-surface px-3 text-[11px] font-medium text-ink hover:border-primary"

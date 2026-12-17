@@ -81,6 +81,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
           labelBn: productVariants.labelBn,
           options: productVariants.options,
           pricePaisa: productVariants.pricePaisa,
+          compareAtPaisa: productVariants.compareAtPaisa,
           onHand: inventory.onHand,
           reserved: inventory.reserved,
         })
@@ -229,6 +230,7 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
           labelBn: productVariants.labelBn,
           options: productVariants.options,
           pricePaisa: productVariants.pricePaisa,
+          compareAtPaisa: productVariants.compareAtPaisa,
           onHand: inventory.onHand,
           reserved: inventory.reserved,
         })
