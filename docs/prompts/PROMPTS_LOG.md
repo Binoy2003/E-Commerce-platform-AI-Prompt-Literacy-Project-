@@ -439,3 +439,13 @@
 > i have allowed it chrome://inspect/#remote-debugging
 
 **Outcome:** Resumed `browser` subagent (`SA-097`) after user enabled `chrome://inspect/#remote-debugging`; `list_pages` still failed with `ENOENT: /home/tasin/.config/google-chrome/DevToolsActivePort` because Chromium stores `DevToolsActivePort` under `~/.config/chromium/` rather than `~/.config/google-chrome/`. Reported the exact cause and both quick options (symlink `~/.config/chromium` → `~/.config/google-chrome` or paste `qwen4_vllm_server.py` in Colab directly).
+
+---
+
+### P-043 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> find colab mcp and you will fix it using mcp
+
+**Outcome:** Searched Agent Marketplace (`search_marketplace` for `colab`, `google colab`, `jupyter`, `notebook`, `gpu`, `python`: 0 Colab plugins) and searched the web, finding Google's official open-source Colab MCP server [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`uvx git+https://github.com/googlecolab/colab-mcp`). Verified `uvx`/`uv` is not installed in the sandbox PATH and no `.mcp.json` exists yet, so MCP cannot be live-loaded mid-session without installing `uv` + configuring/reloading Antigravity MCP + OAuth; provided the exact `colab-mcp` config and reminded of the 1-minute manual Colab paste option.
