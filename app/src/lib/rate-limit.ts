@@ -170,15 +170,34 @@ export function assertSameOriginJson(request: Request): string | null {
         }
       }
 
+      const host = request.headers.get("host")?.trim().toLowerCase();
+      const forwardedProto = request.headers
+        .get("x-forwarded-proto")
+        ?.split(",")[0]
+        ?.trim()
+        .toLowerCase();
+      const reqProto =
+        forwardedProto === "https" || forwardedProto === "http"
+          ? forwardedProto
+          : incoming.protocol.replace(/:$/, "");
+
       const allowedOrigins = new Set<string>();
       if (requestOrigin) allowedOrigins.add(requestOrigin);
       if (configuredOrigin) allowedOrigins.add(configuredOrigin);
+      if (
+        host &&
+        (host === "localhost" ||
+          host === "127.0.0.1" ||
+          host.startsWith("localhost:") ||
+          host.startsWith("127.0.0.1:"))
+      ) {
+        allowedOrigins.add(`${reqProto}://${host}`);
+      }
 
       if (allowedOrigins.size === 0 || !allowedOrigins.has(incoming.origin)) {
         return "Invalid request origin";
       }
 
-      const host = request.headers.get("host")?.trim().toLowerCase();
       if (host && incoming.host.toLowerCase() !== host) {
         return "Origin host mismatch";
       }
