@@ -9,6 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -22,6 +23,11 @@ const NOTEBOOK_URL =
   process.env.QWEN_COLAB_NOTEBOOK_URL ||
   `https://colab.research.google.com/drive/${NOTEBOOK_ID}`;
 const WAKE_TIMEOUT_S = Number(process.env.QWEN_WAKE_TIMEOUT_S || "900");
+const CDP_PORT = Number(process.env.QWEN_CDP_PORT || "9223");
+const CHROMIUM_BIN = process.env.QWEN_CHROMIUM_BIN || "/usr/bin/chromium";
+const CHROMIUM_PROFILE =
+  process.env.QWEN_CHROMIUM_PROFILE ||
+  path.join(process.env.HOME || "", ".config/chromium-colab-qwen");
 const DEVTOOLS_FILE =
   process.env.CHROME_DEVTOOLS_PORT_FILE ||
   path.join(process.env.HOME || "", ".config/chromium/DevToolsActivePort");
@@ -168,6 +174,45 @@ async function scanAllTargetsForEnv(cdp, pageSessionId = null) {
   return null;
 }
 
+async function getDedicatedBrowserWsUrl() {
+  const versionUrl = `http://127.0.0.1:${CDP_PORT}/json/version`;
+  const tryFetch = async () => {
+    try {
+      const res = await fetch(versionUrl, { signal: AbortSignal.timeout(2000) });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data?.webSocketDebuggerUrl || null;
+    } catch {
+      return null;
+    }
+  };
+
+  let wsUrl = await tryFetch();
+  if (wsUrl) return wsUrl;
+
+  if (fs.existsSync(CHROMIUM_BIN)) {
+    console.error(`[wake-qwen] Launching dedicated no-prompt Chromium on port ${CDP_PORT}...`);
+    const child = spawn(
+      CHROMIUM_BIN,
+      [
+        `--user-data-dir=${CHROMIUM_PROFILE}`,
+        `--remote-debugging-port=${CDP_PORT}`,
+        "--no-first-run",
+        "--no-default-browser-check",
+        NOTEBOOK_URL,
+      ],
+      { detached: true, stdio: "ignore" },
+    );
+    child.unref();
+    for (let i = 0; i < 15; i++) {
+      await sleep(1000);
+      wsUrl = await tryFetch();
+      if (wsUrl) return wsUrl;
+    }
+  }
+  return null;
+}
+
 async function main() {
   // Fast path: already alive
   const current = parseEnvFile(ENV_FILE);
@@ -176,13 +221,17 @@ async function main() {
     process.exit(0);
   }
 
-  if (!fs.existsSync(DEVTOOLS_FILE)) {
-    console.error(`[wake-qwen] Missing ${DEVTOOLS_FILE}. Enable chrome://inspect/#remote-debugging in Chromium.`);
-    process.exit(1);
+  let wsUrl = await getDedicatedBrowserWsUrl();
+  if (!wsUrl) {
+    if (!fs.existsSync(DEVTOOLS_FILE)) {
+      console.error(`[wake-qwen] Could not connect to dedicated Chromium (${CDP_PORT}) or ${DEVTOOLS_FILE}.`);
+      process.exit(1);
+    }
+    const [port, wsPath] = fs.readFileSync(DEVTOOLS_FILE, "utf8").trim().split(/\r?\n/);
+    wsUrl = `ws://127.0.0.1:${port}${wsPath}`;
   }
 
-  const [port, wsPath] = fs.readFileSync(DEVTOOLS_FILE, "utf8").trim().split(/\r?\n/);
-  const cdp = new CDPClient(`ws://127.0.0.1:${port}${wsPath}`);
+  const cdp = new CDPClient(wsUrl);
   await cdp.connect();
 
   try {
@@ -202,10 +251,20 @@ async function main() {
       flatten: true,
     });
 
-    // Wait for Colab cell UI to be ready
+    // Wait for Colab cell UI to be ready (or detect Google sign-in redirect)
     for (let i = 0; i < 20; i++) {
-      const cells = await evalInSession(cdp, sessionId, "document.querySelectorAll('div.cell').length");
-      if (cells && cells > 0) break;
+      const state = await evalInSession(
+        cdp,
+        sessionId,
+        "({href: location.href, cells: document.querySelectorAll('div.cell').length})",
+      );
+      if (state?.href?.includes("accounts.google.com")) {
+        console.error(
+          "[wake-qwen] Dedicated Chromium profile is not signed into Google yet. Sign in ONCE in the opened Chromium window, then re-run.",
+        );
+        process.exit(1);
+      }
+      if (state?.cells && state.cells > 0) break;
       await sleep(1000);
     }
 
