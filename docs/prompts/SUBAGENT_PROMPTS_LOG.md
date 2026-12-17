@@ -2242,3 +2242,37 @@
 > Note from Tester #2 (`07-tester-qa`): My `TESTER: PASS` report was delivered above. However, the repository Stop hook (`[HAAT HANDOFF GUARD]`) blocked subagent turn termination because 3 pre-existing uncommitted files remain on `feat/p1-5-complete-assets` (`app/scripts/colab/qwen4_vllm_server.py`, `docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`). Per your explicit constraint ("Do NOT modify any files, do NOT touch git commits/branches, and DO NOT touch `app/scripts/colab/qwen4_vllm_server.py`"), I am leaving all files and git state untouched and reporting this block.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-094 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `gemini-4-hydrogen-medium` · Role: GitHub Device Auth Browser Helper · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open https://github.com/login/device in the browser.
+> The user says they are already logged into GitHub in Chromium (for account SHTasin).
+> 1. Enter the one-time device code: 8078-D667
+> 2. Click Continue.
+> 3. Verify which GitHub account is shown (it should be SHTasin, NOT hacksawn). If it is not logged in, or logged into hacksawn instead of SHTasin, or asks for 2FA/password, STOP and ask the user.
+> 4. Otherwise, click "Authorize github" (or the green Authorize button) to complete the GitHub CLI device authorization.
+> 5. Confirm when the page says "Congratulations, you're all set!" or equivalent success message, and report back.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-095 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-4-hydrogen-medium` · Role: subagent message (from 610fa838) · Target: `recipient:3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Delegated Prompt (verbatim):**
+
+> Could not connect to Chrome via `chrome_devtools` MCP.
+>
+> **Error:**
+> `Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort` (`ENOENT`).
+>
+> **What the user needs to do:**
+> 1. Ensure **Google Chrome** is running (note: the MCP server is looking for Chrome's `DevToolsActivePort` at `/home/tasin/.config/google-chrome/DevToolsActivePort`, not Chromium, unless Chromium is symlinked or configured there).
+> 2. In Chrome, navigate to `chrome://inspect/#remote-debugging` and enable remote debugging (and click "Allow" if a "Allow remote debugging?" dialog appears).
+> 3. Also verify that `SHTasin` is logged into GitHub in that Chrome instance, then let us know to retry opening `https://github.com/login/device` with code `8078-D667`.
+
+**Dispatch Status:** `dispatched`
