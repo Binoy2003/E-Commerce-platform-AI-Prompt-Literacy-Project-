@@ -1,0 +1,2807 @@
+# Antigravity Sub-Agent Prompts
+
+> **Auto-generated** by [`app/scripts/categorize_prompts.py`](../../../app/scripts/categorize_prompts.py) from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Do not edit by hand — re-run the script (or log a prompt via `app/scripts/log-delegated-prompt.py`, which refreshes automatically).
+>
+> Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` (Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies).
+
+- **Category:** Antigravity sub-agents
+- **Entries in this file:** 125
+- **Entry IDs:** SA-001 – SA-127
+- **Share of all delegated prompts:** 125 / 131
+- **Generated:** 2026-12-17 10:29 (+06:00)
+- **Index:** [`README.md`](./README.md) · **Source log:** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
+
+## Summary
+
+**Total entries: 125** (SA-001 – SA-127)
+
+| Model | Entries |
+|---|---:|
+| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 53 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 22 |
+| `gemini-4-hydrogen-medium` | 6 |
+| `gemini-3.5-flash-lite` | 2 |
+| `gemini-4-neon-xhigh` | 2 |
+
+### Counts by role
+
+_Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so counts group cleanly; exact role text is preserved in each entry below._
+
+| Role | Entries |
+|---|---:|
+| subagent reply | 46 |
+| subagent message | 20 |
+| Council - Devil's Advocate | 2 |
+| Council - Pragmatist | 2 |
+| Council - Security Critic | 2 |
+| Council - Systems Architect | 2 |
+| Category Photographer - Festival Gifting | 1 |
+| Category Photographer - Handloom | 1 |
+| Category Photographer - Living | 1 |
+| Category Photographer - Metal & Clay | 1 |
+| Category Photographer - Regional Pantry | 1 |
+| Chrome Visual Design Reviewer | 1 |
+| Clean-Session Bug & Security Hunter | 1 |
+| Clean-Session Higher-Model Verifier | 1 |
+| Clean-Session QA Tester | 1 |
+| Clean-Session QA Tester #2 | 1 |
+| Clean-Session QA Tester #2 (P-025 Final) | 1 |
+| Clean-Session QA Tester #3 | 1 |
+| Clean-Session QA Tester (P-025 Assets) | 1 |
+| Clean-Session Security Hunter #2 | 1 |
+| Clean-Session Security Hunter #3 | 1 |
+| Clean-Session Security Hunter #4 | 1 |
+| Clean-Session Security Hunter (P-025 Assets) | 1 |
+| Clean-Session Verifier #2 | 1 |
+| Clean-Session Verifier #2 (P-025 Final) | 1 |
+| Clean-Session Verifier #3 | 1 |
+| Clean-Session Verifier (P-025 Assets) | 1 |
+| Colab Browser Setup Helper | 1 |
+| Different-Model Feature Finder Scout #1 | 1 |
+| GitHub Device Auth Browser Helper | 1 |
+| Hero Editorial Photographer | 1 |
+| Jewelry Category Generator | 1 |
+| Leather Category Generator | 1 |
+| Logo Image Generator | 1 |
+| Macro Photographer - Dhamrai Brass | 1 |
+| Macro Photographer - Kantha Throw | 1 |
+| Macro Photographer - Sundarbans Honey | 1 |
+| Macro Photographer - Terracotta & Tea | 1 |
+| Macro Texture Photographer - Jamdani | 1 |
+| Macro Texture Photographer - Panjabi | 1 |
+| Maker Photographer - Dhamrai Brass | 1 |
+| Maker Story Photographer - Kantha | 1 |
+| Maker Story Photographer - Loom | 1 |
+| Pottery Category Generator | 1 |
+| Product 1 Generator | 1 |
+| Product 2 Generator | 1 |
+| Product 3 Generator | 1 |
+| Product 4 Generator | 1 |
+| Product 5 Generator | 1 |
+| Product 6 Generator | 1 |
+| Product Photographer - Dhamrai Brass | 1 |
+| Product Photographer - Jamdani | 1 |
+| Product Photographer - Kantha Throw | 1 |
+| Product Photographer - Panjabi | 1 |
+| Product Photographer - Sundarbans Honey | 1 |
+| Product Photographer - Sylhet Tea | 1 |
+| Tier-1 Builder Lite (BD Geo & Tests) | 1 |
+
+### Counts by harness
+
+| Harness | Entries |
+|---|---:|
+| `Antigravity (send_message)` | 70 |
+| `Antigravity (invoke_subagent)` | 55 |
+
+### Counts by effort
+
+| Effort | Entries |
+|---|---:|
+| `High` | 75 |
+| `XHigh` | 42 |
+| `Medium` | 6 |
+| `Default` | 2 |
+
+### Counts by dispatch status
+
+| Status | Entries |
+|---|---:|
+| `dispatched` | 117 |
+| `completed` | 8 |
+
+### Summary counts — roles × models
+
+| Role | Model | Entries |
+|---|---|---:|
+| subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
+| subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 16 |
+| subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
+| subagent message | `gemini-4-hydrogen-medium` | 4 |
+| Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
+| Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
+| Council - Security Critic | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
+| Council - Systems Architect | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
+| Category Photographer - Festival Gifting | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Category Photographer - Handloom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Category Photographer - Living | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Category Photographer - Metal & Clay | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Category Photographer - Regional Pantry | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Chrome Visual Design Reviewer | `gemini-4-neon-xhigh` | 1 |
+| Clean-Session Bug & Security Hunter | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Higher-Model Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session QA Tester #2 (P-025 Final) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session QA Tester #2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session QA Tester #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session QA Tester (P-025 Assets) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session QA Tester | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Security Hunter #2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Security Hunter #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Security Hunter #4 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Security Hunter (P-025 Assets) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Verifier #2 (P-025 Final) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Verifier #2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Verifier #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Verifier (P-025 Assets) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Colab Browser Setup Helper | `gemini-4-hydrogen-medium` | 1 |
+| Different-Model Feature Finder Scout #1 | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| GitHub Device Auth Browser Helper | `gemini-4-hydrogen-medium` | 1 |
+| Hero Editorial Photographer | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Jewelry Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Leather Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Logo Image Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Macro Photographer - Dhamrai Brass | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Macro Photographer - Kantha Throw | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Macro Photographer - Sundarbans Honey | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Macro Photographer - Terracotta & Tea | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Macro Texture Photographer - Jamdani | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Macro Texture Photographer - Panjabi | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Maker Photographer - Dhamrai Brass | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Maker Story Photographer - Kantha | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Maker Story Photographer - Loom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product 2 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product 3 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product 4 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product 5 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product 6 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Photographer - Dhamrai Brass | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Photographer - Jamdani | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Photographer - Kantha Throw | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Photographer - Panjabi | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Photographer - Sundarbans Honey | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Photographer - Sylhet Tea | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| subagent reply | `gemini-3.5-flash-lite` | 1 |
+| subagent reply | `gemini-4-neon-xhigh` | 1 |
+| Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
+
+## Entries
+
+_Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), the verbatim blockquoted prompt, and the dispatch status exactly as recorded in the source log._
+
+---
+
+### SA-001 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Systems Architect · Target: `session:3d441766-2ad0-4ec0-b902-b78cec3c12e5` (DEC-001 Round 1 Blind Audit)
+
+**Delegated Prompt (verbatim):**
+
+> You are Seat 1 (Systems Architect) on Haat's Adversarial Decision Council — ROUND 1 (BLIND INDEPENDENT AUDIT).
+> Read these repository files in `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project`:
+> - README.md, docs/05-architecture.md, docs/06-data-model.md, docs/10-tech-stack-and-adrs.md, docs/19-free-tier-deployment.md, docs/21-bangladesh-market-spec.md, Dockerfile, vercel.json, REMAINING.md.
+>
+> MANDATE:
+> Defend long-term modularity, schema/data integrity, clean boundaries, portability, and zero "works on my machine" drift. Attack hacky shortcuts, dual-codepath drift, and unmaintainable coupling.
+>
+> ANTI-SYCOPHANCY RULES (STRICT — NO YES GUYS):
+> - Sycophancy and polite agreement are STRICTLY FORBIDDEN.
+> - You MUST expose real structural gaps in our current 22-doc plan and propose concrete architectural fixes.
+> - You MUST identify at least TWO concrete failure modes, hidden costs, or broken assumptions IN YOUR OWN PROPOSAL.
+>
+> QUESTIONS TO EVALUATE & PROPOSE ON:
+> 1. CRITICAL DOCKER PORTABILITY GAP: Right now our plan relies heavily on cloud Supabase (Auth, RLS via `auth.uid()`, Realtime, Storage) + external API keys (Gemini, SSLCommerz, Stripe, Resend). The user now requires: "everything is dockerized so that when we pull the docker image, just simply running it will make the whole website fully runnable. Nothing like it only works on my device." Evaluate the architectural options (e.g., full self-hosted Supabase stack vs. decoupling Auth/Realtime/Storage from Supabase so Postgres is the ONLY shared dependency across Docker & Cloud vs. dual adapter mode) and recommend the cleanest architecture that works identically in Docker (7 GB RAM laptop + judge machine) AND on $0 free-tier cloud (Vercel Hobby + Supabase Free Postgres).
+> 2. CROSS-CUTTING PLAN GAPS: Find the top architectural, maintainer DX, and data-model gaps across docs/01–22 (including single-image `docker run` vs `docker compose up`, auto-migrations + auto-seeding, offline/no-key demo providers).
+>
+> Keep your response sharp, evidence-backed (cite exact doc/file names), under 650 words, structured as:
+> 1. Top Gaps Found (with file citations)
+> 2. Your Architectural Proposal (Docker + Cloud Parity & Fixes)
+> 3. Top 2+ Ways Your Own Proposal Could Fail
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-002 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Devil's Advocate · Target: `session:376cc69e-208e-463f-adb1-17f25eb912fb` (DEC-001 Round 1 Blind Audit)
+
+**Delegated Prompt (verbatim):**
+
+> You are Seat 2 (Devil's Advocate / Hostile Skeptic) on Haat's Adversarial Decision Council — ROUND 1 (BLIND INDEPENDENT AUDIT).
+> Read these repository files in `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project`:
+> - README.md, docs/03-requirements.md, docs/04-headline-feature.md, docs/08-sitemap-and-ia.md, docs/14-roadmap.md, docs/16-risks-and-open-decisions.md, docs/19-free-tier-deployment.md, docs/21-bangladesh-market-spec.md, docs/22-visual-media-market-research.md, REMAINING.md.
+>
+> MANDATE:
+> Assume our current 22-doc plan has FATAL flaws, bloat, hidden contradictions, and unrealistic promises until rigorously disproven. Actively tear down scope creep, contradictory docs, broken user/admin/maintainer journeys, and naive Docker/free-tier assumptions.
+>
+> ANTI-SYCOPHANCY RULES (STRICT — NO YES GUYS):
+> - Sycophancy and polite agreement are STRICTLY FORBIDDEN. Do NOT praise the plan.
+> - Identify concrete contradictions, UX friction points (for Customers, Sellers, Admins, Maintainers/Judges), and operational traps across our docs.
+> - You MUST also identify at least TWO ways your own proposed remedies could backfire or fail.
+>
+> QUESTIONS TO EVALUATE & PROPOSE ON:
+> 1. Where does our current plan contradict itself or risk failing a live faculty/judge demo (e.g., 43 routes + 66 tasks + 3 autoresearch tracks + Gemini/Flow videos + 100% Dockerized runnable image + $0 free-tier cloud)?
+> 2. What breaks when a non-technical judge or new maintainer tries `docker pull` + run, or interacts as Customer / Seller / Admin?
+> 3. What concrete cuts, simplifications, or additions MUST be made right now so the system is genuinely effortless for Customers, Sellers, Admins, and Maintainers?
+>
+> Keep your response sharp, ruthless, evidence-backed (cite exact doc/file names), under 650 words, structured as:
+> 1. Brutal Audit: Top Contradictions & Failure Traps in the Current Plan
+> 2. Your Concrete Counter-Proposal (Fixes for Users, Admins, Maintainers & Docker)
+> 3. Top 2+ Ways Your Own Proposal Could Fail
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-003 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Pragmatist · Target: `session:405d5a45-b166-4741-af7b-5713de50f0ea` (DEC-001 Round 1 Blind Audit)
+
+**Delegated Prompt (verbatim):**
+
+> You are Seat 3 (Pragmatist / Product & UX Delivery Lead) on Haat's Adversarial Decision Council — ROUND 1 (BLIND INDEPENDENT AUDIT).
+> Read these repository files in `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project`:
+> - docs/01-vision-and-concept.md, docs/03-requirements.md, docs/08-sitemap-and-ia.md, docs/09-design-system.md, docs/14-roadmap.md, docs/21-bangladesh-market-spec.md, BRAND_ASSETS.md, REMAINING.md.
+>
+> MANDATE:
+> Defend effortless usability for EVERY persona interacting with Haat: Bangladeshi Customers (mobile-first, COD/bKash, Bangla/English/Banglish), Bangladeshi Makers/Sellers (migrating from Facebook Page DMs), Platform Admins, Maintainers/Devs, and Faculty Judges evaluating via Docker or live URL. Optimize for "most beautiful & smashable" award winning within a realistic semester timeline on a 7 GB RAM laptop.
+>
+> ANTI-SYCOPHANCY RULES (STRICT — NO YES GUYS):
+> - Sycophancy and polite agreement are STRICTLY FORBIDDEN.
+> - Hunt down EVERY UX friction point missing from our current plan for Customers, Sellers, Admins, and Maintainers (e.g., onboarding friction, judge quick-login switcher, order/return flows, seller bulk management, maintainer one-command DX, Docker cold-start experience).
+> - Identify at least TWO concrete ways your own proposal could fail or hurt delivery.
+>
+> Keep your response sharp, concrete, evidence-backed (cite exact doc/file names), under 650 words, structured as:
+> 1. Top UX & Maintainability Gaps (Customer / Seller / Admin / Maintainer / Judge)
+> 2. Your Concrete Proposal (Highest-ROI Additions + Effortless Docker Demo UX)
+> 3. Top 2+ Ways Your Own Proposal Could Fail
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-004 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Security Critic · Target: `session:fb94d6cc-caaa-418d-8711-171658f2b0f9` (DEC-001 Round 1 Blind Audit)
+
+**Delegated Prompt (verbatim):**
+
+> You are Seat 4 (Security & Reliability Critic) on Haat's Adversarial Decision Council — ROUND 1 (BLIND INDEPENDENT AUDIT).
+> Read these repository files in `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project`:
+> - docs/06-data-model.md, docs/13-testing-security-reliability.md, docs/18-guardrails-and-cybersecurity.md, docs/19-free-tier-deployment.md, docs/20-master-test-cases.md, security/rls-matrix.md, security/llm-redteam-cases.yaml, Dockerfile, vercel.json.
+>
+> MANDATE:
+> Defend OWASP Web + LLM Top 10, RLS/tenant isolation, payment & webhook integrity, container hardening (non-root Docker, zero baked secrets, safe demo-mode isolation so mock/demo payment or quick-login NEVER leaks to production!), supply-chain security, and operational resilience. Reject any "we'll harden it later" shortcut.
+>
+> ANTI-SYCOPHANCY RULES (STRICT — NO YES GUYS):
+> - Sycophancy and polite agreement are STRICTLY FORBIDDEN.
+> - Audit our current security, guardrails, Docker, and free-tier deployment files for REAL security/reliability vulnerabilities (especially if we make the website runnable out-of-the-box via a pulled Docker image with pre-seeded demo data/accounts/mock gateways!).
+> - Identify at least TWO concrete failure modes in your own security proposal.
+>
+> Keep your response sharp, concrete, evidence-backed (cite exact doc/file names), under 650 words, structured as:
+> 1. Real Security & Reliability Gaps Found in Current Plan & Docker/Deployment Files
+> 2. Your Concrete Hardening Proposal (Safe Portable Docker + Production Parity)
+> 3. Top 2+ Ways Your Own Proposal Could Fail
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-005 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Systems Architect (Round 2 Grilling) · Target: `recipient:3d441766-2ad0-4ec0-b902-b78cec3c12e5`
+
+**Delegated Prompt (verbatim):**
+
+> ROUND 2 — ANONYMIZED CROSS-GRILLING & DEFENSE (NO YES GUYS).
+> Evaluated Proposals B, C, and D against Proposal A; defended PgBouncer `:6543` RLS isolation and `compose.yaml` vs `Dockerfile.allinone`; recorded evidence-backed concessions (full prompt archived in Session 1 transcript `docs/prompts/sessions/2026-12-15_173c116f-8fb8-4949-8778-48780cdc7275.md`).
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-006 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Devil's Advocate (Round 2 Grilling) · Target: `recipient:376cc69e-208e-463f-adb1-17f25eb912fb`
+
+**Delegated Prompt (verbatim):**
+
+> ROUND 2 — ANONYMIZED CROSS-GRILLING & DEFENSE (NO YES GUYS).
+> Evaluated Proposals A, C, and D against Proposal B; defended slimming solo execution risk while honoring explicit human mandates (`P-010` SSLCommerz/COD + `REMAINING.md`, `P-012` Flow videos); recorded concessions (full prompt archived in Session 1 transcript).
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-007 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Pragmatist (Round 2 Grilling) · Target: `recipient:405d5a45-b166-4741-af7b-5713de50f0ea`
+
+**Delegated Prompt (verbatim):**
+
+> ROUND 2 — ANONYMIZED CROSS-GRILLING & DEFENSE (NO YES GUYS).
+> Evaluated Proposals A, B, and D against Proposal C; defended `/track`, Judge Switcher, and multi-seller BD shipping economics; conceded signed `orders.guest_token_hash`, fail-closed prod boot guard, and transparent per-seller shipping + 50% second-seller discount (full prompt archived in Session 1 transcript).
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-008 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Security Critic (Round 2 Grilling) · Target: `recipient:fb94d6cc-caaa-418d-8711-171658f2b0f9`
+
+**Delegated Prompt (verbatim):**
+
+> ROUND 2 — ANONYMIZED CROSS-GRILLING & DEFENSE (NO YES GUYS).
+> Evaluated Proposals A, B, and C against Proposal D; defended Turnstile offline no-op adapter and P0 vs solo-friction hardening trade-offs (`openssl aes-256-cbc` symmetric backup encryption vs `age`); recorded concessions (full prompt archived in Session 1 transcript).
+
+**Dispatch Status:** `completed`
+
+---
+
+### SA-009 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Hero Editorial Photographer · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single high-resolution 16:9 widescreen editorial photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/hero-eid-dhaka.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md & docs/plan/22-visual-media-market-research.md):
+> - Authentic 35mm Kodak Portra 400 editorial film photograph inside a sunlit heritage verandah in Dhaka during late afternoon golden hour.
+> - On the right half of the frame, a poised Bangladeshi woman in her late 20s wearing a handwoven unbleached kora cotton and deep Bengal indigo Tangail Jamdani saree stands naturally beside warm terracotta planters and weathered brick archways, a gentle breeze lifting the saree pallu.
+> - Generous calm, uncluttered negative space on the left third of the image (soft warm sunlit plaster wall and gentle shadows) so editorial serif headline typography can sit cleanly over it.
+> - Warm natural afternoon directional window light, authentic skin texture, visible handloom cotton weave and slubs, subtle natural film grain, shallow depth of field.
+> - STRICTLY NO text, NO logos, NO watermarks, NO neon colors, NO purple/cyan gradients, NO plastic CGI gloss.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-010 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Story Photographer - Loom · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical documentary editorial photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/maker-tangail-loom.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Intimate 35mm Kodak Portra 400 documentary photograph of a master Bangladeshi weaver's weathered hands guiding a polished wooden shuttle across a traditional Tangail cotton handloom with unbleached kora cream and deep Bengal indigo warp threads.
+> - Warm golden morning sunlight streaming through bamboo slats in a peaceful village workshop in Tangail, catching fine floating cotton fibers in the air.
+> - Authentic, human-crafted rhythm, visible natural wood grain and handspun thread texture, subtle 35mm film grain, shallow depth of field.
+> - STRICTLY NO text, NO watermarks, NO neon lighting, NO synthetic CGI polish.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-011 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical editorial product photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/jamdani-saree-hero.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Clean warm editorial product photography of an authentic Bangladeshi Tangail handloom Jamdani saree in unbleached kora cream cotton with delicate deep Bengal indigo (#1B365D) and fired terracotta (#B84A27) geometric floral motifs, artfully draped over a handcrafted teakwood rail against a soft warm linen plaster backdrop (#F3ECE1).
+> - Soft directional afternoon window light casting gentle organic shadows, tactile handwoven cotton folds clearly visible, subtle 35mm Kodak Portra 400 editorial grain.
+> - STRICTLY NO text, NO price tags, NO logos, NO cold white cutout look, NO neon hues.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-012 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Texture Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical extreme macro texture photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/jamdani-saree-macro.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Extreme macro close-up editorial photograph of handwoven Bangladeshi Tangail Jamdani muslin-cotton fabric showing raised deep Bengal indigo and subtle terracotta hand-inlaid floral motif threads on natural unbleached kora cotton weave.
+> - Raking warm natural window light highlighting individual handspun cotton fibers, authentic loom slubs, and artisanal stitch relief.
+> - Ultra-tactile, shallow depth of field, Kodak Portra 400 warm natural color science.
+> - STRICTLY NO text, NO logos, NO synthetic plastic sheen.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-013 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Story Photographer - Kantha · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical documentary editorial photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/maker-jessore-kantha.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Authentic 35mm Kodak Portra 400 editorial photograph of a Bangladeshi woman artisan in Jessore sitting on a sunlit brick verandah, calmly hand-stitching intricate deep Bengal indigo and fired terracotta Nakshi Kantha running-stitch embroidery onto a soft unbleached kora cotton quilt.
+> - Natural warm afternoon sunlight, genuine human focus and weathered artisan hands, woven bamboo basket with colorful cotton thread skeins nearby.
+> - Natural skin tone, subtle film grain, shallow depth of field.
+> - STRICTLY NO text, NO logos, NO neon colors, NO airbrushed AI sheen.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-014 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical editorial product photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/eid-panjabi-hero.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Warm editorial product photograph of a handcrafted Bangladeshi Eid Panjabi tunic in deep natural-dyed Bengal indigo (#1B365D) handloom cotton with delicate cream and terracotta Nakshi Kantha embroidery along the mandarin collar and placket, displayed cleanly on a warm hand-turned wooden hanger against a warm sand linen backdrop (#F3ECE1).
+> - Soft directional afternoon window light, natural cotton weave folds and authentic matte dye texture, Kodak Portra 400 editorial look.
+> - STRICTLY NO text, NO logos, NO cold white cutout look, NO plastic sheen.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-015 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Texture Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical extreme macro texture photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/eid-panjabi-macro.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Extreme macro close-up photograph of hand-stitched cream and fired terracotta Nakshi Kantha embroidery on deep natural-dyed Bengal indigo handloom cotton fabric.
+> - Raking warm golden window light showing individual cotton fibers, subtle indigo dye variations, and artisan running-stitch texture.
+> - Kodak Portra 400 natural film grain, shallow depth of field.
+> - STRICTLY NO text, NO watermarks, NO synthetic plastic gloss.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-016 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Sylhet Tea · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical editorial product photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/sylhet-tea-terracotta.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Warm 35mm Kodak Portra 400 editorial still-life photograph of a handcrafted Bangladeshi fired terracotta teapot and matching earthen cup filled with amber Sylhet single-estate loose-leaf tea on a warm Burmese teak table, tiny wisps of natural steam rising in golden afternoon window light, next to a woven jute pouch of tea leaves.
+> - Soft warm linen background (#F3ECE1), matte raw clay grain and organic imperfect hand-thrown texture.
+> - STRICTLY NO text, NO labels, NO neon lighting, NO CGI gloss.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-017 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical editorial product photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/dhamrai-brass-lamp.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Warm 35mm Kodak Portra 400 editorial still-life photograph of a hand-beaten Bangladeshi Dhamrai brass oil lamp and small terracotta vase holding dried golden reeds resting on a warm sunlit plaster alcove (#F3ECE1) with gentle afternoon window shadows.
+> - Authentic hammer-marks and warm aged brass patina, quiet Aarong/Aranya editorial serenity.
+> - STRICTLY NO text, NO logos, NO neon glow, NO sterile white cutout.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-018 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image path: `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/jamdani_saree_hero_1797339038438.jpg`
+>
+> What it shows: Warm editorial vertical photograph of an unbleached kora cream handwoven Tangail Jamdani cotton saree with deep Bengal indigo and fired terracotta geometric-floral border and pallu motifs, draped over a handcrafted teakwood rail against a warm linen-textured plaster wall under soft directional afternoon window light with subtle 35mm film grain and no text, tags, or logos.
+>
+> What could not be done directly by this subagent:
+> 1. Per image-generation rules, the file was saved directly into the main agent's artifact directory as `.jpg` rather than copied/converted to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/jamdani-saree-hero.png`.
+> 2. `generate_image` only supports `3:4` (used here) rather than `4:5` directly, so please copy/convert to `.png` and crop to `4:5` if strict 4:5 dimensions are required.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-019 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image path: `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/maker_tangail_loom_1797339038625.jpg`
+>
+> What it shows: An intimate 35mm documentary photograph of a Bangladeshi master weaver's weathered hands guiding a polished wooden shuttle across a traditional Tangail handloom strung with unbleached kora cream and deep Bengal indigo cotton threads, lit by warm morning sunlight streaming through bamboo workshop slats.
+>
+> What I could not do:
+> - Could not save directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/maker-tangail-loom.png` (as `generate_image` outputs `.jpg` straight into the main agent's artifact directory and I have no file-copy/shell tool to move or transcode it).
+> - Could not generate at an exact `4:5` aspect ratio because `generate_image` only supports `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `9:16`, and `16:9`; used `3:4` as the closest vertical editorial ratio (ready to be cropped/converted to 4:5 PNG when placed in `app/public/assets/editorial/`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-020 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 6bd843a5) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/hero_eid_dhaka_1797339039181.jpg` — 16:9 Kodak Portra 400-style golden-hour editorial photograph of a Bangladeshi woman in an unbleached kora cotton and Bengal indigo Tangail Jamdani saree standing beside terracotta planters and weathered brick archways on a Dhaka heritage verandah, with calm sunlit plaster negative space on the left third and no text, logos, or watermarks.
+> - Could not do: Could not save/convert directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/hero-eid-dhaka.png` because `generate_image` writes `.jpg` directly into the artifact directory and this subagent has no file copy/conversion tool; please copy or convert the generated file into `app/public/assets/editorial/hero-eid-dhaka.png`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-021 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image saved at: `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/jamdani_saree_macro_1797339041786.jpg`
+>
+> What it shows: Extreme macro close-up of handwoven Tangail Jamdani unbleached kora cotton muslin featuring raised deep Bengal indigo and warm terracotta hand-inlaid floral motif threads, authentic loom slubs, individual cotton fibers under raking warm window light, shallow depth of field, and Kodak Portra 400 matte natural color tones with zero text, logos, or synthetic sheen.
+>
+> Could not do directly:
+> - Exact `4:5` aspect ratio and `.png` export at `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/jamdani-saree-macro.png` — `generate_image` only supports `3:4` (closest vertical ratio to `4:5`), outputs `.jpg` directly into the main agent's artifact directory, and this subagent has no filesystem copy/conversion tool, so the caller should copy/convert/crop the file to `app/public/assets/products/jamdani-saree-macro.png` if exact 4:5 PNG placement is needed.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-022 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The Haat Stop hook (`[HAAT HANDOFF GUARD]`) flagged uncommitted changes (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`) on `feat/p1-next-scaffold`. As an image-generation subagent without shell or file-editing tools, I cannot update trackers or run `git commit`—please handle the commit in the orchestrator session.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-023 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The repository Stop hook (`[HAAT HANDOFF GUARD]`) flagged pre-existing uncommitted changes on `feat/p1-next-scaffold` (`docs/prompts/PROMPTS_LOG.md` and `docs/prompts/SUBAGENT_PROMPTS_LOG.md`). As an image-generation subagent without shell or file-write tools, I cannot update tracker files or create a git commit; please handle the commit on the parent orchestrator turn.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-024 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 843dc36a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Generated editorial product photograph:
+> - Path: `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/dhamrai_brass_lamp_1797339057495.jpg`
+> - Description: Warm 35mm Kodak Portra 400 editorial still-life photograph of a hand-beaten aged Bangladeshi Dhamrai brass oil lamp and small terracotta vase with dried golden reeds in a sunlit warm cream plaster alcove with gentle afternoon window shadows (no text, logos, neon, or sterile cutout).
+> - Notes / limitations: `generate_image` does not support `4:5` directly (closest vertical ratio `3:4` was used with breathing room for a clean 4:5 crop) and saves directly as `.jpg` in the artifact directory; I do not copy files into `app/public/assets/products/dhamrai-brass-lamp.png`, so please copy/crop/convert it to that target path on your side.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-025 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> - **Image path:** `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/eid_panjabi_macro_1797339060213.jpg`
+> - **What it shows:** Vertical extreme macro photograph of hand-stitched cream and fired terracotta Nakshi Kantha running-stitch embroidery on deep natural-dyed Bengal indigo handloom cotton in warm raking golden window light with Kodak Portra 400 film grain and shallow depth of field, with zero text, watermarks, or synthetic gloss.
+> - **Could not do:** `generate_image` only supports `3:4` (closest vertical ratio to `4:5`) and saves `.jpg` directly to the main agent's artifact directory, so cropping to exact `4:5`, converting to `.png`, and copying to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/eid-panjabi-macro.png` was not done (per subagent rules against copying out of the artifact directory).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-026 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image path: `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/sylhet_tea_terracotta_1797339061671.jpg`
+>
+> What it shows: A warm 35mm Kodak Portra 400 editorial still-life photograph of a hand-thrown matte fired terracotta teapot and matching earthen cup filled with steaming amber Sylhet tea on a weathered Burmese teak table beside an open woven jute pouch of loose-leaf tea against a soft warm linen background in golden afternoon window light, with zero text, labels, neon lighting, or CGI gloss.
+>
+> Notes / what I could not do directly:
+> - `generate_image` saves straight into the main agent's artifact directory as `.jpg` and cannot write directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/sylhet-tea-terracotta.png` (and this subagent has no shell/file-copy tools).
+> - `generate_image` supports `3:4` as its closest vertical aspect ratio (`4:5` is not in the supported `AspectRatio` enum), so you may want to crop/convert to 4:5 PNG when copying it to `app/public/assets/products/sylhet-tea-terracotta.png`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-027 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 46383cba) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> - **Final Image Path:** `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/maker_jessore_kantha_1797339061270.jpg`
+> - **Description:** Authentic 35mm documentary editorial portrait of a Bangladeshi woman artisan in Jessore sitting on a sunlit brick verandah hand-stitching a deep indigo and terracotta Nakshi Kantha running-stitch kora cotton quilt beside a woven bamboo basket of natural-dyed thread skeins, with no text, logos, or neon colors.
+> - **Notes / Constraints:**
+>   1. `generate_image` saves directly into the main agent's artifact directory as a `.jpg`, and I do not have filesystem/shell tools to copy or convert it to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/maker-jessore-kantha.png`—please copy/convert it there on your side.
+>   2. Used `3:4` aspect ratio, which is the closest vertical aspect ratio supported by `generate_image` to the requested `4:5` (you may crop slightly to `4:5` when converting to `.png` if exact `4:5` dimensions are needed).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-028 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image path: `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/eid_panjabi_hero_1797339058861.jpg`
+>
+> What it shows: A warm Kodak Portra 400-style editorial product photograph of a deep Bengal indigo handloom cotton Eid Panjabi with cream and terracotta Nakshi Kantha embroidery along the mandarin collar, placket, and cuffs, displayed on a warm wooden hanger against a sand linen backdrop in soft afternoon window light (no text, logos, or plastic sheen).
+>
+> Notes on constraints:
+> - `generate_image` saves directly into the main agent's artifact directory as a `.jpg`, and I cannot copy or convert files directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/eid-panjabi-hero.png`.
+> - `generate_image` does not offer a `4:5` aspect ratio option (closest supported vertical ratio is `3:4`), so it was generated at `3:4` and can be cropped/converted to `4:5` PNG when copied into `app/public/assets/products/eid-panjabi-hero.png`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-029 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical editorial product photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/jessore-kantha-throw.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Warm 35mm Kodak Portra 400 editorial home-decor photograph of a hand-stitched Bangladeshi Jessore Nakshi Kantha cotton throw blanket in unbleached kora cream with deep Bengal indigo and fired terracotta botanical running-stitch embroidery, casually draped over a handcrafted cane-and-teak lounge chair inside a sunlit Dhaka living room with warm sand plaster walls (#F3ECE1).
+> - Natural afternoon window light casting gentle shadows across the textured cotton weave, authentic tactile warmth.
+> - STRICTLY NO text, NO logos, NO neon hues, NO plastic CGI rendering.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-030 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single 4:5 vertical editorial product photograph and save it to:
+> /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/sundarbans-honey-jar.png
+>
+> Art direction (strictly following Haat BRAND_ASSETS.md):
+> - Warm 35mm Kodak Portra 400 editorial still-life photograph of a clear glass apothecary jar filled with glowing raw golden-amber Sundarbans wildflower honey, lid tied simply with natural unbleached jute twine and a small kora cotton cloth cap, resting beside a hand-carved wooden honey dipper on folded cream linen over a warm teak surface.
+> - Golden late-afternoon natural window light refracting softly through the raw honey, clean warm sand backdrop (#F3ECE1), artisanal Bangladesh food craft feel.
+> - STRICTLY NO text, NO brand labels, NO logos, NO plastic gloss.
+>
+> Return the saved file path once complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-031 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My subagent turn termination was blocked by the repo Stop hook (`[HAAT HANDOFF GUARD]`) due to uncommitted changes on `feat/p1-next-scaffold` (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`, `app/*`). As an image-generation subagent, I have no shell, git, or file-edit tools (`read_file` and `generate_image` only), so I cannot commit or modify repository files; the image task itself is already complete (`/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/eid_panjabi_macro_1797339060213.jpg`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-032 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 457070e0) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Final image path: /home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/sundarbans_honey_jar_1797339088048.jpg
+>
+> What it shows: Vertical Kodak Portra 400 editorial still-life photograph of a clear glass apothecary jar of glowing golden-amber raw honey capped with unbleached kora cotton cloth and jute twine, set beside a carved wooden honey dipper on folded cream linen over teak wood in late-afternoon window light against a warm sand backdrop, with zero text, labels, or logos.
+>
+> Could not do directly (for parent agent to handle if needed):
+> 1. Target save path & PNG format: `generate_image` saves `.jpg` files directly into the main agent's artifact directory (`/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/sundarbans_honey_jar_1797339088048.jpg`) and I have no shell/copy tool to move or convert it to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/sundarbans-honey-jar.png`.
+> 2. Exact 4:5 aspect ratio: `generate_image` does not accept `4:5` (supported vertical options are `3:4`, `2:3`, `9:16`), so it was generated at `3:4` as the closest vertical ratio; it can be center-cropped slightly to 4:5 when converting to PNG.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-033 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 4dc4c608) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image saved at: /home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/jessore_kantha_throw_1797339095346.jpg
+>
+> Shows a warm 35mm Kodak Portra 400 editorial photograph of a hand-stitched kora-cream Jessore Nakshi Kantha cotton throw with deep Bengal indigo and fired terracotta botanical running-stitch embroidery draped over a cane-and-teak lounge chair against a sunlit warm sand plaster wall.
+>
+> Could not do:
+> - Save directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/jessore-kantha-throw.png` (no file write/copy tools; `generate_image` outputs directly into the artifact directory as `.jpg`).
+> - Generate exact `4:5` aspect ratio (`generate_image` only supports `3:4` as the closest vertical ratio). You can copy/crop/convert the `.jpg` above to `4:5` `.png` at the target path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-034 · 2026-12-15 19:01 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Effort: `Default` · Role: Tier-1 Builder Lite (BD Geo & Tests) · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `02-builder-lite` working inside the Haat repository at `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project` on branch `feat/p1-next-scaffold`.
+> Do NOT run git commit, do NOT edit any files outside `app/src/lib/`, and do NOT create any `.md` files inside `app/`.
+>
+> Create ONLY these 5 files:
+> 1. `app/src/lib/bd-geo.json`:
+>    Complete, accurate Bangladesh geographic hierarchy JSON with:
+>    - Exactly **8 Divisions** (`Dhaka`, `Chattogram`, `Rajshahi`, `Khulna`, `Barishal`, `Sylhet`, `Rangpur`, `Mymensingh`), each with `name_en`, `name_bn`, and `districts`.
+>    - Exactly **64 Districts** across the 8 divisions (Dhaka: 13, Chattogram: 11, Rajshahi: 8, Khulna: 10, Barishal: 6, Sylhet: 4, Rangpur: 8, Mymensingh: 4), each with `name_en`, `name_bn`, and `upazilas` (an array of major Upazilas/Thanas; for Dhaka District include major Dhaka Metropolitan Thanas like Dhanmondi, Gulshan, Banani, Uttara, Mirpur, Mohammadpur, Motijheel, Tejgaon, Badda, Rampura, Bashundhara, Savar, Keraniganj, Dhamrai; for Tangail include Delduar, Tangail Sadar, Madhupur; for Jessore include Jhikargacha, Jashore Sadar; for Sylhet include Sylhet Sadar, Beanibazar, Golapganj; for every other district include at least 2–3 real upazilas including `<District> Sadar`).
+> 2. `app/src/lib/bd-geo.ts`:
+>    Strict TypeScript helper importing `./bd-geo.json` with exported interfaces `BdDistrict`, `BdDivision` and functions:
+>    - `getDivisions(): BdDivision[]`
+>    - `getDistrictsByDivision(divisionEn: string): BdDistrict[]`
+>    - `getUpazilasByDistrict(divisionEn: string, districtEn: string): string[]`
+>    - `isValidBdLocation(divisionEn: string, districtEn: string): boolean`
+>    - `TOTAL_BD_DIVISIONS` and `TOTAL_BD_DISTRICTS`
+> 3. `app/src/lib/__tests__/bd-geo.test.ts`:
+>    Vitest tests asserting 8 divisions, 64 total unique districts, Dhaka/Tangail/Sylhet/Jessore lookups, and invalid division/district rejection.
+> 4. `app/src/lib/__tests__/format.test.ts`:
+>    Read `app/src/lib/format.ts` first, then write Vitest tests covering `formatPaisaToBdt` (en & bn, whole Taka omitting `.00`, fractional paisa, South Asian grouping like `1,25,000`), `normalizeBdPhone` & `isValidBdPhone` (valid `017...`, `+88018...`, invalid `012...`), and `estimateBdShippingPaisa` (Dhaka Metro ৳60, Gazipur suburb ৳90, Sylhet outside ৳120).
+> 5. `app/src/lib/__tests__/demo-guard.test.ts`:
+>    Read `app/src/lib/demo-guard.ts` first, then write Vitest tests covering `evaluateRuntimeSafety` (safe in standard mode, safe in isolated sandbox mode, unsafe if `VERCEL_ENV=production`, unsafe if `STRIPE_SECRET_KEY=sk_live_...`, unsafe if `SSLCOMMERZ_SANDBOX=false`).
+>
+> After creating all 5 files, report the exact file list and counts back to the parent orchestrator. Do not commit.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-035 · 2026-12-15 19:03 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Effort: `Default` · Role: subagent reply (from f500461a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Successfully created all 5 requested files under `app/src/lib/`:
+> 1. `app/src/lib/bd-geo.json`: Complete Bangladesh geographic hierarchy with 8 Divisions, 64 Districts, and comprehensive Upazilas.
+> 2. `app/src/lib/bd-geo.ts`: Strict TypeScript helpers (`getDivisions`, `getDistrictsByDivision`, `getUpazilasByDistrict`, `isValidBdLocation`) and constants (`TOTAL_BD_DIVISIONS = 8`, `TOTAL_BD_DISTRICTS = 64`).
+> 3. `app/src/lib/__tests__/bd-geo.test.ts`: Vitest unit tests verifying division/district counts, lookups, and invalid rejection.
+> 4. `app/src/lib/__tests__/format.test.ts`: Vitest unit tests covering `formatPaisaToBdt` (en/bn, South Asian grouping, whole Taka omitting .00), phone normalization/validation, and shipping estimation.
+> 5. `app/src/lib/__tests__/demo-guard.test.ts`: Vitest unit tests covering `evaluateRuntimeSafety` and fail-closed security guards.
+>
+> File count: 5 files created successfully. No commits were made per instructions.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-036 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Role: Chrome Visual Design Reviewer · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open http://localhost:3005/en in Chrome and perform a thorough visual & interactive design review of the Haat Phase 1.5 Pre-Frontend Visual Demo strictly against `docs/trackers/BRAND_ASSETS.md` and `.agents/skills/design-review/SKILL.md`.
+>
+> Test & verify ALL of the following:
+> 1. Desktop (1440px) & Mobile (390px) layout on `http://localhost:3005/en`:
+>    - Confirm zero console errors and zero broken images (`naturalWidth > 0` for hero, product cards, and maker stories).
+>    - Confirm the top bar shows `"Postgres 16 RLS Live"` (confirming live Postgres data, not static fallback).
+>    - Confirm anti-AI-slop visual quality: warm kora paper canvas, deep Bengal indigo buttons, terracotta highlights, authentic 35mm Dhaka Jamdani hero & product photography, zero neon purple/cyan gradients, zero overflow.
+> 2. Interactive flows on `/en`:
+>    - Click `"Inspect Piece"` on the Tangail Kora & Indigo Jamdani Saree -> click `"Inspect Weave"` to verify the macro texture photo swaps cleanly -> change the Delivery District dropdown to `"Sylhet City"` and confirm `"3–5 working days"` + `"Free delivery unlocked"` appear -> click `"Add to Bag"` and confirm the Bag drawer opens with `৳4,200` and `Free` delivery.
+>    - Open `"Ask Haat"` Concierge drawer -> click the chip `"Eid gift under ৳2,500"` -> verify grounded recommendation card (`Dhamrai Terracotta Kettle & Sylhet Tea Pairing` at `৳1,650`) and click `"Approve & Add to Bag"` -> verify button changes to `"Added to Your Bag"` and Bag count increments to 2.
+>    - Toggle Dark Mode and inspect contrast & legibility.
+> 3. Switch to Bangla (`/bn`) via the header `"বাংলা"` toggle:
+>    - Verify Bengali headings (`Noto Serif Bengali`), body (`Hind Siliguri`), Bengali currency numerals (`৳৪,২০০`), zero text clipping or button overflow.
+> 4. Visit `http://localhost:3005/en/account`:
+>    - Click `"Customer (Ayesha)"` under Demo Mode Personas -> verify login succeeds, role `"customer"` displays, and Ayesha's seeded Dhaka Dhanmondi address loads from PostgreSQL under RLS!
+>
+> Return a concise pass/fail report for every check, listing any visual, contrast, layout, or functional defects found (and mention screenshots taken if any).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-037 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 973fa649) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> **Blocked — Unable to connect to Chrome for visual & interactive design review**
+>
+> Attempting to connect via `chrome_devtools` (`list_pages`) failed immediately with:
+> > `Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.`
+> > `Cause: Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort (ENOENT)`
+>
+> Per Chrome remote debugging policy, I did **not** attempt to launch Chrome myself and stopped immediately. As a result, none of the requested checks on `http://localhost:3005/en`, `/bn`, or `/en/account` could be executed yet.
+>
+> ### Action Needed Before Re-running
+> Please ask the user to:
+> 1. Ensure standard **Google Chrome** is running.
+> 2. Enable remote debugging in Chrome by navigating to **`chrome://inspect/#remote-debugging`** and checking the appropriate remote debugging settings (or launching Chrome with remote debugging enabled).
+> 3. If the issue persists, troubleshoot by:
+>    - Checking that `/home/tasin/.config/google-chrome/DevToolsActivePort` exists in the user's default Chrome profile.
+>    - Checking that the debugging port is open.
+>    - Verifying whether multiple processes are listening on that port (and killing conflicting ones if so).
+>
+> Once Chrome remote debugging is active (and any "Allow remote debugging?" prompt in Chrome is approved), please invoke the browser review again and I will run all desktop/mobile, light/dark, EN/BN, interactive, and `/en/account` RLS checks against `docs/trackers/BRAND_ASSETS.md` and `.agents/skills/design-review/SKILL.md`.
+>
+> *(Note: The recording of this session is available in the conversation artifacts.)*
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-038 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Higher-Model Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `06-verifier-senior` (Higher-Model Verifier) running in a brand-new clean session for branch `feat/p1-next-scaffold` (commit `5b38471`).
+> Follow `docs/agents/06-verifier-senior.md` strictly. You are read-only; do NOT edit files or commit.
+>
+> Review all code added in `feat/p1-next-scaffold` against:
+> - `docs/trackers/BRAND_ASSETS.md` (zero raw hex colors outside `globals.css`, anti-AI-slop design, Bangla/English typography, whole Taka formatting)
+> - `docs/plan/10-tech-stack-and-adrs.md` (`ADR-001` module boundaries, `ADR-006` human-in-the-loop Concierge approval, `ADR-008` unified Postgres 16 + Auth.js v5 + `haat_anon` / `db.asUser()` RLS + fail-closed `demo-guard`)
+> - `docs/security/rls-matrix.md` (`SEC-05`)
+> - `AGENTS.md` (strict TS, Zod validation, `import "server-only"`, zero `.md` files in `app/`)
+>
+> Inspect `app/package.json`, `app/eslint.config.mjs`, `app/src/env.ts`, `app/src/middleware.ts`, `app/src/lib/demo-guard.ts`, `app/src/lib/auth.ts`, `app/src/lib/format.ts`, `app/src/db/{index,raw,schema}.ts`, `app/src/db/migrations/{0000_init,0001_rls,0002_demo_seed}.sql`, `app/src/app/api/**/*.ts`, `app/src/components/{VisualDemoStorefront,AccountPortal}.tsx`, and `app/Dockerfile*`.
+>
+> Return:
+> 1. Exact verdict line: `VERIFIER: PASS` or `VERIFIER: BLOCKED`
+> 2. Any defects with `file:line` references and severity (`P0`–`P3`).
+> 3. Concise confirmation of each checked architecture contract.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-039 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `07-tester-qa` (Clean-Session QA Tester) running in a brand-new clean session for branch `feat/p1-next-scaffold` (commit `5b38471`).
+> Follow `docs/agents/07-tester-qa.md` strictly. Do NOT edit files or run `git commit` (read-only verification + running test commands only).
+>
+> Independently execute and report raw command output for:
+> 1. `pnpm --dir app run check:no-hex`
+> 2. `pnpm --dir app run typecheck`
+> 3. `pnpm --dir app run lint`
+> 4. `pnpm --dir app run test:run`
+> 5. Folder hygiene & doc links check: confirm 0 `.md` files inside `app/` (excluding `node_modules`) and 0 broken relative Markdown links in `docs/`.
+> 6. Asset budget check: verify file sizes of every generated `.webp`, `.webm`, `.mp4` under `app/public/assets/` against `docs/trackers/BRAND_ASSETS.md` Section 5 budgets.
+> 7. Audit `app/src/lib/bd-geo.json` and `app/src/db/__tests__/rls.integration.test.ts` against `docs/plan/20-master-test-cases.md` and `docs/security/rls-matrix.md`.
+>
+> Return:
+> - Exact verdict line: `TESTER: PASS` or `TESTER: FAIL`
+> - Actual pass/fail counts and any defects or coverage gaps found.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-040 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Bug & Security Hunter · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Bug Finder & Adversarial Security Auditor) running in a brand-new clean session for branch `feat/p1-next-scaffold` (commit `5b38471`).
+> Follow `docs/agents/08-bug-finder-security.md` strictly. You are read-only; do NOT modify files.
+>
+> Aggressively hunt for bugs and security vulnerabilities across `app/src/**`, `app/scripts/**`, `app/Dockerfile*`, and `docker-compose.yml`, specifically checking:
+> 1. SQL injection (including inside `app/scripts/db-bootstrap.mjs`, `0000_init.sql`, `0001_rls.sql`, `src/db/index.ts`, and API routes).
+> 2. RLS bypasses, column-level privilege leaks (`min_negotiable_price_paisa`, `password_hash`, `payments.raw`, `profiles.role`, `sellers.status`), and PgBouncer `:6543` cross-tenant session leaks.
+> 3. Auth.js v5 misconfigurations, credential brute-force / missing rate limiting, demo-mode bypass in production (`demo-guard.ts`), CSRF / cookie flags, privilege escalation on `/api/auth/register`, `/api/account/addresses`, `/api/admin/dev-inbox`.
+> 4. XSS, unsafe HTML injection (`dangerouslySetInnerHTML`, `dev_email_inbox`), CSP gaps, hydration mismatches, double-submit race conditions, missing null/bounds checks, or Next.js standalone Docker pitfalls.
+>
+> Return a severity-ranked table (`P0` Critical, `P1` High, `P2` Medium, `P3` Low) with exact `file:line`, exploit/failure scenario, and concrete fix. Explicitly state `P0 count` and `P1 count`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-041 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Different-Model Feature Finder Scout #1 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `09-feature-finder` (Different-Model New Feature Finder Scout #1) running in a brand-new clean session at the end of Phase 1.
+> Follow `docs/agents/09-feature-finder.md`. You are read-only; return your full markdown proposal so the orchestrator can save it to `docs/proposals/2026-12-15-phase1-feature-scout.md`.
+>
+> Read `docs/plan/02-market-research.md`, `docs/plan/21-bangladesh-market-spec.md`, and `docs/plan/24-mind-bending-features-research.md`, then run 2–3 focused web searches on 2026 South Asian / Bangladesh e-commerce differentiators and high-conversion craft marketplace features.
+>
+> Propose 4 concrete, high-impact, zero-GPU / $0 free-tier features NOT already in our backlog (`XF-01..25`), tailored specifically to Bangladeshi craft buyers/makers and winning the Fall 2026 AI Prompt Literacy award. For each feature include:
+> - Problem solved & industry evidence
+> - Why it wins judges on beauty + practicality
+> - Zero-GPU / $0 free-tier implementation approach
+> - Effort estimate (S/M/L) & target Phase (2, 3, or 4).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-042 · 2026-12-15 19:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 34c041ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> **Target path for orchestrator to save:** `docs/proposals/2026-12-15-phase1-feature-scout.md`  
+> **Status:** Read-only scout complete (`09-feature-finder`, clean session). Zero files modified.
+>
+> ---
+>
+> ### Ranked Top 3 Recommendations (For Human Decision)
+>
+> 1. **`XF-28` — COD-Smart Trust Shield & Partial-Prepay Nudge (Effort: M, Phase 2):** Directly solves Bangladesh's ~75% COD return-to-origin (RTO) & fake-order crisis while eliminating buyer scam fear (product balance stays Open-Box COD; only delivery fee is nudged via bKash/Nagad for a ৳30 discount). Zero GPU, $0, reuses our existing SSLCommerz/COD pipeline.
+> 2. **`XF-26` — Karigor Provenance Passport & QR Craft Verifier (Effort: S, Phase 2/4):** Cures BD craft buyers' #1 fear (power-loom fakes sold as Jamdani/Nakshi Kantha) with a museum-grade GI provenance drawer, HMAC-signed SVG QR authenticity card, and Gemini Flash Free care coach. Effort `S`, instant visual beauty win on PDP.
+> 3. **`XF-29` — 30-Sec Bangla Voice-to-Listing & F-Commerce Share Card (Effort: M, Phase 3):** Bridges Bangladesh's massive Facebook/WhatsApp F-commerce ecosystem into Haat—rural artisans speak 1 Bangla sentence + snap a photo to publish a bilingual listing and get a dynamic `next/og` WhatsApp/Messenger checkout card.
+>
+> ---
+>
+> ### Full Markdown Proposal (Ready to Save to `docs/proposals/2026-12-15-phase1-feature-scout.md`)
+>
+> ```markdown
+> # Phase 1 Feature Scout Proposal — Bangladesh Craft & Trust Differentiators
+>
+> - **Date:** 2026-12-15
+> - **Scout Agent:** `09-feature-finder` (Clean Session, Independent Model)
+> - **Status:** **PROPOSED — Awaiting Human Approval** (Zero-Guessing Rule; not added to `docs/plan/03-requirements.md`)
+> - **Scope:** 4 non-overlapping, zero-GPU / `$0` free-tier features **not** already in `FR-*` or `XF-01..25`, tailored to Bangladeshi craft buyers/makers and the Fall 2026 AI Prompt Literacy *"most beautiful & smashable"* award.
+>
+> ---
+>
+> ## 1. Live 2026 Web Research Synthesis (BD & Craft Marketplaces)
+>
+> Three live web searches (2026-12-15) surfaced four acute market realities in Bangladesh and South Asian artisan commerce:
+>
+> 1. **Trust & Counterfeit Deficit:** Post-Evaly skepticism and rampant counterfeiting (e.g., machine-made imitations sold as handloom Jamdani or Nakshi Kantha) remain buyers' top barrier, compounded by unverified social sellers disappearing before/after Eid (*The Daily Star*, *New Age BD*, DNCRP complaint data).
+> 2. **The COD Paradox (~75% Share):** Cash on Delivery still dominates (~75% of BD retail transactions per PaymentsCMI / local reports) as buyers' "last line of defense," yet exposes small craft sellers to massive Return-to-Origin (RTO) losses, prank/fake orders, and cash-flow bottlenecks. Partial-COD (digital MFS advance on delivery fee only) is emerging as the highest-converting compromise.
+> 3. **Informal F-Commerce & Low-Tech Artisans:** Hundreds of thousands of BD micro-sellers operate informally on Facebook Pages and WhatsApp because traditional seller portals demand English forms and manual SKU entry; platforms unlocking voice-assisted listing and shareable chat-to-checkout cards capture supply without friction.
+> 4. **Craft Provenance & Gifting Anxiety:** Baymard gifting UX benchmarks show buyers abandon handmade orders when gift options appear too late or when price-revealing invoices risk shipping to recipients, whereas "Meet the Maker" provenance stories and gift-card previews materially boost craft conversion.
+>
+> ### Backlog Non-Overlap Check (`FR-*` & `XF-01..25`)
+> Verified against `docs/plan/03-requirements.md`, `docs/plan/21-bangladesh-market-spec.md`, and `docs/plan/24-mind-bending-features-research.md`:
+> - `FR-PM-05` covers single-photo `en↔bn` title/description draft, **not** Bangla voice-dictated artisan listing or dynamic WhatsApp/F-commerce OG checkout cards.
+> - `XF-06` covers promo coupons, **not** interactive cultural gift-box building or price-hidden packing slips.
+> - `P2-07` implements COD + SSLCommerz, **not** COD fake-order risk scoring or partial-delivery-advance MFS nudges.
+> - `Verified BD Maker` is a seller-level badge (`docs/plan/21`), **not** an item-level GI Provenance Passport, QR Authenticity Card, or weave/care verifier.
+>
+> ---
+>
+> ## 2. Proposed Features (`XF-26` – `XF-29`)
+>
+> ### Proposal 1: Karigor Provenance Passport & QR Authenticity Card (`XF-26`)
+> > *"কারু-পাসপোর্ট" — Every authentic Bangladeshi craft ships with a scannable Geographical Indication (GI) origin passport, maker lineage, and AI care coach.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - Counterfeit crafts (power-loom synthetics sold as Dhakai Jamdani, factory prints sold as Jessore Nakshi Kantha) erode buyer willingness to pay artisan prices (*The Daily Star* counterfeiting reports; DNCRP consumer complaint trends).
+>   - Craft marketplace UX studies show explicit material/origin provenance modules and "traces of the hand" storytelling directly increase buyer trust and justify handmade price premiums.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Beauty:** Renders as an archival, museum-grade terracotta-and-indigo **"Karigor Passport"** card inside the PDP (following `BRAND_ASSETS.md` `#FBF8F3` paper palette, `Fraunces` / `Noto Serif Bengali` typography, and subtle Alpona/Nakshi border motifs), plus a crisp downloadable/printable SVG QR certificate.
+>   - **Practicality:** When someone receives a Haat gift or scans the parcel QR (`/verify/[certId]`), they see the maker's district GI stamp (e.g., *Sonargaon Handloom*, *Dhamrai Lost-Wax Brass*), craft hours invested, and care instructions—with zero prices leaked.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **QR & Verification (`$0`):** Lightweight `qrcode` SVG generator (~15 KB) + HMAC-SHA256 signed verification slug stored in `orders` / `craft_passports` JSONB; verified server-side at `/verify/[certId]`.
+>   - **Optional AI Craft Care & Weave Coach (`$0`):** Uses **Gemini Flash Free Tier** (text/vision) on PDP or `/verify/[certId]` so buyers can ask *"How do I wash starch-finished Jamdani?"* or upload a weave photo for handloom care tips.
+>   - **Offline Docker Fallback:** Deterministic JSON care-rule lookup keyed by craft category (`jamdani`, `kantha`, `brass`, `terracotta`, `honey`).
+> - **Effort Estimate & Target Phase:** **`S`** (Small — 1–2 days) · **Target: Phase 2** (core PDP passport + `/verify/[certId]` QR route; AI care prompt optional in Phase 4).
+> - **Risk to Core Roadmap:** Low — additive JSONB metadata on `products`/`order_items` and a single read-only public route.
+> - **Recommendation:** **Add to Phase 2** (high visual craft + low effort).
+>
+> ---
+>
+> ### Proposal 2: COD-Smart Trust Shield & Partial-Prepay Nudge (`XF-28`)
+> > *"বিশ্বাস-কবচ" — Cuts fake COD returns for small BD artisans while letting cautious buyers keep product payment as Open-Box Cash on Delivery.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - ~75% of BD e-commerce relies on COD (PaymentsCMI / local BD retail analyses), exposing artisan sellers to high Return-to-Origin (RTO) shipping losses and malicious prank orders, while legacy Evaly-style fraud keeps buyers terrified of paying full product price upfront.
+>   - Local logistics analyses highlight **hybrid Partial-COD** (paying only the courier fee via bKash/Nagad upfront while keeping the product price COD) as the optimal trust bridge.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Practicality:** Directly attacks Bangladesh's #1 operational e-commerce killer with real fintech architecture (split `advance_paid_paisa` + `cod_due_paisa`) instead of naive all-or-nothing payment toggles.
+>   - **Beauty:** A calm, transparent two-card checkout comparison (*"Full COD — ৳130 delivery"* vs. *"Smart Open-Box COD — Pay ৳100 delivery now via bKash/Nagad, pay ৳2,400 product cash ONLY after opening the box — Save ৳30 + Priority Dispatch"*), plus a clean `Low / Medium / High RTO Risk` pill in the Seller Order Queue.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **Pure TypeScript Risk Engine (`< 1 ms` CPU, `$0`):** Deterministic `scoreCodRisk()` checking `UNLOGGED` velocity counters, BD phone verification status, repeat-buyer delivery history, and high-ticket outside-Dhaka first-order rules.
+>   - **Payment Split (`$0`):** Reuses existing **SSLCommerz Sandbox** (or local Docker `/api/sandbox/*` simulator) for the small delivery-fee advance, recording `advance_paid_paisa` and `cod_due_paisa` on `orders`. High-risk flagged orders trigger a 1-tap phone/dev-inbox OTP confirmation before seller dispatch.
+>   - **Security Note:** Risk thresholds and overrides remain strictly server-side (`import "server-only"`); client never sets `advance_paid_paisa`.
+> - **Effort Estimate & Target Phase:** **`M`** (Medium — 2–3 days) · **Target: Phase 2** (checkout partial-COD + schema split) with Seller risk badge surfaced in **Phase 3**.
+> - **Risk to Core Roadmap:** Low-Medium — requires two integer columns (`advance_paid_paisa`, `cod_due_paisa`) in `orders` and testing in `FIN-01..10` invariants.
+> - **Recommendation:** **Add to Phase 2** (highest real-world BD marketplace differentiation).
+>
+> ---
+>
+> ### Proposal 3: 30-Second Bangla Voice-to-Listing & F-Commerce Share Card (`XF-29`)
+> > *"কারু-দোকান" — Lets low-tech rural artisans list a product in 30 seconds by speaking Bangla + snapping a photo, and generates a WhatsApp/Facebook "Buy Protected" checkout card.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - Most Bangladeshi micro-artisans sell only on Facebook Pages and WhatsApp (*F-commerce*), struggling with complex English seller forms (`entrepreneurs.bd`, `newagebd.net`), while buyers in private Messenger/WhatsApp chats lack escrow/return protection.
+>   - 2026 South Asian marketplace studies show voice-to-listing mobile onboarding and chat-to-checkout links dramatically boost artisan supply and social conversion.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Demo Showstopper:** During a live judge presentation, the presenter taps **"বাংলায় বলুন (Speak in Bangla)"**, speaks one natural sentence (*"এইটা টাঙ্গাইলের হাতে বোনা সুতির শাড়ি, দাম বাইশশো টাকা, দশটা আছে"*), attaches a photo, and watches a complete bilingual (`bn`/`en`) listing with BDT pricing, stock, and provenance tags materialize in seconds.
+>   - **Practicality:** Generates a 1-tap **"Share to Facebook / WhatsApp"** button with a rich dynamic OpenGraph preview card (`৳2,200 · Verified BD Maker · Open-Box COD`), funneling informal F-commerce buyers into safe Haat checkout.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **Voice Capture (`$0`, 0 KB ML):** Browser-native **Web Speech API (`bn-BD`)** (already aligned with `XF-19` browser pattern; graceful text input fallback where unsupported).
+>   - **Structured Extraction (`$0`):** **Gemini Flash Free Tier** with strict Zod/JSON `responseSchema` converts spoken Bangla/Banglish + photo into bilingual title, story, `price_paisa`, `stock`, and category—always staged for **1-tap seller confirmation** before publishing.
+>   - **Offline Docker Fallback:** Deterministic Bangla numeral/keyword parser (`টাকা`, `পিস`, district names) maps speech/text into draft fields without external API calls.
+>   - **Social Share Card (`$0`):** Next.js built-in `next/og` (`ImageResponse`) generates crisp dynamic OG images for WhatsApp/Facebook link previews.
+> - **Effort Estimate & Target Phase:** **`M`** (Medium — 2–3 days) · **Target: Phase 3** (natural extension of Seller Portal `P3-02`).
+> - **Risk to Core Roadmap:** Low — builds directly onto existing `FR-PM-05` photo-draft route (`P3-02`) and `/p/[slug]` metadata.
+> - **Recommendation:** **Add to Phase 3** (elevates Seller Portal from standard CRUD to authentic BD artisan empowerment).
+>
+> ---
+>
+> ### Proposal 4: Eid & Festival Gift-Box Studio + Invoice-Free *Upohar* Card (`XF-27`)
+> > *"উপহার স্টুডিও" — Upfront cart gifting toggle with Bengali Alpona greeting-card preview, AI Shuvheccha writer, and guaranteed price-hidden packing slips.*
+>
+> - **Problem Solved & Industry Evidence:**
+>   - Gifting peaks during Eid, Pohela Boishakh, *Biye/Holud*, and diaspora orders (`USD` -> BD address), yet Baymard gifting UX research shows buyers abandon carts when gift options are buried at final checkout or when they fear prices/invoices will print inside the parcel.
+>   - Multi-seller craft carts especially fail gifters when items lack unified wrapping selection and personalized note previews.
+> - **Why It Wins Judges on Beauty + Practicality:**
+>   - **Beauty:** Interactive **Alpona-bordered Bengali/English digital greeting card preview** rendered live as the buyer types (or clicks **"AI শুভেচ্ছা লিখুন / AI Wish Writer"** for poetic Eid, Boishakh, or wedding messages), paired with tactile wrapping swatches (*Pat/Jute Ribbon*, *Alpona Festive Box*, *Gamchha Eco-Wrap*).
+>   - **Practicality:** Explicit reassurance microcopy (*"Guaranteed: No price or invoice inside the parcel"*) + `hide_price_on_slip` flag on Seller packing slips + a shareable price-free **"A Gift Is On Its Way"** tracking view.
+> - **Zero-GPU / `$0` Free-Tier Implementation Approach:**
+>   - **UI & Storage (`$0`):** Pure React cart drawer toggle + SVG Alpona card template + `gift_options` JSONB (`wrap_style`, `note_text`, `hide_price_on_slip`) on `orders`.
+>   - **AI Wish Writer (`$0`):** **Gemini Flash Free Tier** short-prompt generator (rate-limited, strict character cap, sanitized plain text) with curated offline Bangla/English Eid & Pohela Boishakh greeting templates as Docker fallback.
+> - **Effort Estimate & Target Phase:** **`S–M`** (2 days) · **Target: Phase 2** (cart toggle + checkout flag) or **Stretch in Phase 3** (seller packing-slip print view).
+> - **Risk to Core Roadmap:** Very Low — self-contained cart drawer UI + optional `gift_options` JSONB column.
+> - **Recommendation:** **Add as Stretch to Phase 2/3** (high delight if schedule permits after `XF-28` and `XF-26`).
+>
+> ---
+>
+> ## 3. Summary Decision Matrix for Human Review
+>
+> | ID | Feature Name | Effort | Target Phase | GPU / Cloud Cost | Core Differentiation | Recommendation |
+> |---|---|---|---|---|---|---|
+> | **`XF-28`** | COD-Smart Trust Shield & Partial-Prepay Nudge | `M` | Phase 2 | None / `$0` | Solves BD's ~75% COD RTO & prank-order crisis | **Add to Phase 2** |
+> | **`XF-26`** | Karigor Provenance Passport & QR Verifier | `S` | Phase 2 | None / `$0` | Cures fake-craft fear + museum-grade PDP beauty | **Add to Phase 2** |
+> | **`XF-29`** | 30-Sec Bangla Voice-to-Listing & F-Commerce Card | `M` | Phase 3 | None / `$0` | Onboards rural artisans + captures WhatsApp/FB sales | **Add to Phase 3** |
+> | **`XF-27`** | Eid/Festival Gift-Box Studio & Price-Free Slip | `S–M` | Phase 2–3 | None / `$0` | Fixes Baymard gifting abandonment + Eid/diaspora AOV | **Add as Stretch** |
+>
+> ---
+>
+> ## 4. Sources (2026 Live Web Research)
+> - **Bangladesh E-Commerce, COD & Social Commerce (2026):** PaymentsCMI (~75% COD share & MFS growth), *The Daily Star* (counterfeit goods in BD supply chains), *New Age BD* / DNCRP (F-commerce & Eid-season social scam reports), `entrepreneurs.bd` & `blueprint.bd` (DBID accountability, vertical craft trust, F-commerce onboarding).
+> - **Craft Marketplace & Gifting UX:** Baymard Institute (cart-level gifting toggles, price-free receipt anxiety), handmade provenance & "traces of the hand" conversion UX studies (`arthelper.com`, `join-stories.com`, `craftsandkeepsakes.com`).
+> ```
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-043 · 2026-12-15 19:19 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 55f5ad57) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: FAIL
+>
+> Verified branch `feat/p1-next-scaffold` at commit `5b38471d1776374473b78b3b66cfd6478d67a80e` (uncommitted `M docs/prompts/SUBAGENT_PROMPTS_LOG.md` present prior to QA run; no files edited and no commits made).
+>
+> ---
+>
+> ### 1. Command Execution Results (Raw Counts & Output)
+>
+> 1. `pnpm --dir app run check:no-hex` -> **PASS (exit 0)**
+> ```text
+> $ node scripts/security/check-design-tokens.mjs
+> PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.
+> ```
+>
+> 2. `pnpm --dir app run typecheck` -> **PASS (exit 0)**
+> ```text
+> $ tsc --noEmit
+> ```
+>
+> 3. `pnpm --dir app run lint` -> **PASS (exit 0)**
+> ```text
+> $ eslint .
+> ```
+>
+> 4. `pnpm --dir app run test:run` -> **18 passed | 6 skipped (24 total); 3 files passed | 1 skipped (4 total)** (exit 0)
+> ```text
+>  ✓ src/lib/__tests__/bd-geo.test.ts (3 tests) 6ms
+>  ✓ src/lib/__tests__/demo-guard.test.ts (6 tests) 8ms
+>  ✓ src/lib/__tests__/format.test.ts (9 tests) 63ms
+>  ↓ src/db/__tests__/rls.integration.test.ts (6 tests | 6 skipped)
+>
+>  Test Files  3 passed | 1 skipped (4)
+>       Tests  18 passed | 6 skipped (24)
+> ```
+> - **Why RLS skipped:** `RUN_RLS_TESTS === "1" && process.env.DATABASE_URL` was false, and neither Docker daemon (`/var/run/docker.sock` missing), `psql`, `postgres`, nor listening Postgres ports (`ss -tlnp` empty) were available in this environment. Per `docs/agents/07-tester-qa.md` and `docs/security/rls-matrix.md`, skipping all 6 RLS tests leaves live RLS unverified.
+>
+> ---
+>
+> ### 2. Folder Hygiene & Markdown Link Check
+>
+> - `find app -name "*.md" -not -path "*/node_modules/*" -not -path "*/.next/*"` -> **PASS (exit 0)**: `0` `.md` files found in `app/`.
+> - `docs/` relative Markdown link check -> **PASS**: `446` relative links checked across `docs/**/*.md`, **`0` broken** (`0` non-session `file://` links). *(Note: immutable historical session transcript `docs/prompts/sessions/2026-12-15_173c116f-8fb8-4949-8778-48780cdc7275.md` contains `file://` links to pre-reorganization `docs/01-*.md` paths.)*
+>
+> ---
+>
+> ### 3. Asset Budget Check (`docs/trackers/BRAND_ASSETS.md` Section 5) -> **FAIL**
+>
+> - **P2 Budget Violation (`<= 80 KB` product cap):**
+>   - `app/public/assets/products/eid-panjabi-macro.webp`: **83,528 bytes (81.57 KiB / 83.53 KB)** — exceeds 80 KB under both binary (`81,920 B`) and decimal (`80,000 B`) definitions.
+> - **Borderline Editorial Assets (`<= 140 KB` editorial cap — passes KiB `143,360 B`, exceeds decimal `140,000 B`):**
+>   - `app/public/assets/editorial/maker-jessore-kantha.webp`: **141,426 bytes (138.11 KiB / 141.43 KB)**
+>   - `app/public/assets/editorial/maker-tangail-loom.webp`: **142,206 bytes (138.87 KiB / 142.21 KB)**
+> - **Passing Assets:**
+>   - `app/public/assets/editorial/hero-eid-dhaka.webp`: `134,072` B (`130.93 KiB` / `134.07 KB`, 1600x900) <= 140 KB
+>   - `app/public/assets/products/dhamrai-brass-lamp.webp`: `47,762` B (`46.64 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/products/eid-panjabi-hero.webp`: `55,160` B (`53.87 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/products/jamdani-saree-hero.webp`: `69,362` B (`67.74 KiB`, 720x900) <= 80 KB
+>   - `app/public/assets/products/jamdani-saree-macro.webp`: `75,502` B (`73.73 KiB`, 560x700) <= 80 KB
+>   - `app/public/assets/products/jessore-kantha-throw.webp`: `71,900` B (`70.21 KiB`, 720x900) <= 80 KB
+>   - `app/public/assets/products/sundarbans-honey-jar.webp`: `45,756` B (`44.68 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/products/sylhet-tea-terracotta.webp`: `75,154` B (`73.39 KiB`, 800x1000) <= 80 KB
+>   - `app/public/assets/videos/hero-eid-desktop.webm`: `352,249` B (`343.99 KiB` / `0.35 MB`) <= 2.2 MB
+>   - `app/public/assets/videos/hero-eid-desktop.mp4`: `560,575` B (`547.44 KiB` / `0.56 MB`)
+>   - `app/public/assets/videos/hero-eid-poster.webp`: `115,464` B (`112.76 KiB` / `115.46 KB`, 1600x900) <= 120 KB
+>   - `app/public/assets/brand/favicon.svg`: `335` B; `pattern-kantha.svg`: `718` B
+> - **Missing Section 5 Assets:** `videos/hero-eid-mobile.webm` (9:16 720p VP9 <= 1.0 MB — `VisualDemoStorefront.tsx` currently serves desktop `.webm`/`.mp4` on all viewports), `brand/og-image.webp` (1200x630), `brand/logo-en.svg`/`logo-bn.svg` (inline `BrandWordmark.tsx` used), and `app/public/assets/empty-states/` is empty.
+>
+> ---
+>
+> ### 4. Audit of `bd-geo.json` & `rls.integration.test.ts` (vs `20-master-test-cases.md` & `rls-matrix.md`)
+>
+> #### A. `app/src/lib/bd-geo.json` & `app/src/lib/bd-geo.ts`
+> - **Verified baseline:** 8 divisions, 64 unique districts (both `name_en` and `name_bn` populated, 0 empty/duplicate upazilas inside any district), 481 upazila/thana entries total.
+> - **Defects & Coverage Gaps:**
+>   1. **[P1] Incomplete upazila coverage vs Bangladesh's 495 official upazilas:** E.g., `Dhaka` district (`bd-geo.json:10`) includes Dhaka metro thanas and `Dhaka Sadar` while omitting **Dohar** and **Nawabganj** upazilas; `Chattogram` district (`bd-geo.json:81`) omits **Fatikchhari**, **Raozan**, and **Karnaphuli** upazilas.
+>   2. **[P1] English-only upazilas (`NFR-UX-03` / `TC-UX-003`):** `upazilas` is `string[]` with no `name_bn`. In `AccountPortal.tsx:482-486`, Division and District translate under `/bn`, while Upazila remains English-only.
+>   3. **[P1] Unvalidated `upazila` in `isValidBdLocation`:** `app/src/lib/bd-geo.ts:40-48` checks only `(divisionEn, districtEn)`, so `POST /api/account/addresses` accepts arbitrary invalid `upazila` values.
+>   4. **[P1] International address blocked (`TC-AUTH-013`, `FR-PAY-01`):** `app/src/app/api/account/addresses/route.ts:18,68,96` and `AccountPortal.tsx` hardcode `country: "BD"`, require 4-digit `/^\d{4}$/` postcode, require `+8801...` BD phone, and reject non-BD division/district — cannot add an international address like Toronto.
+>   5. **[P2] Shipping zone mismatch (`app/src/lib/format.ts:86`):** `estimateBdShippingPaisa` checks `district` against `["gazipur", "narayanganj", "savar", "keraniganj", "munshiganj"]`, even though `Savar` and `Keraniganj` are upazilas inside `Dhaka` district in `bd-geo.json`, not districts.
+>   6. **[P2] `bd-geo.test.ts` coverage:** Only 3 basic tests; does not assert `name_bn` completeness, upazila-level validation, or whitespace/case normalization.
+>
+> #### B. `app/src/db/__tests__/rls.integration.test.ts` & `app/src/db/migrations/0001_rls.sql`
+> 1. **[P0] Test 6 title/implementation mismatch (`rls.integration.test.ts:107-118`):** Test title states `"blocks sellerA from reading custA payments_public or mutating orders directly"`, **but the test body never sets `SELLER_A` and never queries `payments_public`** — it only tests `CUST_A` `INSERT INTO public.orders`.
+> 2. **[P0] Missing `CUST_B` and `SELLER_B` negative isolation tests (`docs/security/rls-matrix.md`):** `rls.integration.test.ts` defines only `CUST_A`, `SELLER_A`, `ADMIN`, and `haat_anon`. Every `🚫` assertion requiring a peer tenant (`custB`, `sellerB`) is untested:
+>    - `profiles`: `anon` denial; `custB` read/update `custA` -> 0 rows.
+>    - `addresses`: `custB` read/update/delete `custA` -> 0 rows; `custA` cross-user `INSERT`.
+>    - `sellers`: completely untested (`sellerA` self-approval `status = 'approved'`; `anon`/`custA`/`sellerB` seeing `pending`/`suspended` sellers; `sellerB` updating `sellerA`).
+>    - `products` / `product_variants` / `inventory`: `anon`/`custA`/`sellerB` blocked from `draft`/`archived` products; `sellerB` blocked from mutating `sellerA` product; `custA` blocked from mutating `inventory.on_hand` or `price_paisa`; `haat_app` blocked from reading `min_negotiable_price_paisa` (currently tested only for `haat_anon`).
+>    - `carts` / `cart_items`: completely untested (`custB` read/delete `custA` cart).
+>    - `orders` / `shipments`: `custB` reading `custA` orders; `custA` `UPDATE orders SET status = 'paid'`; `shipments` completely untested (`sellerB` reading/marking shipped `sellerA` shipment).
+>    - `payments` / `payments_public`: completely untested (direct `payments` denied; `sellerA`/`custB` reading `payments_public` -> 0 rows).
+>    - `wishlist_items`: completely untested (`custB` reading `custA` wishlist -> 0 rows).
+>    - Phase 2–4 tables (`reviews`, `conversations`/`messages`, `concierge_*`, `agent_*`) do not exist yet in `0000_init.sql`/`0001_rls.sql`.
+> 3. **[P0/P1] `0001_rls.sql` missing write RLS policies on `product_variants`, `inventory`, `product_images` (`0001_rls.sql:97,114-119,201-213`):** `GRANT INSERT, UPDATE, DELETE` is granted to `haat_app` (line 97) and `FORCE ROW LEVEL SECURITY` is enabled (lines 114–119), **but only `FOR SELECT` policies exist on those 3 tables**, blocking even owning sellers and `admin` from inserting/updating/deleting variants, inventory, or images under `haat_app`. Additionally, `variants_read` (line 204) omits owning seller read access on `draft` products, while `inventory_read` and `images_read` use `USING (true)`.
+> 4. **[P1] Other Phase 1 `20-master-test-cases.md` gaps:** No automated tests exist for `/api/auth/register` (`TC-AUTH-002` case-insensitive duplicate email), `/api/account/addresses`, `/api/admin/dev-inbox`, `/api/health` (`TC-NFR-007`), or `TC-AUTH-008` login rate limiting (auth rate limiter not yet wired to `rate_limit_buckets`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-044 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: BLOCKED
+>
+> Verified branch `feat/p1-next-scaffold` (HEAD `5b38471`) in a clean read-only session (`06-verifier-senior`).
+>
+> ## Static & Verification Gate Results
+> - `cd app && pnpm lint` (`eslint .`): **PASS** (exit 0)
+> - `cd app && pnpm typecheck` (`tsc --noEmit`): **PASS** (exit 0)
+> - `cd app && pnpm check:no-hex` (`check-design-tokens.mjs`): **PASS** (`0` raw hex colors in `app/src/**/*.{ts,tsx}`)
+> - `find app -maxdepth 5 -name '*.md' -not -path 'app/node_modules/*'`: **PASS** (`0` `.md` files in `app/`)
+> - `cd app && pnpm test:run` (`vitest run`) & `pnpm build`: **NOT EXECUTABLE IN READ-ONLY SANDBOX** (`vitest` fails with `EROFS: read-only file system` writing `app/node_modules/.vite-temp/...`; `.next` build artifacts exist from `19:09`, but clean-session `pnpm build` + `vitest` could not write in read-only mode and must still be verified on a writable runner).
+>
+> ---
+>
+> ## Defects Found (Severity | `file:line` | Rule Violated | Required Fix)
+>
+> | Severity | Location | Rule Violated | Issue & Required Fix |
+> |---|---|---|---|
+> | **P1** | `app/src/lib/auth.ts:119`, `app/src/env.ts:12-15` | `ADR-008` / `NFR-SEC-*` (No hardcoded prod secret fallback; env validation) | `auth.ts` falls back to `"haat-local-dev-secret-change-in-production-32b"` whenever `AUTH_SECRET` is unset, allowing anyone to forge `admin` JWT session cookies if `AUTH_SECRET` is omitted in production. Additionally `app/src/env.ts` is never imported anywhere (and also defines a `.default(...)` on `AUTH_SECRET`). **Fix:** Import `@/env` at startup (`next.config.ts`/server entry) and throw / `process.exit(1)` when `NODE_ENV === "production"` and `HAAT_DEMO_MODE !== "isolated"` if `AUTH_SECRET` is missing, `< 32` chars, or matches dev/placeholder strings. |
+> | **P1** | `app/src/lib/auth.ts:108-144` | `FR-AUTH-02` (Google OAuth -> `public.users`/`profiles` persistence) | Google provider is registered when `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET` are set, but there is no adapter or `signIn`/`jwt` callback upserting the user into `public.users` + `public.profiles`. `token.uid` becomes Auth.js's transient OAuth ID (missing from `public.profiles`), causing `POST /api/account/addresses` FK failure (`23503`) and breaking account linking by email. **Fix:** Upsert/lookup user + profile in `signIn`/`jwt` callbacks and attach DB `users.id` and `profiles.role` to `token.uid`/`token.role`. |
+> | **P1** | `app/src/app/api/auth/register/route.ts:76`, `app/src/lib/auth.ts:44-72` | `FR-AUTH-01` (Tagged in `5b38471`: Email + password sign-up with email verification) | In non-isolated mode (`HAAT_DEMO_MODE !== "isolated"`), `register` sets `emailVerifiedAt: null`, sends no verification email/token, and `credentials.authorize()` does not require `emailVerifiedAt` (no verification endpoint exists yet). **Fix:** Either complete verification token issuance/route + check in standard mode before marking `FR-AUTH-01` done, or keep `FR-AUTH-01` explicitly gated in `REMAINING.md` until implemented. |
+> | **P1** | `app/src/db/migrations/0001_rls.sql:97, 188-198` | `SEC-05` (`docs/security/rls-matrix.md` — least-privilege column/status guards) | `GRANT INSERT, UPDATE, DELETE ON public.products ... TO haat_app` grants table-wide `UPDATE` without column restriction or trigger protection, letting any seller run `UPDATE public.products SET rating_avg = 5.0, rating_count = 999, is_featured = true` on their own rows; `products_write_seller` also fails to verify `s.status = 'approved'`, allowing `pending`/`suspended` sellers to publish `status = 'active'` products. **Fix:** Restrict `haat_app` `UPDATE` on `products` to editable seller columns (like `profiles`/`sellers`) + add a trigger/policy check blocking non-admin edits to `rating_*`, `is_featured`, and requiring `s.status = 'approved'`. |
+> | **P2** | `app/src/db/migrations/0001_rls.sql:201-212` | `SEC-05` (`rls-matrix.md:13` — active product visibility & draft privacy) | `variants_read` omits owning seller check (sellers cannot read variants of their own `draft` products), while `inventory_read` and `images_read` use `USING (true)` (exposing draft/archived product stock and images to `haat_anon` and other users). Also `product_variants`/`inventory`/`product_images` have `GRANT INSERT, UPDATE, DELETE` but zero write policies yet. **Fix:** Mirror `products_read` visibility on `variants_read`, `inventory_read`, `images_read`, and add seller-scoped write policies when Phase 3 product CRUD lands. |
+> | **P2** | `app/src/db/migrations/0001_rls.sql:150-154, 215-231` | `SEC-05` (`rls-matrix.md:10,14,19` — admin `R` only on `addresses`/`carts`/`wishlist_items`) | `addresses_owner_all`, `carts_owner`, and `wishlist_owner` use `FOR ALL ... USING (... OR haat_role() = 'admin')`, allowing `admin` to `DELETE` customer rows via `asUser()` instead of read-only (`R`). **Fix:** Split `FOR SELECT` (owner or admin) from `FOR INSERT/UPDATE/DELETE` (owner only). |
+> | **P2** | `app/src/db/migrations/0000_init.sql:245-249`, `0001_rls.sql:101-135` | `SEC-05` (RLS on every table) | `public.rate_limit_buckets` does not have `ENABLE ROW LEVEL SECURITY` / `FORCE ROW LEVEL SECURITY` in `0001_rls.sql` (though `REVOKE ALL` blocks `haat_anon`/`haat_app`). **Fix:** Enable + force RLS on `rate_limit_buckets`. |
+> | **P2** | `app/eslint.config.mjs:42-62` | `ADR-008` (Lint-enforced `db.asUser()` boundary) | `src/app/api/account/**` is ignored from the `@/db/raw` ban (even though account routes must strictly use `asUser()`), and `src/modules/**` / `src/components/**` are not covered by the rule at all. **Fix:** Remove `src/app/api/account/**` from `ignores` and apply the `@/db/raw` restriction to `src/modules/**/*.{ts,tsx}` and `src/components/**/*.{ts,tsx}` (keeping only `src/db/**`, `src/lib/auth.ts`, `src/app/api/auth/**`, `src/app/api/health/route.ts` explicitly allowed). |
+> | **P2** | `app/src/db/__tests__/rls.integration.test.ts:107-118` | `SEC-05` (Automated negative RLS assertions) | Test `"blocks sellerA from reading custA payments_public or mutating orders directly"` only tests `custA` `INSERT INTO orders`; it never tests `sellerA` or `custB` querying `payments_public`/`payments`, nor `sellers` self-approval, `products` cross-seller tampering, `anon` draft visibility, or `carts`/`wishlist_items` cross-tenant isolation. **Fix:** Add explicit assertions for every `🚫` cell in `docs/security/rls-matrix.md`. |
+> | **P2** | `app/src/middleware.ts:20-33`, `app/src/app/[locale]/layout.tsx:90` | `DEC-001` / `docs/plan/13:36` (Nonce-based `PRIVATE_CSP`) | `PRIVATE_CSP` still allows `"script-src 'self' 'unsafe-inline'"` rather than a per-request nonce (`DEC-001` route-split CSP), and `isPrivateRoute` omits `checkout` / `developers`. **Fix:** Generate a request nonce for private routes (including `/checkout`, `/developers`) and pass it to the inline theme script in `layout.tsx`. |
+> | **P2** | `app/src/app/api/account/addresses/route.ts:47`, `app/src/app/api/auth/register/route.ts:21` | API input validation / error handling | `addresses` `POST` calls `await request.json()` without `try/catch` (malformed JSON causes an unhandled 500), and `register` `POST` catches malformed JSON in the outer `catch` returning 500 instead of 400. **Fix:** Parse JSON safely and return `400 Bad Request`. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:188-215, 749` | Functional demo correctness | Clicking `"Message Maker"` (`viewWorkshop`) on the Tangail Loom or Jessore Kantha maker cards calls `handleConciergeAsk("Tell me about <maker.name>")`, which hits the `else` branch and replies with the Dhamrai Terracotta Kettle & Sylhet Tea Pairing (`products[3]`). **Fix:** Add maker/Jamdani/Kantha keyword branches so maker inquiry buttons suggest the matching Tangail/Jessore pieces. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:766, 939, 1081`, `app/src/components/AccountPortal.tsx:262-312, 392-500` | `design-review` #9, #10 / `NFR-UX-02` (WCAG 2.2 AA) | The 3 overlays (`selectedProduct`, `conciergeOpen`, `bagOpen`) are raw `div[role="dialog"]` elements with no `Escape` key closing, no focus trap/restore, and no Radix `Dialog` primitive. In `AccountPortal.tsx`, form `<label>`s lack `htmlFor`/`id` association with their `<input>`/`<select>` elements. **Fix:** Use Radix Dialog (or add `Escape` + focus trap/restore) and bind `htmlFor`/`id` on all form controls. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:256, 263, 574, 704, 711, 1014, 1100, 1156, 1173, 1184`, `app/src/components/AccountPortal.tsx:125, 157, 331, 370, 379, 434, 456, 476, 495` | `NFR-UX-03` / `design-review` #5, #11 (Bilingual en/bn parity) | Several visible strings, `aria-label`s, form labels (`Division`, `District`, `Upazila / Thana`), and image `alt` texts (`alt={msg.suggestedProduct.altEn}`, `alt={item.product.altEn}`, maker `alt`s) are hardcoded in English even on `/bn`. **Fix:** Move all remaining UI copy and `alt` attributes into `messages/{en,bn}.json` and locale-aware product fields. |
+> | **P3** | `app/src/components/ThemeToggle.tsx:29`, `LocaleSwitcher.tsx:19`, `VisualDemoStorefront.tsx:302,309,782,965,1101,1175,1186`, `AccountPortal.tsx:371` | `design-review` #12 (44×44 px mobile touch targets) | Several interactive buttons (header toggles, modal close buttons, bag `-`/`+` qty buttons, delete address button) are `32×32` (`h-8 w-8`) or `40px` (`h-10` / `min-h-[40px]`), below the 44×44 px minimum touch target. |
+> | **P3** | `app/public/assets/products/eid-panjabi-macro.webp`, `VisualDemoStorefront.tsx:571-579` | `BRAND_ASSETS.md:90` & `docs/plan/26:38` (Asset budget & lazy macro hover) | `eid-panjabi-macro.webp` is `83,528` bytes (~81.6 KiB, slightly over the `<= 80 KB` product image budget). `VisualDemoStorefront.tsx` mounts the macro `<Image>` immediately at `opacity-0` rather than only on hover/focus (`onMouseEnter`/`onFocus`). (Also `hero-eid-mobile.webm` and `videos/makers/` are still pending in `REMAINING.md` `P1.5-01`, and `middleware.ts` does not yet perform Phase 3 `/seller`/`/admin` role gating per `FR-AUTH-03`.) |
+>
+> ---
+>
+> ## Confirmed Passing Architecture Contracts
+> - **`BRAND_ASSETS.md` & Visual System:** 0 raw hex colors outside `app/src/app/globals.css`; 0 forbidden Tailwind colors (`slate-*`, `indigo-*`, `purple-*`, `cyan-*`, `white`, `black`); warm paper/charcoal/indigo/terracotta/marigold CSS variables defined for light & `.dark` (`globals.css:9-65`); Fraunces + Inter always loaded and Noto Serif Bengali + Hind Siliguri conditionally loaded for `bn` (`layout.tsx:82-85`) with `line-height: 1.65` (`globals.css:108-110`); whole-Taka formatting omits `.00` and formats `bn` digits cleanly (`format.ts:18-39`); ambient hero video respects `prefers-reduced-motion`, `Save-Data`, and 2G/3G (`VisualDemoStorefront.tsx:99-108`).
+> - **`ADR-001` Module Boundaries:** `eslint.config.mjs:25-40` blocks `src/{modules,db,lib}` from importing `@/app/*` (`eslint .` passes).
+> - **`ADR-006` Human-in-the-Loop Concierge:** `VisualDemoStorefront.tsx:1004-1047` gates bag additions behind explicit buyer approval (`Approve & Add to Bag`).
+> - **`ADR-008` Unified Postgres 16 + `asAnon`/`asUser` + `demo-guard`:** Transaction-scoped `SET LOCAL ROLE haat_app` / `haat_anon` + `set_config(..., true)` in `db/index.ts:21-51`; `prepare: false` in `db/raw.ts:19` for PgBouncer `:6543`; fail-closed `demo-guard.ts`, `db-bootstrap.mjs`, and `docker-allinone-entrypoint.sh` reject `VERCEL_ENV=production`, `sk_live_*`, and `SSLCOMMERZ_SANDBOX=false`; Dockerfiles run as non-root `nextjs` with `SKIP_ENV_VALIDATION=1` at build time.
+> - **`AGENTS.md` Code Discipline:** Strict TS (`strict: true`, `noUncheckedIndexedAccess: true`, 0 `any`), Zod schemas on API payloads & auth credentials, `import "server-only"` on `demo-guard.ts`, `auth.ts`, `db/index.ts`, `db/raw.ts`, `modules/catalog/queries.ts`, and 0 `.md` files inside `app/`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-045 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Heads-up for parent: `.agents/hooks/stop-checkpoint.py:55` still fired `[HAAT HANDOFF GUARD]` inside this read-only subagent because the Stop hook payload omits `parentConversationId`/`isSubagent` (it saw `M docs/prompts/SUBAGENT_PROMPTS_LOG.md` and `?? docs/proposals/2026-12-15-phase1-feature-scout.md`). As read-only `06-verifier-senior`, I made zero edits/commits; `continuation_active` will let the subagent stop cleanly now.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-046 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 0bb63991) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: 2 P0, 10 P1, 6 P2, 4 P3
+>
+> **P0 count:** 2
+> **P1 count:** 10
+> **Merge Gate Verdict:** **BLOCKED** — 2 `P0` and 10 `P1` findings must be resolved and re-verified before merging `feat/p1-next-scaffold` (audited at commit `5b38471`) into `main`.
+>
+> ---
+>
+> ### Severity-Ranked Findings
+>
+> | ID | Sev | Location (`file:line`) | Root Cause & Exploit / Failure Scenario | Concrete Fix |
+> |---|---|---|---|---|
+> | **P0-1** | **P0** | `app/src/lib/auth.ts:119`<br>`app/src/env.ts:12-15` | **Hardcoded `AUTH_SECRET` fallback & uninvoked `env.ts` validation.** `auth.ts` falls back to the publicly committed `"haat-local-dev-secret-change-in-production-32b"` whenever `AUTH_SECRET` is unset, and `src/env.ts` (which also defines this `.default(...)`) is never imported anywhere in `src/`. Any deployment omitting `AUTH_SECRET` allows an attacker to forge valid Auth.js v5 JWE/JWT cookies for `role: "admin"` (`uid: 3333...`) and take over Admin endpoints and `haat_role() = 'admin'` RLS sessions. | Remove `.default(...)` on `AUTH_SECRET` and `DATABASE_URL` in `src/env.ts` for production; import `@/env` inside `src/lib/auth.ts` and `src/db/raw.ts`; fail startup if `HAAT_DEMO_MODE !== "isolated"` and `AUTH_SECRET` is missing, `< 32` chars, or matches any dev/demo placeholder. |
+> | **P0-2** | **P0** | `app/src/lib/demo-guard.ts:16-51`<br>`app/src/lib/auth.ts:74-107`<br>`app/.env.example:10`<br>`app/render.yaml:16-17`<br>`docker-compose.yml:35,42`<br>`app/scripts/docker-allinone-entrypoint.sh:9` | **Passwordless Admin bypass on non-Vercel prod / Vercel Preview / exposed Docker.** `evaluateRuntimeSafety()` only rejects `HAAT_DEMO_MODE=isolated` when `VERCEL_ENV === "production"`, `sk_live_*`, or `SSLCOMMERZ_SANDBOX === "false"`. Render (`render.yaml`), VPS/Docker (`NODE_ENV=production`), and Vercel Previews do not set `VERCEL_ENV=production` and use sandbox keys (`SECURITY.md` forbids live keys). Meanwhile `.env.example` defaults `HAAT_DEMO_MODE=isolated` and `docker-compose.yml` binds `0.0.0.0:3000`. Any remote user hitting a misconfigured prod/preview or LAN-exposed Compose can sign in as `admin@haat.demo` via `demo-persona` with **zero password**. Additionally, `docker-allinone-entrypoint.sh:9` omits the `SSLCOMMERZ_SANDBOX=false` check. | Default `.env.example` to `HAAT_DEMO_MODE=standard`. In `demo-guard.ts`, reject `HAAT_DEMO_MODE=isolated` if `VERCEL_ENV === "production" \| "preview"`, OR if `NODE_ENV === "production"` without an explicit local-only opt-in (`HAAT_ALLOW_LOCAL_DEMO=true` + loopback `NEXT_PUBLIC_APP_URL` `localhost`/`127.0.0.1`). Bind `docker-compose.yml` app port to `127.0.0.1:${PORT:-3000}:3000` and add `SSLCOMMERZ_SANDBOX=false` check to `docker-allinone-entrypoint.sh`. |
+> | **P1-1** | **P1** | `app/src/db/migrations/0000_init.sql:15,130,139,245`<br>`app/src/db/migrations/0001_rls.sql:77,101-135` | **4 public tables lack `ENABLE ROW LEVEL SECURITY` + missing `PUBLIC`/Supabase role revokes.** `stock_reservations`, `stock_movements`, `rate_limit_buckets`, and `_haat_migrations` have no RLS enabled (violating `G-SEC-01`). Line 77 only revokes privileges from `haat_anon, haat_app`, leaving `PUBLIC` and Supabase's default `anon`/`authenticated` PostgREST roles untouched. On Supabase Free (ADR-008 parity), any holder of `NEXT_PUBLIC_SUPABASE_ANON_KEY` can read/mutate `rate_limit_buckets` (bypassing rate limits) and `stock_reservations` via `/rest/v1/`. | Add `ENABLE/FORCE ROW LEVEL SECURITY` on all 4 tables in `0001_rls.sql` (deny-all policies for client roles; server-only access) and execute `REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;` (plus conditional `REVOKE` from `anon, authenticated` if those roles exist). |
+> | **P1-2** | **P1** | `app/src/db/migrations/0001_rls.sql:97-98,188-213,234-262`<br>`app/src/db/migrations/0000_init.sql:173-190` | **Cross-seller order PII leak & incomplete seller/product/inventory RLS.** (1) `orders_read` (`235-245`) grants a seller full `SELECT` on any multi-vendor `orders` row containing their shipment, leaking `guest_token_hash`, `cod_refund_wallet` (bKash/Nagad), `guest_email`, and other sellers' order totals (violating `rls-matrix.md:15`). (2) `products_write_seller` (`189-198`) and `shipments_update_seller` (`257-262`) omit `s.status = 'approved'`, letting pending/suspended sellers publish `active` products and mutate shipments. (3) `GRANT INSERT, UPDATE ON public.products` (`97`) lets sellers overwrite `rating_avg`, `rating_count`, and `is_featured`. (4) `inventory_read` (`207`) and `images_read` (`211`) use `USING (true)` (exposing draft/archived inventory & URLs), `variants_read` (`202`) blocks sellers from viewing their own draft variants, and `product_variants`/`inventory`/`product_images` have `GRANT INSERT, UPDATE, DELETE` (`97`) with zero write RLS policies (default-denying legitimate seller writes). | Scope `orders_read` strictly to `user_id = haat_uid() OR haat_role() = 'admin'` and expose a restricted `seller_order_summaries` view for sellers. Add `s.status = 'approved'` to `products_write_seller` and `shipments_update_seller`. Use column-level `INSERT`/`UPDATE` grants on `products` excluding `rating_avg`, `rating_count`, `is_featured`. Scope `variants_read`/`inventory_read`/`images_read` to active products, owning approved seller, or admin, and add seller-ownership write policies on variants/images/inventory. |
+> | **P1-3** | **P1** | `app/src/lib/auth.ts:44-72`<br>`app/src/app/api/auth/register/route.ts:18`<br>`app/src/app/api/account/addresses/route.ts:22,41,107` | **Missing rate limiting on auth & account mutations.** `rate_limit_buckets` exists in `0000_init.sql:245`, yet zero routes enforce rate limits (`SEC-06`/`G-COST-02`). Attackers can run unlimited credential brute-force against `credentials` `authorize()`, flood `users`/`profiles`/`dev_email_inbox` via `/api/auth/register`, or insert unbounded rows into `addresses` (`GET` also lacks `.limit()`). | Implement a Postgres `rate_limit_buckets` sliding/fixed-window helper (`consumeRateLimit`) enforced in `credentials` `authorize()` (per IP/email), `POST /api/auth/register` (returning `429`), and `POST`/`DELETE /api/account/addresses`; enforce max 25 addresses/user and `.limit(50)` on `GET`. |
+> | **P1-4** | **P1** | `app/src/lib/auth.ts:49-71`<br>`app/src/app/api/auth/register/route.ts:76`<br>`app/src/components/AccountPortal.tsx:85-103` | **Unverified email accounts allowed to log in.** In standard mode, `/api/auth/register` inserts `emailVerifiedAt: null` (`76`), yet `credentials` `authorize()` never selects or validates `users.emailVerifiedAt`, and `AccountPortal.tsx:99` immediately calls `signIn("credentials")` after registration. Anyone can register unverified emails (or claim an unverified victim address before verification) and immediately authenticate. | Select `users.emailVerifiedAt` in `authorize()` and reject login when `!row.emailVerifiedAt` in non-isolated mode. Update `AccountPortal.tsx` to display a verification-required notice instead of auto-signing-in when `!isIsolatedDemo`. |
+> | **P1-5** | **P1** | `app/src/lib/auth.ts:108-115,127-143` | **Google OAuth lacks DB user/profile provisioning or account linking.** Enabling `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET` without an adapter or `signIn` provisioning sets `session.user.id` to an ephemeral random OAuth UUID absent from `public.users`/`public.profiles`. Any subsequent DB write (`POST /api/account/addresses`) crashes with Postgres FK error `23503`, and existing email/password sellers/admins signing in with Google receive unlinked phantom customer sessions. | Add a `callbacks.signIn` handler for OAuth (`account?.provider === "google"` requiring `profile?.email_verified === true`) that atomically looks up or provisions `public.users` + `public.profiles` and passes the DB `id`/`role` to `jwt()`. |
+> | **P1-6** | **P1** | `app/src/lib/auth.ts:121-144`<br>`app/src/db/index.ts:21-35`<br>`app/src/db/migrations/0001_rls.sql:26-29` | **Stale 7-day JWT role & unverified `app.current_user_role` GUC trust.** `jwt()` caches `token.role` only at login (`maxAge: 7d`) and `asUser()` sets `app.current_user_role` directly from `session.role` without checking `public.profiles.role`. Demoted/suspended admins or sellers retain `admin`/`seller` privileges and pass `haat_role() = 'admin'` RLS checks for up to 7 days (and any future raw/SQLi vector inside `haat_app` could call `set_config('app.current_user_role', 'admin', true)`). | Make `public.haat_role()` read `SELECT role FROM public.profiles WHERE id = public.haat_uid()` (via `SECURITY DEFINER` function with `SET search_path = public`) instead of trusting a session GUC, and periodically refresh `token.role` from `profiles` in `jwt()`. |
+> | **P1-7** | **P1** | `app/src/middleware.ts:7-47,60-64`<br>`app/vercel.json:31`<br>`app/src/app/[locale]/layout.tsx:64,90` | **CSP allows `'unsafe-inline'` in `script-src` & header drift between Vercel and Docker.** Both `middleware.ts` and `vercel.json` include `'unsafe-inline'` in `script-src`, completely defeating CSP XSS mitigation. `middleware.ts` also allows `img-src https:` on private routes (`/account`, `/admin`), omits `object-src 'none'` and Stripe `script-src`/`frame-src` (breaking Stripe in Docker), and exempts `/_next/image` and `/assets/*` (`63`). On Vercel, `vercel.json` overwrites `PRIVATE_CSP` with the public header on all routes. | Generate a per-request CSP nonce in `middleware.ts` (`x-nonce`), pass it to `THEME_INIT_SCRIPT` and Next.js scripts using `'nonce-...' 'strict-dynamic'`, remove `'unsafe-inline'` from `script-src`, add `object-src 'none'`, restrict `img-src` on private routes, and align `vercel.json` so it does not weaken `PRIVATE_CSP`. |
+> | **P1-8** | **P1** | `app/src/app/api/account/addresses/route.ts:47,68-73,78-100`<br>`app/src/db/migrations/0000_init.sql:40-55` | **Missing `upazila` validation, unhandled JSON 500, and `isDefault` concurrency race.** (1) `POST` validates `division`/`district` via `isValidBdLocation()` but never checks `upazila` via `getUpazilasByDistrict()`. (2) `await request.json()` (`47`) is not wrapped in `try/catch`, crashing with 500 on malformed JSON. (3) Resetting `isDefault: false` then inserting `isDefault: true` under `READ COMMITTED` without a partial unique index lets concurrent double-submits create multiple default addresses. | Validate `getUpazilasByDistrict(division, district).includes(upazila)`; catch JSON parse errors and return `400`; add `CREATE UNIQUE INDEX uq_addresses_one_default ON public.addresses (user_id) WHERE is_default = true` (plus row lock on user's addresses or `ON CONFLICT` handling). |
+> | **P1-9** | **P1** | `app/src/components/VisualDemoStorefront.tsx:144-186`<br>`app/src/modules/catalog/queries.ts:84-87`<br>`app/src/modules/catalog/demo-catalog.ts:80` | **Out-of-stock bag deletion & variant stock overselling mismatch.** `addToBag()` inserts `qty: 1` even when `stockCount === 0`; clicking `+` runs `Math.min(0, 1 + 1)` and deletes the item. Also `queries.ts:84-87` sums stock across all variants rather than tracking per-variant `onHand - reserved` (e.g., Panjabi Size 42 has stock `2` in `0002_demo_seed.sql:156` while Size 40 has `11`, letting buyers add `13` of Size 42), and `demo-catalog.ts` diverges from `0002_demo_seed.sql` in variants/makers. | Track `stockCount` per variant SKU, disable `addToBag` when variant stock `<= 0`, clamp `qty` to `[1, variant.stockCount]` on `+`, and keep `demo-catalog.ts` aligned with `0002_demo_seed.sql`. |
+> | **P1-10** | **P1** | `app/src/modules/catalog/queries.ts:52-77,134-136` | **Unbounded full-table scans & silent DB error masking.** `queries.ts:61-77` loads every row of `product_images`, `product_variants`, and `inventory` into memory without `WHERE product_id IN (...)` (breaks `NFR-SCALE-03` at 10k products). Line 55 omits explicit `eq(sellers.status, "approved")`, and the empty `catch` on line 134 silently hides DB/RLS failures behind hardcoded `FLAGSHIP_DEMO_PRODUCTS` whose SKUs/prices/makers differ from Postgres. | Filter images/variants with `inArray(..., activeProductIds)` and add `eq(sellers.status, "approved")`. Log DB errors to telemetry/stderr and only return `static_fallback` during explicit build/preview (`SKIP_ENV_VALIDATION=1`) or surface a degraded banner rather than silently masquerading fallback SKUs as live DB data. |
+> | **P2-1** | **P2** | `app/src/db/migrations/0001_rls.sql:67-74,151,216,222,228` | **`payments_public` view not `security_invoker` & `FOR ALL` grants admin `DELETE` on user tables.** `payments_public` runs with view-owner privileges (flags Supabase Security Advisor `security_definer_view`). Separately, `FOR ALL` policies on `addresses`, `carts`, `cart_items`, and `wishlist_items` include `haat_role() = 'admin'` in `USING`, granting admins unintended `DELETE` rights (`rls-matrix.md` specifies `R` only). Also `profiles.role` and `sellers.status` lack admin update path under `haat_app`. | Add `WITH (security_invoker = true)` + column-scoped `payments` `SELECT` policy (excluding `raw`); split `FOR ALL` into `FOR SELECT` (owner or admin) and `FOR INSERT, UPDATE, DELETE` (owner only). |
+> | **P2-2** | **P2** | `app/src/app/api/auth/register/route.ts:21,57-65,70-119` | **Email enumeration, concurrent registration 500, & malformed JSON 500.** Returning `409 "An account with this email already exists"` enables email probing; concurrent duplicate `POST`s race past lines 51-55 and hit `23505` returning `500` instead of handling the constraint error cleanly; invalid JSON on line 21 falls into the `catch` block returning `500` instead of `400`. | Parse `request.json()` in its own `try/catch` returning `400`; catch Postgres `23505` cleanly; consider generic `202` verification-email response in standard mode to eliminate enumeration. |
+> | **P2-3** | **P2** | `app/src/app/api/admin/dev-inbox/route.ts:21-31`<br>`app/src/db/migrations/0000_init.sql:236-242` | **Unsanitized `html_body` in `dev_email_inbox` (Admin Stored XSS risk).** `dev-inbox/route.ts` returns raw `htmlBody` from DB. While `register/route.ts:95` strips `[<>]` on `fullName`, any future writer interpolating `subject`, seller names, or order notes risks Stored XSS in the Admin viewer. | Sanitize/strip HTML or store plain-text/structured template params and enforce strict `DOMPurify` + sandboxed rendering before displaying `dev_email_inbox` entries in any Admin UI. |
+> | **P2-4** | **P2** | `app/src/lib/auth.ts:120`<br>`app/src/app/api/account/addresses/route.ts:41,107`<br>`app/src/app/api/auth/register/route.ts:18` | **`trustHost: true` host-header trust & missing `Origin`/`Content-Type` CSRF hardening.** Behind unhardened proxies in standalone Docker, `trustHost: true` accepts spoofed `X-Forwarded-Host` for Auth.js callbacks/URLs. Custom state-changing API routes (`POST`/`DELETE` on `addresses`, `POST` on `register`) lack `Origin` checks against `NEXT_PUBLIC_APP_URL` and `Content-Type: application/json` enforcement (leaving same-site subdomains unprotected beyond `SameSite=Lax`). | Validate `Origin` (or `AUTH_URL`) and require `application/json` on custom mutating routes; document/require trusted proxy `Host` stripping or bind `AUTH_URL` explicitly in production. |
+> | **P2-5** | **P2** | `docker-compose.yml:13,41`<br>`app/scripts/docker-allinone-entrypoint.sh:51,59-61`<br>`app/scripts/docker-entrypoint.sh:24`<br>`app/src/db/migrations/0002_demo_seed.sql:12-14` | **Docker superuser `DATABASE_URL`, abrupt Postgres shutdown on `SIGTERM`, & `pgcrypto` schema portability.** (1) `docker-compose.yml` connects Next.js (`rawDb`) as Postgres superuser `haat` (`BYPASSRLS`), negating RLS if `rawDb` is misused. (2) `docker-allinone-entrypoint.sh:59-61` does not forward `SIGTERM` to `node server.js` before `cleanup` runs `pg_ctl stop`. (3) Entrypoints omit `pgcrypto` from pre-created extensions and `0002_demo_seed.sql` calls `crypt()`/`gen_salt()` unqualified (fails on Supabase if `pgcrypto` lives in `extensions` outside `search_path`). | Use a dedicated `NOBYPASSRLS` runtime DB role in Compose `DATABASE_URL`; trap `TERM INT` in `docker-allinone-entrypoint.sh` to `kill -TERM "$APP_PID"` and `wait "$APP_PID"` before stopping Postgres; add `CREATE EXTENSION IF NOT EXISTS pgcrypto` / schema-safe lookup. |
+> | **P2-6** | **P2** | `app/src/app/layout.tsx`<br>`app/src/app/[locale]/error.tsx`<br>`app/src/components/AccountPortal.tsx:65-72,117-168` | **Missing `global-error.tsx` & missing client double-submit / error handling.** `[locale]/error.tsx` depends on `NextIntlClientProvider` in `[locale]/layout.tsx`; errors in `[locale]/layout.tsx` itself crash ungracefully without `app/src/app/global-error.tsx`. In `AccountPortal.tsx`, `handleAddAddress` has no `busy` lock (allowing double-submit) and no `try/catch`; `handleDemoPersona` leaves `busy=true` if `signIn` throws; `handleDeleteAddress` ignores `!res.ok`. | Add `app/src/app/global-error.tsx` (and root `not-found.tsx`); add `busy` state and `try/catch/finally` error feedback across `AccountPortal.tsx` handlers. |
+> | **P3-1** | **P3** | `app/scripts/db-bootstrap.mjs:67,83` | **SQL string interpolation of migration filenames.** Interpolates `file` into `psql -c` strings instead of passing parameterized `psql -v fname="$file"` (`:'fname'`). Low risk since filenames come from local `src/db/migrations/`, but brittle if filenames ever contain backslashes or non-standard quoting. | Pass `-v fname=...` and query `:'fname'` via `psql` variables. |
+> | **P3-2** | **P3** | `app/src/lib/auth.ts:62`<br>`app/src/db/raw.ts:7` | **Login timing side-channel & hardcoded DB URI fallback.** `authorize()` returns immediately when `!row?.passwordHash`, skipping `bcrypt.compare` and leaking account existence via response latency. `raw.ts:7` retains a hardcoded local Postgres credential fallback. | Run a dummy `bcrypt.compare` when user is not found; remove hardcoded prod fallback in `raw.ts` when `HAAT_DEMO_MODE !== "isolated"`. |
+> | **P3-3** | **P3** | `app/src/lib/format.ts:45-53,84-88` | **`formatDhakaDateTime` crash on invalid dates & dead suburb condition.** Invalid date strings throw uncaught `RangeError` from `Intl.DateTimeFormat.format()`. `estimateBdShippingPaisa` checks `["savar", "keraniganj"]` as `district`, which is unreachable because Savar/Keraniganj are upazilas under `district === "Dhaka"` (matched earlier at line 81). | Guard `Number.isNaN(d.getTime())` in `formatDhakaDateTime`; pass optional `upazila` to `estimateBdShippingPaisa` if Savar/Keraniganj suburb pricing is desired. |
+> | **P3-4** | **P3** | `app/src/components/VisualDemoStorefront.tsx:140-141,169-170,218-220,765-935`<br>`app/src/middleware.ts:35`<br>`app/eslint.config.mjs:42-62` | **Minor UI/tooling polish.** `VisualDemoStorefront`: uncleaned `setTimeout` on `addedFlashId`, millisecond `Date.now()` message key collisions, dialogs lack `Escape` close/focus trap, and `bagShipping` hardcodes Dhaka `৳60` instead of selected zone. `middleware.ts:35` emits HSTS over plain HTTP localhost. `eslint.config.mjs:46` still exempts `src/app/api/account/**` from `@/db/raw` restriction and omits `src/components/**` from the guard. | Clear timeout via ref + use `crypto.randomUUID()`, add `Escape`/focus management to dialogs, emit HSTS only when `x-forwarded-proto === "https"` or HTTPS, and remove the `api/account/**` ESLint exemption. |
+>
+> ---
+>
+> ### Verified Safe / Negative Probing Summary
+> - **Zero raw `#hex` tokens** in `app/src/**/*.{ts,tsx}` (`pnpm check:no-hex` passed; `tsc --noEmit` & `eslint .` passed).
+> - **Parameterized Drizzle queries:** API routes (`register`, `addresses`, `dev-inbox`, `catalog/queries.ts`) and `db.asUser()`/`db.asAnon()` use Drizzle query builders and tagged `sql\`...\`` parameters (no user-input SQL string concatenation in app runtime).
+> - **Transaction-scoped PgBouncer `:6543` isolation in `db/index.ts`:** Both `asUser` and `asAnon` wrap queries in `rawDb.transaction` with `SET LOCAL ROLE` + `set_config(..., true)` and `prepare: false` in `raw.ts`, preventing cross-transaction role/user leakage across pooled connections.
+> - **`min_negotiable_price_paisa` & `password_hash` & `payments.raw` column guards:** `0001_rls.sql` revokes `SELECT` on `users`, `payments`, and `products.min_negotiable_price_paisa` from `haat_anon` and `haat_app`; `profiles` `UPDATE` omits `role` and `sellers` `UPDATE` omits `status` (backed by triggers `trg_profiles_no_role_escalation` and `trg_sellers_no_self_approval`).
+> - **Curated `VisualDemoStorefront.tsx` & `AccountPortal.tsx` rendering:** User inputs (`heroPrompt`, `conciergeInput`, address fields) are rendered via React text nodes (no `dangerouslySetInnerHTML` on user data; only static `THEME_INIT_SCRIPT` in `layout.tsx:90`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-047 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #2 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `06-verifier-senior` (Higher-Model Verifier) running in a brand-new clean session to re-verify branch `feat/p1-next-scaffold` at commit `641e6f2` after P0/P1/P2 remediation.
+> You are strictly read-only; do NOT edit files or commit.
+>
+> Verify all previously flagged architecture & security contracts:
+> 1. `app/src/lib/demo-guard.ts`, `app/src/lib/auth.ts`, `app/src/env.ts`, `app/src/db/raw.ts`: production `AUTH_SECRET` >= 32 non-placeholder enforcement, `HAAT_DEMO_MODE=isolated` fail-closed checks (production/preview/non-loopback/live keys/opt-in), Google OAuth DB provisioning & email_verified check, standard-mode emailVerifiedAt enforcement, periodic role refresh.
+> 2. `app/src/db/migrations/0001_rls.sql`, `0000_init.sql`, `0002_demo_seed.sql`, `app/src/db/index.ts`: all 21 public tables FORCE RLS, `REVOKE ALL FROM PUBLIC`, `haat_role()` SECURITY DEFINER lookup from `profiles`, `orders` buyer-only + `seller_order_summaries`, `payments_public` security_invoker + column-scoped grants, column-restricted `products` updates + approved-seller check + metric tamper trigger, owner-only write policies on `addresses`/`carts`/`wishlist_items`, seller write policies on variants/inventory/images.
+> 3. `app/src/lib/rate-limit.ts`, `app/src/app/api/auth/register/route.ts`, `app/src/app/api/account/addresses/route.ts`, `app/src/middleware.ts`, `app/vercel.json`, `app/src/app/[locale]/layout.tsx`, `app/src/app/global-error.tsx`: rate limiting, JSON parse 400s, upazila & international address handling, per-request CSP nonce without script `'unsafe-inline'`, `eslint.config.mjs` `@/db/raw` restriction.
+> 4. `app/src/modules/catalog/queries.ts`, `app/src/components/{VisualDemoStorefront,AccountPortal}.tsx`: scoped `inArray` queries, per-variant stock bounds, Tangail/Jessore maker Concierge branches, Escape key close, lazy macro hover mount, `htmlFor`/`id` form labels, 44px touch targets, 0 raw hex colors, 0 `.md` in `app/`.
+>
+> Return:
+> - Exact verdict: `VERIFIER: PASS` or `VERIFIER: BLOCKED`
+> - Any remaining P0/P1/P2 defects with exact `file:line`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-048 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #2 · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `07-tester-qa` (Clean-Session QA Tester) running in a brand-new clean session to re-verify branch `feat/p1-next-scaffold` at commit `641e6f2`.
+> Do NOT edit files or commit. Execute read-only verification commands and report exact output:
+> 1. `pnpm --dir app run check:no-hex`
+> 2. `pnpm --dir app run typecheck`
+> 3. `pnpm --dir app run lint`
+> 4. `pnpm --dir app run test:run`
+> 5. Verify 0 `.md` files in `app/` (excluding `node_modules`/`.next`) and 0 broken relative Markdown links in `docs/`.
+> 6. Verify EVERY image/video under `app/public/assets/` against `docs/trackers/BRAND_ASSETS.md` Section 5 byte budgets (products <= 80,000 B decimal; editorial <= 140,000 B decimal; hero poster <= 120,000 B; hero webm <= 2,200,000 B).
+> 7. Inspect `app/src/db/__tests__/rls.integration.test.ts` and `app/src/lib/bd-geo.json` / `bd-geo.ts` / `bd-geo.test.ts` to verify peer-tenant RLS test completeness (`anon`, `custA`, `custB`, `sellerA`, `sellerB`, `pendingSeller`, `admin` — noting that live Postgres runs on host port 5433 outside sandbox where the orchestrator ran 7/7 pass, and inspect the test assertions carefully for any fake/vacuous assertions).
+>
+> Return exact verdict line `TESTER: PASS` or `TESTER: FAIL` with raw counts and any remaining defects.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-049 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #2 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Bug Finder & Adversarial Security Auditor) running in a brand-new clean session on branch `feat/p1-next-scaffold` at commit `641e6f2` after P0/P1/P2 remediation.
+> You are strictly read-only; do NOT modify files.
+>
+> Re-audit `app/src/**`, `app/scripts/**`, `app/Dockerfile*`, `app/vercel.json`, `app/.env.example`, and `docker-compose.yml` aggressively for ANY remaining `P0` or `P1` bugs or security vulnerabilities (auth bypass, secret fallback, demo-mode escape, RLS leak/bypass, SQLi, XSS, CSP weakness, CSRF, race condition, stock oversell, DoS/unbounded query).
+>
+> Return:
+> - Exact line: `P0 count: <N>, P1 count: <M>`
+> - Severity-ranked table of ANY remaining findings (`file:line`, impact, fix)
+> - Clear verdict: `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: BLOCKED`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-050 · 2026-12-15 19:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e7d18b72) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: FAIL
+>
+> Clean-session QA verification on branch `feat/p1-next-scaffold` at commit `641e6f2` (unmodified by tester; pre-existing dirty file `docs/prompts/SUBAGENT_PROMPTS_LOG.md`).
+>
+> ### 1–4. Automated Checks (Exact Commands & Output)
+> 1. `pnpm --dir app run check:no-hex` -> exit `0`
+>    - `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> 2. `pnpm --dir app run typecheck` -> exit `0` (`tsc --noEmit`)
+> 3. `pnpm --dir app run lint` -> exit `0` (`eslint .`)
+> 4. `pnpm --dir app run test:run` -> exit `0`
+>    - `Test Files  3 passed | 1 skipped (4)`
+>    - `Tests       19 passed | 7 skipped (26)`
+>    - `src/lib/__tests__/demo-guard.test.ts`: 7 passed
+>    - `src/lib/__tests__/bd-geo.test.ts`: 3 passed
+>    - `src/lib/__tests__/format.test.ts`: 9 passed
+>    - `src/db/__tests__/rls.integration.test.ts`: 7 skipped (expected inside sandbox because `RUN_RLS_TESTS=1` and `DATABASE_URL` are unset; live Postgres runs on host port 5433 outside sandbox)
+>
+> ### 5. Repo Hygiene & Docs Links
+> - `.md` files in `app/` (excluding `node_modules` and `.next`): `0`
+> - Relative Markdown links in `docs/` (outside code fences): `446` checked, `0` broken
+>
+> ### 6. Asset Byte Budgets (`app/public/assets/` vs `docs/trackers/BRAND_ASSETS.md` Section 5)
+> All 16 files under `app/public/assets/` are within budget, and all 16 `/assets/...` references in `app/src/` resolve to existing files (`0` missing):
+> - Products (`<= 80,000 B`):
+>   - `dhamrai-brass-lamp.webp`: `47,762 B` (PASS)
+>   - `eid-panjabi-hero.webp`: `55,160 B` (PASS)
+>   - `eid-panjabi-macro.webp`: `70,686 B` (PASS)
+>   - `jamdani-saree-hero.webp`: `69,362 B` (PASS)
+>   - `jamdani-saree-macro.webp`: `75,502 B` (PASS)
+>   - `jessore-kantha-throw.webp`: `71,900 B` (PASS)
+>   - `sundarbans-honey-jar.webp`: `45,756 B` (PASS)
+>   - `sylhet-tea-terracotta.webp`: `75,154 B` (PASS)
+> - Editorial (`<= 140,000 B`):
+>   - `hero-eid-dhaka.webp`: `134,072 B` (PASS)
+>   - `maker-jessore-kantha.webp`: `108,776 B` (PASS)
+>   - `maker-tangail-loom.webp`: `111,444 B` (PASS)
+> - Video / Poster:
+>   - `hero-eid-poster.webp`: `115,464 B` (`<= 120,000 B`, PASS)
+>   - `hero-eid-desktop.webm`: `352,249 B` (`<= 2,200,000 B`, PASS)
+>   - `hero-eid-desktop.mp4`: `560,575 B` (H.264 fallback)
+> - Brand SVGs:
+>   - `favicon.svg`: `335 B`
+>   - `pattern-kantha.svg`: `718 B`
+>
+> ### 7. Inspection of `rls.integration.test.ts` and `bd-geo.*`
+> - `app/src/lib/bd-geo.json`, `bd-geo.ts`, `bd-geo.test.ts`:
+>   - Data integrity verified: 8 divisions (`Dhaka`: 13, `Chattogram`: 11, `Rajshahi`: 8, `Khulna`: 10, `Barishal`: 6, `Sylhet`: 4, `Rangpur`: 8, `Mymensingh`: 4), 64 unique districts, 486 upazilas total (minimum 3 per district, 0 empty arrays, 0 missing `name_bn`).
+>   - `bd-geo.test.ts` makes non-vacuous assertions on totals, uniqueness, district/upazila lookups, and invalid-input rejections.
+> - `app/src/db/__tests__/rls.integration.test.ts` + `0000_init.sql` + `0001_rls.sql` + `0002_demo_seed.sql`:
+>   - Assertions are genuine and non-vacuous against the seeded fixtures (`anon`, `custA`, `custB`, `sellerA`, `sellerB`, `pendingSeller`, `admin`):
+>     - Verifies `ENABLE` + `FORCE ROW LEVEL SECURITY` on every `public` table (all 21 tables in `0000_init.sql` have both in `0001_rls.sql`).
+>     - Verifies `haat_anon` sees 6 active approved products, 0 drafts, 0 non-approved sellers, and gets `permission denied` on `users`, `profiles`, `addresses`, `orders`, `payments`, `rate_limit_buckets`, and `min_negotiable_price_paisa`.
+>     - Verifies `haat_role()` ignores `app.current_user_role` GUC spoofing, `custA` cannot escalate `profiles.role`, `custB` sees 0 of `custA`'s `profiles`/`addresses`/`carts`/`wishlist_items`/`orders`/`payments_public`, `admin` `DELETE` on `custA` addresses affects 0 rows, `pendingSeller` cannot self-approve or publish active products, `sellerB` cannot read `sellerA` drafts or mutate `sellerA` products/shipments, `sellerA` cannot read `orders`/`payments_public` or tamper with `rating_avg`, `custA` cannot read `payments.raw` or insert `orders`, and non-admins see 0 rows in `dev_email_inbox`.
+>
+> ### Remaining Defects Found
+> 1. **[P1 / Blocking] Broken CSP `x-nonce` propagation in `app/src/middleware.ts` (lines 81–83) for `next-intl` routes:**
+>    - `middleware.ts` runs `const response = intlMiddleware(request);` and then calls `response.headers.set("x-middleware-request-x-nonce", nonce);` without adding `x-nonce` to `x-middleware-override-headers` (and without passing `x-nonce` on the request headers into `intlMiddleware`).
+>    - Verified in `app/node_modules/next-intl/dist/esm/production/middleware/middleware.js` (`k(r)`) and `app/node_modules/next/dist/esm/server/lib/router-utils/resolve-routes.js` (lines 363–415): `intlMiddleware` sets `x-middleware-override-headers` to the incoming request headers + `x-next-intl-locale` (excluding `x-nonce`). Next.js `resolve-routes.js` only unpacks `x-middleware-request-<key>` into `req.headers[key]` for keys listed in `x-middleware-override-headers`.
+>    - Impact: `(await headers()).get("x-nonce")` in `app/src/app/[locale]/layout.tsx` (line 81) receives `null` (`nonce={undefined}` on `<script>` at line 92), `x-middleware-request-x-nonce` leaks in the HTTP response headers, and `Content-Security-Policy: script-src 'self' 'nonce-...' 'strict-dynamic'` blocks inline scripts (including `THEME_INIT_SCRIPT` and Next.js inline hydration scripts lacking the matching nonce).
+>    - Fix direction: set `x-nonce` on a cloned `NextRequest`/headers object before passing it to `intlMiddleware` (or append `x-nonce` to `x-middleware-override-headers` on `response`) and add an automated test / live header check verifying `x-nonce` reaches `LocaleLayout` and `x-middleware-request-x-nonce` is not exposed in response headers.
+>
+> 2. **[Minor / Test Coverage] Gaps in `app/src/db/__tests__/rls.integration.test.ts` (and sandbox skip):**
+>    - Test 7 is titled `"admin_audit_logs & dev_email_inbox: non-admin sees 0 rows, admin sees seeded rows"`, yet it only queries `dev_email_inbox` and has no assertion on `admin_audit_logs` (nor does it assert `custA`/`sellerA` cannot `INSERT` into `admin_audit_logs` or `dev_email_inbox`).
+>    - Cross-tenant negative write tests (`custB` attempting `UPDATE`/`DELETE` on `custA` `profiles`/`addresses`/`carts`/`wishlist_items`, and `custA`/`sellerB` attempting mutations on `product_variants`/`inventory`) are enforced in `0001_rls.sql` but not explicitly asserted in `rls.integration.test.ts`.
+>    - Line 164 comment says `"inside a rolled-back savepoint test"`, though `asApp` commits the no-op `SET label_en = label_en`.
+>    - Note: `rls.integration.test.ts` could not be executed inside this sandbox (7 skipped) due to Postgres running on host port 5433 outside sandbox.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-051 · 2026-12-15 19:42 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 51bf3c86) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: BLOCKED
+>
+> Clean-session verification of branch `feat/p1-next-scaffold` at commit `641e6f2` (`641e6f25f5e73193125f34547cd01b491eee44cc`).
+>
+> ### Static Checks Run (Read-Only Sandbox)
+> - `pnpm lint` -> PASS (exit 0)
+> - `pnpm exec tsc --noEmit --incremental false` -> PASS (exit 0)
+> - `pnpm check:no-hex` -> PASS (exit 0; 0 raw `#hex` colors across `app/src/**/*.{ts,tsx}`)
+> - `find app -path 'app/node_modules' -prune -o -path 'app/.next' -prune -o -name '*.md' -print` -> PASS (0 `.md` files in `app/`)
+> - `bd-geo.json` verification -> PASS (8 divisions, 64 districts, 0 empty upazila arrays)
+> - `pnpm test:run` -> NOT COMPLETED in this read-only sandbox (`EROFS` writing `app/node_modules/.vite-temp/...`; `--configLoader native` also fails because `app/vitest.config.ts:12` uses `__dirname` under `"type": "module"`).
+> - `pnpm build` & `pnpm test:rls` -> NOT RUN (read-only sandbox; note `app/.next/BUILD_ID` timestamp `19:09:03` predates commit `641e6f2` at `19:37:33`).
+>
+> ---
+>
+> ### Defects Found
+>
+> | Severity | Location | Rule / Contract Violated | Required Fix |
+> |---|---|---|---|
+> | **P0** | `app/src/middleware.ts:81-83`, `app/src/app/[locale]/layout.tsx:81,92` | **CSP Nonce Plumbing Broken (Blocks All Client JS Hydration & Leaks Internal Header).** Verified against `app/node_modules/next-intl/dist/esm/production/middleware/middleware.js` + `app/node_modules/next/dist/server/web/spec-extension/response.js:34-39` + `app/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:378-430` + `app/node_modules/next/dist/server/app-render/app-render.js:108-109,1157`: (1) `intlMiddleware(request)` already calls `NextResponse.next({ request: { headers } })`, setting `x-middleware-override-headers` *without* `x-nonce` or `content-security-policy`. Appending `response.headers.set("x-middleware-request-x-nonce", nonce)` afterwards is ignored by `resolve-routes.js:395`, leaving `(await headers()).get("x-nonce")` as `null` in `[locale]/layout.tsx:81` AND leaking `x-middleware-request-x-nonce` in HTTP response headers (`resolve-routes.js:427`). (2) `middleware.ts` never sets `content-security-policy` on the *request* headers (`x-middleware-request-content-security-policy` + `x-middleware-override-headers`), which Next.js `app-render.js:108-109` (`getScriptNonceFromHeader`) uses to attach `nonce` to all Next.js RSC/hydration `<script>` tags. Under `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'` (where `'strict-dynamic'` ignores `'self'` and `'unsafe-inline'` is absent), browsers block `THEME_INIT_SCRIPT` AND all Next.js hydration/bundle scripts on `/en`, `/bn`, and `/en/account`. | Compute `csp` first and inject both `x-nonce` and `content-security-policy` onto the request headers BEFORE invoking `intlMiddleware` (e.g., pass `new NextRequest(request, { headers: reqHeaders })` where `reqHeaders` sets `x-nonce` and `content-security-policy`, or on non-redirect `intlMiddleware` responses merge `x-nonce` and `content-security-policy` into `x-middleware-override-headers` and set `x-middleware-request-x-nonce` + `x-middleware-request-content-security-policy`), and also apply `Content-Security-Policy` to the response. Do not attach `x-middleware-request-*` on redirect responses (`location`). |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:1115` | **Touch Target < 44px (`NFR-UX` / WCAG 2.2 AA).** Concierge quick-prompt chip buttons (`chip1`, `chip2`, `chip3`) use `min-h-[36px]`, below the 44px minimum target size enforced across the rest of the UI. (Also consider `min-h-[44px] inline-flex items-center` on desktop header nav links at lines `387,390,401` for consistency.) | Change `min-h-[36px]` to `min-h-[44px]` on `VisualDemoStorefront.tsx:1115`. |
+> | **P2** | `app/src/app/global-error.tsx:1-28` | **Unstyled Root Fallback.** `app/src/app/layout.tsx` does not import `./globals.css` (only `[locale]/layout.tsx` imports `../globals.css`). When `global-error.tsx` replaces the root layout, `bg-bg`, `text-ink`, `bg-primary`, `text-primary-fg`, and `font-display` have no CSS tokens/Tailwind utilities loaded. | Add `import "./globals.css";` at top of `app/src/app/global-error.tsx` (or include semantic fallback inline styles using the CSS variables). |
+> | **P3** | `app/src/lib/demo-guard.ts:145`, `app/src/db/raw.ts:12`, `app/vitest.config.ts:12` | **Minor Consistency Issues.** (1) `env.ts:62-63` and `demo-guard.ts:47` accept `SKIP_ENV_VALIDATION` as `"1"` or `"true"`, whereas `demo-guard.ts:145` and `raw.ts:12` only check `=== "1"`. (2) `vitest.config.ts:12` uses CommonJS `__dirname` inside `"type": "module"`, breaking `--configLoader native` (standard `bundle` loader works in writable environments). | Normalize `SKIP_ENV_VALIDATION === "1" \|\| SKIP_ENV_VALIDATION === "true"` in `demo-guard.ts:145` and `raw.ts:12`; optionally replace `__dirname` with `fileURLToPath(import.meta.url)` in `vitest.config.ts`. |
+>
+> ---
+>
+> ### Verified Passing Areas (No Defects Found)
+> 1. **Production Secret & Isolated Demo Fail-Closed Guards (`demo-guard.ts`, `auth.ts`, `env.ts`, `db/raw.ts`)**:
+>    - Standard production mode rejects missing, `< 32`-char, or known-placeholder `AUTH_SECRET` values.
+>    - `HAAT_DEMO_MODE=isolated` fails closed on `VERCEL_ENV=production|preview`, `sk_live_*`, `SSLCOMMERZ_SANDBOX=false`, non-loopback `NEXT_PUBLIC_APP_URL`, or `NODE_ENV=production` without `HAAT_ALLOW_LOCAL_DEMO=true`.
+>    - `auth.ts` enforces `emailVerifiedAt` in standard mode, checks `profile.email_verified` + provisions DB `users`+`profiles` transactionally on Google OAuth (`upsertGoogleUser`), disables `demo-persona` outside isolated mode, applies dummy bcrypt compare + per-email rate limit on login, and refreshes `profiles.role` every 5 minutes in `jwt()`.
+>    - `db/raw.ts` requires `DATABASE_URL` in standard production; `eslint.config.mjs` blocks `@/db/raw` imports in `src/app`, `src/modules`, and `src/components` (except `api/health` and `api/auth/**`).
+> 2. **21-Table Force-RLS & Least-Privilege Matrix (`0000_init.sql`, `0001_rls.sql`, `0002_demo_seed.sql`, `db/index.ts`)**:
+>    - All 21 public tables have both `ENABLE` and `FORCE ROW LEVEL SECURITY` plus `REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, haat_anon, haat_app` (and `anon`/`authenticated`).
+>    - `haat_role()` is `SECURITY DEFINER SET search_path = public` reading authoritative `profiles.role` (`app.current_user_role` GUC cannot be spoofed).
+>    - `orders` is buyer/admin SELECT-only (zero seller access); `seller_order_summaries` is `security_invoker = true` over `shipments`; `payments_public` is `security_invoker = true` + column-scoped `payments` SELECT excluding `raw` and `provider_ref`; `products` excludes `min_negotiable_price_paisa` from SELECT and blocks non-admin writes to `rating_avg`/`rating_count`/`is_featured` via column grants + `trg_products_no_metric_tampering` + approved-seller policy checks; `addresses`, `carts`, `cart_items`, and `wishlist_items` enforce owner-only writes; `product_variants`, `inventory`, and `product_images` restrict writes (`USING` & `WITH CHECK`) to owning approved sellers or admin.
+> 3. **API Routes & Catalog/UI (`rate-limit.ts`, `register/route.ts`, `addresses/route.ts`, `queries.ts`, `VisualDemoStorefront.tsx`, `AccountPortal.tsx`)**:
+>    - Rate limiter is atomic UNLOGGED Postgres and fails closed; `register` and `addresses` return 400 on malformed JSON, validate BD Geo hierarchy including upazilas (`isValidBdLocation`, `isValidBdUpazila`), and handle international phones/addresses.
+>    - `queries.ts` uses `asAnon()`, `inArray()` scoped queries, and per-variant `Math.max(0, onHand - reserved)` stock bounds; `VisualDemoStorefront.tsx` enforces per-variant `maxStock`, Tangail/Jessore Concierge maker branches, Escape-key modal/drawer close, and lazy hover/focus macro-image mounting; `AccountPortal.tsx` binds `htmlFor`/`id` on all form fields.
+>
+> Once the P0 CSP nonce middleware fix (and P2 `min-h-[44px]` + `global-error.tsx` CSS import) are applied, re-run `pnpm lint && pnpm typecheck && pnpm build && pnpm test:run`, re-run `pnpm test:rls` against Postgres 16, and verify in a real browser that `THEME_INIT_SCRIPT` and Next.js client hydration scripts execute with zero CSP console violations.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-052 · 2026-12-15 19:43 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 04d10565) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> P0 count: 1, P1 count: 2
+>
+> Verdict: **BUG_FINDER: BLOCKED**
+>
+> Clean-session read-only security & bug audit on `feat/p1-next-scaffold` @ `641e6f2` (`app/src/**`, `app/scripts/**`, `app/Dockerfile*`, `app/vercel.json`, `app/.env.example`, `docker-compose.yml`).
+>
+> ---
+>
+> ### Severity-Ranked Findings (P0 / P1)
+>
+> | Sev | Location | Issue & Impact | Minimal Fix |
+> |---|---|---|---|
+> | **P0** | `app/scripts/docker-allinone-entrypoint.sh:47`, `app/src/db/migrations/0001_rls.sql:30-36,169-210`, `app/scripts/db-bootstrap.mjs:80-84` | **`FORCE ROW LEVEL SECURITY` on `haat` role without `BYPASSRLS` crashes `Dockerfile.allinone` boot & breaks all auth/rate-limiting on non-superuser DBs.** `641e6f2` enabled `FORCE ROW LEVEL SECURITY` on all 21 tables including `_haat_migrations`, `users`, `profiles`, and `rate_limit_buckets` (zero policies on `_haat_migrations`, `users`, `rate_limit_buckets`). In `docker-allinone-entrypoint.sh:47`, role `haat` is created via `CREATE ROLE haat LOGIN CREATEROLE` **without** `BYPASSRLS` or `SUPERUSER` (unlike `docker-compose.yml` where `POSTGRES_USER: haat` is superuser). Consequently: (1) `db-bootstrap.mjs:81` immediately fails after `0001_rls.sql` with SQLSTATE `42501` inserting into `_haat_migrations`, crashing container startup; (2) even if seeded, `rawDb` in `auth.ts`, `register/route.ts`, and `rate-limit.ts` connects as `haat` and is denied access to `users` (all logins fail) and `rate_limit_buckets` (`consumeRateLimit` fails closed on every request); (3) `public.haat_role()` (`SECURITY DEFINER` owned by `haat`) querying `profiles` hits `profiles_select_own` (`OR public.haat_role() = 'admin'`) causing infinite recursion (`stack depth limit exceeded`). | In `app/scripts/docker-allinone-entrypoint.sh:43-51`, create/alter role `haat` with `BYPASSRLS` (not `SUPERUSER`): `CREATE ROLE haat LOGIN CREATEROLE BYPASSRLS PASSWORD 'haat_demo_local';` plus idempotent `ALTER ROLE haat WITH LOGIN CREATEROLE BYPASSRLS;` for persisted volumes. `asUser()`/`asAnon()` still drop privileges via `SET LOCAL ROLE haat_app`/`haat_anon` (`NOBYPASSRLS`), preserving full 21-table RLS. Also ensure external DB provisioning docs require `BYPASSRLS` on the `DATABASE_URL` owner role. |
+> | **P1** | `app/src/middleware.ts:19,34,81-83`, `app/src/app/[locale]/layout.tsx:81,92` | **Broken CSP nonce propagation blocks ALL Next.js JS chunks & React hydration in browsers.** Verified directly against `next@15.5.7` internals (`node_modules/next/dist/server/app-render/app-render.js:108-109` & `server/lib/router-utils/resolve-routes.js:378-430`): (1) `buildCsp` emits `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`, under which CSP3 browsers **ignore `'self'`** and require every `<script>` to have the valid `nonce`; (2) Next.js ONLY extracts a nonce for its framework hydration/chunk `<script>` tags from the **request** `content-security-policy` header (`getScriptNonceFromHeader`), NEVER from `x-nonce` or the response CSP header; (3) `middleware.ts:82` sets `response.headers.set("x-middleware-request-x-nonce", nonce)` after `intlMiddleware(request)` **without** adding `x-nonce` or `content-security-policy` to `x-middleware-override-headers`, so `resolve-routes.js` never copies `x-nonce` into `req.headers` (making `headers().get("x-nonce")` `null` in `LocaleLayout`, stripping nonce from `THEME_INIT_SCRIPT` too, and leaking `x-middleware-request-x-nonce` on response headers). Result: 100% of client JS (`VisualDemoStorefront`, `AccountPortal`, bag/concierge drawers, sign-in/register, BD address form) is CSP-blocked in real browsers. | In `app/src/middleware.ts`, build `csp = buildCsp(nonce, isPrivateRoute)` before calling `intlMiddleware`, clone `request.headers` with `x-nonce` and `content-security-policy` set, pass `new NextRequest(request, { headers: requestHeaders })` into `intlMiddleware` (and verify `x-middleware-override-headers` / `x-middleware-request-*` are preserved across `intlMiddleware` rewrite/next responses). Verify rendered HTML `<script>` tags carry matching `nonce` in a live browser/curl check. |
+> | **P1** | `app/src/lib/rate-limit.ts:15-40,62-69`, `app/src/app/api/auth/register/route.ts:31-38,107` | **Spoofable `X-Forwarded-For` header bypasses `/api/auth/register` IP rate limit & enables bcrypt CPU DoS / unbounded `rate_limit_buckets` growth.** `extractClientIp()` unconditionally trusts the leftmost `x-forwarded-for` entry (`forwarded.split(",")[0]`). On standalone Docker, Render, or reverse proxies using `proxy_add_x_forwarded_for` (which append real IP to the right), an unauthenticated attacker rotating arbitrary `X-Forwarded-For: <random>` strings bypasses the `10/900s` IP limit (`auth:register:ip:${ip}`), triggering unlimited 12-round `bcrypt.hash` calls (CPU DoS) and inserting unbounded uncleaned rows into `public.rate_limit_buckets` (`TEXT PRIMARY KEY` with no TTL eviction). | Prefer trusted platform headers (`x-vercel-forwarded-for`, `cf-connecting-ip`, `x-real-ip`) or right-most untrusted-proxy hop when configured, validate IP syntax with `net.isIP()` (falling back to `"unknown"` on invalid/oversized values), add IP rate limiting on login where request context is available, and prune expired `rate_limit_buckets` rows periodically. |
+>
+> ---
+>
+> ### Additional Non-Blocking Findings (P2, Not Counted Above)
+>
+> - **P2 — `app/src/db/migrations/0001_rls.sql:143`:** `GRANT SELECT, INSERT, UPDATE (...) ON public.sellers TO haat_app` does not column-restrict `INSERT` (unlike `products`), allowing an authenticated user creating a `pending` seller row to set a forged `rating_avg` (e.g. `5.00`) instead of `0.00`. Fix: column-scope `GRANT INSERT` on `sellers` (excluding `rating_avg`, `id`, `created_at`) or enforce `rating_avg = 0.00` in a `BEFORE INSERT` trigger.
+> - **P2 — `app/src/app/api/auth/register/route.ts:95-104,142-150`:** In `standard` mode, existing emails return HTTP `202` while newly created unverified emails return HTTP `201` with user metadata, leaking whether an email is registered despite the generic `202` message. Fix: return uniform `202` + generic body in `standard` mode.
+> - **P2 — `app/scripts/db-bootstrap.mjs:17-27,50`:** The production/preview safety check on lines 17–27 only runs when `HAAT_DEMO_MODE === "isolated"`, whereas line 50 also enables demo seeding (`admin@haat.demo` / `HaatDemo2026!`) if `HAAT_SEED_DEMO=1` is set in `standard` mode. Fix: extend the `VERCEL_ENV` / `sk_live_` / `SSLCOMMERZ_SANDBOX=false` guard to `shouldSeedDemo`.
+>
+> ---
+>
+> ### Vectors Probed & Verified Safe
+> - **Demo-mode escape & `AUTH_SECRET` fallback (`demo-guard.ts`, `auth.ts`, `docker-entrypoint.sh`, `env.ts`):** `HAAT_DEMO_MODE=isolated` fails closed on `VERCEL_ENV=production|preview`, `sk_live_*`, `SSLCOMMERZ_SANDBOX=false`, non-loopback `NEXT_PUBLIC_APP_URL`, and `NODE_ENV=production` without `HAAT_ALLOW_LOCAL_DEMO=true`. Standard production enforces `AUTH_SECRET.length >= 32` and rejects known placeholder secrets. `demo-persona` provider and `/api/admin/dev-inbox` strictly reject non-isolated mode.
+> - **SQL injection (`db/index.ts`, `rate-limit.ts`, `queries.ts`, `addresses/route.ts`, `register/route.ts`, `db-bootstrap.mjs`):** All Drizzle queries and `db-bootstrap.mjs` (`psql -v fname=...` with `:'fname'`) are parameterized.
+> - **XSS (`[locale]/layout.tsx`, `VisualDemoStorefront.tsx`, `AccountPortal.tsx`, `register/route.ts`):** Static theme bootstrap script; zero `dangerouslySetInnerHTML` on dynamic data; HTML metacharacters stripped before storing `devEmailInbox` body.
+> - **CSRF (`rate-limit.ts`, `addresses/route.ts`, `register/route.ts`):** `assertSameOriginJson` enforces `application/json` on `POST`/`PUT`/`PATCH` and validates `Origin` against `NEXT_PUBLIC_APP_URL` / `Host` on all state-changing routes including `DELETE`.
+> - **RLS policies & column guards (`0001_rls.sql`, `queries.ts`):** When run under a `BYPASSRLS` connection role, `haat_anon` and `haat_app` (`NOBYPASSRLS`) are enforced across all 21 tables (`FORCE ROW LEVEL SECURITY`); `haat_role()` reads `public.profiles` via `SECURITY DEFINER` (blocks GUC/JWT spoofing); triggers guard `profiles.role`, `sellers.status`, and `products.{rating_avg,rating_count,is_featured}`; `min_negotiable_price_paisa` and `payments.raw` are excluded from grants; views use `security_invoker = true`; storefront catalog uses `asAnon()` with `.limit(12)` and `inArray()`.
+> - **Bounded queries & cart stock (`addresses/route.ts`, `dev-inbox/route.ts`, `VisualDemoStorefront.tsx`):** Endpoints cap results (`.limit(50)`, `.limit(30)`, `.limit(12)`); `addresses` enforces `MAX_ADDRESSES_PER_USER = 25` and handles `23505` default-address race with `409`; storefront tracks and clamps per-variant `onHand - reserved` stock.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-053 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #3 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `06-verifier-senior` (Higher-Model Verifier #3) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `49ba715`. Strictly read-only (no edits/commits).
+>
+> Verify the final remediation diff (`git diff 641e6f2..49ba715`) and static checks:
+> 1. `app/src/middleware.ts`: `x-nonce` and `content-security-policy` set on request headers before `intlMiddleware` AND merged into `x-middleware-override-headers` on non-redirect responses (live Docker test confirmed 25/25 scripts on `/en` and `/bn` and 24/24 on `/en/account` carry matching nonce with 0 leaked middleware headers).
+> 2. `app/scripts/docker-allinone-entrypoint.sh`: `CREATE ROLE haat LOGIN CREATEROLE BYPASSRLS` + idempotent `ALTER ROLE` while `asUser()`/`asAnon()` drop to `NOBYPASSRLS` roles.
+> 3. `app/src/lib/rate-limit.ts`: platform headers first, rightmost XFF fallback, `net.isIP()` validation, TTL pruning.
+> 4. `app/src/db/migrations/0001_rls.sql` (column-scoped `sellers` INSERT), `app/src/app/api/auth/register/route.ts` (uniform 202 in standard mode), `app/scripts/db-bootstrap.mjs` (prod guard on `shouldSeedDemo`), `app/src/components/VisualDemoStorefront.tsx` (`min-h-[44px]` chips), `app/src/app/global-error.tsx` (`globals.css`), `app/vitest.config.ts` (ESM `fileURLToPath`), `app/src/lib/demo-guard.ts` & `app/src/db/raw.ts` (`SKIP_ENV_VALIDATION`).
+>
+> Run `pnpm --dir app run check:no-hex`, `pnpm --dir app run typecheck`, `pnpm --dir app run lint` and return `VERIFIER: PASS` or `VERIFIER: BLOCKED` with any remaining P0/P1 findings.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-054 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #3 · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `07-tester-qa` (Clean-Session QA Tester #3) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `49ba715`. Strictly read-only (no edits/commits).
+>
+> Run:
+> 1. `pnpm --dir app run check:no-hex`
+> 2. `pnpm --dir app run typecheck`
+> 3. `pnpm --dir app run lint`
+> 4. `pnpm --dir app run test:run`
+> 5. Verify `git diff 641e6f2..49ba715` resolves both previous Tester #2 items: CSP nonce propagation in `middleware.ts` AND `admin_audit_logs` + cross-tenant `UPDATE`/`DELETE` assertions in `rls.integration.test.ts` (note: live 7/7 RLS integration & 25/25 `<script nonce>` checks ran against host Docker Postgres/Next.js outside sandbox).
+>
+> Return `TESTER: PASS` or `TESTER: FAIL` with raw pass/fail counts.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-055 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #3 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Security Hunter #3) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `49ba715`. Strictly read-only (no edits/commits).
+>
+> Inspect `git diff 641e6f2..49ba715` plus the affected files (`app/scripts/docker-allinone-entrypoint.sh`, `app/src/middleware.ts`, `app/src/lib/rate-limit.ts`, `app/src/db/migrations/0001_rls.sql`, `app/src/app/api/auth/register/route.ts`, `app/scripts/db-bootstrap.mjs`) to verify all 3 prior P0/P1 blockers and 3 P2s are cleanly resolved without introducing any new P0/P1 vulnerability or bug.
+>
+> Return:
+> - `P0 count: <N>, P1 count: <M>`
+> - `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: BLOCKED` with exact `file:line` details.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-056 · 2026-12-15 19:49 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 24f0519e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: PASS
+>
+> Verified branch `feat/p1-next-scaffold` at commit `49ba715c6ddeae7346f805b1cd525d48e411a7a6` in a clean read-only QA session (pre-existing uncommitted `M docs/prompts/SUBAGENT_PROMPTS_LOG.md`; zero edits or commits made).
+>
+> ### 1. Command Execution Results (Raw Pass/Fail Counts)
+> 1. `pnpm --dir app run check:no-hex` -> **PASS (exit 0)**
+>    - `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> 2. `pnpm --dir app run typecheck` -> **PASS (exit 0)**
+>    - `$ tsc --noEmit`
+> 3. `pnpm --dir app run lint` -> **PASS (exit 0)**
+>    - `$ eslint .`
+> 4. `pnpm --dir app run test:run` -> **PASS (exit 0) for unit suite; integration file skipped in sandbox**
+>    - `Test Files  3 passed | 1 skipped (4)`
+>    - `Tests       19 passed | 7 skipped (26)`
+>    - `src/lib/__tests__/bd-geo.test.ts`: **3 passed**
+>    - `src/lib/__tests__/demo-guard.test.ts`: **7 passed**
+>    - `src/lib/__tests__/format.test.ts`: **9 passed**
+>    - `src/db/__tests__/rls.integration.test.ts`: **7 skipped** (`RUN_RLS_TESTS=1` and `DATABASE_URL` are unset inside this sandbox; live 7/7 RLS integration was not executed inside this sandbox and relies on the host Docker Postgres verification noted by the parent).
+>
+> ### 2. Verification of `git diff 641e6f2..49ba715` Against Both Tester #2 Items
+> 1. **CSP `x-nonce` propagation (`app/src/middleware.ts:66-105`):** **RESOLVED (by code & framework inspection)**
+>    - Computes `nonce` and `csp = buildCsp(nonce, isPrivateRoute)` before `intlMiddleware`, clones `request.headers` with `x-nonce` and `content-security-policy` into `forwardedRequest = new NextRequest(request.url, { headers: requestHeaders, method: request.method })`, invokes `intlMiddleware(forwardedRequest)`, and for non-redirect responses (`!response.headers.has("location")`) merges `"x-nonce"` and `"content-security-policy"` into `x-middleware-override-headers` alongside `x-middleware-request-x-nonce` and `x-middleware-request-content-security-policy`.
+>    - Confirmed against `app/node_modules/next-intl/dist/esm/production/middleware/middleware.js` (`k(r)` preserves `t.headers`), `app/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:378-404` (unpacks `x-middleware-override-headers` keys into `req.headers` and strips internal `x-middleware-*` headers from HTTP responses), and `app/node_modules/next/dist/server/app-render/app-render.js:108-109` (`getScriptNonceFromHeader` extracts nonce from request `content-security-policy`), feeding `LocaleLayout` (`app/src/app/[locale]/layout.tsx:81,92`) and framework script tags. *(Live `<script nonce>` HTML rendering was not executed inside the sandbox; noted by parent as 25/25 verified against host Docker Next.js.)*
+>
+> 2. **`admin_audit_logs` + cross-tenant `UPDATE`/`DELETE` assertions (`app/src/db/__tests__/rls.integration.test.ts:110-124,180-195,229-242`):** **RESOLVED (by test-diff & RLS policy inspection)**
+>    - `rls.integration.test.ts:110-124`: adds `CUST_B` cross-tenant `DELETE FROM public.addresses WHERE user_id = '${CUST_A}' RETURNING id` (expects `0` rows) and `CUST_B` cross-tenant `UPDATE public.profiles SET full_name = 'Hijacked' WHERE id = '${CUST_A}' RETURNING id` (expects `0` rows).
+>    - `rls.integration.test.ts:180-195`: removes the inaccurate `"rolled-back savepoint"` comment on the `SELLER_A` no-op update and adds `CUST_A` `UPDATE public.inventory SET on_hand = 999 RETURNING variant_id` (expects `0` rows).
+>    - `rls.integration.test.ts:229-242`: updates Test 7 title to include `admin_audit_logs` and `cannot insert`, asserts `CUST_A` `SELECT * FROM public.admin_audit_logs` returns `0` rows, and asserts `CUST_A` `INSERT INTO public.admin_audit_logs (...)` rejects with `/row-level security/i` (matching `0001_rls.sql:475-479` `audit_admin_only`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-057 · 2026-12-15 19:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from c035e09c) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: PASS
+>
+> Verified `feat/p1-next-scaffold` at commit `49ba715` (diff `641e6f2..49ba715` plus surrounding integration points) in a clean read-only session. **0 P0/P1 findings remain.**
+>
+> ### Static Gates Executed
+> - `pnpm --dir app run check:no-hex`: **PASS (exit 0)** — `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> - `pnpm --dir app run typecheck`: **PASS (exit 0)** — `tsc --noEmit` clean (including `app/vitest.config.ts`).
+> - `pnpm --dir app run lint`: **PASS (exit 0)** — `eslint .` clean.
+> - Note on `pnpm --dir app run test:run`: failed in this read-only verifier sandbox only with `EROFS: read-only file system` creating `app/node_modules/.vite-temp/...`; `vitest.config.ts` ESM `__dirname` fix (`fileURLToPath(import.meta.url)`) verified via `typecheck` and inspection.
+> - Working tree status: only `M docs/prompts/SUBAGENT_PROMPTS_LOG.md` (hook log).
+>
+> ### Non-Blocking Observations (P3)
+> | Severity | Location | Rule / Concern | Recommended Follow-Up |
+> |---|---|---|---|
+> | P3 | `app/src/app/api/auth/register/route.ts:95-104,142-151,165-173` | Minor residual registration enumeration side-channel in standard mode: `existing` returns HTTP `202` without `emailVerified` and skips `bcrypt.hash`, newly created returns HTTP `202` with `emailVerified: false`, and `23505` returns `type: ".../email-exists"`. (`AccountPortal.tsx:107` handles `undefined` and `false` safely.) | Align JSON body keys (`emailVerified: false`) across all standard-mode `202` branches and optionally perform dummy hash when `existing` matches. |
+> | P3 | `docker-compose.ghcr.yml:36-38` (pre-existing on `main`, untouched in `feat/p1-next-scaffold`) | Sets `NODE_ENV=production` + `HAAT_DEMO_MODE=isolated` without `HAAT_ALLOW_LOCAL_DEMO=true`, which `demo-guard.ts:100-110` will fail-closed reject when GHCR image is run via that compose file. | Add `HAAT_ALLOW_LOCAL_DEMO: "true"` to `docker-compose.ghcr.yml` before GHCR publish. |
+>
+> ### 3 Highest-Risk Areas Inspected & Why They Held Up
+> 1. **CSP Nonce Propagation Across `next-intl` Middleware & SSR (`app/src/middleware.ts:66-105`, `app/src/app/[locale]/layout.tsx:81,92`)**:
+>    - `middleware.ts` generates a 16-byte CSPRNG nonce (`crypto.getRandomValues`) and builds route-scoped CSP (`script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`, `object-src 'none'`, `frame-ancestors 'none'`).
+>    - Both `x-nonce` and `content-security-policy` are injected onto `requestHeaders` BEFORE `intlMiddleware(forwardedRequest)`, and for non-redirect responses (`!response.headers.has("location")`), merged into `x-middleware-override-headers` alongside `x-middleware-request-x-nonce` and `x-middleware-request-content-security-policy` while preserving any `next-intl` override headers. Next.js 15 consumes `content-security-policy` to auto-nonce framework scripts and strips `x-middleware-*` headers from external responses, while `[locale]/layout.tsx` attaches `nonce` to `THEME_INIT_SCRIPT`.
+> 2. **All-in-One DB Owner `BYPASSRLS` vs Request-Scoped `NOBYPASSRLS` (`app/scripts/docker-allinone-entrypoint.sh:43-55`, `app/src/db/index.ts:21-47`, `app/src/db/migrations/0001_rls.sql:8-13,143,169-210`)**:
+>    - Granting `BYPASSRLS` (idempotently via `CREATE ROLE` / `ALTER ROLE`) to the non-superuser DB owner `haat` unblocks `db-bootstrap.mjs`, `rawDb` auth lookups, registration, and `rate_limit_buckets` under 21-table `FORCE ROW LEVEL SECURITY`.
+>    - Every application data access via `db.asUser()` / `db.asAnon()` executes inside `rawDb.transaction` with `SET LOCAL ROLE haat_app` / `SET LOCAL ROLE haat_anon` (both `NOLOGIN NOBYPASSRLS`). PostgreSQL evaluates RLS against the active `current_user`, keeping full tenant isolation and column-level guards (including the newly column-scoped `sellers` `INSERT` grant on `0001_rls.sql:143` preventing `rating_avg` forgery) strictly intact.
+> 3. **IP Rate-Limit Spoofing & Build-Time `SKIP_ENV_VALIDATION` Boundaries (`app/src/lib/rate-limit.ts:27-32,72-106`, `app/src/lib/demo-guard.ts:46-113,142-153`, `app/src/db/raw.ts:7-18`, `app/scripts/db-bootstrap.mjs:16-30`)**:
+>    - `extractClientIp` prioritizes trusted edge headers (`x-vercel-forwarded-for`, `cf-connecting-ip`, `x-real-ip`), falls back to the right-most `x-forwarded-for` entry, validates all candidates with `node:net` `isIP()`, and defaults to `"unknown"`; `consumeRateLimit` runs ~5% probabilistic TTL pruning on `rate_limit_buckets` and fails closed on DB errors.
+>    - `SKIP_ENV_VALIDATION` only bypasses `AUTH_SECRET`, `DATABASE_URL`, loopback URL, and `HAAT_ALLOW_LOCAL_DEMO` checks for Docker image builds (`ENV SKIP_ENV_VALIDATION=1` in builder stage only, absent from `runner` stages and compose files), while `VERCEL_ENV=production|preview`, `sk_live_*`, and `SSLCOMMERZ_SANDBOX=false` remain unconditionally blocked in both `demo-guard.ts` and `db-bootstrap.mjs` (now covering `HAAT_SEED_DEMO=1`).
+>
+> ### Remaining Remediation Items Verified
+> - `app/src/components/VisualDemoStorefront.tsx:1115`: Concierge prompt chips updated to `min-h-[44px]` (`px-3.5 py-2`).
+> - `app/src/app/global-error.tsx:3`: Imports `./globals.css` so design tokens render in the root error boundary.
+> - `app/src/db/__tests__/rls.integration.test.ts:110-124,188-195,232-241`: Expanded peer-tenant `DELETE`/`UPDATE`, customer `inventory`, and non-admin `admin_audit_logs` assertions.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-058 · 2026-12-15 19:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from aa6b5c00) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> P0 count: 0, P1 count: 1
+>
+> BUG_FINDER: BLOCKED
+>
+> Clean-session read-only security audit of `feat/p1-next-scaffold` @ `49ba715` (`git diff 641e6f2..49ba715` + affected files).
+>
+> ---
+>
+> ### Verification of Prior Findings
+>
+> 1. **Prior P0 — `app/scripts/docker-allinone-entrypoint.sh:43-55` (`BYPASSRLS` on `haat`) -> RESOLVED.**
+>    - Creates/alters `haat` with `LOGIN CREATEROLE BYPASSRLS` (non-superuser). `db-bootstrap.mjs` (`_haat_migrations`, `0002_demo_seed.sql`), `rawDb` (`auth.ts`, `register/route.ts`, `rate-limit.ts`), and `public.haat_role()` (`SECURITY DEFINER`) execute cleanly under 21-table `FORCE ROW LEVEL SECURITY`, while `asUser()`/`asAnon()` drop privileges via `SET LOCAL ROLE haat_app`/`haat_anon` (`NOBYPASSRLS`).
+> 2. **Prior P1 — `app/src/middleware.ts:66-105` (CSP nonce propagation) -> RESOLVED.**
+>    - `x-nonce` and `content-security-policy` are injected onto `requestHeaders` before calling `intlMiddleware(forwardedRequest)`, and for non-redirect responses (`!response.headers.has("location")`) both keys are merged into `x-middleware-override-headers` with matching `x-middleware-request-*` headers. Verified against `next@15.5.7` (`resolve-routes.js:378-404`, `app-render.js:108-109`) and `next-intl@4.0.2`: `req.headers` receives both headers, response `x-middleware-request-*` headers are stripped, Next.js hydration scripts receive the CSP nonce, and `app/src/app/[locale]/layout.tsx:81,92` receives `x-nonce` for `THEME_INIT_SCRIPT`. (Redirect responses skip override headers.)
+> 3. **Prior P2s -> RESOLVED (with 1 minor P2 residual noted below):**
+>    - `app/src/db/migrations/0001_rls.sql:143`: `GRANT INSERT` on `public.sellers` is now column-scoped (`owner_id, name, name_bn, slug, region_en, region_bn, logo_url, bio_en, bio_bn, status`), blocking forged `rating_avg` / `id` / `created_at`; `sellers_insert_pending` enforces `status = 'pending'`.
+>    - `app/scripts/db-bootstrap.mjs:16-30`: `shouldSeedDemo` (`HAAT_DEMO_MODE === "isolated" || HAAT_SEED_DEMO === "1"`) is now gated by the `VERCEL_ENV` / `sk_live_` / `SSLCOMMERZ_SANDBOX=false` fail-closed check.
+>    - `app/src/app/global-error.tsx:3`, `app/src/components/VisualDemoStorefront.tsx:1115`, `app/vitest.config.ts:1-6`, `app/src/lib/demo-guard.ts:145-146`, `app/src/db/raw.ts:12-13`, `app/src/db/__tests__/rls.integration.test.ts:129-143,180-190,229-242`: all cleanly addressed.
+>
+> ---
+>
+> ### Remaining P1 Blocker
+>
+> | Sev | Location | Issue & Impact | Minimal Fix |
+> |---|---|---|---|
+> | **P1** | `app/src/lib/rate-limit.ts:83-93`, `app/src/app/api/auth/register/route.ts:31-38,107`, `app/src/lib/auth.ts:52-59` | **Platform IP headers trusted unconditionally on non-Vercel/non-Cloudflare deployments + missing IP rate limit on login.** (1) `extractClientIp()` unconditionally prefers `x-vercel-forwarded-for` and `cf-connecting-ip` before `x-real-ip` and rightmost `x-forwarded-for`, without checking `process.env.VERCEL` / `VERCEL_ENV` or an explicit trusted-proxy flag. On Docker / Contabo VPS / Nginx reverse-proxy deployments (which set `X-Real-IP` / `X-Forwarded-For` but do not strip `X-Vercel-Forwarded-For` or `CF-Connecting-IP` by default), an unauthenticated attacker sending `X-Vercel-Forwarded-For: 198.51.100.<n>` overrides Nginx's real IP, bypassing `/api/auth/register` (`auth:register:ip:${ip}`, `10/900s`) and triggering unlimited `bcrypt.hash(..., 12)` CPU work + `users`/`profiles`/`rate_limit_buckets` writes using distinct emails. (2) `Credentials.authorize(rawCreds)` in `app/src/lib/auth.ts:52-59` omits the `request` parameter (`authorize(credentials, request)` in `@auth/core`) and enforces only per-email limiting (`auth:login:${email}`), leaving login unthrottled by IP for password-spraying and `DUMMY_BCRYPT_HASH` `bcrypt.compare` CPU DoS. | (1) Gate `x-vercel-forwarded-for` behind `Boolean(process.env.VERCEL \|\| process.env.VERCEL_ENV)`, and gate `cf-connecting-ip` behind an explicit opt-in (e.g. `process.env.TRUST_CF_HEADERS === "true"`), falling back to `x-real-ip` / rightmost `x-forwarded-for` on self-hosted/Nginx deployments. (2) Update `Credentials.authorize(rawCreds, request)` in `app/src/lib/auth.ts:52` to extract IP via `extractClientIp(request)` and enforce `consumeRateLimit(\`auth:login:ip:\${ip}\`, 25, 300)` alongside the per-email limit. |
+>
+> ---
+>
+> ### Remaining Non-Blocking Residual (P2)
+>
+> - **P2 — `app/src/app/api/auth/register/route.ts:95-104,142-152,166-173`:** In `standard` mode, existing emails return `{ type, title, status: 202 }` (immediately, no `emailVerified` property), newly registered emails return `{ type, title, status: 202, emailVerified: false }` (after ~250ms `bcrypt.hash`), and concurrent `23505` duplicates return `{ type: "https://haat.bd/errors/email-exists", title: "Registration could not be duplicated", status: 202 }`. An API caller can still distinguish registered vs new emails from the presence of `emailVerified` / error `type` / timing. Minimal fix: omit `emailVerified` from the `202` JSON in `standard` mode and return the exact same `202` payload across lines 95, 143, and 166.
+>
+> ---
+>
+> ### Read-Only Checks Executed on `49ba715`
+> - `pnpm --dir app run check:no-hex` -> PASS (`0` raw hex colors)
+> - `pnpm --dir app run typecheck` -> PASS (`tsc --noEmit` exit `0`)
+> - `pnpm --dir app run lint` -> PASS (`eslint .` exit `0`)
+> - `pnpm --dir app exec vitest run --configLoader native` -> PASS (`3` files / `19` unit tests passed; `rls.integration.test.ts` `7` skipped in sandbox without DB)
+> - `git status --short` -> unmodified by auditor (only pre-existing `M docs/prompts/SUBAGENT_PROMPTS_LOG.md`)
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-059 · 2026-12-15 19:53 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #4 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are `08-bug-finder-security` (Clean-Session Security Hunter #4) in a brand-new clean session verifying `feat/p1-next-scaffold` at commit `b579f81`. Strictly read-only (no edits/commits).
+>
+> Inspect `git diff 49ba715..b579f81` plus `app/src/lib/rate-limit.ts`, `app/src/lib/auth.ts`, `app/src/app/api/auth/register/route.ts`, and `docker-compose.ghcr.yml`:
+> 1. Confirm `extractClientIp()` gates `x-vercel-forwarded-for` behind `process.env.VERCEL || process.env.VERCEL_ENV` and `cf-connecting-ip` behind `TRUST_CF_HEADERS === "true"`, falling back to `x-real-ip` and rightmost `x-forwarded-for` validated via `net.isIP()`.
+> 2. Confirm `Credentials.authorize(rawCreds, request)` enforces per-IP rate limiting (`auth:login:ip:<ip>`) alongside per-email limiting (`auth:login:<email>`).
+> 3. Confirm `register/route.ts` returns uniform HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD` (with dummy bcrypt work on existing emails) in `standard` mode.
+> 4. Confirm `docker-compose.ghcr.yml` binds loopback `127.0.0.1` and sets `HAAT_ALLOW_LOCAL_DEMO: "true"`.
+>
+> Return:
+> - `P0 count: <N>, P1 count: <M>`
+> - `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: BLOCKED`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-060 · 2026-12-15 19:56 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from f3a95391) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: PASS (0 P0, 0 P1)
+> P0 count: 0, P1 count: 0
+>
+> Clean-session read-only security audit of `feat/p1-next-scaffold` at commit `b579f81` (`git diff 49ba715..b579f81`).
+>
+> ---
+>
+> ### 1. Verification of Requested Fixes
+>
+> 1. **`extractClientIp()` platform-header gating (`app/src/lib/rate-limit.ts:72-112`) — VERIFIED**
+>    - `x-vercel-forwarded-for` is read only when `Boolean(process.env.VERCEL || process.env.VERCEL_ENV)` (`rate-limit.ts:88-90`).
+>    - `cf-connecting-ip` is read only when `process.env.TRUST_CF_HEADERS === "true"` (`rate-limit.ts:91-93`).
+>    - Falls back to `x-real-ip` (`rate-limit.ts:94-100`, comma-split first element) and then rightmost `x-forwarded-for` hop (`rate-limit.ts:102-109`, reverse loop from `parts.length - 1` down to `0`), each validated with `node:net` `isIP()` via `normalizeValidIp()` (`rate-limit.ts:72-76`, bracket-stripping for IPv6) and returning `"unknown"` otherwise.
+>
+> 2. **`Credentials.authorize(rawCreds, request)` IP + Email rate limiting (`app/src/lib/auth.ts:52-98`) — VERIFIED**
+>    - Signature `async authorize(rawCreds, request)` extracts client IP via `extractClientIp(request)` and enforces `consumeRateLimit(\`auth:login:ip:\${ip}\`, 25, 300)` (`auth.ts:52-56`) before Zod validation, per-email limiting (`auth:login:${email}`, 10/300s at `auth.ts:61-63`), DB query, or `bcrypt.compare` (`auth.ts:79-85`).
+>    - Verified runtime contract in installed `@auth/core@0.37.2` (`lib/actions/callback/index.js:231-233`) and `next-auth@5.0.0-beta.25` (`lib/actions.js:7,43`): both API callback POSTs and Server Action `signIn("credentials", ...)` pass a Web Fetch `Request` containing incoming HTTP `Headers`.
+>
+> 3. **Uniform `202` register parity in `standard` mode (`app/src/app/api/auth/register/route.ts:23-27,100-113,150-168`) — VERIFIED**
+>    - `STANDARD_ACCEPTED_PAYLOAD` (`{ type: "https://haat.bd/errors/registration-accepted", title: "If this email is new, a verification message has been queued", status: 202 }`) is returned identically across all 3 `standard`-mode (`!isIsolatedDemo`) outcomes:
+>      - Existing email (`register/route.ts:100-104`): executes `await bcrypt.hash(parsed.data.password, 12)` to equalize timing before returning HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD`.
+>      - New user creation (`register/route.ts:115-152`): returns HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD` without `emailVerified`.
+>      - Concurrent `23505` unique violation (`register/route.ts:165-168`, after line 115 `bcrypt.hash` already executed): returns HTTP `202` + `STANDARD_ACCEPTED_PAYLOAD`.
+>    - `isolated` mode cleanly returns uniform `409` (`email-exists`) on duplicate and `201` on creation; `app/src/components/AccountPortal.tsx:101-115` handles the `202` response without `emailVerified` by displaying the verification-pending notice and switching to sign-in.
+>
+> 4. **`docker-compose.ghcr.yml` loopback bind & demo-guard parity (`docker-compose.ghcr.yml:28-37`) — VERIFIED**
+>    - `app` port mapping binds loopback `"127.0.0.1:${PORT:-3000}:3000"` (`docker-compose.ghcr.yml:29`); `postgres` publishes no host ports.
+>    - `HAAT_ALLOW_LOCAL_DEMO: "true"` is set (`docker-compose.ghcr.yml:37`) alongside `NODE_ENV: production`, `HAAT_DEMO_MODE: isolated`, `NEXT_PUBLIC_APP_URL: http://localhost:3000`, `SSLCOMMERZ_SANDBOX: "true"`, and 42-char `AUTH_SECRET`. Verified against `app/src/lib/demo-guard.ts:40-113` and `app/src/env.ts` that `evaluateRuntimeSafety()` passes without triggering fail-closed `process.exit(1)`.
+>
+> ---
+>
+> ### 2. Attack Vectors Probed & Non-Blocking Residuals
+>
+> - **Probed safe:**
+>   - `X-Vercel-Forwarded-For` / `CF-Connecting-IP` header spoofing on self-hosted/Docker hosts (`VERCEL`, `VERCEL_ENV`, `TRUST_CF_HEADERS` unset) -> ignored.
+>   - Garbage / non-IP strings in `X-Real-IP` / `X-Forwarded-For` -> rejected by `net.isIP()`.
+>   - Password spraying across distinct emails via NextAuth credentials callback -> capped at 25 attempts / 300s per IP (`auth:login:ip:<ip>`).
+>   - Account enumeration on `/api/auth/register` via HTTP status, response JSON shape (`emailVerified` / error `type`), case-insensitive `CITEXT` duplicates, concurrent `23505` race, or bcrypt timing delta -> uniform `202` + `STANDARD_ACCEPTED_PAYLOAD` + `bcrypt.hash(..., 12)` in `standard` mode.
+>   - GHCR compose container boot failure in `NODE_ENV=production` due to missing `HAAT_ALLOW_LOCAL_DEMO` -> fixed.
+>
+> - **Non-blocking residuals (P2/P3):**
+>   - **P2 (Hardening):** `app/src/lib/rate-limit.ts:94` unconditionally trusts `x-real-ip` before `x-forwarded-for`. Safe behind Nginx (`proxy_set_header X-Real-IP $remote_addr;`), Vercel (`x-vercel-forwarded-for` checked first), and Cloudflare with `TRUST_CF_HEADERS=true`; however, if deployed behind a proxy that only appends `X-Forwarded-For` without stripping/overwriting `X-Real-IP` (e.g., Render `app/render.yaml` / AWS ALB), a client could spoof `X-Real-IP`. Minimal future fix: gate `x-real-ip` behind `TRUST_PROXY_REAL_IP=true` or Nginx proxy stripping.
+>   - **P3 (Minor):** `app/src/lib/auth.ts:27-30` `credentialsSchema.email` lacks `.max(160)` (unlike `registerSchema` in `register/route.ts:17`), so >149-char emails collide when `consumeRateLimit` slices `bucketKey` to 160 chars (`rate-limit.ts:24`).
+>
+> ---
+>
+> ### 3. Read-Only Checks Executed on `b579f81`
+>
+> - `pnpm --dir app run check:no-hex` -> PASS (`0` raw hex colors)
+> - `pnpm --dir app run typecheck` -> PASS (`tsc --noEmit` exit `0`)
+> - `pnpm --dir app run lint` -> PASS (`eslint .` exit `0`)
+> - `pnpm --dir app exec vitest run --configLoader native` -> PASS (`3` files / `19` unit tests passed; `src/db/__tests__/rls.integration.test.ts` `7` skipped without DB)
+> - Workspace left untouched (strictly read-only).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-061 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 documentary editorial photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Intimate close-up of a master Dhamrai Bangladeshi metalworker's weathered hands carefully hand-hammering a warm antique brass oil lamp and vessel over a wooden anvil inside a sunlit heritage workshop in Dhamrai, Dhaka.
+> - Soft warm afternoon daylight through open wooden shutters, fine warm brass shavings and authentic hammer marks, warm terracotta and deep earth palette.
+> - STRICTLY NO text, NO logos, NO neon glow, NO synthetic CGI sheen.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-062 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Handloom · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Handloom & Jamdani category:
+> - Neatly folded artisan stack of unbleached kora cream cotton, deep Bengal indigo, and warm fired terracotta Bangladeshi Tangail Jamdani and Monipuri handloom sarees resting on a carved Burmese teak bench against a warm sunlit sand plaster wall.
+> - Visible fine woven cotton threads and geometric Jamdani border motifs, soft afternoon window shadows.
+> - STRICTLY NO text, NO logos, NO neon colors, NO sterile white studio cutout.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-063 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Living · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Kantha & Living category:
+> - Sunlit Dhaka heritage home corner featuring folded Jessore Nakshi Kantha cotton quilts in kora cream, Bengal indigo, and fired terracotta neatly stacked beside a handcrafted cane stool and handwoven jute floor mat on warm terrazzo flooring.
+> - Calm Aarong/Aranya editorial serenity, soft directional afternoon sunlight.
+> - STRICTLY NO text, NO logos, NO neon colors, NO plastic CGI render.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-064 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Metal & Clay · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Dhamrai Metal & Clay category:
+> - Curated arrangement of unglazed Bangladeshi fired terracotta pitchers, small clay bowls, and hand-beaten antique Dhamrai brass vessels resting on a warm sunlit limestone alcove ledge with soft afternoon window shadows.
+> - Authentic matte clay grain and subtle hammered brass patina.
+> - STRICTLY NO text, NO logos, NO neon lighting, NO glossy CGI.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-065 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Regional Pantry · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Regional Pantry category:
+> - Artisanal Bangladeshi culinary still-life on a weathered teak table: open woven jute pouch of Sreemangal whole loose-leaf tea, glass apothecary jar of golden Sundarbans wildflower honey with wooden dipper, and a warm terracotta cup of steaming amber tea beside kora cotton linen.
+> - Soft golden afternoon window light, earthy natural tones.
+> - STRICTLY NO text, NO labels, NO logos, NO CGI gloss.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-066 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Festival Gifting · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 editorial category photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace — Festival Gifting category:
+> - Handcrafted Bangladeshi Eid and Pohela Boishakh gift box wrapped neatly in unbleached kora handloom cotton cloth, tied with natural braided jute twine and a small sprig of golden marigold flower resting on a warm sand linen table beside a tiny terracotta diya lamp.
+> - Warm late-afternoon sunlight, understated tactile editorial elegance.
+> - STRICTLY NO text, NO printed words, NO logos, NO neon colors.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-067 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 3c4ac0a9) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Festival Gifting 3:4 editorial category image (`cat-festival-gifting`) because `generate_image` returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m41s."). Per instructions, did not retry quota errors.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-068 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 5ffee224) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Kantha & Living editorial photograph (`haat-cat-kantha-living`) due to a model capacity/quota error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m41s."). Per instructions, did not retry the quota error. No image file was produced.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-069 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Handloom & Jamdani editorial category image (`haat-handloom-jamdani-category`, 3:4) because `generate_image` returned a quota/capacity error:
+>
+> `RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 3h49m41s.`
+>
+> No image file was created. Per instructions, I did not retry the quota error.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-070 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 402395ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the Regional Pantry editorial category photograph (`haat-category-regional-pantry`) because the image generation tool returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m41s."). Per instructions, did not retry. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-071 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of hand-stitched Bangladeshi Jessore Nakshi Kantha botanical running-stitch embroidery in deep Bengal indigo and fired terracotta cotton thread across three-layer unbleached kora cream handloom cotton.
+> - Raking warm golden window light showing individual cotton fibers, soft quilt ripples, and tactile human hand-stitching.
+> - STRICTLY NO text, NO logos, NO neon colors, NO plastic sheen.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-072 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Terracotta & Tea · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of unglazed kiln-fired Bangladeshi Dhamrai terracotta clay surface grain alongside dark twisted whole Sreemangal loose-leaf tea leaves resting on coarse natural jute weave.
+> - Warm directional afternoon window light emphasizing earthy clay pores, organic matte texture, and rich tea leaves.
+> - STRICTLY NO text, NO logos, NO glossy CGI sheen.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-073 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of traditional Bangladeshi Dhamrai lost-wax cast and hand-beaten antique brass surface showing subtle organic artisan hammer dimples, delicate engraved folk border lines, and warm aged bronze-gold patina.
+> - Soft warm afternoon window light with shallow depth of field.
+> - STRICTLY NO text, NO logos, NO neon glow, NO synthetic mirror chrome.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-074 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a single vertical 3:4 extreme macro texture photograph (Kodak Portra 400 35mm film aesthetic) for Haat Bangladesh marketplace:
+> - Extreme close-up of raw golden-amber Sundarbans Kholisha wildflower honey slowly ribbons-dripping off a hand-carved neem wood honey dipper in warm backlit late-afternoon window sunlight over natural unbleached linen.
+> - Warm rich honey translucence, authentic natural grain, subtle 35mm film texture.
+> - STRICTLY NO text, NO labels, NO logos, NO artificial studio neon.
+> Return the generated image path.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-075 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The workspace Stop hook (`[HAAT HANDOFF GUARD]`) blocked my turn termination due to pre-existing uncommitted files on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`, `app/public/assets/...`). As an image-generation subagent, I have no shell or file-editing tools to update trackers or run `git commit`; please handle the commit on the parent side.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-076 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 57cbea6b) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> /home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/dhamrai_metal_clay_category_1797343259645.jpg
+> Vertical 3:4 Kodak Portra 400-style editorial photograph showing unglazed matte Bangladeshi terracotta pitchers and small clay bowls alongside hand-beaten antique Dhamrai brass vessels and bowls on a sunlit limestone alcove ledge with soft afternoon window shadows, with zero text or logos.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-077 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 6182f8c4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Unable to generate the Sundarbans Kholisha wildflower honey macro photograph due to an image generation quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m23s."). No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-078 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the requested image (`haat_dhamrai_brass_macro`, 3:4 extreme macro Dhamrai brass texture): `generate_image` returned a quota/capacity error (`ResourceExhausted`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h49m23s."). Per instructions, did not retry quota error.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-079 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 172d32a4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the requested 3:4 macro texture photograph (`terracotta-tea-jute-macro`) due to a quota/capacity error from `generate_image`:
+>
+> `ResourceExhausted (HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 3h49m22s.`
+>
+> Per instructions, I did not retry the quota error. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-080 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from fdcc2c83) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Unable to generate the requested 3:4 Jessore Nakshi Kantha macro texture photograph (`jessore-nakshi-kantha-macro`): `generate_image` returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429 — model image generation capacity exhausted; quota resets in 3h49m25s). Per instructions, I did not retry the quota error. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-081 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 588e9290) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/173c116f-8fb8-4949-8778-48780cdc7275/dhamrai_brass_artisan_1797343256070.jpg` — Vertical 3:4 Kodak Portra 400-style documentary close-up of a master metalworker's weathered hands hand-hammering an antique brass vessel over a wooden anvil in warm afternoon window light beside terracotta walls and brass shavings, with no text, logos, neon, or CGI sheen.
+> - Note: A follow-up edit attempt to add a separate antique brass oil lamp alongside the brass vessel hit a model quota limit (`RESOURCE_EXHAUSTED`, HTTP 429, resets in ~3h49m), so only the hammered brass vessel (plus background brassware) appears in the final image.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-082 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Stop hook blocked my subagent termination due to existing uncommitted files on `feat/p1-5-complete-assets` (`PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `app/public/assets/...`). As an image-generation subagent, I have no file-edit or shell/git tools to update trackers or commit.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-083 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier (P-025 Assets) · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Higher-Model Verifier (06-verifier-senior, read-only).
+> Read docs/agents/06-verifier-senior.md, docs/trackers/BRAND_ASSETS.md, and .agents/skills/design-review/SKILL.md first.
+>
+> Your scope is strictly the P-025 Phase 1.5 Complete Assets, self-hosted next/font/local WOFF2 fonts, and localized 404 changes on branch `feat/p1-5-complete-assets` relative to `main` (`045f3ea`).
+> EXPLICITLY IGNORE `app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`, and uncommitted edits to `app/scripts/colab/qwen4_vllm_server.py` (those belong to a concurrent session P-026..P-031).
+>
+> Inspect:
+> 1. `git diff 045f3ea..HEAD -- app/src app/messages app/scripts/security app/package.json docs/trackers/LESSONS_LEARNED.md`
+> 2. Inventory & file sizes of all 45 files under `app/public/assets/` against BRAND_ASSETS.md Section 5 exact byte caps (products <=80 KB, editorial <=140 KB, hero poster <=120 KB, desktop hero WebM <=2.2 MB, mobile hero WebM <=1.0 MB, maker loops WebM <=1.2 MB, empty-state SVGs <=8 KB).
+> 3. All 6 self-hosted WOFF2 files in `app/src/app/fonts/` and `app/src/app/[locale]/layout.tsx` (verify valid WOFF2, locale-conditional Bengali loading, `preload: false` on Bengali fonts, OG/Twitter `/assets/brand/og-image.webp`).
+> 4. Storefront wiring in `VisualDemoStorefront.tsx`, `not-found.tsx`, `[...rest]/page.tsx`, `AccountPortal.tsx`, `demo-catalog.ts`, `0002_demo_seed.sql`, `messages/{en,bn}.json` — verify zero raw hex colors, WCAG 2.2 AA touch targets/alt texts, `unoptimized` on static SVGs, reduced-motion / Save-Data / IntersectionObserver video guards, and zero `.md` files in `app/`.
+> 5. Check `app/scripts/security/check-assets-budget.mjs` for any loopholes or missed asset paths.
+>
+> Do NOT modify any files or git state. Return a concise structured verdict starting with `VERIFIER: PASS` or `VERIFIER: FAIL`, with any P0/P1/P2 findings listed with exact file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-084 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester (P-025 Assets) · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session QA Tester (07-tester-qa). Read docs/agents/07-tester-qa.md first.
+> Do NOT modify any files, do NOT touch git commits/branches, and DO NOT touch `app/scripts/colab/qwen4_vllm_server.py` (belongs to another session).
+>
+> Independently execute and report exact command outputs for the P-025 Complete Assets + Self-Hosted Fonts + Localized 404 verification:
+> 1. Run sandboxed static checks:
+>    - `pnpm --dir app run check:assets`
+>    - `pnpm --dir app run check:no-hex`
+>    - `pnpm --dir app run typecheck`
+>    - `pnpm --dir app run lint`
+>    - `pnpm --dir app run test:run`
+>    - `SKIP_ENV_VALIDATION=1 pnpm --dir app build` (verify 100% offline build works without external network!)
+>    - `find app -name '*.md' -not -path '*/node_modules/*' -not -path '*/.next/*'` (must be 0)
+> 2. Verify the live running Docker stack at `http://127.0.0.1:3005` and PostgreSQL 16 at `127.0.0.1:5433` (try sandboxed first, use BypassSandbox only if loopback fails):
+>    - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` (must pass 7/7)
+>    - HTTP GET `/api/health` (200, database ok), `/en`, `/bn`, `/en/account` (200, 100% of `<script>` tags carry exact CSP nonce, 0 leaked `x-middleware-*` headers, Postgres 16 RLS Live catalog, OG image, 5 category banners, 3 makers including Dhamrai Brass, all 6 product macros present)
+>    - HTTP GET `/en/nonexistent-qa-check` and `/bn/nonexistent-qa-check` (404, renders branded not-found with `/assets/empty-states/empty-search.svg` and `unoptimized`)
+>    - HTTP HEAD on EVERY SINGLE file under `app/public/assets/` (must confirm 45/45 return HTTP 200 with exact matching Content-Length)
+>    - HTTP GET `/_next/image?url=%2Fassets%2Fproducts%2Fdhamrai-brass-lamp-macro.webp&w=640&q=75` (200, image/*)
+>    - Check `app/messages/en.json` and `app/messages/bn.json` have identical key trees (0 missing keys).
+>
+> Return a concise structured QA report starting with `TESTER: PASS` or `TESTER: FAIL`, listing exact pass/fail counts for every check and any bugs found.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-085 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter (P-025 Assets) · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Security Bug Finder (08-bug-finder-security, read-only).
+> Read docs/agents/08-bug-finder-security.md and docs/plan/13-security-guardrails.md first.
+>
+> Your scope is strictly the P-025 Phase 1.5 Complete Assets, self-hosted WOFF2 fonts, and localized 404 changes on `feat/p1-5-complete-assets` vs `main` (`045f3ea`).
+> EXPLICITLY IGNORE `app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`, and uncommitted edits to `app/scripts/colab/qwen4_vllm_server.py` (those belong to concurrent session P-026..P-031).
+>
+> Perform an adversarial security audit of:
+> 1. All 9 SVG files under `app/public/assets/` (`brand/*.svg`, `empty-states/*.svg`): check for `<script>`, `onload`/`onerror`, external `<image href>`, `foreignObject`, XML entity bombs, or active content; verify `next.config.ts` does NOT enable `dangerouslyAllowSVG`, and static SVGs safely pass `unoptimized`.
+> 2. `app/src/middleware.ts` & `app/src/app/[locale]/layout.tsx` & `app/src/app/[locale]/[...rest]/page.tsx`: check CSP directives (`font-src`, `media-src`, `img-src`, `script-src` nonce propagation), open redirect risks, path traversal, or `x-middleware-*` header leaks on `/en`, `/bn`, and 404 catch-all routes.
+> 3. `app/src/components/VisualDemoStorefront.tsx`, `app/src/components/AccountPortal.tsx`, `app/src/app/[locale]/not-found.tsx`: check for XSS, unsafe `dangerouslySetInnerHTML`, untrusted URL interpolation, DoS via media loading, or privacy leaks.
+> 4. `app/src/db/migrations/0002_demo_seed.sql` & `app/scripts/security/check-assets-budget.mjs`: check SQL injection / RLS bypass / seed tampering / script safety.
+> 5. Verify no secrets, credentials, or unintended metadata leaked inside `app/public/assets/` or `app/src/app/fonts/`.
+>
+> Do NOT modify any files. Return a concise security report starting with `BUG_FINDER: PASS (0 P0, 0 P1)` or `BUG_FINDER: FAIL` with exact severity classifications (P0/P1/P2/P3) and file:line references.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-086 · 2026-12-16 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 54257fdc) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: FAIL
+>
+> Scope verified: `feat/p1-5-complete-assets` (`045f3ea..HEAD`), excluding concurrent Colab worker files (`app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`).
+>
+> ### Static Checks Run (Read-Only Sandbox)
+> - `pnpm check:assets` -> **PASS** (45 files under `app/public/assets/`, 58 refs verified)
+> - `pnpm check:no-hex` -> **PASS** (0 raw hex colors in `app/src/**/*.{ts,tsx}`)
+> - `pnpm lint` (`eslint .`) -> **PASS** (0 errors/warnings)
+> - `pnpm exec tsc --noEmit --incremental false` -> **PASS** (`tsconfig.tsbuildinfo` write skipped; default `pnpm typecheck` & `vitest` & `pnpm build` hit `EROFS: read-only file system` in this read-only verifier sandbox, so `pnpm build` and runtime rendering were NOT executed here)
+> - Off-brand Tailwind / `rgb`/`hsl` grep across `app/src/` -> **PASS** (only `globals.css` token defs)
+> - `.md` files inside `app/` (excluding `node_modules`) -> **PASS** (0 files)
+>
+> ---
+>
+> ### Defects Found
+>
+> | Severity | Location | Rule / Issue | Required Fix |
+> |---|---|---|---|
+> | **P1** | `app/src/app/[locale]/layout.tsx:109-112` & `app/src/app/globals.css:84-85` | **CSS `var()` IACVT breaks all fonts on `/en` routes.** On `locale !== "bn"`, `layout.tsx` omits `notoSerifBengali.variable` (`--font-noto-serif-bn`) and `hindSiliguri.variable` (`--font-hind-siliguri`) from `<html>`. Because `globals.css` defines `--font-display: var(--font-fraunces), var(--font-noto-serif-bn), Georgia, serif;` and `--font-sans: var(--font-inter), var(--font-hind-siliguri), system-ui, sans-serif;` without fallback arguments inside `var(...)` (and Tailwind v4 `@theme inline` inlines those into `.font-display`/`.font-sans` in compiled CSS `bdf61d345faf7604.css`), the entire `font-family` declarations become **invalid at computed-value time** on `/en` (and in `global-error.tsx`), dropping Fraunces, Inter, and system fallbacks down to browser default Times/serif. | In `app/src/app/globals.css:84-85`, add `var()` fallbacks on all optional font vars (e.g., `--font-display: var(--font-fraunces, Georgia), var(--font-noto-serif-bn, Georgia), Georgia, serif;` and `--font-sans: var(--font-inter, system-ui), var(--font-hind-siliguri, system-ui), system-ui, sans-serif;`). |
+> | **P1** | `app/src/db/migrations/0002_demo_seed.sql:216-223` & `app/scripts/db-bootstrap.mjs:63-77` | **In-place edit of applied seed migration.** Four new `macro` `product_images` rows (`83333333...2`–`86666666...2`) were appended to `0002_demo_seed.sql`, which `db-bootstrap.mjs` records in `public._haat_migrations` and skips on subsequent boots. Existing Docker/Postgres volumes (including the live `:5433` instance) will keep `macroImage: undefined` for products 3–6 when `catalogSource === "postgres_rls"`. | Add an idempotent `0003_demo_macro_images.sql` migration (with `ON CONFLICT (id) DO NOTHING`) or document/execute a DB re-seed step on existing volumes. |
+> | **P2** | `app/scripts/security/check-assets-budget.mjs:18-34,53-62` | **Asset budget & reference guard loopholes.** (1) `videos/hero-eid-mobile-poster.webp` (120 KB cap) and `videos/makers/*-poster.webp` are unchecked. (2) `products/` and `editorial/` only enforce caps on `.webp`, letting `.avif`/`.png`/`.jpg` bypass. (3) `.mp4` fallbacks and `brand/og-image.webp` have no caps, and `.webm`/`.mp4`/poster pairing is unchecked. (4) `fs.existsSync(diskPath)` at line 58 returns `true` for directories (e.g. partial template literal `/assets/products/`), instead of `fs.statSync(diskPath).isFile()`, and `.mjs`/`.json` files under `src/` are skipped. | Expand `checkBudget` to cover mobile/maker posters, `.avif`/all raster images in `products/` & `editorial/`, `brand/og-image.webp`, `.mp4` caps + media-trio pairing, and verify `statSync(diskPath).isFile()`. |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:958-972` | **WCAG 2.2 SC 2.2.2 (Pause, Stop, Hide).** Hero video has a 44×44 Pause/Play button (`lines 611-620`), but the 3 below-the-fold Maker documentary `<video autoPlay loop>` reels have no pause/stop control for users with vestibular/attention needs who don't enable OS `prefers-reduced-motion`. | Add a pause/play toggle on the Makers section or individual reels (or wire them to a shared ambient-motion pause state). |
+> | **P2** | `app/src/components/VisualDemoStorefront.tsx:151-152,480-495` | **Mobile LCP double-download on hero poster.** `isMobileViewport` initializes to `false` for SSR/hydration (`hero-eid-poster.webp`, 115.5 KB, `priority`), then `useEffect` switches `src` to `hero-eid-mobile-poster.webp` (87.6 KB), causing mobile clients to preload/fetch the desktop poster first and swap post-hydration. | Render responsive CSS visibility (`md:hidden` / `hidden md:block`) or `<picture>` art direction instead of post-hydration `src` swap. |
+> | **P2** | `app/src/app/[locale]/layout.tsx:52-79` | **Missing `metadataBase` for relative OG/Twitter URLs.** `openGraph.images` and `twitter.images` use relative `/assets/brand/og-image.webp` without `metadataBase`, causing Next.js to warn and default social card URLs to `http://localhost:3000`. | Set `metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")` in `metadata`. |
+> | **P2** | `app/src/modules/catalog/demo-catalog.ts:172-173` & `0002_demo_seed.sql:145` vs `VisualDemoStorefront.tsx:332-336` | **Maker attribution mismatch.** The 3rd Maker card and Concierge attribute `dhamrai-lost-wax-brass-lamp` to `Banik Brass Workshop` (`বণিক কাঁসা-পিতল কর্মশালা`), while `demo-catalog.ts` and `0002_demo_seed.sql` still display `Padma Kantha Guild` on the product card. | Align `makerEn`/`makerBn` (and optionally a Banik Brass Workshop seller row in seed) when updating demo data. |
+>
+> ---
+>
+> ### Verification Summary of Requested Checklists
+> 1. **Asset inventory & sizes (`app/public/assets/`):** All **45** files verified on disk (`brand/`: 5, `editorial/`: 9, `products/`: 12, `empty-states/`: 4, `videos/`: 15). All byte caps in `BRAND_ASSETS.md` Section 5 hold today:
+>    - `products/*.webp`: 25.7 KB–75.5 KB (`<= 80 KB`)
+>    - `editorial/*.webp`: 43.4 KB–134.1 KB (`<= 140 KB`)
+>    - `hero-eid-poster.webp`: 115.5 KB (`<= 120 KB`), `hero-eid-mobile-poster.webp`: 87.6 KB
+>    - `hero-eid-desktop.webm`: 352.2 KB (`<= 2.2 MB`), `hero-eid-mobile.webm`: 259.3 KB (`<= 1.0 MB`), `makers/*.webm`: 184.3–294.7 KB (`<= 1.2 MB`)
+>    - `empty-states/*.svg`: 422–569 B (`<= 8 KB`)
+>    - `brand/og-image.webp`: 76.9 KB (`1200x630` VP8 WebP). Note: `brand/logo-en.svg`, `brand/logo-bn.svg`, and `editorial/hero-eid-dhaka.webp` are currently unreferenced in `app/src/` (BrandWordmark uses inline HTML+SVG; hero uses `hero-eid-poster.webp`).
+> 2. **Self-hosted WOFF2 fonts (`app/src/app/fonts/`):** All 6 files have valid `wOF2` signatures and exact header lengths (`fraunces-latin.woff2`, `inter-latin.woff2`, `noto-serif-bengali.woff2` verified variable `fvar`; `hind-siliguri-{400,500,600}.woff2` static weights). `preload: false` is correctly set on Bengali fonts in `layout.tsx`, and OG/Twitter point to `/assets/brand/og-image.webp` — but **blocked by P1 CSS IACVT bug above** on `/en`.
+> 3. **Storefront wiring & a11y:** Localized 404 (`[locale]/[...rest]/page.tsx` -> `[locale]/not-found.tsx`) + `messages/{en,bn}.json` `errors` & `makers.dhamrai*` keys are clean. Static `.svg` `<Image>` components in `not-found.tsx:14`, `AccountPortal.tsx:455`, and `VisualDemoStorefront.tsx:1244,1406` all pass `unoptimized` with `alt=""`. Touch targets on interactive buttons/links/inputs in cards, drawers, modal, and 404 meet `>= 44px` (`h-11 w-11` / `min-h-[44px]`). Hero & Maker videos honor `prefers-reduced-motion`, `Save-Data`, slow network (`slow-2g`/`2g`/`3g`), and `IntersectionObserver` (`rootMargin: "150px"`).
+>
+> **Next step before re-verification:** Fix the two P1 items (`globals.css` `var()` fallbacks + `0003_demo_macro_images.sql`), address desired P2 hardening items, and run `pnpm lint && pnpm typecheck && SKIP_ENV_VALIDATION=1 pnpm build && pnpm check:assets && pnpm check:no-hex` in a writable shell.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-087 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from f0f010e2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: PASS
+>
+> Independent Clean-Session QA verification completed on branch `feat/p1-5-complete-assets` with zero file modifications and zero git mutations (`app/scripts/colab/qwen4_vllm_server.py` untouched).
+>
+> ### 1. Sandboxed Static & Offline Build Checks (All 7/7 Passed)
+> - `pnpm --dir app run check:assets` -> exit `0`: `PASS: All 45 assets in public/assets/ within BRAND_ASSETS.md budgets; 58 source asset references verified.`
+> - `pnpm --dir app run check:no-hex` -> exit `0`: `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> - `pnpm --dir app run typecheck` (`tsc --noEmit`) -> exit `0`
+> - `pnpm --dir app run lint` (`eslint .`) -> exit `0`
+> - `pnpm --dir app run test:run` -> exit `0`: `3 passed | 1 skipped (4)` test files, `19 passed | 7 skipped (26)` unit tests (`bd-geo.test.ts` 3/3, `demo-guard.test.ts` 7/7, `format.test.ts` 9/9; `rls.integration.test.ts` 7 skipped without `RUN_RLS_TESTS=1`).
+> - `SKIP_ENV_VALIDATION=1 pnpm --dir app build` -> exit `0`: 100% offline `next build` succeeded (`Generating static pages (10/10)`), zero external network calls.
+> - `find app -name '*.md' -not -path '*/node_modules/*' -not -path '*/.next/*'` -> exit `0`, `0` files found.
+>
+> ### 2. PostgreSQL 16 RLS Integration Tests (7/7 Passed)
+> - Sandboxed run failed as expected due to loopback restriction (`connect ECONNREFUSED 127.0.0.1:5433`).
+> - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` (`BypassSandbox: true`) -> exit `0`: `1 passed (1)` file, `7 passed (7)` tests (`src/db/__tests__/rls.integration.test.ts`).
+>
+> ### 3. Live Docker Stack (`http://127.0.0.1:3005`) & i18n Checks (All Passed)
+> *(Sandboxed loopback failed with `curl: (7) Failed to connect to 127.0.0.1:3005`; verified with `BypassSandbox: true`.)*
+> - `GET /api/health`: HTTP `200`, `{"status":"ok","service":"haat-web","mode":"isolated_demo","timezone":"Asia/Dhaka","checks":{"database":"ok","latencyMs":1}}`, `0` `x-middleware-*` headers, security headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`) present, `x-powered-by` absent.
+> - `GET /en`: HTTP `200`, `27/27` `<script>` tags carry exact CSP nonce, `0` `x-middleware-*` headers, `0` `fonts.googleapis.com` / `fonts.gstatic.com` CSS refs, self-hosted preloaded `.woff2` files return HTTP `200`, `Postgres 16 RLS Live` badge present, `og:image` (`/assets/brand/og-image.webp`), all `5` category banners (`cat-fashion`, `cat-home`, `cat-handicrafts`, `cat-food`, `cat-gifting`), `3` makers including Dhamrai Brass (`maker-tangail-loom`, `maker-jessore-kantha`, `maker-dhamrai-brass`), and all `6` product hero + `6` product macro `.webp` paths present (macro `<img>` tags lazy-mount on card hover/focus in `VisualDemoStorefront.tsx`).
+> - `GET /bn`: HTTP `200`, `27/27` `<script>` tags carry exact CSP nonce, `0` `x-middleware-*` headers, `0` external Google Fonts refs, `PostgreSQL 16 RLS লাইভ`, OG image, `5` category banners, `3` makers including Dhamrai Brass, and all `6` product macros present.
+> - `GET /en/account`: HTTP `200`, `26/26` `<script>` tags carry exact CSP nonce, `0` `x-middleware-*` headers, `0` external Google Fonts refs.
+> - `GET /en/nonexistent-qa-check` & `GET /bn/nonexistent-qa-check`: HTTP `404`, `17/17` `<script>` tags carry exact CSP nonce on both, `0` `x-middleware-*` headers. Verified via raw RSC flight payload AND headless Chromium (`--headless --dump-dom`) that both hydrate the branded `<main>` with `<img src="/assets/empty-states/empty-search.svg">` (`unoptimized: true`, not routed via `/_next/image`), localized English/Bengali headings/body, and `/en` / `/bn` return links (Bengali 404 also applies the 4 font variable classes including `notoSerifBengali` and `hindSiliguri`).
+> - `HEAD` on all `app/public/assets/` files: `45/45` returned HTTP `200` with exact matching `Content-Length` against local `stat.size`.
+> - `GET /_next/image?url=%2Fassets%2Fproducts%2Fdhamrai-brass-lamp-macro.webp&w=640&q=75`: HTTP `200`, `content-type: image/jpeg`, `38509` bytes.
+> - `app/messages/en.json` vs `app/messages/bn.json`: `132` leaf keys each, `0` missing keys, `0` structural tree diffs.
+>
+> ### Non-Blocking Informational Observations (0 P0/P1 Bugs)
+> - Because `app/src/app/[locale]/layout.tsx` reads `await headers()` and `[locale]/[...rest]/page.tsx` invokes `notFound()`, Next.js 15 streams 404 responses with an initial `<html id="__next_error__">` shell and hydrates the localized `notFound` boundary client-side from `self.__next_f` (verified rendering cleanly in headless Chromium).
+> - `og:image` / `twitter:image` meta tags render `http://localhost:3000/assets/brand/og-image.webp` due to the container's default `NEXT_PUBLIC_APP_URL` (`localhost:3000` vs mapped host port `3005`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-088 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e47a580d) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: PASS (0 P0, 0 P1) — 0 P0, 0 P1, 0 P2, 4 P3
+>
+> Scope audited: `feat/p1-5-complete-assets` vs `main` (`045f3ea`) for P-025 Phase 1.5 complete assets, self-hosted WOFF2 fonts, and localized 404 changes (colab/P-026..P-031 files excluded). Read-only checks run: `eslint .`, `check-design-tokens.mjs`, `check-assets-budget.mjs` (45 assets, 58 refs PASS), SVG/RIFF/WOFF2/MP4 binary/metadata scan.
+>
+> ---
+>
+> ### Attack Vectors Probed & Verified Safe (0 P0, 0 P1)
+>
+> 1. **SVG Active-Content & Next Image Config (`app/public/assets/{brand,empty-states}/*.svg`, `app/next.config.ts:10-13`, `app/.next/images-manifest.json:35-39`):**
+>    - Verified all 8 static `.svg` files on disk under `app/public/assets/` (`brand/{favicon,logo-bn,logo-en,pattern-kantha}.svg`, `empty-states/{empty-cart,empty-messages,empty-orders,empty-search}.svg`) plus inline SVG in `app/src/components/BrandWordmark.tsx:13-27`.
+>    - Zero `<script>`, `onload`/`onerror`/event handlers, `<foreignObject>`, `<image>`, `<use>`, `xlink:href`/`href`, `<!DOCTYPE>`/`<!ENTITY>` XML entity bombs, CSS `<style>`, or `javascript:`/`data:` URIs.
+>    - `app/next.config.ts:10-13` keeps `dangerouslyAllowSVG` unset (`false` confirmed in `app/.next/images-manifest.json:35`), with `unoptimized` false in standard mode (`HAAT_DEMO_MODE !== "isolated"`).
+>    - Every static `.svg` rendered via `next/image` (`app/src/components/VisualDemoStorefront.tsx:1239-1245,1401-1407`, `app/src/components/AccountPortal.tsx:450-457`, `app/src/app/[locale]/not-found.tsx:9-16`) explicitly sets `unoptimized`.
+>
+> 2. **CSP, Nonce Propagation, Open Redirects, Path Traversal & Header Leakage (`app/src/middleware.ts`, `app/src/app/[locale]/layout.tsx`, `app/src/app/[locale]/[...rest]/page.tsx`, `app/src/app/[locale]/not-found.tsx`):**
+>    - `middleware.ts:15-46` enforces `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `media-src 'self' blob:` (public) / `default-src 'self'` (private), and all 7 security headers (`Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `x-powered-by` deleted).
+>    - `middleware.ts:81-83,93-102` overwrites any client-supplied `x-nonce` / `content-security-policy` / `x-middleware-request-x-nonce` / `x-middleware-request-content-security-policy` before and after `intlMiddleware` (skipping override headers on redirects where `location` is present). Verified in `app/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:378-404` (`next@15.5.29`, post-CVE-2025-29927) that `x-middleware-override-headers` and `x-middleware-request-*` are consumed and deleted prior to `resHeaders`.
+>    - `layout.tsx:106,117` reads `x-nonce` via `await headers()` (forcing dynamic rendering for `[locale]` and `[locale]/[...rest]`, confirmed in `app/.next/prerender-manifest.json` where only `/` and `/_not-found` are prerendered) and applies `nonce={nonce}` to the static `THEME_INIT_SCRIPT` string (`layout.tsx:90`).
+>    - Verified `next-intl` v4.0.2 `sanitizePathname` (`app/node_modules/next-intl/dist/esm/production/middleware/utils.js:1`) converts `\` to `%5C`, strips control whitespace, and collapses `/+` to `/`, mitigating `//evil.com` and `/\evil.com` open redirects.
+>    - `[locale]/[...rest]/page.tsx:3-5` triggers `notFound()` inside `[locale]/layout.tsx`, rendering localized `app/src/app/[locale]/not-found.tsx` with valid CSP + nonce.
+>
+> 3. **Frontend XSS, URL Interpolation, Media DoS & Privacy (`VisualDemoStorefront.tsx`, `AccountPortal.tsx`, `not-found.tsx`):**
+>    - Zero `dangerouslySetInnerHTML` (aside from static `THEME_INIT_SCRIPT` in `layout.tsx:117`), zero `innerHTML`, zero `eval`/`new Function`.
+>    - User-entered Concierge queries (`VisualDemoStorefront.tsx:296-374,1262`), auth/address fields, and server `data.title` errors (`AccountPortal.tsx:104,193,259`) are rendered strictly as React text nodes. `AccountPortal.tsx:215` uses `encodeURIComponent(id)`; demo personas (`AccountPortal.tsx:271-295`) are gated on `isIsolatedDemo` plus server-side `assertSafeRuntimeMode()` + `DEMO_PERSONA_EMAILS` (`app/src/lib/auth.ts:106-111`).
+>    - Media loading (`VisualDemoStorefront.tsx:150-187,496-529,730-768,958-972`): honors `prefers-reduced-motion: reduce`, `navigator.connection.saveData`, and `slow-2g`/`2g`/`3g`; uses `IntersectionObserver` + `preload="none"` for Maker loops, mobile-specific hero video/poster under `768px`, and hover/focus lazy-mounting (`loadedMacroIds`) for macro weaves. All media served from `'self'`.
+>
+> 4. **Seed SQL, RLS & Budget Script (`app/src/db/migrations/0002_demo_seed.sql`, `app/scripts/security/check-assets-budget.mjs`):**
+>    - `0002_demo_seed.sql:210-224` uses static parameterized-free `INSERT ... ON CONFLICT (id) DO NOTHING` literals referencing existing `/assets/products/*-macro.webp` files; compatible with `0000_init.sql:149-157` and protected by `FORCE ROW LEVEL SECURITY` (`0001_rls.sql:361-390`). `app/scripts/db-bootstrap.mjs:16-30,58-61` gates demo seeding on `HAAT_DEMO_MODE=isolated` or `HAAT_SEED_DEMO=1` and fails closed if `VERCEL_ENV` is `production`/`preview`, `sk_live_*`, or `SSLCOMMERZ_SANDBOX=false`.
+>
+> 5. **Secrets & Binary Metadata Scan (`app/public/assets/`, `app/src/app/fonts/`):**
+>    - All 26 `.webp` files have valid `RIFF....WEBP` headers with `VP8 ` chunks only (0 `EXIF`/`XMP`/`ICCP` metadata chunks).
+>    - All 6 `.woff2` files have valid `wOF2` headers (`length === fileSize`) with zero embedded paths/secrets/URLs.
+>    - All 5 `.mp4` and 5 `.webm` files have valid `ftypisom` / WebM headers; only standard `Lavf63.16.100` / `x264` encoder metadata (`http://www.videolan.org/x264.html`) present—zero local paths, credentials, or PII.
+>
+> ---
+>
+> ### Findings (Minor Hardening / Defense-in-Depth)
+>
+> 1. **P3 — Missing HTTP security headers on `/assets/*` and matcher-excluded 404 paths in standalone/Docker (`app/src/middleware.ts:107-112`, `app/vercel.json:6-30`):**
+>    - **Root cause:** `config.matcher` excludes `assets/`, `favicon.ico`, `robots.txt`, and `sitemap.xml` from `middleware.ts`. On standalone/Docker (`next start`), static SVGs under `/assets/*.svg` and missing paths like `/assets/missing.svg`, `/favicon.ico`, `/robots.txt`, `/sitemap.xml` (which fall through to static `/_not-found.html`) are served without `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options`, or HSTS; even on Vercel, `vercel.json` omits `Content-Security-Policy` on `/assets/*.svg`. (Not currently exploitable because all 8 SVGs on disk are verified active-content-free.)
+>    - **Repro:** `curl -i http://localhost:3005/assets/brand/logo-en.svg` or `curl -i http://localhost:3005/robots.txt` shows missing middleware security headers.
+>    - **Recommended minimal fix:** Add a `headers()` rule in `app/next.config.ts` applying `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` to `/assets/:path*`, and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox` to `/assets/:path*.svg`.
+>
+> 2. **P3 — Legacy `https://fonts.gstatic.com` (and `data:`) retained in CSP `font-src` (`app/src/middleware.ts:22,38`):**
+>    - **Root cause:** After switching fonts to self-hosted `next/font/local` (`app/src/app/[locale]/layout.tsx:11-50`), `buildCsp()` still allows `https://fonts.gstatic.com` and `data:` in `font-src`.
+>    - **Repro:** Inspect `Content-Security-Policy` response header on `/en` or `/en/account`.
+>    - **Recommended minimal fix:** Tighten `font-src` in `app/src/middleware.ts:22,38` to `"font-src 'self'"`.
+>
+> 3. **P3 — `isPrivateRoute` tested before collapsing repeated slashes (`app/src/middleware.ts:69-70`):**
+>    - **Root cause:** `isPrivateRoute` checks raw `request.nextUrl.pathname` (`/^\/(?:(?:en|bn)\/)?(?:account|seller|admin|auth|checkout|developers)/`), whereas `next-intl` `sanitizePathname` collapses `//` before internal routing. Requests like `/en//account` receive the wider public CSP (`img-src` / `connect-src` allowing `*.supabase.co`, `*.stripe.com`, `us.i.posthog.com`) instead of the stricter private-route CSP (`script-src` remains equally strict).
+>    - **Repro:** Request `GET /en//account` and inspect `Content-Security-Policy`.
+>    - **Recommended minimal fix:** Normalize `const normalizedPath = pathname.replace(/\/+/g, "/");` before evaluating `isPrivateRoute` and `/api/`.
+>
+> 4. **P3 — `check-assets-budget.mjs` omits caps for `brand/`, `.mp4`, maker/mobile posters, and SVG active-content assertions (`app/scripts/security/check-assets-budget.mjs:18-34`):**
+>    - **Root cause:** `checkBudget()` checks `products/*.webp`, `editorial/*.webp`, `hero-eid-poster.webp`, `*.webm`, and `empty-states/*.svg`, but skips `brand/*`, `videos/**/*.mp4`, `videos/hero-eid-mobile-poster.webp`, `videos/makers/*-poster.webp`, and does not scan `.svg` files for active XML/HTML tags (`<script`, `on*`, `<foreignObject`, `<!ENTITY`).
+>    - **Repro:** Inspect `checkBudget()` in `app/scripts/security/check-assets-budget.mjs:18-34`.
+>    - **Recommended minimal fix:** Add size assertions for `brand/`, `*-poster.webp`, and `.mp4` files plus a regex check rejecting `<script`, `on[a-z]+\s*=`, `<foreignObject`, `<!ENTITY`, `javascript:`, or `https?://` (outside `xmlns`) in `public/assets/**/*.svg`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-089 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #2 (P-025 Final) · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are Clean-Session Higher-Model Verifier #2 (06-verifier-senior, read-only).
+> Read docs/agents/06-verifier-senior.md and docs/trackers/BRAND_ASSETS.md first.
+>
+> Verify commit `ef00864` and the full P-025 Phase 1.5 Complete Assets diff (`git diff 045f3ea..ef00864 -- app/src app/messages app/next.config.ts app/scripts/security app/package.json docs/trackers/LESSONS_LEARNED.md`), EXPLICITLY IGNORING concurrent session files (`app/scripts/colab/`, `app/scripts/qwen-colab-check.py`, `app/scripts/run-opencode-qwen-colab.sh`, `docs/plan/27-colab-qwen4-worker.md`).
+>
+> Confirm every prior P1, P2, and P3 finding is cleanly resolved with ZERO regressions:
+> 1. P1-1: `app/src/app/globals.css:84-85` has CSS `var()` fallbacks on `--font-fraunces`, `--font-noto-serif-bn`, `--font-inter`, `--font-hind-siliguri` so `/en` (where Bengali vars aren't mounted) never triggers CSS IACVT. Verify compiled CSS in `app/.next/static/css/` too if present.
+> 2. P1-2 & P2-5: `app/src/db/migrations/0003_demo_seed_assets_and_makers.sql` exists, is idempotent (`ON CONFLICT DO NOTHING`), matches `db-bootstrap.mjs` `demo_seed` guard, inserts the 4 macro product images, adds approved seller `Banik Brass Workshop`, and aligns `demo-catalog.ts` & DB attribution for `dhamrai-lost-wax-brass-lamp`.
+> 3. P2-1 & Security P3-4: `app/scripts/security/check-assets-budget.mjs` enforces all raster/video/poster/brand/empty-state caps, `.webm`/`.mp4`/`-poster.webp` trio pairing, SVG active-content safety, and `statSync().isFile()`.
+> 4. P2-2: `VisualDemoStorefront.tsx` provides an accessible >=44px Pause/Play toggle for Maker documentary videos (WCAG 2.2 SC 2.2.2).
+> 5. P2-3: `VisualDemoStorefront.tsx` uses `<picture>` + `getImageProps` art direction for the hero poster (eliminating mobile LCP double-download).
+> 6. P2-4: `app/src/app/[locale]/layout.tsx` sets safe `metadataBase`.
+> 7. Security P3-1, P3-2, P3-3: `app/next.config.ts` sets `headers()` on `/assets/:path*` and `/assets/:path*.svg` (sandbox CSP), and `app/src/middleware.ts` tightens `font-src 'self'` (both public & private) and normalizes repeated slashes before `isPrivateRoute` & `/api/`.
+> 8. Run read-only checks (`pnpm --dir app run check:assets`, `pnpm --dir app run check:no-hex`, `pnpm --dir app run lint`, `pnpm --dir app exec tsc --noEmit --incremental false`, zero `.md` in `app/`).
+>
+> Do NOT modify any files or git state. Return a concise verdict starting with `VERIFIER: PASS` or `VERIFIER: FAIL`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-090 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #2 (P-025 Final) · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are Clean-Session QA Tester #2 (07-tester-qa). Read docs/agents/07-tester-qa.md first.
+> Do NOT modify any files, do NOT touch git commits/branches, and DO NOT touch `app/scripts/colab/qwen4_vllm_server.py`.
+>
+> Re-verify commit `ef00864` on the live Docker stack (`http://127.0.0.1:3005` & Postgres 16 `127.0.0.1:5433`) and sandboxed checks:
+> 1. Sandboxed: `pnpm --dir app run check:assets`, `pnpm --dir app run check:no-hex`, `pnpm --dir app run typecheck`, `pnpm --dir app run lint` (must be 0 errors AND 0 warnings), `pnpm --dir app run test:run` (19/19), `SKIP_ENV_VALIDATION=1 pnpm --dir app build` (offline).
+> 2. Live (`BypassSandbox` only after confirming loopback fails in sandbox):
+>    - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` (7/7)
+>    - Verify `/en` & `/bn` have `font-src 'self'` (no `fonts.gstatic.com`), `metadataBase` `http://localhost:3005/assets/brand/og-image.webp`, `<picture>` with `(max-width: 767px)`, `Banik Brass Workshop`, 100% CSP nonces, 0 leaked headers, and in headless Chromium (`--headless --dump-dom` or CSS check) verify `/en` computed body/heading fonts are NOT broken by CSS IACVT!
+>    - Verify `/en//account` gets strict private CSP (no `posthog.com`), `/assets/brand/logo-en.svg` returns `nosniff`, `DENY`, and `sandbox` CSP, and all 45/45 assets return HTTP 200.
+>
+> Return a concise report starting with `TESTER: PASS` or `TESTER: FAIL`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-091 · 2026-12-16 09:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from abd310d2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> VERIFIER: PASS
+>
+> Verified commit `ef00864` and the full P-025 diff (`045f3ea..ef00864` across `app/src`, `app/messages`, `app/next.config.ts`, `app/scripts/security`, `app/package.json`, `docs/trackers/LESSONS_LEARNED.md`), excluding the concurrent Colab worker files. All prior P1, P2, and P3 findings are cleanly resolved with zero regressions.
+>
+> ### Checklist Verification
+> 1. **P1-1 (`app/src/app/globals.css:84-85`, `app/.next/static/css/f6a4b807ac35baff.css`):**
+>    - `--font-display` and `--font-sans` now declare explicit `var()` fallbacks (`var(--font-fraunces, Georgia), var(--font-noto-serif-bn, Georgia), Georgia, serif` and `var(--font-inter, system-ui), var(--font-hind-siliguri, system-ui), system-ui, sans-serif`).
+>    - Verified in compiled `app/.next/static/css/f6a4b807ac35baff.css` (`@layer theme` and `.font-display`/`.font-sans`) and `831bebaf2b09f3dc.css` (`next/font/local` classes) with zero `fonts.googleapis.com` / `fonts.gstatic.com` references in `app/src` or `.next/static/css`. `/en` routes no longer trigger CSS IACVT when Bengali font classes are omitted.
+> 2. **P1-2 & P2-5 (`app/src/db/migrations/0003_demo_seed_assets_and_makers.sql`, `app/src/modules/catalog/demo-catalog.ts`):**
+>    - `0003_demo_seed_assets_and_makers.sql` exists, uses `demo_seed` naming matching `app/scripts/db-bootstrap.mjs:58` (`shouldSeedDemo` gate), and is idempotent (`ON CONFLICT DO NOTHING` on `users`, `profiles`, `sellers`, `product_images`).
+>    - Seeds approved seller `Banik Brass Workshop` (`বণিক কাঁসা-পিতল কর্মশালা`), updates `dhamrai-lost-wax-brass-lamp` (`95555555-...`) `seller_id` to `54444444-...`, and inserts the 4 macro images (`jessore-kantha-throw-macro.webp`, `sylhet-tea-terracotta-macro.webp`, `dhamrai-brass-lamp-macro.webp`, `sundarbans-honey-jar-macro.webp`).
+>    - Matches `demo-catalog.ts:172-173`, `app/messages/{en,bn}.json`, `VisualDemoStorefront.tsx` Concierge replies, and keeps `rls.integration.test.ts` invariants intact (6 active products, 0 non-approved visible sellers).
+> 3. **P2-1 & Security P3-4 (`app/scripts/security/check-assets-budget.mjs`):**
+>    - Enforces per-directory raster, SVG, poster, and video byte caps; `.webm` + `.mp4` + `-poster.webp` trio pairing (`checkVideoTrios`); active-content SVG sanitization (`<script`, `on*=`, `<foreignObject`, `<!ENTITY`, `javascript:`, external URLs); and `fs.existsSync(diskPath) && fs.statSync(diskPath).isFile()` across all `/assets/...` source references.
+>    - Inspected all 8 `.svg` files under `app/public/assets/{brand,empty-states}/` directly: clean vector/text markup only.
+> 4. **P2-2 (`app/src/components/VisualDemoStorefront.tsx:224-232,921-941`):**
+>    - Maker documentary section includes an accessible `min-h-[44px]` Pause/Play toggle (`type="button"`, `aria-pressed={!makersPlaying}`, bilingual labels) controlling all `makerVideoRefs.current`, gated by `allowVideo && makersVisible` (`IntersectionObserver` + `prefers-reduced-motion`/`Save-Data` guard).
+> 5. **P2-3 (`app/src/components/VisualDemoStorefront.tsx:235-256,517-558`):**
+>    - Uses native `<picture>` with Next.js `getImageProps` (`priority: true`, `sizes: "100vw"`) for mobile (`720x1280`) vs desktop (`1920x1080`) hero posters plus viewport-keyed `<video>` sources, preventing mobile LCP double-download.
+> 6. **P2-4 (`app/src/app/[locale]/layout.tsx:52-61`):**
+>    - `resolveMetadataBase()` wraps `new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")` in `try/catch`, safely falling back to `http://localhost:3000` on empty/invalid values.
+> 7. **Security P3-1, P3-2, P3-3 (`app/next.config.ts:17-36`, `app/src/middleware.ts:22,38,68-76`):**
+>    - `next.config.ts` sets `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` on `/assets/:path*`, and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox` on `/assets/:path*.svg`. Verified compiled regexes in `app/.next/routes-manifest.json:15-40`.
+>    - `middleware.ts` enforces `font-src 'self'` on both public and private CSP headers and normalizes repeated slashes (`pathname.replace(/\/+/g, "/")`) before `isPrivateRoute` and `/api/` checks.
+>    - Confirmed all 4 static `.svg` `<Image>` usages (`VisualDemoStorefront.tsx`, `AccountPortal.tsx`, `not-found.tsx`) include `unoptimized`.
+>
+> ### Static Gates Run (Read-Only)
+> - `pnpm --dir app run check:assets` -> PASS (`All 45 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 62 source asset references verified.`)
+> - `pnpm --dir app run check:no-hex` -> PASS (`0 raw hex colors found across app/src/**/*.{ts,tsx}.`)
+> - `pnpm --dir app run lint` -> PASS (exit 0)
+> - `pnpm --dir app exec tsc --noEmit --incremental false` -> PASS (exit 0)
+> - `find app -name '*.md' -not -path 'app/node_modules/*' -not -path 'app/.next/*'` -> `0` `.md` files
+>
+> ### Top 3 Highest-Risk Areas Inspected
+> 1. **CSS Font Fallback & Locale-Conditional Loading (`globals.css`, `[locale]/layout.tsx`, `.next/static/css/`):** Inspected both source and compiled Tailwind v4 `@theme inline` CSS to confirm `--font-display` and `--font-sans` cannot go IACVT on `/en` when Bengali font variables are unmounted.
+> 2. **Idempotent DB Seeding & Production Guard (`0003_demo_seed_assets_and_makers.sql`, `db-bootstrap.mjs`, `rls.integration.test.ts`):** Verified `demo_seed` filename gating skips production, `ON CONFLICT` statements make `0003` safe on both fresh and pre-seeded volumes, and `seller_id` reassignment preserves RLS matrix counts.
+> 3. **Middleware Path Normalization & Asset CSP (`middleware.ts`, `next.config.ts`, `routes-manifest.json`):** Verified `normalizedPath` closes `//account` / `//api/` bypass vectors, `font-src 'self'` matches `next/font/local` hosting, and Next's compiled header regex matches nested `/assets/**/*.svg`.
+>
+> ### Non-Blocking P3 Observation
+> - `P3` | `app/src/components/VisualDemoStorefront.tsx:922-940`: The maker films toggle updates both its text label (`Pause` ↔ `Play`) and `aria-pressed={!makersPlaying}`; keeping a stable label when using `aria-pressed` (or omitting `aria-pressed` when flipping the verb) avoids screen readers announcing `"Play workshop films, pressed"`. Not a blocker.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-092 · 2026-12-16 09:53 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> TESTER: PASS
+>
+> Verified commit `ef00864` (`feat/p1-5-complete-assets`) cleanly with zero file modifications and zero git changes.
+>
+> ### 1. Sandboxed Static, Lint, Build & Unit Checks (All Exit 0)
+> - `pnpm --dir app run check:assets` → `PASS: All 45 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 62 source asset references verified.`
+> - `pnpm --dir app run check:no-hex` → `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+> - `pnpm --dir app run typecheck` → `0` errors (`tsc --noEmit`).
+> - `pnpm --dir app run lint` → `0` errors, `0` warnings (`eslint .`).
+> - `pnpm --dir app run test:run` → `3 passed | 1 skipped (4)` test files, `19 passed | 7 skipped (26)` tests (`bd-geo` 3/3, `demo-guard` 7/7, `format` 9/9; `rls.integration.test.ts` skipped as expected without `RUN_RLS_TESTS=1`).
+> - `SKIP_ENV_VALIDATION=1 pnpm --dir app build` → Exit `0` (`Next.js 15.5.29`, compiled in `5.9s`, lint/typecheck passed, `10/10` static routes generated).
+>
+> ### 2. Live Docker Stack & PostgreSQL 16 Verification
+> *(Confirmed loopback blocked in sandbox first: `curl 127.0.0.1:3005` exited `7`; `127.0.0.1:5433` threw `ECONNREFUSED`.)*
+> - `RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm --dir app run test:rls` → `1 passed (1)` file, `7 passed (7)` tests (`SEC-05` full peer-tenant RLS matrix).
+> - `/api/health` → HTTP `200`, `{"status":"ok","service":"haat-web","mode":"isolated_demo","checks":{"database":"ok","latencyMs":1}}`.
+> - `/en` & `/bn` (HTTP `200`):
+>   - CSP has `font-src 'self'` and zero `fonts.gstatic.com` references in headers or HTML.
+>   - `metadataBase` renders `http://localhost:3005/assets/brand/og-image.webp` in both `og:image` and `twitter:image`.
+>   - `<picture>` includes `<source media="(max-width: 767px)" ...>` in SSR HTML on both routes.
+>   - Maker attribution renders `Banik Brass Workshop` (`/en`) and `বণিক কাঁসা-পিতল কর্মশালা` (`/bn`).
+>   - CSP nonces: `27/27` `<script>` tags on `/en`, `27/27` on `/bn`, and `26/26` on `/en/account` carry the exact response CSP nonce (`0` missing/mismatched).
+>   - `0` leaked headers (`x-powered-by`, `x-middleware-*`, `x-nonce` absent).
+> - Headless Chromium (`Chromium 159.0.8154.58`) DOM & CSS check on `/en` and `/bn`:
+>   - `/en` CSS IACVT check PASS: `--font-noto-serif-bn` and `--font-hind-siliguri` are unset (`""`), while `--font-display` resolves to `"fraunces","fraunces Fallback",Georgia,serif,Georgia,Georgia,serif` and `--font-sans` resolves to `"inter","inter Fallback",system-ui,sans-serif,system-ui,system-ui,sans-serif`; `document.body` computed `fontFamily` starts with `inter` (`loaded`) and `h1` computed `fontFamily` starts with `fraunces` (`loaded`).
+>   - `/bn`: `fraunces`, `inter`, `notoSerifBengali`, and `hindSiliguri` (`400`, `500`, `600`) all `loaded`, computed `body` and `h1` font families resolved properly.
+>   - Mobile (`390x844`) `/en` and `/bn` `<picture> <img>` `currentSrc` loads `/_next/image?url=%2Fassets%2Fvideos%2Fhero-eid-mobile-poster.webp&w=828&q=75`; desktop (`1280x800`) loads `hero-eid-poster.webp&w=1920&q=75`.
+>   - WCAG maker pause control: scrolling `#makers` into view renders `Pause workshop films` (`/en`) and `কর্মশালার ভিডিও বিরতি` (`/bn`) with `aria-pressed="false"`; clicking toggles `aria-pressed="true"` and pauses maker videos.
+>   - `0` console errors, `0` runtime exceptions, `0` HTTP `>= 400` responses.
+> - `/en//account` & private CSP:
+>   - Note: raw unfollowed `GET /en//account` receives Next.js's built-in `308 Permanent Redirect` to `/en/account` (standard Next.js slash normalization before middleware, 308 hop has no CSP header); following redirects (`fetch('/en//account')` / `/bn//account` / `/en/account`) returns HTTP `200` with strict private CSP (`connect-src 'self' https://api.stripe.com https://sandbox.sslcommerz.com` — no `posthog.com`, `img-src 'self' data: blob:`).
+> - SVG & Asset checks:
+>   - `/assets/brand/logo-en.svg` (and all 8 SVGs under `/assets/`) return HTTP `200` with `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`.
+>   - All `45/45` files in `app/public/assets/` return HTTP `200`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-093 · 2026-12-16 09:54 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Delegated Prompt (verbatim):**
+
+> Note from Tester #2 (`07-tester-qa`): My `TESTER: PASS` report was delivered above. However, the repository Stop hook (`[HAAT HANDOFF GUARD]`) blocked subagent turn termination because 3 pre-existing uncommitted files remain on `feat/p1-5-complete-assets` (`app/scripts/colab/qwen4_vllm_server.py`, `docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`). Per your explicit constraint ("Do NOT modify any files, do NOT touch git commits/branches, and DO NOT touch `app/scripts/colab/qwen4_vllm_server.py`"), I am leaving all files and git state untouched and reporting this block.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-094 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `gemini-4-hydrogen-medium` · Effort: `Medium` · Role: GitHub Device Auth Browser Helper · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open https://github.com/login/device in the browser.
+> The user says they are already logged into GitHub in Chromium (for account SHTasin).
+> 1. Enter the one-time device code: 8078-D667
+> 2. Click Continue.
+> 3. Verify which GitHub account is shown (it should be SHTasin, NOT hacksawn). If it is not logged in, or logged into hacksawn instead of SHTasin, or asks for 2FA/password, STOP and ask the user.
+> 4. Otherwise, click "Authorize github" (or the green Authorize button) to complete the GitHub CLI device authorization.
+> 5. Confirm when the page says "Congratulations, you're all set!" or equivalent success message, and report back.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-095 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-4-hydrogen-medium` · Effort: `Medium` · Role: subagent message (from 610fa838) · Target: `recipient:3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Delegated Prompt (verbatim):**
+
+> Could not connect to Chrome via `chrome_devtools` MCP.
+>
+> **Error:**
+> `Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort` (`ENOENT`).
+>
+> **What the user needs to do:**
+> 1. Ensure **Google Chrome** is running (note: the MCP server is looking for Chrome's `DevToolsActivePort` at `/home/tasin/.config/google-chrome/DevToolsActivePort`, not Chromium, unless Chromium is symlinked or configured there).
+> 2. In Chrome, navigate to `chrome://inspect/#remote-debugging` and enable remote debugging (and click "Allow" if a "Allow remote debugging?" dialog appears).
+> 3. Also verify that `SHTasin` is logged into GitHub in that Chrome instance, then let us know to retry opening `https://github.com/login/device` with code `8078-D667`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-096 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: Colab Browser Setup Helper · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open https://colab.research.google.com/ in the browser.
+> 1. Check if the browser is connected and logged into the user's Google account in Colab.
+> 2. If you cannot connect to the browser (e.g. DevToolsActivePort error) or if Colab is not logged in, STOP immediately and report the exact error/state.
+> 3. If logged in, create a new notebook (or open a fresh notebook), open Runtime -> Change runtime type, check if A100 GPU and High-RAM are available and select them, and report back that the notebook is ready for the cell code. Do NOT guess or invent anything.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-097 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 8052b8f8) · Target: `recipient:93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Delegated Prompt (verbatim):**
+
+> Browser connection failed immediately on `list_pages`. Stopped per instructions.
+>
+> Exact error:
+> `Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.`
+> `Cause: Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort`
+> `Cause: ENOENT: no such file or directory, open '/home/tasin/.config/google-chrome/DevToolsActivePort'`
+>
+> State & Troubleshooting needed:
+> - Chrome remote debugging is not active or Chrome is not running with remote debugging enabled for `/home/tasin/.config/google-chrome/`.
+> - User action required: Open Chrome, navigate to `chrome://inspect/#remote-debugging` and enable remote debugging (or ensure Chrome is running with remote debugging enabled so `DevToolsActivePort` exists), then verify no conflicting processes are holding the port.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-098 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 93ffe9d2) · Target: `recipient:8052b8f8-abea-4240-b273-d62dc1ab8b8d`
+
+**Delegated Prompt (verbatim):**
+
+> The user has enabled remote debugging at chrome://inspect/#remote-debugging.
+> Please retry `list_pages` and open https://colab.research.google.com/.
+> 1. If `list_pages` still fails with DevToolsActivePort ENOENT, STOP immediately and report the exact error.
+> 2. If connected and logged in to Google Colab, create a new notebook, open Runtime -> Change runtime type, select A100 GPU and enable High-RAM (if available; report what options are shown if A100 is unavailable), and report back so I can send you the exact Python cell code to paste and run.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-099 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 8052b8f8) · Target: `recipient:93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Delegated Prompt (verbatim):**
+
+> Retried `list_pages` after user enabled remote debugging, and it still fails with the exact same error. Stopped immediately per instructions.
+>
+> Exact error:
+> `Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.`
+> `Cause: Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort`
+> `Cause: ENOENT: no such file or directory, open '/home/tasin/.config/google-chrome/DevToolsActivePort'`
+>
+> Likely cause: Chrome may be running with a non-default `--user-data-dir` / profile (or Chromium / snap / flatpak Chrome instead of `/home/tasin/.config/google-chrome/`), or Chrome has not written `DevToolsActivePort` into `/home/tasin/.config/google-chrome/DevToolsActivePort`. Troubleshooting steps:
+> 1. Check if `/home/tasin/.config/google-chrome/DevToolsActivePort` exists (or where Chrome's profile dir actually is, e.g. `chrome://version` -> Profile Path).
+> 2. Check if the remote debugging port is open (`ss -tlnp` / `lsof`).
+> 3. Verify if multiple Chrome processes are running or if Chrome was launched with a different `--user-data-dir`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-102 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Logo Image Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a refined, luxury editorial brand logo mark image for "Haat" (হাট), a curated Bangladeshi heritage craft and artisan marketplace.
+> Design: minimalist geometric emblem combining a stylized Bengal lotus / Jamdani diamond weave and an artisanal arch, in warm terracotta (#B84A2E), burnished antique brass (#B07D3C), and deep forest green (#263F34) on a clean warm ivory (#FAF6EE) square background. Crisp vector-like editorial finish, no text, centered icon suitable for a 40x40px website navbar badge.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/brand/logo-ai.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-103 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Pottery Category Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate an editorial e-commerce category banner photograph of traditional Bangladeshi terracotta pottery and handcrafted clayware (matir hari, clay tea cups, decorative terracotta vases) arranged on a warm sunlit wooden table in Dhaka, warm natural lighting, shallow depth of field, terracotta and earthy tones, no text or watermarks. Landscape 16:9 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/cat-pottery.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-104 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Jewelry Category Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate an editorial e-commerce category banner photograph of handcrafted Bangladeshi antique brass and silver filigree jewelry (jhumka earrings, filigree bangles, tribal-inspired necklace) displayed on raw handloom cream muslin fabric with soft warm golden-hour lighting, shallow depth of field, no text or watermarks. Landscape 16:9 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/cat-jewelry.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-105 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Leather Category Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate an editorial e-commerce category banner photograph of Bangladeshi artisanal hand-stitched vegetable-tanned cognac leather bags, wallets, and sandals arranged on a rustic teak workbench with brass hardware, warm editorial studio lighting, no text or watermarks. Landscape 16:9 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/cat-leather.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-106 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 1 Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a studio product photograph of a folded handwoven Bangladeshi Dhakai Muslin & Silk Jamdani Shawl in warm ivory and antique gold floral motifs, draped softly on a travertine plinth, crisp editorial lighting, no text or watermarks. Square 1:1 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/muslin-shawl-hero.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-107 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 2 Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a studio product photograph of a hand-painted Rajshahi Terracotta Tea Set (teapot and four clay cups with traditional Bangladeshi alpana folk motifs) on a warm linen cloth, soft studio lighting, no text or watermarks. Square 1:1 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/terracotta-tea-set-hero.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-108 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 3 Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a studio product photograph of a pair of Bogra Nakshi Kantha hand-embroidered cotton cushion covers in terracotta red, indigo, and mustard thread on warm ivory cotton, styled neatly on a cane chair, no text or watermarks. Square 1:1 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/nakshi-cushion-set-hero.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-109 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 4 Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a studio product photograph of a traditional Dhamrai Kansa (hand-beaten bell-metal) festive serving thali platter set with small matching bowls, warm burnished brass-gold sheen on dark slate surface, editorial lighting, no text or watermarks. Square 1:1 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/kansa-thali-set-hero.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-110 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 5 Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a studio product photograph of a finely woven Sylhet Shitalpati (cool cane) table runner and decorative woven mat with subtle geometric border in natural golden-beige reed, rolled partially on a wooden table, warm natural light, no text or watermarks. Square 1:1 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/shitalpati-mat-hero.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-111 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 6 Generator · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a studio product photograph of a Dhaka artisanal hand-stitched vegetable-tanned cognac leather messenger satchel with solid antique brass buckles on a warm stone surface, luxury craft studio lighting, no text or watermarks. Square 1:1 composition.
+> Save the generated image to: /home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/leather-satchel-hero.png
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-112 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ab0d1e98) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/haat_logo_mark_1797478766341.jpg` — Centered, text-free minimalist geometric brand emblem combining a pointed artisanal arch, stylized Bengal lotus petals, and a central Jamdani diamond-weave motif in terracotta, antique brass, and deep forest green on a clean warm ivory square background.
+> - Could not do: Save/convert the file directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/brand/logo-ai.png` (`generate_image` saves directly as a `.jpg` in the artifact directory, and file copying/conversion is outside this subagent's scope).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-113 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 153f2715) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> - Image path: `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/cat_jewelry_1797478767506.jpg`
+> - Description: 16:9 editorial photograph of handcrafted Bangladeshi antique brass and oxidized silver filigree jewelry (tiered jhumka earrings, openwork filigree bangles, and a tribal-inspired statement necklace) arranged on raw handloom cream muslin under soft warm golden-hour lighting with shallow depth of field and no text or watermarks.
+> - Note on requested destination: `generate_image` outputs directly to the main agent's artifact directory as `.jpg` and subagent instructions prohibit copying files; please copy/convert the image to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/cat-jewelry.png` on your end if needed.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-114 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 71947c90) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image path: /home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/cat_pottery_1797478768802.jpg
+> Shows: A 16:9 sunlit editorial photograph of traditional Bangladeshi terracotta pottery—matir hari pots with lids, unglazed clay tea cups, bowls, and carved terracotta vases—arranged on a rustic wooden table with a woven jute runner against a softly blurred Dhaka brick courtyard.
+> Could not do: Save or convert the file directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/cat-pottery.png` (`generate_image` outputs `.jpg` straight into the main agent's artifact directory and I do not copy/move files).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-115 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 66423371) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/cat_leather_1797478770543.jpg` — 16:9 editorial photograph of hand-stitched vegetable-tanned cognac leather bags, bifold wallets, and leather sandals with solid brass buckles/rivets on a rustic teak workbench under warm studio lighting, with no text or watermarks.
+> - Note: Generated images are saved directly to the artifact directory as `.jpg` and could not be copied or converted to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/editorial/cat-leather.png` by this subagent.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-116 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ab0d1e98) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My turn termination was blocked by the repo Stop hook `[HAAT HANDOFF GUARD]` due to uncommitted `docs/prompts/PROMPTS_LOG.md` and `docs/prompts/SUBAGENT_PROMPTS_LOG.md` on `feat/p1-5-complete-assets`. As an image-generation subagent, I have no shell or file-editing tools to stage/commit or update trackers. Image deliverable already sent above: `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/haat_logo_mark_1797478766341.jpg`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-117 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 71947c90) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Stop hook `[HAAT HANDOFF GUARD]` blocked subagent termination due to existing uncommitted changes on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`). As an image-generation subagent without shell or file-editing tools, I cannot update tracker files or run `git commit`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-118 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 66423371) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My termination was flagged by `[HAAT HANDOFF GUARD]` due to pre-existing uncommitted changes (`docs/prompts/PROMPTS_LOG.md` and `docs/prompts/SUBAGENT_PROMPTS_LOG.md`). As an image-generation subagent without file-edit or shell/git tools, I cannot modify or commit repository files; please handle the commit on the parent side.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-119 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from f44f4e30) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/muslin_shawl_hero_1797478785684.jpg`: Square 1:1 editorial studio product photograph of a folded handwoven warm ivory Bangladeshi Dhakai Muslin & Silk Jamdani shawl with antique gold floral motifs and tasseled edges draped softly over a porous travertine plinth under crisp directional lighting, with no text or watermarks.
+> - Could not save/convert directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/muslin-shawl-hero.png`: `generate_image` outputs directly into the main agent's artifact directory as `.jpg` and this subagent does not copy files to the workspace.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-120 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 123471d8) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image path: `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/leather_satchel_hero_1797478786185.jpg`
+>
+> What it shows: Square 1:1 luxury studio product photograph of a hand-stitched vegetable-tanned cognac leather messenger satchel (with a subtle artisanal woven front pocket accent and solid antique brass buckles/hardware) resting on a warm travertine stone surface under sculpted studio lighting, with no text or watermarks.
+>
+> What I could not do: `generate_image` saves directly as `.jpg` into the parent artifact directory and I do not have file-copy/conversion tools to move or convert it to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/leather-satchel-hero.png` — please copy/convert it to that destination path on your end.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-121 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 17616096) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Generated image: `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/kansa_thali_set_hero_1797478787108.jpg`
+> Depicts: A square 1:1 editorial studio product photograph of a traditional hand-beaten Dhamrai Kansa bell-metal thali platter set with four matching katori bowls, a hammered tumbler, and a spoon with a warm burnished brass-gold sheen resting on a dark slate surface, with no text or watermarks.
+> Could not do: Saved directly to the main agent's artifact directory as `.jpg` rather than copying/converting to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/kansa-thali-set-hero.png` (file copying/format conversion must be done by the main agent).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-122 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 7cdbcb2a) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/shitalpati_mat_hero_1797478794493.jpg`: Square 1:1 studio product photograph of a finely woven golden-beige Sylhet Shitalpati cane table runner/mat with a subtle geometric toasted-caramel border, partially rolled on a warm wooden table in soft natural light, with no text or watermarks.
+> - Could not do: Save/convert the file directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/shitalpati-mat-hero.png` (the image generator saves `.jpg` directly into the main agent's artifact directory, and I do not copy/move files from there).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-123 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from c41dd6f3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> - `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/nakshi_cushion_set_hero_1797478793933.jpg` — Studio 1:1 product photograph of a pair of warm ivory cotton Bogra Nakshi Kantha hand-embroidered cushion covers in terracotta red, indigo, and mustard thread styled neatly on a natural woven cane chair with no text or watermarks.
+> - Could not do: Could not write/convert the file directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/nakshi-cushion-set-hero.png` because `generate_image` saves `.jpg` files straight into the main agent's artifact directory and I do not copy/move files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-124 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 123471d8) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The workspace Stop hook (`[HAAT HANDOFF GUARD]`) blocked my turn termination because `docs/prompts/PROMPTS_LOG.md` and `docs/prompts/SUBAGENT_PROMPTS_LOG.md` are uncommitted on `feat/p1-5-complete-assets`. As the image-generation subagent, I have no git or file-editing tools — image generation is complete (`leather_satchel_hero_1797478786185.jpg`). Please handle the git commit / tracker update in the main session.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-125 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e0013d58) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Final image: `/home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/terracotta_tea_set_hero_1797478795550.jpg`
+> What it shows: Square 1:1 studio product photograph of a hand-painted Rajshahi terracotta teapot and four clay cups decorated with white and ochre Bangladeshi alpana motifs resting on a warm linen cloth under soft studio lighting, with no text or watermarks.
+> Could not do: `generate_image` saves directly into your artifact directory as a `.jpg` and I cannot copy or convert files directly to `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/public/assets/products/terracotta-tea-set-hero.png`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-126 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 7cdbcb2a) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Stop hook `[HAAT HANDOFF GUARD]` flagged pre-existing uncommitted changes on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`). As an image-generation subagent without shell/file-edit tools, I cannot run git or update trackers; please handle committing those changes in the parent session.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-127 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e0013d58) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The workspace Stop hook (`[HAAT HANDOFF GUARD]`) blocked my turn termination due to uncommitted files on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`, and untracked `.webp` assets in `app/public/assets/`). As an image-generation subagent without file-editing or shell/git tools, I cannot update tracker docs or create a git commit—please handle committing or cleaning those changes in the parent session.
+
+**Dispatch Status:** `dispatched`
