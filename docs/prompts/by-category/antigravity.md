@@ -6,37 +6,37 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 302
-- **Human prompts (`P-NNN`):** 101
-- **Delegated prompts (`SA-NNN`):** 201
-- **Entry IDs:** P-001 – P-100 (human) · SA-001 – SA-220 (delegated)
-- **Share of all prompts:** 302 / 322
-- **Generated:** 2026-12-17 15:51 (+06:00)
+- **Entries in this file:** 320
+- **Human prompts (`P-NNN`):** 108
+- **Delegated prompts (`SA-NNN`):** 212
+- **Entry IDs:** P-001 – P-107 (human) · SA-001 – SA-235 (delegated)
+- **Share of all prompts:** 320 / 344
+- **Generated:** 2026-12-17 21:22 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 302** — 101 human (`P-NNN`) + 201 delegated (`SA-NNN`)
+**Total entries: 320** — 108 human (`P-NNN`) + 212 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 101 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 201 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 108 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 212 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High` | 70 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 72 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 46 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 55 |
 | `gemini-4-neon-xhigh` | 26 |
+| `gemini-neon` | 14 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `gemini-neon` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -46,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 302 |
+| `Antigravity` | 320 |
 
 ### Counts by role (delegated prompts)
 
@@ -54,7 +54,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 64 |
+| subagent message | 70 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -69,6 +69,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Chrome Visual Design Reviewer | 1 |
 | Clean-Session Bug & Security Hunter | 1 |
 | Clean-Session Bug Finder | 1 |
+| Clean-Session Bug Finder & Verifier | 1 |
 | Clean-Session Bug Finder R2 | 1 |
 | Clean-Session Bug Finder R3 | 1 |
 | Clean-Session Higher-Model Verifier | 1 |
@@ -87,6 +88,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Verifier #2 | 1 |
 | Clean-Session Verifier #2 (P-025 Final) | 1 |
 | Clean-Session Verifier #3 | 1 |
+| Clean-Session Verifier & Bug Finder R2 | 1 |
+| Clean-Session Verifier & Bug Finder R3 | 1 |
+| Clean-Session Verifier & Bug Finder R4 | 1 |
 | Clean-Session Verifier (P-025 Assets) | 1 |
 | Colab Browser Setup Helper | 1 |
 | Colab Qwen Auto-Waker | 1 |
@@ -110,6 +114,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Loom | 1 |
 | Multi-Variant Catalog Builder | 1 |
 | Nano Banana Quota Probe | 1 |
+| P3-03 Surgical Fixer | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
 | Product 2 Generator | 1 |
@@ -148,39 +153,39 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 114 |
+| `Antigravity (send_message)` | 120 |
 | `Antigravity` | 94 |
-| `Antigravity (invoke_subagent)` | 87 |
-| `antigravity` | 7 |
+| `Antigravity (invoke_subagent)` | 92 |
+| `antigravity` | 14 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 148 |
+| `High` | 150 |
+| `XHigh` | 81 |
 | `Medium` | 73 |
-| `XHigh` | 72 |
-| `medium` | 7 |
+| `medium` | 14 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 193 |
-| `logged (human prompt)` | 101 |
+| `dispatched` | 204 |
+| `logged (human prompt)` | 108 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 54 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 55 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
+| subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 8 |
 | subagent message | `gemini-4-hydrogen-medium` | 7 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
-| subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 3 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Security Critic | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -193,6 +198,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Checkout Bag Catalog Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Chrome Visual Design Reviewer | `gemini-4-neon-xhigh` | 1 |
 | Clean-Session Bug & Security Hunter | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Bug Finder & Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Bug Finder R2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Bug Finder R3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
@@ -212,6 +218,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Verifier #2 (P-025 Final) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Verifier #2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Verifier #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Verifier & Bug Finder R2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Verifier & Bug Finder R3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Verifier & Bug Finder R4 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Verifier (P-025 Assets) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Colab Browser Setup Helper | `gemini-4-hydrogen-medium` | 1 |
 | Colab Qwen Auto-Waker | `gemini-4-hydrogen-medium` | 1 |
@@ -235,6 +244,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Loom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Multi-Variant Catalog Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Nano Banana Quota Probe | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| P3-03 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 2 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -271,7 +281,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 101
+## Human Prompts (`P-NNN`) — 108
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1492,7 +1502,91 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** PENDING: recording P1.5-03 visual sign-off, merging to main, and launching Phase 2/3 build on Colab Qwen
 
-## Delegated Prompts (`SA-NNN`) — 201
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-101`)
+
+### P-101 · 2026-12-17 15:52 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Do the tasks that are left.
+
+**Outcome:** PENDING: executing P3-03 Seller Inventory Manager & stock_movements audit trail via Colab Qwen
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-102`)
+
+### P-102 · 2026-12-17 16:48 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, now I'm going out for some work. I want you to work on a loop and do all the tasks that are left. You will build them, fix them, edit them, find new features, implement them, again fix them, find bugs, and again fix them. That will be the task of you. You will use Qwen 4 for it. Make sure you properly utilize the Qwen thing. And on Gemini, I have a lower usage credit right now, so Qwen will be your best friend right now, I think. You can also try for the open code and the client. See that if there is any usage left. If not, then you can go with Qwen. I'll be back in three or five hours.
+
+**Outcome:** PENDING: autonomous Qwen-first build/test/fix/feature-find loop across remaining Phase 2/3/4 tasks
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-103`)
+
+### P-103 · 2026-12-17 16:48 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You have the permission to do whatever you want to do with this project. Carry on your own.
+
+**Outcome:** PENDING: autonomous loop in progress
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-104`)
+
+### P-104 · 2026-12-17 21:05 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> the model isnt up on the colab
+
+**Outcome:** PENDING: checking Colab Qwen wake status and failing over per P-091 if needed
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-105`)
+
+### P-105 · 2026-12-17 21:07 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> it is now working iguess
+
+**Outcome:** PENDING: checking task-1046 Colab Qwen execution
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-106`)
+
+### P-106 · 2026-12-17 21:12 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> how much time it need to load?
+
+**Outcome:** Answered Colab Qwen vLLM boot time and checked task-1046 status
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-107`)
+
+### P-107 · 2026-12-17 21:20 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> fix qwen run it and do the works with it
+
+**Outcome:** PENDING: inspecting qwen4_vllm_server.py and wake-qwen-colab.mjs to fix Colab Qwen startup
+
+## Delegated Prompts (`SA-NNN`) — 212
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -6090,5 +6184,453 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 **Delegated Prompt (verbatim):**
 
 > Colab Qwen update from side thread: Cell 0 has cleared Google Drive OAuth (`drive.mount("/content/drive")` succeeded) and is actively running (`running: true`, booting vLLM). Because `task-812` timed out at 900s right as Cell 0 restarted, please re-run `./app/scripts/run-opencode-qwen-colab.sh smooth-scroll "..."` now — `wake-qwen-colab.mjs` will attach to the already-running Cell 0, sync `app/.env.qwen-colab`, and execute the SmoothScroll task on Colab Qwen.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-223`)
+
+### SA-223 · 2026-12-17 16:19 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Bug Finder & Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Bug Finder + Verifier) on the new P3-03 Seller Inventory Manager changes on branch `feat/p3-seller-inventory`.
+> Check `git diff main...HEAD` and untracked files (`app/src/db/migrations/0009_stock_movements_audit.sql`, `app/src/app/api/seller/inventory/route.ts`, `app/src/lib/__tests__/seller-inventory-schema.test.ts`, `app/src/modules/rbac/queries.ts`, `app/src/components/panels/SellerPanel.tsx`, `app/src/app/[locale]/seller/page.tsx`, `app/src/db/schema.ts`, `app/messages/en.json`, `app/messages/bn.json`).
+> Verify:
+> 1. RLS policies on `public.stock_movements` (`0009_stock_movements_audit.sql`): tenant isolation, `ENABLE + FORCE RLS`, `haat_app` grants, no privilege escalation for `customer` / `support` / `manager` / unassigned `vendor_staff`.
+> 2. `POST /api/seller/inventory`: `assertSameOriginJson`, `consumeRateLimit`, `auth()` role check, Zod validation, `db.asUser()` transaction, `onHand >= reserved` check (409), cross-seller ownership check, `delta` computation, no raw SQL injection, no secret/PII leaks.
+> 3. UI & translations: zero raw hex colors, matching i18n keys in `en.json` and `bn.json`, proper error/409 handling.
+> Return a strict verdict: `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings with file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-224`)
+
+### SA-224 · 2026-12-17 16:23 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from 343b4894) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: BLOCKED (1 P0, 7 P1, 5 P2)
+> BUG_FINDER: 1 P0, 7 P1, 5 P2, 0 P3
+> VERIFIER: BLOCKED
+>
+> ### Static & Local Gate Checks (Read-Only)
+> - `pnpm lint`: PASS (exit 0)
+> - `tsc --noEmit --incremental false`: PASS (exit 0; note `.next/types` is stale from Dec 16, so `next build` route-export checks did not run yet — see P0 below)
+> - `pnpm check:no-hex`: PASS (`0 raw hex colors found across app/src/**/*.{ts,tsx}`)
+> - `en.json` / `bn.json` key parity: PASS (0 missing keys in either locale)
+> - `pnpm test:run`: Not executable in this read-only sandbox (`EROFS` writing `app/node_modules/.vite-temp/`). Live DB `test:rls` not executed (read-only agent).
+>
+> ---
+>
+> ### P0 Findings (Build / Critical Blocker)
+>
+> 1. **P0 | `app/src/app/api/seller/inventory/route.ts:21` | Invalid Next.js App Router route export breaks `pnpm build`**
+>    - **Root cause:** `export const sellerInventoryUpdateSchema = z.object(...)` is exported directly from a Next.js App Router `route.ts` file.
+>    - **Evidence:** `.next/types/app/api/health/route.ts:11-31,329-341` enforces `checkFields<Diff<AllowedRouteFields, TEntry>>` on every `route.ts`. Next.js 15 `next build` rejects any export outside `GET/POST/.../dynamic/revalidate/...`.
+>    - **Fix:** Move `sellerInventoryUpdateSchema` to `app/src/lib/seller-inventory-schema.ts` (matching `app/src/lib/seller-product-schema.ts`) and import it in both `route.ts` and `seller-inventory-schema.test.ts`.
+>
+> ---
+>
+> ### P1 Findings (Security, Data Integrity, Concurrency, Functional Breaks)
+>
+> 1. **P1 | `app/src/db/migrations/0009_stock_movements_audit.sql:62-128` | RLS policies & `SECURITY DEFINER` helper omit `haat_role()` gate and `s.status = 'approved'` on `vendor_staff`**
+>    - **Root cause:** Unlike `0008_rls_security_hardening.sql:80-105` and `0006_rbac_multi_roles_and_staff.sql:150-173`, `stock_movements_read_seller` (lines 86-105) and `stock_movements_write_seller` (lines 109-128) never check `public.haat_role() = 'seller'` on the owner branch or `public.haat_role() = 'vendor_staff'` on the staff branch. Furthermore, `s.status = 'approved'` is nested inside `(s.owner_id = public.haat_uid() AND s.status = 'approved')`, leaving the `vendor_staff_members` `OR` branch without an explicit `s.status = 'approved'` check. The unused `SECURITY DEFINER` function `public.haat_is_seller_owner_or_staff(UUID)` (lines 62-82) has both bugs and bypasses `sellers` RLS.
+>    - **Exploit:** A demoted `seller` or `vendor_staff` user whose `profiles.role` was changed to `customer` / `support` / `manager` (while `sellers` or `vendor_staff_members` remained active/approved) retains `SELECT` and `INSERT` access to `public.stock_movements`.
+>    - **Fix:** Mirror `0008` + `0006`: require `(public.haat_role() = 'seller' AND s.owner_id = public.haat_uid() AND s.status = 'approved') OR (public.haat_role() = 'vendor_staff' AND s.status = 'approved' AND public.haat_is_vendor_staff_for(s.id))`, and fix or drop `haat_is_seller_owner_or_staff`.
+>
+> 2. **P1 | `app/src/db/migrations/0009_stock_movements_audit.sql:109-128` | RLS `INSERT` allows `actor_id` spoofing & foreign-seller `variant_id` poisoning**
+>    - **Root cause:** `stock_movements_write_seller` (`FOR INSERT`) does not constrain `actor_id = public.haat_uid()` for non-admins (contrast `audit_manager_insert` in `0008_rls_security_hardening.sql:176`) and does not verify `variant_id` belongs to a product owned by `stock_movements.seller_id`.
+>    - **Exploit:** Any approved seller or active `vendor_staff` executing SQL under `haat_app` can insert audit rows with a forged `actor_id` (e.g. an admin's UUID) or attach a competitor's `variant_id` to their own `seller_id`.
+>    - **Fix:** In `WITH CHECK`, require `(public.haat_role() = 'admin' OR actor_id = public.haat_uid())` AND `EXISTS (SELECT 1 FROM public.product_variants pv JOIN public.products p ON p.id = pv.product_id WHERE pv.id = stock_movements.variant_id AND p.seller_id = stock_movements.seller_id)`.
+>
+> 3. **P1 | `app/src/app/api/seller/inventory/route.ts:193-268` | Missing `inventory` row branch leaves `on_hand = 0` & breaks `vendor_staff`**
+>    - **Root cause:** When `!currentInventory`, line 197 inserts `onHand: 0`, lines 218-227 log `stock_movements` claiming `newOnHand: onHand` and `delta: onHand`, and lines 246-251 only update `lowStockThreshold` — **never updating `inventory.onHand` to `onHand`**. In addition, `vendor_staff` only has `FOR UPDATE` RLS on `inventory` (`0006:151`), so line 195 `tx.insert(inventory)` throws SQLSTATE `42501`.
+>    - **Fix:** Insert `onHand` (and `lowStockThreshold: lowStockThreshold ?? 3`) directly on line 197 (or reject missing inventory row for `vendor_staff` / `404`), and return the actual inserted row.
+>
+> 4. **P1 | `app/src/app/api/seller/inventory/route.ts:183-191,271-292,394-413` | Race condition: missing `FOR UPDATE` lock & uncaught `23514` CHECK violation**
+>    - **Root cause:** Lines 183-191 select from `inventory` without `.for("update")`.
+>    - **Exploit / Repro:**
+>      1. Concurrent `POST /api/seller/inventory` calls read identical `previousOnHand` and compute contradictory `previousOnHand`/`delta` audit rows.
+>      2. If a concurrent `POST /api/checkout` (`app/src/app/api/checkout/route.ts:214-219`) increments `reserved` above the requested `onHand` between lines 183 and 289, Postgres `CHECK (reserved <= on_hand)` (`0000_init.sql:126`) raises SQLSTATE `23514`, which lines 394-413 do not handle — returning `500` instead of `409 Conflict`.
+>    - **Fix:** Add `.for("update")` to the `inventory` SELECT at lines 183-191, and map SQLSTATE `23514` in the `catch` block to `409`.
+>
+> 5. **P1 | `app/src/modules/rbac/queries.ts:594-607` | `getSellerInventoryDashboardData` omits `vendor_staff_members.status = 'active'` check**
+>    - **Root cause:** Lines 595-602 filter `eq(vendorStaffMembers.userId, userId)` without `eq(vendorStaffMembers.status, "active")` (contrast `getVendorStaffDashboard` at line 214 and `route.ts:133`).
+>    - **Exploit:** A `suspended` or `invited` `vendor_staff` user can read their own `vendor_staff_members` row (`vendor_staff_members_self_select`), resolve `sellerId`, and query active product variants + `inventory` via public `variants_read`/`inventory_read` RLS.
+>    - **Fix:** Add `and(eq(vendorStaffMembers.userId, userId), eq(vendorStaffMembers.status, "active"))`.
+>
+> 6. **P1 | `app/src/components/panels/SellerPanel.tsx:344-364,74-77` | Stale UI after save (no state update or `router.refresh()`)**
+>    - **Root cause:** `handleUpdateInventory` ignores the `200` JSON payload (`inventory`, `movement`), does not update `variants` or `recentMovements` state, and never calls `router.refresh()`. Once `handleSave` sets `editing[variantId] = false` (line 75), the table reverts to showing the stale pre-edit numbers until a manual page refresh.
+>    - **Fix:** Lift `variants` and `recentMovements` into client state updated from the API response (and/or call `router.refresh()`).
+>
+> 7. **P1 | `app/src/components/panels/SellerPanel.tsx:353-363,74-77,542-546` | Swallowed 409/error messages, closes edit mode on failure, renders errors in green success banner**
+>    - **Root cause:** On `!res.ok` (such as `409 Cannot set on-hand below reserved quantity`), `handleUpdateInventory` never parses `res.json()`, catches its own thrown `Error` without re-throwing so `handleSave` closes the inline editor anyway (line 75), and lines 542-546 render `updateMessage` using `border-success/30 bg-success/10 text-success` (green) with no `role="alert"`.
+>    - **Fix:** Parse error `title` from JSON (surfacing `409` details), track `{ kind: "success" | "error", text }`, re-throw (or return `boolean`) so `editing` stays open on error, and style errors with `border-danger/40 bg-danger/10 text-danger` + `role="alert"`.
+>
+> ---
+>
+> ### P2 Findings (Functional Edge Cases, i18n, A11y, Tests)
+>
+> 1. **P2 | `app/src/app/api/seller/inventory/route.ts:124-154` & `app/src/modules/rbac/queries.ts:608-620`**
+>    - `admin` picks an arbitrary unordered `.limit(1)` approved seller (`route.ts:144-148`, `queries.ts:610-614`) causing `404` when updating variants of any other approved workshop; `vendor_staff` with >1 active assignment picks an unordered `.limit(1)` seller instead of matching the requested variant's `products.sellerId`. Also add early role check before `consumeRateLimit` (`route.ts:60-67`).
+> 2. **P2 | `app/src/components/panels/SellerPanel.tsx:132-136,151-238,568`**
+>    - Untranslated hardcoded English strings: `"Out of stock"`, `"Low stock"`, `"In stock"` (line 210), `"Save"` (line 221), `"Cancel"` (line 227), `"Edit"` (line 235), `"Recent stock changes for your workshop products."` (line 568).
+>    - Line 132-136: `v.isLowStock` (`available <= threshold`) shadows `v.available === 0` so the out-of-stock class branch is unreachable when `threshold >= 0`.
+>    - Inputs lack `<label>` / `aria-label`, and Edit/Save/Cancel buttons use `py-1` (< 44px touch target).
+> 3. **P2 | `app/messages/bn.json:451,453,473`**
+>    - Line 453: `"মूভমেন্ট"` uses Devanagari `ू` (U+0942) instead of Bengali `ূ` (U+09C2); lines 451 & 453 end with `.` instead of `।`; line 473 `"inventoryMovementTo": "ব্যাপে"` is a Bengali typo.
+> 4. **P2 | `app/src/lib/__tests__/seller-inventory-schema.test.ts:4-19`**
+>    - Defines an inline duplicate of `sellerInventoryUpdateSchema` instead of importing the production schema.
+> 5. **P2 | `app/src/db/migrations/0009_stock_movements_audit.sql:38-43`**
+>    - `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` adds `seller_id`, `previous_on_hand`, `new_on_hand` nullable on databases initialized with `0000_init.sql`, differing from `.notNull()` in `app/src/db/schema.ts:312-318`.
+>
+> ---
+>
+> ### Verified Clean / Sound Checks
+> - `public.stock_movements`: `ENABLE` + `FORCE ROW LEVEL SECURITY` set (`0009:55-56`), least-privilege grants (`SELECT, INSERT` to `haat_app` only, zero grants to `haat_anon`, zero `UPDATE`/`DELETE` grants).
+> - `customer`, `support`, `manager`, and unassigned `vendor_staff`: cannot pass `stock_movements` RLS policies (`0009:86-128`) and are rejected with `403` inside `POST /api/seller/inventory` (`route.ts:99-156`, verified against live `profiles.role`).
+> - `POST /api/seller/inventory`: enforces `assertSameOriginJson` (line 49), `consumeRateLimit` (line 67), Zod `.strict()` validation (lines 21-35), `asUser()` transaction (line 97), cross-seller ownership join `products.sellerId = sellerId` (lines 163-180), parameterized Drizzle queries (zero raw SQL injection), and no secret/PII leakage.
+> - Design tokens: 0 raw `#hex` colors (`pnpm check:no-hex` PASS).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-226`)
+
+### SA-226 · 2026-12-17 16:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier & Bug Finder R2 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Re-run a clean-session Senior Security & Code Quality Audit (Bug Finder + Verifier) on branch `feat/p3-seller-inventory` after Qwen's P0/P1/P2 fixes.
+> Check `git diff main...HEAD` and untracked files (`app/src/db/migrations/0009_stock_movements_audit.sql`, `app/src/lib/seller-inventory-schema.ts`, `app/src/app/api/seller/inventory/route.ts`, `app/src/lib/__tests__/seller-inventory-schema.test.ts`, `app/src/modules/rbac/queries.ts`, `app/src/components/panels/SellerPanel.tsx`, `app/src/app/[locale]/seller/page.tsx`, `app/src/db/schema.ts`, `app/messages/en.json`, `app/messages/bn.json`).
+> Verify that all previous P0/P1/P2 findings are resolved and no new P0/P1s were introduced. Return `VERDICT: PASS (0 P0, 0 P1)` or list exact remaining P0/P1s.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-227`)
+
+### SA-227 · 2026-12-17 16:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from db9ff219) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: BLOCKED (1 P0, 4 P1, 8 P2)
+> BUG_FINDER: 1 P0, 4 P1, 8 P2, 0 P3
+>
+> Note on git state: `git diff main...HEAD` is empty — all changes on `feat/p3-seller-inventory` are currently uncommitted in the working tree (including an unrelated edit to `app/scripts/run-opencode-qwen-colab.sh`).
+>
+> ### Static Checks Run (in `app/`)
+> - `pnpm lint` (`eslint .`): **PASS** (exit 0)
+> - `pnpm typecheck` (`tsc --noEmit`): **PASS** (exit 0)
+> - `pnpm check:no-hex` (`node scripts/security/check-design-tokens.mjs`): **PASS** (exit 0, 0 raw hex colors)
+> - `en.json` / `bn.json` JSON parse + `panels` key parity (`45` keys used in `SellerPanel.tsx`): **PASS** (`missingEn: []`, `missingBn: []`, `diffEn: []`, `diffBn: []`)
+> - `pnpm test:run`: **NOT RUN / BLOCKED BY READ-ONLY SANDBOX** (`EROFS: read-only file system` when Vite tries to create `app/node_modules/.vite-temp/vitest.config.ts.timestamp-*.mjs`)
+> - `pnpm build`: **NOT RUN** (read-only subagent sandbox cannot write `.next/`)
+>
+> ---
+>
+> ### P0 Findings (Merge Blocker)
+>
+> 1. **`[P0]` `app/src/db/migrations/0009_stock_movements_audit.sql:79-92` — `stock_movements_write_seller` RLS policy blocks ALL `admin` inserts (`42501`)**
+>    - **Root cause:** The `INSERT` policy `WITH CHECK` reads:
+>      `(public.haat_role() = 'admin' OR stock_movements.actor_id = public.haat_uid()) AND EXISTS (SELECT 1 FROM public.sellers s WHERE s.id = stock_movements.seller_id AND ((public.haat_role() = 'seller' AND ...) OR (public.haat_role() = 'vendor_staff' AND ...)))`.
+>      Because `public.haat_role() = 'admin'` is only inside the first parenthesized group, when an admin inserts a row the `EXISTS (...)` subquery still requires `haat_role()` to be `'seller'` or `'vendor_staff'`, which evaluates to `false` for `admin`.
+>    - **Reproduction / Exploit:** Any `admin` calling `POST /api/seller/inventory` (which explicitly supports `admin` at `route.ts:48,166`) hits Postgres SQLSTATE `42501` (`new row violates row-level security policy for table "stock_movements"`) on `tx.insert(stockMovements)` — and due to P1 #2 below, returns HTTP `500`. Additionally, the `WITH CHECK` only checks `s.id = stock_movements.seller_id`, not that `stock_movements.variant_id` actually belongs to `stock_movements.seller_id`.
+>    - **Recommended minimal fix:**
+>      ```sql
+>      WITH CHECK (
+>        public.haat_role() = 'admin'
+>        OR (
+>          stock_movements.actor_id = public.haat_uid()
+>          AND EXISTS (
+>            SELECT 1
+>            FROM public.product_variants v
+>            JOIN public.products p ON p.id = v.product_id
+>            JOIN public.sellers s ON s.id = p.seller_id
+>            WHERE v.id = stock_movements.variant_id
+>              AND s.id = stock_movements.seller_id
+>              AND s.status = 'approved'
+>              AND (
+>                (public.haat_role() = 'seller' AND s.owner_id = public.haat_uid())
+>                OR (public.haat_role() = 'vendor_staff' AND public.haat_is_vendor_staff_for(s.id))
+>              )
+>          )
+>        )
+>      );
+>      ```
+>
+> ---
+>
+> ### P1 Findings (Merge Blockers)
+>
+> 2. **`[P1]` `app/src/app/api/seller/inventory/route.ts:422-440` — Drizzle `err.cause.code` ignored for `23503` and `42501` (converts 403/400 into 500)**
+>    - **Root cause:** `drizzle-orm` wraps `postgres` `PostgresError` inside `DrizzleQueryError` where top-level `err.code` is `undefined` and the SQLSTATE sits on `err.cause.code`. Line 423 inspects `err.cause.code` only for `"23514"`, while lines 429 (`"23503"`) and 435 (`"42501"`) only inspect `err.code`.
+>    - **Reproduction:** Any Postgres `42501` (RLS denial, e.g., Finding #1 or unapproved seller trigger) or `23503` error falls through to HTTP `500` instead of `403`/`400`.
+>    - **Recommended minimal fix:**
+>      ```ts
+>      const pgCode =
+>        (err as { code?: string } | null)?.code ??
+>        (err instanceof Error ? (err.cause as { code?: string } | null)?.code : undefined);
+>      ```
+>      and match `pgCode` for `"23514"`, `"23503"`, `"42501"`, and `"23505"`.
+>
+> 3. **`[P1]` `app/src/components/panels/SellerPanel.tsx:69-82` & `372-410` — API failure (`409` / `400` / `403` / `500`) still closes edit mode and discards user input**
+>    - **Root cause:** `handleUpdateInventory` returns early (`return; // Keep editing open, don't close it` at line 393) on `!res.ok` and catches network errors silently (lines 405-409) without throwing or returning `false`. `handleSave` (lines 75-76) awaits `onUpdateInventory(...)` and unconditionally calls `setEditing((prev) => ({ ...prev, [variantId]: false }))`.
+>    - **Reproduction:** Edit a variant with `reserved = 2`, set `onHand = 0`, click Save -> server returns `409` ("Cannot set on-hand below reserved quantity") -> error banner appears, but the row immediately exits edit mode and loses the user's input.
+>    - **Recommended minimal fix:** Change `onUpdateInventory` return type to `Promise<boolean>` (`return false` on `!res.ok` or error, `return true` on success) and only close edit mode in `handleSave` when `ok === true`.
+>
+> 4. **`[P1]` `app/src/app/api/seller/inventory/route.ts:210-234` — Concurrent initial `inventory` insert race (`FOR UPDATE` locks 0 rows when row is absent)**
+>    - **Root cause:** When no `inventory` row exists yet for `variantId`, `SELECT ... FROM inventory WHERE variant_id = $1 FOR UPDATE` locks zero rows. Two concurrent `POST` requests both enter `if (!currentInventory)` and race on `tx.insert(inventory)`, causing a `23505` PK violation and HTTP `500` on the second request.
+>    - **Recommended minimal fix:** Lock the parent `productVariants` row (`.for("update")` on lines 180-200) before querying `inventory` (or handle `onConflictDoNothing` + re-select `FOR UPDATE`).
+>
+> 5. **`[P1]` `app/src/app/api/seller/inventory/route.ts:166-205` & `app/src/components/panels/SellerPanel.tsx:427` — Admin authorization/UI disconnect & unapproved-seller bypass**
+>    - **Root cause:** `route.ts:167` states `// Admin can update any approved seller's inventory` and `queries.ts:698-701` restricts `admin` to `sellers.status = 'approved'`, yet `route.ts:191-200` queries `productVariants` + `products` without joining `sellers` or checking `sellers.status = 'approved'`, letting admin mutate pending/suspended workshops via API. Conversely, in the UI, `SellerPanel.tsx:427` gates the entire Inventory Manager behind `if (dashboardData.seller)`, which is `null` for `admin` (since `getSellerDashboard` queries `sellers.ownerId = userId`), making all 95 lines of admin logic in `getSellerInventoryDashboardData` (`queries.ts:696-789`) unreachable on `/seller`.
+>    - **Recommended minimal fix:** Enforce `eq(sellers.status, "approved")` in `route.ts:191-200` for admin (if approved-only is intended), and either render the Inventory Manager on `/seller` when `inventoryData.variants.length > 0` or remove the dead admin dashboard path if `/seller` requires an owned workshop.
+>
+> ---
+>
+> ### P2 Findings
+>
+> 1. **`app/src/app/api/seller/inventory/route.ts:48-50`:** Returns `401 Unauthorized` instead of `403 Forbidden` when an authenticated user (e.g. `customer`, `manager`, `support`) lacks role `seller | vendor_staff | admin` (compare `staff-stock/route.ts:43-47`).
+> 2. **`app/src/app/api/seller/inventory/route.ts:128-165, 180-190`:** `vendor_staff` path queries `productVariants`/`products` three times and exposes a `404` vs `403` variant-existence oracle for unassigned sellers' variants (including drafts). Also lines 106/369 reference `"active"` seller status, whereas the schema enum is `("pending", "approved", "suspended")`.
+> 3. **`app/src/app/api/seller/inventory/route.ts:403-404`:** `revalidatePath("/seller", "page")` and `revalidatePath("/seller/inventory", "page")` do not match Next.js `next-intl` `[locale]` route `/[locale]/seller` (and `/seller/inventory` does not exist).
+> 4. **`app/src/modules/rbac/queries.ts:612-635, 710-729`:** `vendor_staff` branch does not return early when `activeSellerIds.length === 0` (runs two `inArray(..., [])` queries), and `admin` branch lacks a `.limit()` on `variantRows`.
+> 5. **`app/src/app/[locale]/seller/page.tsx:27-43`:** Starts `dashboardData` and `inventoryData` promises without `Promise.all([...])` (if `dashboardData` rejects before `await inventoryData`, `inventoryData` can surface an unhandled rejection).
+> 6. **`app/src/components/panels/SellerPanel.tsx:133-137, 163, 198, 236, 400-404`:**
+>    - Calls `router.refresh()` twice consecutively (`400` and `404`).
+>    - Line `236` uses `hover:bg-primary-disabled`, which is not a defined token in `globals.css` (should be `hover:bg-primary-hover`).
+>    - Lines `163` & `198` use `Math.max(0, parseInt(e.target.value) || 0)`, blocking users from clearing the input while typing and setting `min="0"` instead of `min={v.reserved}`.
+>    - Lines `133-137` check `v.isLowStock` before `v.available === 0`, making the `v.available === 0` style branch dead code (`0 <= threshold` is always true).
+> 7. **Missing API & RLS tests:** `seller-inventory-schema.test.ts` only tests the Zod schema; neither `POST /api/seller/inventory`, `getSellerInventoryDashboardData`, nor `0009_stock_movements_audit.sql` RLS policies (`stock_movements_read_seller` / `stock_movements_write_seller` across customer/sellerA/sellerB/vendor_staff/admin) have integration or route tests (missing coverage in `rls.integration.test.ts` allowed the `admin` RLS P0 to go undetected).
+> 8. **Unrelated working-tree change:** `app/scripts/run-opencode-qwen-colab.sh` is modified in the working tree (removed `--worktree="$WORKTREE_NAME"`), unrelated to seller inventory.
+>
+> ### Verified Safe Vectors
+> - CSRF / origin validation (`assertSameOriginJson`), rate limiting (`consumeRateLimit`), Zod `.strict()` schema validation, and `asUser` live `profiles.role` check inside DB transaction.
+> - Row-level lock (`FOR UPDATE`) and `onHand >= reserved` check for existing `inventory` rows; `vendor_staff` `active` + `approved` seller scoping.
+> - Non-`admin` `stock_movements` tenant isolation (`seller` and `vendor_staff` scoped by `seller_id` + `actor_id = haat_uid()`), immutable grants (`SELECT, INSERT` only for `haat_app`), and zero raw `#hex` / TypeScript `any` violations.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-228`)
+
+### SA-228 · 2026-12-17 16:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from db9ff219) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Addendum (hook note, no files modified — strictly read-only): `.agents/hooks/stop-checkpoint.py` fired `[HAAT HANDOFF GUARD]` on this read-only subagent session (looks like Antigravity's Stop hook payload did not include `parentConversationId`/`isSubagent`), and `continuationActive` will allow clean stop on this turn. The audit verdict (`VERDICT: BLOCKED`, 1 P0, 4 P1, 8 P2) remains unchanged.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-230`)
+
+### SA-230 · 2026-12-17 16:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier & Bug Finder R3 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform clean-session R3 Senior Security & Code Quality Audit on branch `feat/p3-seller-inventory` (all uncommitted changes + untracked files: `0009_stock_movements_audit.sql`, `seller-inventory-schema.ts`, `api/seller/inventory/route.ts`, `seller-inventory-schema.test.ts`, `rbac/queries.ts`, `SellerPanel.tsx`, `seller/page.tsx`, `rls.integration.test.ts`, `schema.ts`, `en.json`, `bn.json`).
+> Verify all R2 P0 (admin RLS insert in 0009) and P1s (pgCode cause handling, handleSave boolean return, parent variant FOR UPDATE lock, admin approved-only + UI visibility) are resolved cleanly with zero new P0/P1s. Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-231`)
+
+### SA-231 · 2026-12-17 16:54 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from aaa83dec) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: FAIL (0 P0, 4 P1, 3 P2)
+>
+> ### R2 Fix Verification Summary
+> 1. **R2 P0 — Admin RLS insert in `0009_stock_movements_audit.sql`**: **RESOLVED**. `stock_movements_write_seller` (`0009_stock_movements_audit.sql:78-95`) now allows `public.haat_role() = 'admin'` at top-level `OR` in `WITH CHECK`.
+> 2. **R2 P1 — `pgCode` cause handling in `api/seller/inventory/route.ts`**: **RESOLVED**. `route.ts:389` inspects both `(err as { code?: string })?.code` and `(err.cause as { code?: string })?.code`.
+> 3. **R2 P1 — `handleSave` boolean return in `SellerPanel.tsx`**: **RESOLVED**. `handleUpdateInventory` returns `Promise<boolean>` (`SellerPanel.tsx:373-412`), and `handleSave` only clears editing state when `ok === true` (`SellerPanel.tsx:75-78`).
+> 4. **R2 P1 — Parent variant `FOR UPDATE` lock in `api/seller/inventory/route.ts`**: **PARTIAL / REGRESSION**. `route.ts:174-184` locks `product_variants` + `products` via `.for("update")`, which works for `seller`/`admin` but **breaks `vendor_staff` with 404** (see P1-2 below).
+> 5. **R2 P1 — Admin approved-only + UI visibility**: **NOT RESOLVED**. Both the API (`route.ts:174-191`) and UI (`SellerPanel.tsx:429-650`) still fail this requirement (see P1-1 and P1-3 below).
+>
+> ---
+>
+> ### P1 Findings (Merge Blockers)
+>
+> 1. **`P1` — Admin Inventory UI Hidden When Visiting `/[locale]/seller` (R2 P1 Unresolved)**
+>    - **Location:** `app/src/components/panels/SellerPanel.tsx:429-650` (with `app/src/modules/rbac/queries.ts:55-76`)
+>    - **Root Cause:** `getSellerDashboard(adminId, "admin")` queries `sellers WHERE owner_id = userId` and returns `{ seller: null, ... }` for admins who do not own a workshop. In `SellerPanel.tsx`, the entire Inventory Manager & Stock Movements `<section>` (`lines 567-636`, despite the comment on line 566) is nested inside `{dashboardData.seller ? ( ... ) : ( ... )}`. When `dashboardData.seller` is `null`, React renders only the `sellerNoWorkshop` fallback (`lines 638-649`), hiding the inventory manager completely from admin users.
+>    - **Reproduction:** Sign in as `admin@haat.demo` -> visit `/en/seller`. `seller/page.tsx:28-32` fetches `inventoryData.variants` across all approved sellers, but `SellerPanel` renders only `"No workshop is linked to this account yet."` and zero inventory controls.
+>    - **Minimal Fix:** Move the Inventory Manager `<section>` (lines 567-636) outside the `dashboardData.seller ? ... : ...` ternary (render it whenever `dashboardData.seller` is truthy OR `inventoryData.variants.length > 0`, or pass `isAdmin` / `role` prop).
+>
+> 2. **`P1` — `POST /api/seller/inventory` Always Returns 404 for `vendor_staff` Due to RLS on `SELECT ... FOR UPDATE`**
+>    - **Location:** `app/src/app/api/seller/inventory/route.ts:174-188` (interacting with `0006_rbac_multi_roles_and_staff.sql:114-173` and `0008_rls_security_hardening.sql:17-73`)
+>    - **Root Cause:** Line 48 and lines 110-160 explicitly authorize `vendor_staff`. However, lines 174-184 run `SELECT ... FROM product_variants INNER JOIN products ... FOR UPDATE` inside `asUser()`. In PostgreSQL, `SELECT ... FOR UPDATE` applies each locked table's `UPDATE` RLS policy. Neither `product_variants` (`variants_write_seller` allows only `admin`/`seller`) nor `products` (`products_write_seller`/`products_moderate_manager` allow only `admin`/`seller`/`manager`) has an `UPDATE`/`ALL` RLS policy for `vendor_staff`. PostgreSQL RLS therefore filters out every row and returns `[]`, hitting `if (!variant) return { kind: "not_found" }` (404). *(Additionally, if `currentInventory` is missing at line 204, `tx.insert(inventory)` at line 206 also fails RLS `42501` for `vendor_staff` because `inventory_write_vendor_staff` in `0006:150` is `FOR UPDATE` only.)*
+>    - **Reproduction:** Sign in as `rafiq@haat.demo` (`vendor_staff` assigned to `karim-handloom-tangail`) and `POST /api/seller/inventory` with Karim's `variantId` (`71111111-1111-4111-8111-111111111111`). Receive `404 Variant not found or not owned by your seller`.
+>    - **Minimal Fix:** Either (a) keep `vendor_staff` exclusively on `/api/rbac/staff-stock` (which locks `inventory`, not `product_variants`) and remove `vendor_staff` from `api/seller/inventory/route.ts`, OR (b) for `vendor_staff` query `product_variants` without `.for("update")` and acquire `.for("update")` on the `inventory` row at lines 194-202 (returning 404/403 if no `inventory` row exists), or add a `FOR UPDATE`/lock helper/policy scoped properly.
+>
+> 3. **`P1` — Admin Can Mutate Inventory of `pending` / `suspended` Sellers in `POST /api/seller/inventory` (R2 P1 Unresolved)**
+>    - **Location:** `app/src/app/api/seller/inventory/route.ts:161-191`
+>    - **Root Cause:** Although line 162 comments `// Admin can update any approved seller's inventory`, lines 174-184 only join `productVariants` and `products` and never join `sellers` or check `sellers.status === "approved"`. Because RLS allows `admin` to write to `inventory` and `stock_movements` regardless of seller status, an admin request targeting a variant owned by a `pending` or `suspended` seller succeeds instead of being rejected.
+>    - **Reproduction:** As `admin`, `POST /api/seller/inventory` with a `variantId` owned by `Unapproved Workshop` (`status = 'pending'`). Currently returns `200 OK` and inserts `stock_movements`, inconsistent with `queries.ts:702-705` and `api/rbac/staff-stock/route.ts:110`.
+>    - **Minimal Fix:** Join `sellers` in lines 174-184 (`sellerStatus: sellers.status`), and check `if (variant.sellerStatus !== "approved") return { kind: "unauthorized" }` (and for `profile.role === "seller"`, also explicitly check `variant.sellerId === sellerId`).
+>
+> 4. **`P1` — Broken `stock_movements` RLS Integration Test (`test:rls` Will Fail)**
+>    - **Location:** `app/src/db/__tests__/rls.integration.test.ts:246, 249-253`
+>    - **Root Cause:** Two deterministic test bugs in the new `stock_movements` test block:
+>      1. Line 246 defines `const SELLER_A_VARIANT_ID = "61111111-1111-4111-8111-111111111111"`, which does not exist in `0002_demo_seed.sql` (Karim's seeded variant ID is `71111111-1111-4111-8111-111111111111` at `0002_demo_seed.sql:186`). Lines 275 and 305 will fail with FK error `23503`.
+>      2. Lines 249-253 assert `expect((await asApp(...))).toBeGreaterThanOrEqual(0)` on a `RowList` array instead of `.length`, throwing a Vitest type assertion failure.
+>    - **Minimal Fix:** Change `SELLER_A_VARIANT_ID` to `"71111111-1111-4111-8111-111111111111"` and add `.length` on line 252 (`...length).toBeGreaterThanOrEqual(0)`), plus delete or use `gen_random_uuid()` instead of fixed `MOVEMENT_ID` so repeat `test:rls` runs don't hit `23505`.
+>
+> ---
+>
+> ### P2 / Minor Findings
+> - **`P2` (`0009_stock_movements_audit.sql:79-95`)**: `stock_movements_write_seller` checks `s.id = stock_movements.seller_id` without verifying `variant_id` belongs to `stock_movements.seller_id` (direct `haat_app` SQL could tag another seller's `variant_id` under own `seller_id`; API route safely derives `actualSellerId` from DB).
+> - **`P2` (`SellerPanel.tsx:164`)**: `onChange` uses `parseInt(e.target.value) || v.reserved`, snapping an empty input back to `v.reserved` while typing.
+> - **`P3` (`route.ts:349-354`, `queries.ts:798-800`)**: Unreachable `result.kind === "no_seller"` and `if (!sellerId)` branches; `SellerPanel.tsx:608` reuses `vendorInventoryEmpty` copy ("assigned seller(s)").
+>
+> ### Verification Checks Run (Read-Only Sandbox)
+> - `./node_modules/.bin/tsc --noEmit --incremental false`: **PASS** (0 errors)
+> - `./node_modules/.bin/eslint` on all modified/untracked TS/TSX files: **PASS** (0 errors)
+> - `node scripts/security/check-design-tokens.mjs`: **PASS** (0 raw hex colors)
+> - `vitest`: Not executed in read-only sandbox (`EROFS` creating `node_modules/.vite-temp`); RLS integration test analyzed statically against `0002_demo_seed.sql`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-232`)
+
+### SA-232 · 2026-12-17 21:18 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: P3-03 Surgical Fixer · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Apply these exact 4 surgical fixes on branch feat/p3-seller-inventory:
+>
+> 1. [P1-1] `app/src/components/panels/SellerPanel.tsx`:
+>    - Read lines 420–655 of `app/src/components/panels/SellerPanel.tsx`.
+>    - Move the Seller Inventory Manager & Stock Movements `<section>` OUTSIDE the `dashboardData.seller ? ( ... ) : ( ... )` ternary so it renders whenever `dashboardData.seller || inventoryData.variants.length > 0` (making it visible for `admin@haat.demo` on `/seller` even when `dashboardData.seller` is null).
+>
+> 2. [P1-2 + P1-3] `app/src/app/api/seller/inventory/route.ts`:
+>    - Read lines 155–220 of `app/src/app/api/seller/inventory/route.ts`.
+>    - In the variant lookup inside `db.asUser()` `tx`, join `sellers` (`innerJoin(sellers, eq(sellers.id, products.sellerId))`) and select `sellerStatus: sellers.status`, `sellerId: products.sellerId`.
+>    - For `profile.role === "vendor_staff"`, do NOT call `.for("update")` on the `productVariants`/`products`/`sellers` query (because PostgreSQL RLS only grants `UPDATE` on `inventory` to `vendor_staff`, not on `product_variants`/`products`). Call `.for("update")` on the `inventory` SELECT instead, and if `!currentInventory` when `profile.role === "vendor_staff"`, return `{ kind: "unauthorized" }` (403).
+>    - Enforce `if (variant.sellerStatus !== "approved") return { kind: "unauthorized" };` for ALL roles (including `admin`), and for `seller` check `variant.sellerId === sellerId`.
+>
+> 3. [P2] `app/src/db/migrations/0009_stock_movements_audit.sql`:
+>    - Read lines 70–105 of `app/src/db/migrations/0009_stock_movements_audit.sql`.
+>    - In `stock_movements_write_seller` `WITH CHECK`, also verify `stock_movements.variant_id` belongs to `stock_movements.seller_id`:
+>      ```sql
+>      EXISTS (
+>        SELECT 1
+>        FROM public.product_variants v
+>        JOIN public.products p ON p.id = v.product_id
+>        JOIN public.sellers s ON s.id = p.seller_id
+>        WHERE v.id = stock_movements.variant_id
+>          AND s.id = stock_movements.seller_id
+>          AND s.status = 'approved'
+>          AND (
+>            (public.haat_role() = 'seller' AND s.owner_id = public.haat_uid())
+>            OR (public.haat_role() = 'vendor_staff' AND public.haat_is_vendor_staff_for(s.id))
+>          )
+>      )
+>      ```
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Return a concise summary.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-233`)
+
+### SA-233 · 2026-12-17 21:19 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 09ab85a5) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Applied all 4 requested changes on branch `feat/p3-seller-inventory`:
+>
+> 1. **[P1-1] `app/src/components/panels/SellerPanel.tsx`**
+>    - Moved the Seller Inventory Manager & Stock Movements `<section>` outside the `dashboardData.seller ? (...) : (...)` ternary, gated by `dashboardData.seller || inventoryData.variants.length > 0` so admin users without a workshop still see inventory and stock movements on `/seller`.
+>
+> 2. **[P1-2 + P1-3] `app/src/app/api/seller/inventory/route.ts`**
+>    - Joined `sellers` (`innerJoin(sellers, eq(sellers.id, products.sellerId))`) in the variant query inside `asUser` `tx` and selected `sellerStatus: sellers.status` alongside `sellerId: products.sellerId`.
+>    - Skipped `.for("update")` on the variant/products/sellers query when `profile.role === "vendor_staff"` (keeping `.for("update")` for `seller`/`admin`).
+>    - Added `.for("update")` to the `inventory` `SELECT` and returned `{ kind: "unauthorized" }` (403) when `!currentInventory` for `profile.role === "vendor_staff"`.
+>    - Enforced `variant.sellerStatus !== "approved"` -> `{ kind: "unauthorized" }` for all roles (including `admin`), and `profile.role === "seller" && variant.sellerId !== sellerId` -> `{ kind: "unauthorized" }`.
+>
+> 3. **[P2] `app/src/db/migrations/0009_stock_movements_audit.sql`**
+>    - Updated `stock_movements_write_seller` `WITH CHECK` `EXISTS` subquery to join `public.product_variants v` -> `public.products p` -> `public.sellers s` and require `v.id = stock_movements.variant_id`, `s.id = stock_movements.seller_id`, and `s.status = 'approved'` for both `seller` and `vendor_staff`.
+>
+> 4. **Verification (`cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`)**
+>    - `pnpm lint`: passed (exit 0)
+>    - `pnpm typecheck`: passed (exit 0)
+>    - `pnpm check:no-hex`: `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.`
+>    - `pnpm test:run`: `8 passed | 1 skipped (9)` test files, `118 passed | 8 skipped (126)` tests (`src/db/__tests__/rls.integration.test.ts` skipped 8 integration tests).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-234`)
+
+### SA-234 · 2026-12-17 21:19 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier & Bug Finder R4 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform clean-session R4 Senior Security & Code Quality Audit on branch `feat/p3-seller-inventory` (all uncommitted changes + untracked files: `0009_stock_movements_audit.sql`, `seller-inventory-schema.ts`, `api/seller/inventory/route.ts`, `seller-inventory-schema.test.ts`, `rbac/queries.ts`, `SellerPanel.tsx`, `seller/page.tsx`, `rls.integration.test.ts`, `schema.ts`, `en.json`, `bn.json`).
+> Verify all 3 R3 P1s (`SellerPanel` admin visibility, `vendor_staff` `FOR UPDATE` on `inventory` only, `admin` approved-seller check) and `0009` `variant_id` check are cleanly resolved with zero new P0/P1s. Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-235`)
+
+### SA-235 · 2026-12-17 21:22 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from 1af9a8de) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: PASS (0 P0, 0 P1)
+> BUG_FINDER: 0 P0, 0 P1, 2 P2, 3 P3
+>
+> ### R3 P1 & `0009` Resolution Verification
+> 1. **`SellerPanel` admin visibility — RESOLVED**
+>    - `app/src/app/[locale]/seller/page.tsx:25-44` authorizes `["seller", "admin"]` via `canAccessPanel(role, "seller")` and fetches both `getSellerDashboard` and `getSellerInventoryDashboardData`.
+>    - `app/src/modules/rbac/queries.ts:700-794` handles `role === "admin"` across all approved sellers (`eq(sellers.status, "approved")`, up to 200 variants + 20 latest `stock_movements`).
+>    - `app/src/components/panels/SellerPanel.tsx:579` gates the inventory manager section on `(dashboardData.seller || inventoryData.variants.length > 0)`, allowing `admin` (whose `dashboardData.seller` is `null`) to view and edit approved-seller inventory and inspect `StockMovementsTable`.
+> 2. **`vendor_staff` `FOR UPDATE` on `inventory` only — RESOLVED**
+>    - `app/src/app/api/seller/inventory/route.ts:173-190` conditionally omits `.for("update")` on the `productVariants`/`products`/`sellers` lookup when `profile.role === "vendor_staff"` (using `.limit(1)`), avoiding RLS filtering caused by `vendor_staff` having no `UPDATE` policy on those three tables.
+>    - `app/src/app/api/seller/inventory/route.ts:208-217` acquires `.for("update")` exclusively on `inventory`, matching `inventory_write_vendor_staff` (`0006_rbac_multi_roles_and_staff.sql:149-173`).
+>    - Lines `110-160` verify active `vendor_staff_members` assignment to an `approved` seller owning the product, and lines `220-222` fail closed (`403`) if no `inventory` row exists.
+> 3. **`admin` approved-seller check — RESOLVED**
+>    - `app/src/app/api/seller/inventory/route.ts:161-164, 196-198` resolves the seller from the target `variantId` and enforces `variant.sellerStatus === "approved"` for ALL roles including `admin` (`403` otherwise).
+>    - `app/src/modules/rbac/queries.ts:702-705` scopes `admin` queries strictly to `sellers.status = 'approved'`.
+> 4. **`0009` `variant_id` check — RESOLVED**
+>    - `app/src/db/migrations/0009_stock_movements_audit.sql:78-99` (`stock_movements_write_seller` `WITH CHECK`) requires either `haat_role() = 'admin'` OR `actor_id = haat_uid()` plus an `EXISTS` join `product_variants v -> products p -> sellers s` enforcing `v.id = stock_movements.variant_id`, `s.id = stock_movements.seller_id`, `s.status = 'approved'`, and active seller ownership or `haat_is_vendor_staff_for(s.id)`.
+>
+> ### Attack Vectors Probed & Verified Safe
+> - **CSRF / Origin / AuthN / Role Spoofing**: `assertSameOriginJson` (`route.ts:30`), `auth()` + role guard before `consumeRateLimit` (`route.ts:35-59`), live `profiles.role` lookup inside `asUser` (`route.ts:85-93`), and `SECURITY DEFINER` `haat_role()` in Postgres RLS (`0001_rls.sql:30-36`).
+> - **Cross-Tenant IDOR / RLS**: Force-RLS + `SELECT, INSERT`-only grants on `stock_movements` (`0009:50-54`); `Seller A` cannot lock/update `Seller B` variants (`variants_write_seller` + line `200`); `vendor_staff` cannot edit unassigned or unapproved sellers (`route.ts:126-160` + `inventory_write_vendor_staff`); `seller` `LEFT JOIN profiles` (`queries.ts:681, 862`) degrades safely to `actorName: null` under `profiles_select_own` without failing or leaking PII.
+> - **Stock Integrity & Race Conditions**: `inventory` row locked `FOR UPDATE` before checking `onHand < reserved` (`route.ts:208-217, 283-285`), reinforced by DB `CHECK (reserved >= 0 AND reserved <= on_hand)` (`23514` -> `409`), atomic tx for `inventory` update + `stock_movements` insert, and `.strict()` Zod schema (`seller-inventory-schema.ts`).
+> - **Static & Token Checks**:
+>   - `npm run check:no-hex` — PASS (`0` raw hex colors).
+>   - `npm run typecheck` — PASS (`tsc --noEmit`).
+>   - `npm run lint` — PASS (`eslint .`).
+>   - `app/messages/{en,bn}.json` — Valid JSON, 124/124 matching `panels` keys.
+>   - Note: `npm run test:run` (`vitest`) could not execute in this read-only subagent sandbox (`EROFS` writing `app/node_modules/.vite-temp/`), and `pg_isready` is unavailable here; run `vitest` / `test:rls` from a writable host shell if runtime confirmation is needed.
+>
+> ### Non-Blocking Findings (P2 / P3)
+> - **P2 — `app/src/components/panels/SellerPanel.tsx:313`**: `new Date(m.createdAt).toLocaleDateString(...)` omits `timeZone: "Asia/Dhaka"` (used in `AdminPanel.tsx:271` and `ManagerPanel.tsx:257`), which can trigger a React hydration mismatch warning when server TZ != client TZ.
+> - **P2 — `app/src/components/panels/SellerPanel.tsx:164`**: `parseInt(e.target.value) || v.reserved` snaps an empty input immediately to `v.reserved` while typing.
+> - **P3 — `app/src/db/__tests__/rls.integration.test.ts:244-317`**: Covers `SELLER_A`, `SELLER_B`, `CUST_A`, and `ADMIN` on `stock_movements`, but lacks explicit cases for `vendor_staff` and mismatched `variant_id` + `seller_id` `INSERT` rejection.
+> - **P3 — Dead/unreachable branches**: `app/src/app/api/seller/inventory/route.ts:367-372` (`result.kind === "no_seller"`) and `app/src/modules/rbac/queries.ts:798-800` (`if (!sellerId)`).
+> - **P3 — Working tree hygiene**: Stray empty untracked file `0` exists at repo root.
 
 **Dispatch Status:** `dispatched`

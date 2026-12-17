@@ -301,3 +301,28 @@ export const devEmailInbox = pgTable("dev_email_inbox", {
   htmlBody: text("html_body").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const stockMovements = pgTable(
+  "stock_movements",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    variantId: uuid("variant_id")
+      .notNull()
+      .references(() => productVariants.id, { onDelete: "cascade" }),
+    sellerId: uuid("seller_id")
+      .notNull()
+      .references(() => sellers.id, { onDelete: "cascade" }),
+    actorId: uuid("actor_id").references(() => profiles.id, { onDelete: "set null" }),
+    previousOnHand: integer("previous_on_hand").notNull(),
+    newOnHand: integer("new_on_hand").notNull(),
+    delta: integer("delta").notNull(),
+    reason: text("reason").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("idx_stock_movements_variant_id").on(t.variantId),
+    index("idx_stock_movements_seller_id").on(t.sellerId),
+    index("idx_stock_movements_actor_id").on(t.actorId),
+    index("idx_stock_movements_created_at").on(t.createdAt.desc()),
+  ]
+);
