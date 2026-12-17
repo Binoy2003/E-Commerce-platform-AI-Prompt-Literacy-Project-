@@ -539,3 +539,14 @@
 > did you added to the md file to use qwen4 model to do tasks?
 
 **Outcome:** Confirmed that [`AGENTS.md`](../../AGENTS.md) (Section 2 Tier-0 + Token-Saver Mode) and [`docs/trackers/HANDOFF.md`](../trackers/HANDOFF.md) already instruct all AI agents to route builder tasks first to `app/scripts/run-opencode-qwen-colab.sh`. Updated [`docs/plan/27-colab-qwen4-worker.md`](../plan/27-colab-qwen4-worker.md) and [`HANDOFF.md`](../trackers/HANDOFF.md) with today's verified 40 GB A100 setup (`Qwen/Qwen3.5-35B-A3B-GPTQ-Int4`, `240.8 tok/s`, `colab-mcp`, `--standalone`, `QWEN_IDLE_TIMEOUT_S=900`).
+
+---
+
+### P-053 · 2026-12-17 09:20 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> did you saved the model the settings and everything related to it in drive?
+> and will it use it again on the next session? so it dont have to waste time?
+
+**Outcome:** Checked `/content/drive/MyDrive/haat-qwen` via `colab-mcp` and caught that `drive.mount()` inside the detached `subprocess.Popen` had skipped Drive backup. Immediately ran the Drive backup from the IPython kernel cell (`state.json`, `cloudflared`, `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, and `models/Qwen3.5-35B-A3B-GPTQ-Int4` — 3 items copying now while `idle_watchdog.py` waits for `DRIVE SAVE DONE`), and patched [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) with `if not os.path.ismount("/content/drive"):` so future runs reuse the mounted Drive cleanly with zero internet re-downloads.

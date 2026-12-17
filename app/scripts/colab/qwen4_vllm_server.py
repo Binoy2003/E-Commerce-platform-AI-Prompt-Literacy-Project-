@@ -74,8 +74,9 @@ if not repo:
 step("Mount Google Drive")
 drive_ok = False
 try:
-    from google.colab import drive  # type: ignore
-    drive.mount("/content/drive")
+    if not os.path.ismount("/content/drive"):
+        from google.colab import drive  # type: ignore
+        drive.mount("/content/drive")
     os.makedirs(f"{PERSIST}/models", exist_ok=True)
     drive_ok = True
 except Exception as e:
