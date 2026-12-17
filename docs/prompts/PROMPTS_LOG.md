@@ -459,3 +459,13 @@
 > install the mcp
 
 **Outcome:** Installed standalone `uv`/`uvx` (`0.13.17`) into `/home/tasin/.local/bin/`, built and verified [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`colab-mcp --help` exited 0), and registered `"colab-mcp"` in `/home/tasin/.gemini/config/mcp_config.json`. Antigravity needs an MCP reload/restart to expose the new `colab-mcp` tools in-session.
+
+---
+
+### P-045 · 2026-12-17 08:42 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> is it fully setuped?
+
+**Outcome:** Verified `list_resources(ServerName="colab-mcp")` succeeded (`MCP server colab-mcp does not have any resources`), confirming `colab-mcp` is installed and running in Antigravity. Reported honestly that `colab-mcp` is ready (needs a fresh chat to expose its tools in the session's tool schema), while `qwen4_vllm_server.py` has not yet been deployed to Colab and `app/.env.qwen-colab` does not exist yet.
