@@ -1,30 +1,53 @@
-# Antigravity Sub-Agent Prompts
+# Antigravity Prompts (Human + Delegated Sub-Agents)
 
-> **Auto-generated** by [`app/scripts/categorize_prompts.py`](../../../app/scripts/categorize_prompts.py) from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Do not edit by hand — re-run the script (or log a prompt via `app/scripts/log-delegated-prompt.py`, which refreshes automatically).
+> **Auto-generated** by [`app/scripts/categorize_prompts.py`](../../../app/scripts/categorize_prompts.py) from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md) (human prompts) and [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md) (delegated prompts). Do not edit by hand — re-run the script (or log a prompt via `app/scripts/log-human-prompt.py` / `app/scripts/log-delegated-prompt.py`, which refresh automatically).
 >
-> Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` (Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies).
+> All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`) plus sub-agent prompts sent via `invoke_subagent` and `send_message` (`SA-NNN`: Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies).
 
-- **Category:** Antigravity sub-agents
-- **Entries in this file:** 166
-- **Entry IDs:** SA-001 – SA-172
-- **Share of all delegated prompts:** 166 / 174
-- **Generated:** 2026-12-17 11:26 (+06:00)
-- **Index:** [`README.md`](./README.md) · **Source log:** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
+- **Category:** Antigravity (human + sub-agents)
+- **Harness tag:** `Antigravity`
+- **Entries in this file:** 238
+- **Human prompts (`P-NNN`):** 72
+- **Delegated prompts (`SA-NNN`):** 166
+- **Entry IDs:** P-001 – P-071 (human) · SA-001 – SA-172 (delegated)
+- **Share of all prompts:** 238 / 247
+- **Generated:** 2026-12-17 11:33 (+06:00)
+- **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 166** (SA-001 – SA-172)
+**Total entries: 238** — 72 human (`P-NNN`) + 166 delegated (`SA-NNN`)
+
+### Counts by source
+
+| Source | Entries |
+|---|---:|
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 72 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 166 |
+
+### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
+| `Gemini 4 Hydrogen (Medium)` | 38 |
+| `gemini-4-neon-xhigh` | 26 |
+| `claude-opus-5-5-high` | 7 |
 | `gemini-4-hydrogen-medium` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
-| `gemini-4-neon-xhigh` | 2 |
+| `Gemini 4 Neon (High)` | 1 |
+| `Gemini 4 Neon (Medium)` | 1 |
+| `gemini-4-neon-medium` | 1 |
 
-### Counts by role
+### Counts by harness tag
+
+| Harness tag | Entries |
+|---|---:|
+| `Antigravity` | 238 |
+
+### Counts by role (delegated prompts)
 
 _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so counts group cleanly; exact role text is preserved in each entry below._
 
@@ -109,25 +132,27 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Harness | Entries |
 |---|---:|
 | `Antigravity (send_message)` | 95 |
+| `Antigravity` | 72 |
 | `Antigravity (invoke_subagent)` | 71 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 116 |
-| `XHigh` | 42 |
-| `Medium` | 6 |
+| `High` | 124 |
+| `XHigh` | 66 |
+| `Medium` | 46 |
 | `Default` | 2 |
 
-### Counts by dispatch status
+### Counts by status
 
 | Status | Entries |
 |---|---:|
 | `dispatched` | 158 |
+| `logged (human prompt)` | 72 |
 | `completed` | 8 |
 
-### Summary counts — roles × models
+### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
@@ -210,11 +235,884 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Entries
+## Human Prompts (`P-NNN`) — 72
 
-_Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), the verbatim blockquoted prompt, and the dispatch status exactly as recorded in the source log._
+_Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-001`)
+
+### P-001 · 2026-12-15 13:52 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (Medium) (gemini-4-neon-medium)` · Effort: `Medium` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> make the pdf file md file... nothing should be changed from it
+
+**Outcome:** Extracted text and formatting from [E-Commerce_Platform_Project_Proposal-v2.pdf](../../E-Commerce_Platform_Project_Proposal-v2.pdf) using `read_file` and `pdftotext`, and created verbatim Markdown copy at [E-Commerce_Platform_Project_Proposal-v2.md](../proposal/E-Commerce_Platform_Project_Proposal-v2.md).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-002`)
+
+### P-002 · 2026-12-15 13:58 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> i need to build this for my project... the goal is to make more better output with By building this thing and also add more features to it. We have to show how it was built, and the award goes to the person who made the most beautiful and smashable project. You build it, modify it, do auto research, add benchmarkings, find the features which are working right now, which are needed by the industry, make site maps, make architectural designs. Make sure you put all the prompts that has been given to the AI in a separate folder, or you can add the sessions to the folder so that the faculties can see that how we have built it. Now this is the part for planning only, you make as many as MD files as it needs to start the project. 
+>
+> You can also mention all the skills that you have been used and also you need to find the skills that you will need to build the projects and install them. You also use the auto-research repository by Andrew Karpathy for building this project. Now you give me the full plan. 
+
+**Outcome:** Researched `karpathy/autoresearch` (Firecrawl scrape of README + `program.md`), 2026 agentic commerce trends/UCP/ACP/Core Web Vitals/benchmarks (`search_web`), local dev specs, and marketplace plugins (`search_marketplace`). Created [README.md](../README.md), [AGENTS.md](../../AGENTS.md), planning docs [01](../plan/01-vision-and-concept.md)–[16](../plan/16-risks-and-open-decisions.md), 3 Karpathy-style autoresearch tracks in [autoresearch/](../autoresearch/README.md), and 4 initial workspace skills in [`.agents/skills/`](../../.agents/skills/).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-003`)
+
+### P-003 · 2026-12-15 14:01 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> I have created a GitHub repository for this. Here are the things to add to the GitHub repository. The username will be ShahriarHasan and the Gmail will be shahriarhasantasin85@gmail.com. 
+
+**Outcome:** Checked GitHub MCP (`get_me` showed `hacksawn`, not `ShahriarHasan`) and local `gh auth status` (not logged in). Per the zero-guessing rule, initialized local Git repo on `main` with `user.name = ShahriarHasan` and `user.email = shahriarhasantasin85@gmail.com`, installed Git hooks via [`scripts/setup-git.sh`](../../app/scripts/setup-git.sh), committed the full planning repository locally, and logged Open Decision D10 asking for the exact repository URL and GitHub auth before pushing.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-004`)
+
+### P-004 · 2026-12-15 14:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> While building this project, Gemini Neon will be the main orchestrator agent. It will divide the task between different sub-agents. Make sure that which tasks are easier to do are done by the lower AI models, but the check will be done by the higher AI models. And the tester of this project should be with a new session. This will be also a new sub-agent. Make a hook that after some few new things added, it will be pushed to the GitHub. If multiple agents are working, they will work in a separate branch if they are doing separate works. And if all of them are passes, then they will merge it to the main branch. Make sure the tester will also have a clear session. It will be a sub-agent. The new feature finder will be a new AI model with a new session. It will also be a sub-agent. The bug finder will also be a new AI agent with a clear session. It will also be the sub-agent. And if any thing occur that AI isn't sure about, it shouldn't do any guessing work. It should ask the human first. And if the human isn't enough to give a solution, then it will create a pool of agents that will discuss among them, grill their answers, and based on that, they will take the decision. There will be no yes guys. And before the session limit ends, make sure that any of the AI agents running the task will make a git commit. And make sure it will note down what it has done before it has stopped, because if I add a new AI agent or new AI model, it should be able to run the task after the task has been done till then. 
+
+**Outcome:** Designed and added full multi-agent orchestration architecture in [docs/17-multi-agent-orchestration.md](../plan/17-multi-agent-orchestration.md); updated [AGENTS.md](../../AGENTS.md), [README.md](../README.md), [docs/15-ai-workflow-and-skills.md](../plan/15-ai-workflow-and-skills.md), and [docs/16-risks-and-open-decisions.md](../plan/16-risks-and-open-decisions.md); installed 3 new workspace skills (`orchestrator-workflow`, `adversarial-council`, `session-handoff`); implemented Git auto-push hook [`.githooks/post-commit`](../../.githooks/post-commit) and Antigravity lifecycle hooks in [`.agents/hooks.json`](../../.agents/hooks.json); created [`HANDOFF.md`](../trackers/HANDOFF.md), [`STATUS.md`](../trackers/STATUS.md), [`prompts/`](./README.md), and [`scripts/export_ai_session.py`](../../app/scripts/export_ai_session.py); exported session transcript and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-005`)
+
+### P-005 · 2026-12-15 14:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> Finish all the tasks that have been given on the prompt and the task that has been left from the previous prompt. Make sure you add a to-do where you can track all the things. 
+
+**Outcome:** Audited every requirement from P-001–P-004, created the master checklist at [`TODO.md`](../trackers/TODO.md) covering Phases 0–6, all `FR-*`/`NFR-*`/`XF-*` IDs, open blockers, benchmarks, autoresearch tracks, and submission items; linked `TODO.md` into [`README.md`](../README.md), [`AGENTS.md`](../../AGENTS.md), [`HANDOFF.md`](../trackers/HANDOFF.md), [`STATUS.md`](../trackers/STATUS.md), and [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py); updated [`docs/15-ai-workflow-and-skills.md`](../plan/15-ai-workflow-and-skills.md) Session 1 tool list, verified 0 broken links, re-exported Session 1 transcript, and committed to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-006`)
+
+### P-006 · 2026-12-15 14:13 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> https://github.com/SHTasinIn this GitHub profile, the repository has been created. 
+
+**Outcome:** Located public empty repository `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` via GitHub MCP (`search_repositories`), configured `origin` via [`scripts/setup-git.sh`](../../app/scripts/setup-git.sh), and attempted `git push -u origin main`. Push returned HTTP 403 (`Permission denied to hacksawn`) because local `gh` CLI is currently authenticated only as `hacksawn`; updated [`HANDOFF.md`](../trackers/HANDOFF.md), [`TODO.md`](../trackers/TODO.md), and [`docs/16-risks-and-open-decisions.md`](../plan/16-risks-and-open-decisions.md) with exact instructions to switch/login as `SHTasin` and push.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-007`)
+
+### P-007 · 2026-12-15 14:15 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> Make MD files, hooks, and other things that an AI agent needs to start the work and don't need to remember him everything when it starts. And you can also find Agents that is needed to complete the job. You can add the agents on a folder and make MD files according to them to use them in the project. 
+
+**Outcome:** Created zero-reminder cross-tool startup files ([`BOOT.md`](../trackers/BOOT.md), [`GEMINI.md`](../../GEMINI.md), [`CLAUDE.md`](../../CLAUDE.md), [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md)); built a complete 12-agent specialist roster in [`agents/`](../agents/README.md) (`01-orchestrator-gemini-neon` through `12-adversarial-council`) with copy-pasteable system prompts, model tiers, and clean-session contracts; added 3 new hooks ([`.agents/hooks/pre-tool-safety.py`](../../.agents/hooks/pre-tool-safety.py), [`.agents/hooks/prompt-log-guard.py`](../../.agents/hooks/prompt-log-guard.py), [`.githooks/pre-commit`](../../.githooks/pre-commit)); upgraded `SessionStart` hook to inject the agent roster; smoke-tested all hooks, verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-008`)
+
+### P-008 · 2026-12-15 14:16 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> Also add the guardrails for the project, all the cybersecurity tests, and also make Files for deployment. The guidelines for deployment: it will be deployed using only the free version of services. 
+
+**Outcome:** Created hard guardrails and 11-suite cybersecurity test architecture ([`docs/18-guardrails-and-cybersecurity.md`](../plan/18-guardrails-and-cybersecurity.md), [`SECURITY.md`](../trackers/SECURITY.md), [`security/rls-matrix.md`](../security/rls-matrix.md), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml), [`security/financial-security-cases.md`](../security/financial-security-cases.md), [`scripts/security/check-headers.mjs`](../../app/scripts/security/check-headers.mjs)) and complete 100% free-tier-only deployment & CI/CD files ([`docs/19-free-tier-deployment.md`](../plan/19-free-tier-deployment.md), [`.env.example`](../../app/.env.example), [`vercel.json`](../../app/vercel.json), [`render.yaml`](../../app/render.yaml), [`Dockerfile`](../../app/Dockerfile), [`.dockerignore`](../../app/.dockerignore), `.github/workflows/{ci,security,keepalive-and-backup}.yml`, [`.github/dependabot.yml`](../../.github/dependabot.yml)); validated all configs, verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-009`)
+
+### P-009 · 2026-12-15 14:16 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> Write down all the test cases that will be checked for testing the websites. Think like you are the senior tester of a company which has experience about 20 years. 
+
+**Outcome:** Authored the 20-year Principal QA Master Website Test Case Suite at [`docs/20-master-test-cases.md`](../plan/20-master-test-cases.md) (126 numbered release-gated test cases `TC-AUTH-001` through `TC-NFR-011` across auth/RBAC, catalog/search/PDP, multi-tab/multi-seller cart, checkout/webhooks/races, order state machine, seller/admin portals, Realtime messaging, Haat Concierge/visual search/Agent API, reviews/wishlist, responsive/bilingual/a11y, and perf/load/scale/security, linked to the 20 LLM red-team + 10 financial + 14-table RLS security matrices); wired directly into [`agents/07-tester-qa.md`](../agents/07-tester-qa.md), [`README.md`](../README.md), [`BOOT.md`](../trackers/BOOT.md), [`HANDOFF.md`](../trackers/HANDOFF.md), and [`TODO.md`](../trackers/TODO.md); verified 0 broken links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-010`)
+
+### P-010 · 2026-12-15 14:19 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> This whole thing should be done for the Bangladesh market. And you also make an MD file for what is left to do. In that, we will track records of what things have not been done yet. 
+
+**Outcome:** Locked Haat specifically for the **Bangladesh market** in [`docs/21-bangladesh-market-spec.md`](../plan/21-bangladesh-market-spec.md) (BDT `৳` primary, COD + SSLCommerz bKash/Nagad/Rocket upgraded to Must in [`docs/03-requirements.md`](../plan/03-requirements.md), 8 Divisions / 64 Districts / 495 Upazilas static geo data, Banglish search & Concierge support, BD courier zones, Eid/Pohela Boishakh retail calendar, `Asia/Dhaka` timezone, Singapore low-latency hosting) and created [`REMAINING.md`](../trackers/REMAINING.md) tracking all 63 remaining unfinished tasks with burn-down summary; wired `REMAINING.md` into [`AGENTS.md`](../../AGENTS.md), [`BOOT.md`](../trackers/BOOT.md), [`README.md`](../README.md), [`HANDOFF.md`](../trackers/HANDOFF.md), [`TODO.md`](../trackers/TODO.md), and [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py); verified links & hook, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-011`)
+
+### P-011 · 2026-12-15 14:28 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> I have another account signed in in my GitHub CLI. I want to switch to another account so that I can push my git to the GitHub. Can you help me on that? 
+
+**Outcome:** Verified `gh` CLI v2.102.0 supports multi-account login & `gh auth switch --user`, and provided exact terminal steps to add `SHTasin` alongside `hacksawn`, switch active accounts cleanly, and push `main` to GitHub.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-012`)
+
+### P-012 · 2026-12-15 14:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> For the website design, I don't want it to be a generic AI design. I want it to be like the real websites. You can make AI-generated videos and images using Gemini and Flow and add them to this website. Make sure that the website looks more human-to-them. Before making the full frontend, you should give me a demo so that I know what will be done. For the images and the video, you do proper web search and market research before building those images and videos. After doing the market research, set them in the MD file and based on that, you will do the future works. And for the website assets brand color, you can make an MD file that all the AI agents will follow. 
+
+**Outcome:** Conducted live web & market research on real Bangladeshi lifestyle/craft stores (Aarong, Aranya, Sailor, Daraz BD), 2026 human-editorial authenticity trends, and Google Flow (Veo) + Gemini image/video web-performance best practices; authored [`docs/22-visual-media-market-research.md`](../plan/22-visual-media-market-research.md) (shot list, prompt blueprints, `ffmpeg` compression pipeline, `Save-Data` / `prefers-reduced-motion` rules) and [`BRAND_ASSETS.md`](../trackers/BRAND_ASSETS.md) (canonical 60/25/10/5 brand color palette, forbidden AI-slop blacklist, human-to-human copy rules, asset directory); synchronized [`docs/09-design-system.md`](../plan/09-design-system.md), [`agents/04-ui-craftsman.md`](../agents/04-ui-craftsman.md), and `design-review`; added mandatory **Phase 1.5 Pre-Frontend Visual Demo Gate** across [`docs/14-roadmap.md`](../plan/14-roadmap.md), [`REMAINING.md`](../trackers/REMAINING.md) (66 items), [`TODO.md`](../trackers/TODO.md), [`AGENTS.md`](../../AGENTS.md), and `SessionStart` hook; verified links/counts, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-013`)
+
+### P-013 · 2026-12-15 14:32 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> After you done all of the things you make eval of your plans that you have made. You will find the gaps, make a proposal, and discuss with your council for what to do, which will be the best option to add. You look at every aspect of it. You make sure that it will be easy for the customers, for the admins, or the maintainers, or anyone who will interact with this website. You make sure that everything is dockerized so that when we pull the docker image, just simply running it will make the whole website fully runnable. There should be nothing like it only works on my device. 
+
+**Outcome:** Convened the 4-seat Adversarial Decision Council ("No Yes Guys" — Systems Architect, Devil's Advocate, Pragmatist, Security Critic in brand-new `pro` sessions) across Blind Round 1 and Anonymized Cross-Grilling Round 2; recorded full verdict & dissent in [`docs/decisions/DEC-001-plan-eval-and-docker-portability.md`](../decisions/DEC-001-plan-eval-and-docker-portability.md) and [`docs/23-plan-evaluation-and-docker-guide.md`](../plan/23-plan-evaluation-and-docker-guide.md); adopted **ADR-008** in [`docs/10-tech-stack-and-adrs.md`](../plan/10-tech-stack-and-adrs.md) (unified Postgres 16 + Auth.js v5 + cursor realtime + fail-closed Docker demo mode); hardened [`docs/06-data-model.md`](../plan/06-data-model.md), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml) (`RT-21`), and encrypted CI backups; shipped complete pull-and-run Docker & GHCR stack ([`Dockerfile`](../../app/Dockerfile), [`Dockerfile.allinone`](../../app/Dockerfile.allinone), [`docker-compose.yml`](../../docker-compose.yml), [`docker-compose.ghcr.yml`](../../docker-compose.ghcr.yml), [`scripts/docker-entrypoint.sh`](../../app/scripts/docker-entrypoint.sh), [`scripts/docker-allinone-entrypoint.sh`](../../app/scripts/docker-allinone-entrypoint.sh), [`.github/workflows/docker-publish.yml`](../../.github/workflows/docker-publish.yml)); fixed all cross-doc contradictions & `stop-checkpoint.py` `fullyIdle` handling; verified all configs/YAML/links, re-exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-014`)
+
+### P-014 · 2026-12-15 14:50 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> Also, make a md file for what has gone wrong before. It will be listed there so that in the future works, we don't do the same mistake again. It will be a learning phase for the AI. 
+
+**Outcome:** Created AI mistake log and continuous learning memory at [`LESSONS_LEARNED.md`](../trackers/LESSONS_LEARNED.md) pre-populated with 9 real Phase 0 mistakes & never-again rules (`L-001`–`L-009`: `edit_file` non-unique target duplication, `stop-checkpoint.py` `fullyIdle` bug, archived handoff link breakage, cross-doc hex/payment drift, Docker Supabase lock-in, column-level RLS & PgBouncer leaks, guest tracking deadlock & unencrypted CI dumps, `gh` account mismatch, and Vercel Hobby cron / Supabase 7-day pause traps); wired `LESSONS_LEARNED.md` into [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py), [`AGENTS.md`](../../AGENTS.md), [`BOOT.md`](../trackers/BOOT.md), [`GEMINI.md`](../../GEMINI.md), [`CLAUDE.md`](../../CLAUDE.md), [`README.md`](../README.md), [`HANDOFF.md`](../trackers/HANDOFF.md), and [`TODO.md`](../trackers/TODO.md); verified hook + 0 broken links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-015`)
+
+### P-015 · 2026-12-15 14:51 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> And we will introduce some insane features that have come to the industry right now, which will be mind-bending, like adding AI dress trial or something like that. It doesn't have to be exactly that I have said. You do the market research and then add it to the plan. Make sure they are very efficient to run on a low-end device without a graphics card. And if you want to use anything from the cloud, make sure they are free to use. 
+
+**Outcome:** Conducted live 2026 market & free-tier API research on cutting-edge low-end-CPU / zero-GPU e-commerce features; discovered Gemini Image-Editing API lacks a free tier (logged as `L-010` in [`LESSONS_LEARNED.md`](../trackers/LESSONS_LEARNED.md)) and architected 5 \$0 free-cloud, zero-GPU features in [`docs/24-mind-bending-features-research.md`](../plan/24-mind-bending-features-research.md): **AI Virtual Dress Trial** (`XF-17`, free HF ZeroGPU `CatVTON` + `<canvas>` resize + 4 BD presets + 2D offline fallback), **AI *Dor-Dam* BD Bargain & Bundle Negotiator** (`XF-18`, Gemini Flash Free + server-enforced floor price), **Voice-First Bangla/English Shopping** (`XF-19`, native Web Speech API `bn-BD`), **"See It in Your Dhaka Room" 2D Visualizer + Gemini Vision Stylist** (`XF-20`, 60fps zero-WebGL canvas), and **South Asian Smart Fit Predictor** (`XF-21`); integrated into [`docs/03-requirements.md`](../plan/03-requirements.md), [`docs/06-data-model.md`](../plan/06-data-model.md), [`docs/20-master-test-cases.md`](../plan/20-master-test-cases.md) (`TC-AI-014..018`), [`security/llm-redteam-cases.yaml`](../security/llm-redteam-cases.yaml) (`RT-22`, `RT-23`), [`REMAINING.md`](../trackers/REMAINING.md) (72 items), [`TODO.md`](../trackers/TODO.md), [`README.md`](../README.md), [`BOOT.md`](../trackers/BOOT.md), and [`HANDOFF.md`](../trackers/HANDOFF.md); verified all YAML/counts/links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-016`)
+
+### P-016 · 2026-12-15 14:54 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> Make all the md files live in a folder, and the coding files will live inside of a folder. 
+
+**Outcome:** Reorganized the entire repository cleanly via `git mv` into two top-level separation zones: **`docs/`** (all Markdown files — `plan/01..24`, `trackers/{BOOT,BRAND_ASSETS,HANDOFF,STATUS,TODO,REMAINING,LESSONS_LEARNED,SECURITY}.md`, `agents/`, `prompts/`, `autoresearch/`, `security/`, `decisions/`, `handoffs/`, `proposals/`, `benchmarks/`, `proposal/`, plus [`docs/README.md`](../README.md)) and **`app/`** (all coding, scripts, Dockerfiles, `.env.example`, `vercel.json`, `render.yaml`, with zero `.md` files inside `app/`); kept only minimal tool-required root auto-loaders (`README.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`) and root `docker-compose*.yml`; updated all Antigravity hooks, Git hooks, GitHub Actions workflows, and rewrote 262 relative Markdown links (74 Markdown files verified with 0 broken links); smoke-tested hooks/YAML/scripts, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-017`)
+
+### P-017 · 2026-12-15 14:56 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> We will be also selling the API of our platform. Make plans for that too. 
+
+**Outcome:** Designed the **Commercial API Platform & Monetization Blueprint** at [`docs/plan/25-api-monetization-platform.md`](../plan/25-api-monetization-platform.md) covering 5 productized BD Commerce/Agentic/Geo/AI/Webhook APIs (`/api/v1/*`, `/api/agent/v1/*`), 4 BDT/USD tiers (Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999 / Enterprise via SSLCommerz Sandbox, Stripe Billing Test & offline Docker billing simulator), Scalar OpenAPI 3.1 `/developers` + tabbed `/developers/dashboard`, timing-safe SHA-256 `api_keys` with 24h rotation, zero-cost Postgres `UNLOGGED` RPM + monthly quota metering (`RateLimit-*` headers), and HMAC-SHA256 signed outbound webhooks with DNS/private-IP anti-SSRF protection; integrated into [`03-requirements.md`](../plan/03-requirements.md) (`XF-22`–`XF-25`), [`06-data-model.md`](../plan/06-data-model.md) (7 API/webhook tables), [`20-master-test-cases.md`](../plan/20-master-test-cases.md) (`TC-API-001`–`008`, now 139 `TC-*` cases), [`REMAINING.md`](../trackers/REMAINING.md) (76 items), [`TODO.md`](../trackers/TODO.md), [`HANDOFF.md`](../trackers/HANDOFF.md), [`BOOT.md`](../trackers/BOOT.md), [`docs/README.md`](../README.md), and [`README.md`](../../README.md); verified all counts/links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-018`)
+
+### P-018 · 2026-12-15 14:57 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> Make the whole production very performance-centric and visual attractive also. 
+
+**Outcome:** Authored the **Production Performance & Visual Craft Charter** at [`docs/plan/26-production-performance-and-visual-craft.md`](../plan/26-production-performance-and-visual-craft.md) and created CI-enforced Lighthouse budgets at [`app/lighthouserc.json`](../../app/lighthouserc.json) (Mobile 4G Perf ≥ 90 / stretch ≥ 95, LCP < 2.0s / stretch ≤ 1.6s, CLS < 0.05, INP < 150ms, Storefront JS ≤ 120 KB gzip, locale-conditional Bengali font loading, lazy hover macro-weave images, GPU-only `transform`/`opacity` micro-interactions, native View Transitions, zero-FOUC dark mode, `haat_anon` read pool + ISR `revalidateTag`); wired into [`04-ui-craftsman.md`](../agents/04-ui-craftsman.md), [`06-verifier-senior.md`](../agents/06-verifier-senior.md), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), and trackers; validated JSON/YAML/links (0 `.md` in `app/`, 0 broken links), exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-019`)
+
+### P-019 · 2026-12-15 15:00 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> You can also use "deepseek" model for doing the task. This will be a free model available in "open-code". At first, you will use this. After the limit has been crossed off, you will use your anti-gravities model. You don't have to use for the higher standard works from it. You will use it where the task fits the AI model's capability. 
+
+**Outcome:** Verified local OpenCode CLI (`v2.5.1` at `/home/tasin/.opencode/bin/opencode`) and confirmed exact free DeepSeek model ID `opencode/deepseek-v4.1-flash-free` with `--worktree` isolation; created executable Tier-0 worker wrapper [`app/scripts/run-opencode-deepseek.sh`](../../app/scripts/run-opencode-deepseek.sh) returning exit code `42` on quota/rate-limit exhaustion for automatic failover to Antigravity `flash_lite`/`flash`; updated [`17-multi-agent-orchestration.md`](../plan/17-multi-agent-orchestration.md), [`AGENTS.md`](../../AGENTS.md), [`01-orchestrator-gemini-neon.md`](../agents/01-orchestrator-gemini-neon.md), [`02-builder-lite.md`](../agents/02-builder-lite.md), [`.agents/skills/orchestrator-workflow/SKILL.md`](../../.agents/skills/orchestrator-workflow/SKILL.md), and [`BOOT.md`](../trackers/BOOT.md) so easy capability-fit tasks try free DeepSeek first while higher-standard work & verification strictly remain on Antigravity higher models; validated script/links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-020`)
+
+### P-020 · 2026-12-15 15:02 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> If you found any new task in the job, you will first look for the skills, and if there is any proper skill for that, you will use that. And now you install superpower skill. 
+
+**Outcome:** Locked the **Skill-First Mandate (`P-020`)** across [`AGENTS.md`](../../AGENTS.md), [`BOOT.md`](../trackers/BOOT.md), [`01-orchestrator-gemini-neon.md`](../agents/01-orchestrator-gemini-neon.md), [`15-ai-workflow-and-skills.md`](../plan/15-ai-workflow-and-skills.md), [`REMAINING.md`](../trackers/REMAINING.md), and [`.agents/hooks/session-start.py`](../../.agents/hooks/session-start.py) so every agent checks installed skills and the Marketplace before starting any new task; located official Marketplace partner plugin **Superpowers** (`antigravity-plugins-partners/plugin/superpowers`) via `search_marketplace` and surfaced its 1-click `<plugin-card>` for the user to add (per Marketplace policy, agents surface the card rather than installing Marketplace plugins directly); verified hook & links, exported Session 1, and committed cleanly to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-021`)
+
+### P-021 · 2026-12-15 15:04 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> You can also use cline cli free AI model which are capable of the task you are delegating it to. At first, you will use DeepSeek AI model which are free, then you will use client's AI model which are free. You also keep the log of the prompt you have shared with that agents. But the evaluation of it will be done by the higher or the model that is ok for that. 
+
+**Outcome:** Verified local Cline CLI (`v3.0.76` at `/usr/bin/cline` with `--worktree`, `-P cline`, `--auto-approve`); created Tier-0B runner [`app/scripts/run-cline-free.sh`](../../app/scripts/run-cline-free.sh) and upgraded orchestration across [`17-multi-agent-orchestration.md`](../plan/17-multi-agent-orchestration.md), [`AGENTS.md`](../../AGENTS.md), [`01-orchestrator-gemini-neon.md`](../agents/01-orchestrator-gemini-neon.md), [`02-builder-lite.md`](../agents/02-builder-lite.md), [`docs/agents/README.md`](../agents/README.md), and `orchestrator-workflow` to a **5-tier failover ladder** (`1st OpenCode DeepSeek Free` → `2nd Cline CLI Free` → `3rd Antigravity Lower` → `Tier 2 Standard` → `Tier 3 Higher/Frontier for all evaluations & verification`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-022`)
+
+### P-022 · 2026-12-15 15:07 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> The prompt you give to the sub-agents will also be saved in the prompt md files. 
+
+**Outcome:** Created [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (backfilled with `SA-001`–`SA-008` from Session 1's 4-seat Adversarial Council), built [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py) wired into both `run-opencode-deepseek.sh` and `run-cline-free.sh`, and installed Antigravity `PostToolUse` hook [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py) in [`.agents/hooks.json`](../../.agents/hooks.json) so EVERY prompt sent to Antigravity sub-agents (`invoke_subagent`/`send_message`) and external CLI agents is saved verbatim automatically with secret redaction.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-023`)
+
+### P-023 · 2026-12-15 15:11 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> There is Claude.md and Gemini.md, which will be used when will they be conflicting between the models? 
+
+**Outcome:** Explained which AI tools auto-load [`GEMINI.md`](../../GEMINI.md) (Antigravity / Gemini CLI), [`CLAUDE.md`](../../CLAUDE.md) (Claude Code), [`AGENTS.md`](../../AGENTS.md) (Antigravity, OpenCode, Cline, Codex — single source of truth), and [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) (Copilot), and verified via the Antigravity `agy-customizations` rules guide and direct file inspection that they do not conflict because `CLAUDE.md` and `GEMINI.md` are both 7-line thin pointers delegating all rules to `AGENTS.md` and `docs/trackers/*`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-024`)
+
+### P-024 · 2026-12-15 18:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> continue your job... and finish the unfinished jobs from the previous prompts
+
+**Outcome:** Fixed Phase 0 tracker drift and re-verified primary market stats (`P1-11`: Baymard 70.22%/39–40%, Worldpay 56% wallets, Adobe Analytics +42%→+60% AI conversion), then executed **Phase 1 Core Foundation** and **Phase 1.5 Pre-Frontend Visual Demo** on `feat/p1-next-scaffold`: built Next.js 15.5.29 + strict TS + `BRAND_ASSETS.md` tokens (0 raw hex) + `next-intl` en/bn + 8-division/64-district/486-upazila BD geo + Drizzle Postgres 16 with **21/21 tables Force-RLS** + Auth.js v5 with Postgres IP/email rate limiting & strict per-request CSP nonces (`25/25` scripts matched, 0 leaked headers) + 11 bespoke 35mm Bangladeshi WebP editorial/product photos (all under 80/140 KB budgets) + ambient WebM/MP4 hero film + interactive Demo live on Docker Compose (`http://localhost:3005`, ~105 MiB RAM); passed all 3 clean-session gates (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), saved Scout #1 proposal ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md)), merged cleanly to `main`, and updated all trackers/transcripts awaiting human visual sign-off (`P1.5-03`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-025`)
+
+### P-025 · 2026-12-15 18:52 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> put all the assests on the project
+
+**Outcome:** Populated and wired all **45/45** planned visual assets under `app/public/assets/` (`brand/` SVGs + `1200×630` `og-image.webp`, 5 illustrated category banners, 3 documentary maker stills + lazy 4:5 WebM/MP4 loops including newly generated Dhamrai Brass artisan & Handicrafts photography, 12 product hero+macro WebPs so all 6 products have hover-macro inspection, 9:16 mobile hero video + `<picture>` LCP art direction, and 4 Nakshi Kantha empty-state SVGs), migrated all 4 font families (`Fraunces`, `Inter`, `Noto Serif Bengali`, `Hind Siliguri`) to 6 self-hosted `next/font/local` WOFF2s (`L-014`) for 100% offline builds, added `0003_demo_seed_assets_and_makers.sql` (Banik Brass attribution + macro rows), localized `[...rest]` 404, WCAG maker pause toggle, tightened CSP `font-src 'self'` + `/assets/*.svg` sandbox headers, and hardened `check-assets-budget.mjs`; rebuilt live Docker (`http://localhost:3005`, `45/45` HTTP 200, `7/7` RLS, `19/19` unit, Chromium 159 font/mobile checks) and passed all 3 clean-session gates (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`) on `feat/p1-5-complete-assets` (merge to `main` paused to avoid bundling concurrent session `4a5187bf`'s unverified `P-029`–`P-031` Colab worker commits).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-026`)
+
+### P-026 · 2026-12-15 20:08 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> im having token shortage issue here. i have have google ai pro subscription... so can i run qwen4 35b a3b with full context in it and make the best ai models in antigravity to work as a orchestration and the qwen model will do the jobs. only verfications will be done by the antigravity models. is it possible? if yes how much token per second will i get with the full context of the model... i need the best output of the model with the best thourghput... 
+
+**Outcome:** Advisory only, no code changed. Checked the hardware: Ryzen 5 PRO 4650U, about 7 GB RAM, no discrete GPU, so a 35B-A3B model can't run locally, and Google AI Pro doesn't include GPU compute for self-hosting. Laid out the workable setups: a hosted Qwen API or a rented 24–48 GB GPU, called through the existing OpenCode/Cline CLI routing, with Antigravity used only to orchestrate and verify. Gave rough, unbenchmarked tok/s estimates.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-027`)
+
+### P-027 · 2026-12-15 20:10 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> give me the answers
+
+**Outcome:** Gave short direct answers to P-026. Running it locally: no (about 7 GB RAM, no GPU). Running it with Google AI Pro: no (no GPU compute included). Orchestration: yes, through the OpenCode/Cline CLI pointed at a hosted Qwen API or a rented GPU. Speed with a full context: roughly 30–150 tok/s depending on the host.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-028`)
+
+### P-028 · 2026-12-15 20:12 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> i have google colab with a100 with it with 200 compute... i want to use the. my antigravity models will be the orchestrator and the colabs qwen models will be the works. antigravity models passes the work to the qwen models it do the works and antigravity models will verify them. is it doable?
+
+**Outcome:** Confirmed it's doable with this setup: vLLM serving Qwen3.5-35B-A3B on the Colab A100 (OpenAI-compatible, protected by an API key), a Cloudflare tunnel, OpenCode pointed at that endpoint, and Antigravity orchestrating and verifying. Explained what fits on a 40 GB vs 80 GB card, gave rough speeds, estimated the 200 units at roughly 15–18 A100 hours, and listed the Colab session and terms caveats. Offered to build the notebook and wrapper script once the user confirms the card size and model name.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-029`)
+
+### P-029 · 2026-12-15 20:15 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> it will be 80gb and the model will be qwen4 35b a3b. you can use it with mtp and quantized version but you can use the lower quantized version till its output makes disturb
+
+**Outcome:** Confirmed online that Qwen4-35B-A3B exists (official FP8, built-in MTP, 1M context) and corrected my earlier doubt. Built the Tier-0 Colab worker: `app/scripts/colab/qwen4_vllm_server.py` (vLLM, FP8 + MTP, context/KV fallback ladder, Drive weight cache, API key, Cloudflare tunnel), `app/scripts/run-opencode-qwen-colab.sh` (OpenCode runner, exit-42 failover, delegated-prompt logging) and `app/scripts/qwen-colab-check.py` (tok/s, needle, tool-call and coding checks with a fp8-vs-int4 ADOPT/KEEP verdict). Wrote the runbook `docs/plan/27-colab-qwen4-worker.md` and added Tier-0 to the AGENTS.md routing. Syntax-checked only; nothing has run on Colab yet.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-030`)
+
+### P-030 · 2026-12-15 20:21 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> will the model will be downloaded to the drive and colab will be using it so that i dont have to download it again and again?
+
+**Outcome:** Yes. Reworked the weight caching in `app/scripts/colab/qwen4_vllm_server.py`. The first session downloads from Hugging Face to the local SSD and starts serving, then copies the weights to `MyDrive/haat-models/<repo>/` in the background, writing a `.haat-complete` marker last. Later sessions copy from Drive to the local SSD with no re-download, and vLLM always loads from the local SSD rather than reading through the Drive mount. This replaces the earlier HF_HOME-on-Drive approach, which depended on symlinks.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-031`)
+
+### P-031 · 2026-12-15 20:25 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> so can we make it like this after running this script one time it will download all the things of it in drive and fully setup it and when we run colab again it will auto fetch it from drive and run it so it dont have to download anything more. so we can save our time... and it will have its full context
+
+**Outcome:** _pending_P031_
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-032`)
+
+### P-032 · 2026-12-15 18:55 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> on the prompt logs for main agent and sub agents add the harness name and the model name it has used. and i have told you to use opencode and cline where possible are you doing that?
+
+**Outcome:** Backfilled explicit `Harness` and transcript-verified exact `Model` names across all 32 main entries in [`PROMPTS_LOG.md`](./PROMPTS_LOG.md) and all 93 sub-agent entries in [`SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (0 unresolved), upgraded [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py), [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py), [`.agents/skills/log-ai-session/SKILL.md`](../../.agents/skills/log-ai-session/SKILL.md), and the 3 OpenCode/Cline wrapper scripts (`run-opencode-deepseek.sh`, `run-opencode-qwen-colab.sh`, `run-cline-free.sh`) to log `Harness` + exact `Model` automatically (plus fixed OpenCode `--worktree=`), gave an honest answer confirming OpenCode/Cline were not yet invoked in `P-024`/`P-025`, verified BOTH `/home/tasin/.opencode/bin/opencode` (`v2.5.1` with `opencode/deepseek-v4.1-flash-free`) and `/usr/bin/cline` (`v3.0.76`) ARE installed on the host (hidden inside sandbox), and recorded [`L-015`](../trackers/LESSONS_LEARNED.md) + updated [`HANDOFF.md`](../trackers/HANDOFF.md).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-033`)
+
+### P-033 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (High)` · Effort: `High` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> we have to save tokens. we be running out of tokens soon
+
+**Outcome:** Activated **Token-Saver Mode** in [`AGENTS.md`](../../AGENTS.md) and [`HANDOFF.md`](../trackers/HANDOFF.md): offload all builder/coding/test/seed/i18n/doc work first to free external workers (Colab Qwen4 → OpenCode DeepSeek Free → Cline CLI Free), restrict Antigravity strictly to lean orchestration and verification (short line-range reads, concise responses, no redundant full-file reads, batched verification on minor diffs), and recommended `/compact` or a fresh session via `HANDOFF.md` to drop accumulated context overhead.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-034`)
+
+### P-034 · 2026-12-17 08:13 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> help me to add github to this project... in git cli i have another id login.... the  repo is on another... help me with that
+
+**Outcome:** Inspected `.git/config` and `~/.gitconfig` (`origin` is already `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` with `user.name=ShahriarHasan`, and global Git uses `/home/tasin/.local/bin/gh auth git-credential`). Provided two clean multi-account solutions (`gh auth login` + `gh auth switch --user SHTasin`, or a repo-scoped SSH key via `core.sshCommand` / repo-scoped PAT store) so the other `gh` account stays intact.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-035`)
+
+### P-035 · 2026-12-17 08:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> i cant get login with the brower when using gh auth login... use the chromium. i have gh logged in there. you do the login thing with the gh cli
+
+**Outcome:** Checked host `gh auth status` (`hacksawn` active), started `gh auth login --hostname github.com --git-protocol https --web` (`task-26`, device code `8078-D667`), and invoked the `browser` subagent; `chrome_devtools` MCP could not attach to Chromium (looks for Chrome's `DevToolsActivePort`), so gave the user `https://github.com/login/device` + `8078-D667` to authorize in Chromium.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-036`)
+
+### P-036 · 2026-12-17 08:20 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> done
+
+**Outcome:** Device login (`task-26`) completed and switched active `gh` account to `SHTasin` (alongside `hacksawn`); post-commit auto-push succeeded, pushing `feat/p1-5-complete-assets` (40 commits, `05f2c08`) to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-037`)
+
+### P-037 · 2026-12-17 08:24 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (Medium)` · Effort: `Medium` · Session `8631d7a0-d8d4-402c-90c8-0d3647fef6ef`
+
+**Prompt (verbatim):**
+
+> im running out of tokens very fast... you make sure that i should spend less token without losing the quality of the work... can you do that for me? and also reminder that i have told you to use opencode deepseek model and cline free best models to do your task as sub agents. did you remember that? 
+
+**Outcome:** Confirmed **Token-Saver Mode (`P-033`)** and the verified host external-worker chain (`app/scripts/run-opencode-qwen-colab.sh` → `app/scripts/run-opencode-deepseek.sh` → `app/scripts/run-cline-free.sh`, run outside sandbox per `L-015`) are active in `AGENTS.md` and `HANDOFF.md`. Outlined the exact zero-quality-loss token-saving rules I will enforce (offload coding/scaffolding/tests/docs to free external workers, bounded file reads, terse replies, single clean-session merge-gate per feature/PR) plus quick user-side tips (`/compact` and fresh chats per feature).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-038`)
+
+### P-038 · 2026-12-17 08:25 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> do one thing on the sub agents prompt and the prompt log also add the harness name, model, effort to it. is this thing already done before?
+
+**Outcome:** Confirmed that `Harness` and `Model` were already added in `P-032`, while `Effort` was not yet a separate field. Added `Effort` (`--effort` / `infer_effort()`) to [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py), [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py), [`.agents/skills/log-ai-session/SKILL.md`](../../.agents/skills/log-ai-session/SKILL.md), and the 3 external worker scripts (`run-opencode-qwen-colab.sh`, `run-opencode-deepseek.sh`, `run-cline-free.sh`), and backfilled `Effort` across all 39 main entries in [`PROMPTS_LOG.md`](./PROMPTS_LOG.md) and all 95 sub-agent entries in [`SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (syntax checks passed).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-039`)
+
+### P-039 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> and i also want you to use the @[/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/scripts/colab/qwen4_vllm_server.py] from my colab.. i have logged into this account in chromium. you setup it there and make sure you use it the most for the works... you make sure it uses the best output from the compute time. deploy it now test it. then add it to the main workflow... and in prompt log or in subagent log if it has been used mention it there also
+
+**Outcome:** Inspected [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py), [`docs/plan/27-colab-qwen4-worker.md`](../plan/27-colab-qwen4-worker.md), and confirmed `app/.env.qwen-colab` does not exist yet. Delegated Colab setup to the `browser` subagent (`SA-096`), which was blocked because `chrome_devtools` MCP could not find `/home/tasin/.config/google-chrome/DevToolsActivePort` (`ENOENT`). Reported the block and gave the user both options (enable remote debugging or paste the cell in Chromium and share the 4 `app/.env.qwen-colab` lines so we can test with `qwen-colab-check.py` and route via `run-opencode-qwen-colab.sh`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-040`)
+
+### P-040 · 2026-12-17 08:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> is there any extention need for using the chromium browser for antigravity?
+
+**Outcome:** Answered that no browser extension is needed for `chrome_devtools` MCP: it connects via Chrome DevTools Protocol (`DevToolsActivePort`) at `/home/tasin/.config/google-chrome/DevToolsActivePort`, which is why it did not attach to Chromium (`~/.config/chromium/`) without remote debugging / Chrome path configuration.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-041`)
+
+### P-041 · 2026-12-17 08:33 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> fix this issue and do the job
+
+**Outcome:** Reported clearly that I am blocked from modifying host browser profiles (`~/.config/google-chrome/` / `~/.config/chromium/`) or enabling remote debugging on the user's behalf (outside workspace scope & requires explicit user action in `chrome://inspect/#remote-debugging`). Provided the exact user-side steps to either attach Chromium/Chrome or paste `app/scripts/colab/qwen4_vllm_server.py` into Colab directly.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-042`)
+
+### P-042 · 2026-12-17 08:34 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> i have allowed it chrome://inspect/#remote-debugging
+
+**Outcome:** Resumed `browser` subagent (`SA-097`) after user enabled `chrome://inspect/#remote-debugging`; `list_pages` still failed with `ENOENT: /home/tasin/.config/google-chrome/DevToolsActivePort` because Chromium stores `DevToolsActivePort` under `~/.config/chromium/` rather than `~/.config/google-chrome/`. Reported the exact cause and both quick options (symlink `~/.config/chromium` → `~/.config/google-chrome` or paste `qwen4_vllm_server.py` in Colab directly).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-043`)
+
+### P-043 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> find colab mcp and you will fix it using mcp
+
+**Outcome:** Searched Agent Marketplace (`search_marketplace` for `colab`, `google colab`, `jupyter`, `notebook`, `gpu`, `python`: 0 Colab plugins) and searched the web, finding Google's official open-source Colab MCP server [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`uvx git+https://github.com/googlecolab/colab-mcp`). Verified `uvx`/`uv` is not installed in the sandbox PATH and no `.mcp.json` exists yet, so MCP cannot be live-loaded mid-session without installing `uv` + configuring/reloading Antigravity MCP + OAuth; provided the exact `colab-mcp` config and reminded of the 1-minute manual Colab paste option.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-044`)
+
+### P-044 · 2026-12-17 08:36 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> install the mcp
+
+**Outcome:** Installed standalone `uv`/`uvx` (`0.13.17`) into `/home/tasin/.local/bin/`, built and verified [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`colab-mcp --help` exited 0), and registered `"colab-mcp"` in `/home/tasin/.gemini/config/mcp_config.json`. Antigravity needs an MCP reload/restart to expose the new `colab-mcp` tools in-session.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-045`)
+
+### P-045 · 2026-12-17 08:42 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> is it fully setuped?
+
+**Outcome:** Verified `list_resources(ServerName="colab-mcp")` succeeded (`MCP server colab-mcp does not have any resources`), confirming `colab-mcp` is installed and running in Antigravity. Reported honestly that `colab-mcp` is ready (needs a fresh chat to expose its tools in the session's tool schema), while `qwen4_vllm_server.py` has not yet been deployed to Colab and `app/.env.qwen-colab` does not exist yet.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-046`)
+
+### P-046 · 2026-12-17 08:43 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> tell me what i have to give it to the mcp to full work
+
+**Outcome:** Called `open_colab_browser_connection` via `colab-mcp` — it connected (`true`) and unlocked 8 notebook tools (`get_cells`, `add_code_cell`, `add_text_cell`, `update_cell`, `delete_cell`, `move_cell`, `run_code_cell`). Ran a GPU/RAM check on the connected Colab runtime (`lIYdn1woOS1n`): currently attached to a **CPU-only 12 GiB RAM** runtime (no GPU). Informed the user of the exact steps needed in Colab (`Runtime -> Change runtime type -> A100 GPU + High-RAM`, and Drive/HF_TOKEN if needed) so we can deploy & test `qwen4_vllm_server.py` via `colab-mcp`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-047`)
+
+### P-047 · 2026-12-17 08:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> do make the qwen thing full working.. do a simple task from this project using that
+
+**Outcome:** Re-checked the connected Colab runtime via `colab-mcp` (`run_code_cell` on `lIYdn1woOS1n`): it is still a CPU-only 12 GiB RAM runtime (`nvidia-smi` empty). Since `colab-mcp` has no runtime-switcher tool and `Qwen4-35B-A3B-FP8` requires an A100 GPU, reported the exact blocker and asked the user to switch **Runtime → Change runtime type → A100 GPU + High-RAM** in Colab so we can deploy, test, and run a project task on it.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-048`)
+
+### P-048 · 2026-12-17 08:47 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> done
+
+**Outcome:** Attempted `run_code_cell` on `lIYdn1woOS1n` via `colab-mcp`, which was canceled while Colab was still provisioning/connecting the new A100 runtime.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-049`)
+
+### P-049 · 2026-12-17 08:49 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> it shows still connecting
+
+**Outcome:** Checked `get_cells` via `colab-mcp` (connection alive; cell `lIYdn1woOS1n` is empty after runtime switch). Explained that A100 provisioning in Colab normally takes ~15–60s ("Connecting..." until RAM/Disk bars appear) and asked the user to reply once the green connected indicator appears.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-050`)
+
+### P-050 · 2026-12-17 08:50 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> it is connected... its showing that i have 84gb ram and 40gb vram... can our model run on this?
+
+**Outcome:** Verified via `colab-mcp` that Colab provisioned **`NVIDIA A100-SXM4-40GB` (40,960 MiB VRAM, 83 GiB RAM)** and checked exact HuggingFace weights (`Qwen/Qwen4-35B-A3B-FP8` is **56.03 GiB**; user chose `Qwen/Qwen3.5-35B-A3B-GPTQ-Int4` at **22.74 GiB**). Deployed `qwen4_vllm_server.py` on Colab A100 (`vllm 0.35.0`, `ctx=262,144`, `mtp=2`, Cloudflare tunnel), saved `app/.env.qwen-colab`, ran `app/scripts/qwen-colab-check.py --label int4-40gb` (**240.8 tok/s** decode, **1.26s** TTFT, `tool_call_ok: True`, **116,887-token needle PASS**, **10/12** coding tasks), fixed `app/scripts/run-opencode-qwen-colab.sh` (`--standalone` flag), and ran a real Vitest edge-case task on Colab Qwen (`SA-101` in `SUBAGENT_PROMPTS_LOG.md`), adding 22 tests to `app/src/lib/__tests__/format.test.ts` (**37 passed**, 7 skipped).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-051`)
+
+### P-051 · 2026-12-17 08:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> make sure when i model is not used.. it auto turn off to save compute... 
+
+**Outcome:** Added idle auto-shutdown (`QWEN_IDLE_TIMEOUT_S`, default `900s` / 15 min, `0` = off) to [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) (`python3 -m py_compile` passed): monitors `"POST /v1/"` request count + `Running: N reqs` in `/content/vllm.log`, waits until Google Drive backup finishes (`DRIVE SAVE DONE`), then kills `tunnel`/`vllm` and calls `google.colab.runtime.unassign()` so compute billing stops automatically. Also started the same idle watchdog (`PID 10512`) on the live Colab runtime (`DRIVE SAVE DONE` confirmed).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-052`)
+
+### P-052 · 2026-12-17 09:18 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> did you added to the md file to use qwen4 model to do tasks?
+
+**Outcome:** Confirmed that [`AGENTS.md`](../../AGENTS.md) (Section 2 Tier-0 + Token-Saver Mode) and [`docs/trackers/HANDOFF.md`](../trackers/HANDOFF.md) already instruct all AI agents to route builder tasks first to `app/scripts/run-opencode-qwen-colab.sh`. Updated [`docs/plan/27-colab-qwen4-worker.md`](../plan/27-colab-qwen4-worker.md) and [`HANDOFF.md`](../trackers/HANDOFF.md) with today's verified 40 GB A100 setup (`Qwen/Qwen3.5-35B-A3B-GPTQ-Int4`, `240.8 tok/s`, `colab-mcp`, `--standalone`, `QWEN_IDLE_TIMEOUT_S=900`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-053`)
+
+### P-053 · 2026-12-17 09:20 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> did you saved the model the settings and everything related to it in drive?
+> and will it use it again on the next session? so it dont have to waste time?
+
+**Outcome:** Checked `/content/drive/MyDrive/haat-qwen` via `colab-mcp` and caught that `drive.mount()` inside the detached `subprocess.Popen` had skipped Drive backup. Immediately ran the Drive backup from the IPython kernel cell (`state.json`, `cloudflared`, `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, and `models/Qwen3.5-35B-A3B-GPTQ-Int4` — 3 items copying now while `idle_watchdog.py` waits for `DRIVE SAVE DONE`), and patched [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) with `if not os.path.ismount("/content/drive"):` so future runs reuse the mounted Drive cleanly with zero internet re-downloads.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-054`)
+
+### P-054 · 2026-12-17 09:22 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> and i also see that the notebook has not been saved... so that it can be used in future... and can you now save all the things on the drive? so that i dont have to waste the compute
+
+**Outcome:** Saved the reusable Colab notebook [`haat_qwen_colab.ipynb`](../../app/scripts/colab/qwen4_vllm_server.py) directly to Google Drive (`/content/drive/MyDrive/Colab Notebooks/haat_qwen_colab.ipynb` and `/content/drive/MyDrive/haat-qwen/haat_qwen_colab.ipynb`) along with the latest `qwen4_vllm_server.py` (13,831 bytes, `6ca4967`), `state.json`, `cloudflared` (39M), `venv-py3.13.tar` (8.9G), and `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`. Confirmed `models/Qwen3.5-35B-A3B-GPTQ-Int4` (22.74 GiB) is actively copying to Drive while `idle_watchdog.py` (`PID 10512`) waits for `DRIVE SAVE DONE` before auto-unassigning the runtime.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-055`)
+
+### P-055 · 2026-12-17 09:24 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> the model isnt saved yet
+
+**Outcome:** Verified on Colab via `colab-mcp`: `drive_save.log` now reports **`DRIVE SAVE DONE`**, `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4.complete` is **`True`**, and the Drive model folder is **23G** (alongside `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, `cloudflared`, `state.json`, `qwen4_vllm_server.py`, and `haat_qwen_colab.ipynb`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-056`)
+
+### P-056 · 2026-12-17 09:26 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> i see that the model file in 0kb
+
+**Outcome:** Verified all 14 `.safetensors` shards (`00001-of-00014` through `00014-of-00014`, 1.4G–3.6G each, 23G total) inside `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4/`. Clarified that the `0 KB` file is `Qwen3.5-35B-A3B-GPTQ-Int4.complete`, which is intentionally an empty completion-marker file next to the model folder.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-057`)
+
+### P-057 · 2026-12-17 09:27 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> you go to my drive and check... i think it hasnt been done properly
+
+**Outcome:** Audited Google Drive on Colab via `colab-mcp`: all files are present locally on `/content/drive/MyDrive/haat-qwen/` (`models/Qwen3.5-35B-A3B-GPTQ-Int4` `23G`, `venv-py3.13.tar` `8.9G`, `cloudflared` `39M`, `qwen4_vllm_server.py` `14K`, `state.json`, `haat_qwen_colab.ipynb`), and `df -h /content/drive` shows `73G` used. Identified why Google Drive Web UI still shows `0 KB`: the Drive FUSE daemon (`/opt/google/drive/drive`, PID 1476, `8.7%` CPU) is still actively uploading the ~32 GB queue to Google's servers in the background, so the runtime must stay alive until FUSE finishes flushing.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-058`)
+
+### P-058 · 2026-12-17 09:29 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> so in the mean time can i use it with my coding agents?
+
+**Outcome:** Confirmed **yes**: while Google Drive FUSE uploads in the background on CPU, vLLM + the Cloudflare tunnel remain 100% live on the A100 GPU and can be used immediately via `./app/scripts/run-opencode-qwen-colab.sh` or any OpenAI-compatible client using `app/.env.qwen-colab` (which also keeps the 15-minute idle watchdog active).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-059`)
+
+### P-059 · 2026-12-17 09:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> So now tell me where we left our work and what you want me to do. 
+
+**Outcome:** Reviewed [HANDOFF.md](docs/trackers/HANDOFF.md), [REMAINING.md](docs/trackers/REMAINING.md), recent [PROMPTS_LOG.md](docs/prompts/PROMPTS_LOG.md) entries (`P-056`–`P-058`), and git/Docker status; summarized current project state (Phase 1.5 visual demo verified, Colab Qwen3.5 worker + Drive backup just completed on `feat/p1-5-complete-assets`) and listed the immediate human actions needed before Phase 2.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-060`)
+
+### P-060 · 2026-12-17 09:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> I have logged into my GitHub account. You can now push it as usual. 
+
+**Outcome:** Pushed `main` (`045f3ea`) to `origin/main` (`git push -u origin main`) and cleared `H-01` in [REMAINING.md](docs/trackers/REMAINING.md) (`63` -> `62` remaining) and [HANDOFF.md](docs/trackers/HANDOFF.md); `feat/p1-5-complete-assets` is already synced with `origin`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-061`)
+
+### P-061 · 2026-12-17 09:33 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Now tell me one after one what I have to do. Give me the first one. 
+
+**Outcome:** Presented the first required human step (`P1.5-03`: inspect and sign off on the Phase 1.5 Pre-Frontend Visual Demo, plus starting the local Docker stack on `:3005` if not already running) before unlocking Phase 2.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-062`)
+
+### P-062 · 2026-12-17 09:33 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Spin it, I want to see it. 
+
+**Outcome:** Started the local Docker Compose stack (`PORT=3005 docker compose up -d`) and verified `http://localhost:3005/api/health` returns `200` (`database: ok`, `mode: isolated_demo`) for human visual inspection (`P1.5-03`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-063`)
+
+### P-063 · 2026-12-17 09:35 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You update the MD file and make sure you do as much as job done by the Qwen model. You should less spend your token unless it's very necessary. 
+
+**Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-063`) to enforce Strict Qwen-First & Token-Saver Mode: offload as much work as possible to Colab Qwen (`app/scripts/run-opencode-qwen-colab.sh`) first and restrict Antigravity token spend strictly to lean orchestration and necessary final verification.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-064`)
+
+### P-064 · 2026-12-17 09:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, the website looks cool, but I need more products and more categories in it and need more images of products. And for the logo, you use some AI images there. Make the header and footer portion glass style. Make it more attractive. And after doing that, you give me the second thing that you need me. 
+
+**Outcome:** Generated 10 new AI images via `image-generator` (AI brand logo + 3 category banners + 6 products), converted to 16 compressed WebP assets (`a81344c`), and offloaded coding/SQL/UI to OpenCode DeepSeek (`SA-128`, `34e93f5`, after Colab Qwen `exit 42`): added `0004_demo_seed_more_catalog.sql` (8 categories, 12 products with hero+macro), AI logo in [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx), and token-only glassmorphism header/footer in [globals.css](app/src/app/globals.css)/[Footer.tsx](app/src/components/Footer.tsx). Rebuilt & verified live Docker stack on `:3005` (`lint`, `typecheck`, `check:no-hex`, `check:assets`, 37 unit tests PASS).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-065`)
+
+### P-065 · 2026-12-17 09:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Add smooth animation to the whole UI. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-129`, `c16182c`, after Colab Qwen `exit 42`): added token-driven GPU-accelerated motion system in [globals.css](app/src/app/globals.css) (`--ease-haat`, `--dur-fast/med/slow`, stagger/scroll reveals, drawer/modal/toast entrances, badge float/shimmer, press/focus micro-interactions, and `prefers-reduced-motion: reduce` fallback) across [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx), [Footer.tsx](app/src/components/Footer.tsx), [AccountPortal.tsx](app/src/components/AccountPortal.tsx), [ThemeToggle.tsx](app/src/components/ThemeToggle.tsx), [LocaleSwitcher.tsx](app/src/components/LocaleSwitcher.tsx), and [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx). Rebuilt live Docker stack on `:3005`; `lint`, `typecheck`, `check:no-hex`, `check:assets`, and 37 unit tests PASS.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-066`)
+
+### P-066 · 2026-12-17 10:02 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> In my website there should be 100+ products. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-130`, `e842c3e`, after Colab Qwen `exit 42`): added `0005_demo_seed_100plus_products.sql` (+96 bilingual Bangladeshi artisan products = **108 active products** across all 8 categories, 114 variants, 192 hero+macro `product_images`), expanded [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts) & [queries.ts](app/src/modules/catalog/queries.ts), and added bilingual search + 8-category filter + 12/page "Load more" pagination in [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (474 refs), 40 unit tests, and 7/7 live Postgres RLS tests PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-067`)
+
+### P-067 · 2026-12-17 10:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You make sure you can make a panel where I can also manually insert products. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-131`, `8344222`, after Colab Qwen `exit 42`): built RLS-protected `POST /api/seller/products` ([route.ts](app/src/app/api/seller/products/route.ts), [seller-product-schema.ts](app/src/lib/seller-product-schema.ts) with Zod, `auth()`, `asUser()`, rate limit, and same-origin guard) and bilingual glassmorphic [ManualProductPanel.tsx](app/src/components/ManualProductPanel.tsx) at `/[locale]/seller/products/new` (plus header & [AccountPortal.tsx](app/src/components/AccountPortal.tsx) links and 1-click Seller/Admin demo persona switcher). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (499 refs), 50 unit tests, live Postgres RLS inserts, and `/en/seller/products/new` -> 200; rebuilt Docker stack on `:3005`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-068`)
+
+### P-068 · 2026-12-17 10:27 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> opencode, cline, qwen all things prompts should be in the md file based on there catagories. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-132`, `2c6748b`, after Colab Qwen `exit 42`): created [categorize_prompts.py](app/scripts/categorize_prompts.py) and generated categorized prompt logs under [docs/prompts/by-category/](docs/prompts/by-category/README.md) (`opencode.md` = 5, `qwen-colab.md` = 2, `cline.md` = 0, `antigravity-subagents.md` = 125; 132/132 entries verified byte-for-byte), updated [docs/prompts/README.md](docs/prompts/README.md), and wired [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py) to auto-refresh `by-category/` on every new `SA-NNN`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-069`)
+
+### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> My Google Colab Qwen model is turned off because you don't use it properly, so make sure you use it properly so that we can do the proper utilization of it. 
+
+**Outcome:** Checked Colab via `colab-mcp` (`open_colab_browser_connection: true`, `get_cells` shows a blank/new notebook). Explained that `qwen4_vllm_server.py` auto-unassigns after `QWEN_IDLE_TIMEOUT_S=900` (15m idle) and `colab-mcp` cannot switch GPU runtime types or open Drive notebooks; gave the exact 2-step wake-up (`MyDrive/haat-qwen/haat_qwen_colab.ipynb` on A100 High-RAM) so we can read `QWEN_COLAB_*` via `colab-mcp` and keep Qwen as our primary worker.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-069`)
+
+### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> My Google Colab Qwen model is turned off because you don't use it properly, so make sure you use it properly so that we can do the proper utilization of it. 
+
+**Outcome:** Checked Colab via `colab-mcp` (`open_colab_browser_connection: true`, `get_cells` shows a blank/new notebook). Explained that `qwen4_vllm_server.py` auto-unassigns after `QWEN_IDLE_TIMEOUT_S=900` (15m idle) and `colab-mcp` cannot switch GPU runtime types or open Drive notebooks; gave the exact 2-step wake-up (`MyDrive/haat-qwen/haat_qwen_colab.ipynb` on A100 High-RAM) so we can read `QWEN_COLAB_*` via `colab-mcp` and keep Qwen as our primary worker.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-070`)
+
+### P-070 · 2026-12-17 10:37 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> And make sure when you need the Qwen model, if the collab session is off, you should turn it on and use it. 
+
+**Outcome:** Added the **Colab Qwen Auto-Wake Rule (`P-070`)** to [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md): whenever `run-opencode-qwen-colab.sh` returns `exit 42`, orchestrators must first attempt to wake Colab via `colab-mcp` (`open_colab_browser_connection` -> `get_cells` -> `run_code_cell` -> sync `app/.env.qwen-colab`) before failing over to OpenCode DeepSeek / Cline.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-071`)
+
+### P-071 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> On this website, you have created many products, but they don't have proper images for them. Make those images and replace the same copied images. Make sure the images should be matched with their titles. 
+
+**Outcome:** Generated 3 Jamdani WebPs via `image-generator` (`9c7de9e`) before Nano Banana hit its 4h quota (`HTTP 429`), then offloaded to OpenCode DeepSeek (`SA-173`, `47a350e`): created [fetch_unique_product_images.py](app/scripts/fetch_unique_product_images.py) to fetch 93 unique title-matched Creative Commons photos via Openverse, converted all 96 expanded products into **192 distinct 900×900 WebP files** (`-hero.webp` + `-macro.webp`, all `<= 79,992` bytes), updated `0005_demo_seed_100plus_products.sql`, [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts), and live Postgres `product_images` (`192|192` distinct URLs, 0 mismatches). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (254 assets, 499 refs), and 50 unit tests PASS; rebuilt Docker stack on `:3005`.
+
+## Delegated Prompts (`SA-NNN`) — 166
+
+_Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-001`)
 
 ### SA-001 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Systems Architect · Target: `session:3d441766-2ad0-4ec0-b902-b78cec3c12e5` (DEC-001 Round 1 Blind Audit)
 
@@ -244,6 +1142,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `completed`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-002`)
 
 ### SA-002 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Devil's Advocate · Target: `session:376cc69e-208e-463f-adb1-17f25eb912fb` (DEC-001 Round 1 Blind Audit)
 
@@ -275,6 +1175,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-003`)
+
 ### SA-003 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Pragmatist · Target: `session:405d5a45-b166-4741-af7b-5713de50f0ea` (DEC-001 Round 1 Blind Audit)
 
 **Delegated Prompt (verbatim):**
@@ -299,6 +1201,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `completed`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-004`)
 
 ### SA-004 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Security Critic · Target: `session:fb94d6cc-caaa-418d-8711-171658f2b0f9` (DEC-001 Round 1 Blind Audit)
 
@@ -325,6 +1229,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-005`)
+
 ### SA-005 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Systems Architect (Round 2 Grilling) · Target: `recipient:3d441766-2ad0-4ec0-b902-b78cec3c12e5`
 
 **Delegated Prompt (verbatim):**
@@ -335,6 +1241,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `completed`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-006`)
 
 ### SA-006 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Devil's Advocate (Round 2 Grilling) · Target: `recipient:376cc69e-208e-463f-adb1-17f25eb912fb`
 
@@ -347,6 +1255,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-007`)
+
 ### SA-007 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Pragmatist (Round 2 Grilling) · Target: `recipient:405d5a45-b166-4741-af7b-5713de50f0ea`
 
 **Delegated Prompt (verbatim):**
@@ -358,6 +1268,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-008`)
+
 ### SA-008 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Security Critic (Round 2 Grilling) · Target: `recipient:fb94d6cc-caaa-418d-8711-171658f2b0f9`
 
 **Delegated Prompt (verbatim):**
@@ -368,6 +1280,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `completed`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-009`)
 
 ### SA-009 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Hero Editorial Photographer · Target: `type:image-generator workspace:inherit`
 
@@ -389,6 +1303,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-010`)
+
 ### SA-010 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Story Photographer - Loom · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -408,6 +1324,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-011`)
+
 ### SA-011 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -425,6 +1343,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-012`)
 
 ### SA-012 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Texture Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
 
@@ -445,6 +1365,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-013`)
+
 ### SA-013 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Story Photographer - Kantha · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -464,6 +1386,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-014`)
+
 ### SA-014 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -481,6 +1405,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-015`)
 
 ### SA-015 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Texture Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
 
@@ -501,6 +1427,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-016`)
+
 ### SA-016 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Sylhet Tea · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -518,6 +1446,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-017`)
 
 ### SA-017 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
 
@@ -537,6 +1467,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-018`)
+
 ### SA-018 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -552,6 +1484,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-019`)
 
 ### SA-019 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -569,6 +1503,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-020`)
+
 ### SA-020 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 6bd843a5) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -579,6 +1515,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-021`)
 
 ### SA-021 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -595,6 +1533,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-022`)
+
 ### SA-022 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -605,6 +1545,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-023`)
+
 ### SA-023 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -614,6 +1556,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-024`)
 
 ### SA-024 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 843dc36a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -628,6 +1572,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-025`)
+
 ### SA-025 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -639,6 +1585,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-026`)
 
 ### SA-026 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -656,6 +1604,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-027`)
+
 ### SA-027 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 46383cba) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -669,6 +1619,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-028`)
 
 ### SA-028 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -685,6 +1637,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-029`)
 
 ### SA-029 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
 
@@ -704,6 +1658,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-030`)
+
 ### SA-030 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -722,6 +1678,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-031`)
+
 ### SA-031 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -731,6 +1689,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-032`)
 
 ### SA-032 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 457070e0) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -748,6 +1708,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-033`)
+
 ### SA-033 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 4dc4c608) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -763,6 +1725,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-034`)
 
 ### SA-034 · 2026-12-15 19:01 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Effort: `Default` · Role: Tier-1 Builder Lite (BD Geo & Tests) · Target: `type:self workspace:inherit`
 
@@ -796,6 +1760,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-035`)
+
 ### SA-035 · 2026-12-15 19:03 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Effort: `Default` · Role: subagent reply (from f500461a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -812,6 +1778,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-036`)
 
 ### SA-036 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Role: Chrome Visual Design Reviewer · Target: `type:browser workspace:inherit`
 
@@ -838,6 +1806,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-037`)
 
 ### SA-037 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 973fa649) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -868,6 +1838,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-038`)
+
 ### SA-038 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Higher-Model Verifier · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -891,6 +1863,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-039`)
 
 ### SA-039 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester · Target: `type:self workspace:inherit`
 
@@ -916,6 +1890,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-040`)
+
 ### SA-040 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Bug & Security Hunter · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -935,6 +1911,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-041`)
+
 ### SA-041 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Different-Model Feature Finder Scout #1 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -953,6 +1931,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-042`)
 
 ### SA-042 · 2026-12-15 19:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 34c041ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1099,6 +2079,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-043`)
+
 ### SA-043 · 2026-12-15 19:19 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 55f5ad57) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1203,6 +2185,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-044`)
+
 ### SA-044 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1254,6 +2238,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-045`)
+
 ### SA-045 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1263,6 +2249,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-046`)
 
 ### SA-046 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 0bb63991) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1316,6 +2304,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-047`)
+
 ### SA-047 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #2 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1337,6 +2327,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-048`)
+
 ### SA-048 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #2 · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1357,6 +2349,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-049`)
+
 ### SA-049 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #2 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1374,6 +2368,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-050`)
 
 ### SA-050 · 2026-12-15 19:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e7d18b72) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1450,6 +2446,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-051`)
+
 ### SA-051 · 2026-12-15 19:42 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 51bf3c86) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1500,6 +2498,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-052`)
+
 ### SA-052 · 2026-12-15 19:43 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 04d10565) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1542,6 +2542,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-053`)
+
 ### SA-053 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #3 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1559,6 +2561,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-054`)
 
 ### SA-054 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #3 · Target: `type:self workspace:inherit`
 
@@ -1579,6 +2583,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-055`)
+
 ### SA-055 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #3 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1594,6 +2600,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-056`)
 
 ### SA-056 · 2026-12-15 19:49 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 24f0519e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1631,6 +2639,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-057`)
 
 ### SA-057 · 2026-12-15 19:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from c035e09c) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1672,6 +2682,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-058`)
 
 ### SA-058 · 2026-12-15 19:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from aa6b5c00) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1723,6 +2735,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-059`)
+
 ### SA-059 · 2026-12-15 19:53 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #4 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1742,6 +2756,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-060`)
 
 ### SA-060 · 2026-12-15 19:56 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from f3a95391) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1805,6 +2821,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-061`)
+
 ### SA-061 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1818,6 +2836,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-062`)
 
 ### SA-062 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Handloom · Target: `type:image-generator workspace:inherit`
 
@@ -1833,6 +2853,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-063`)
+
 ### SA-063 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Living · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1846,6 +2868,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-064`)
 
 ### SA-064 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Metal & Clay · Target: `type:image-generator workspace:inherit`
 
@@ -1861,6 +2885,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-065`)
+
 ### SA-065 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Regional Pantry · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1874,6 +2900,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-066`)
 
 ### SA-066 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Festival Gifting · Target: `type:image-generator workspace:inherit`
 
@@ -1889,6 +2917,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-067`)
+
 ### SA-067 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 3c4ac0a9) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1899,6 +2929,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-068`)
+
 ### SA-068 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 5ffee224) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1908,6 +2940,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-069`)
 
 ### SA-069 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -1923,6 +2957,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-070`)
+
 ### SA-070 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 402395ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1932,6 +2968,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-071`)
 
 ### SA-071 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
 
@@ -1947,6 +2985,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-072`)
+
 ### SA-072 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Terracotta & Tea · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1960,6 +3000,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-073`)
 
 ### SA-073 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
 
@@ -1975,6 +3017,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-074`)
+
 ### SA-074 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -1989,6 +3033,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-075`)
+
 ### SA-075 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -1998,6 +3044,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-076`)
 
 ### SA-076 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 57cbea6b) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -2010,6 +3058,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-077`)
+
 ### SA-077 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 6182f8c4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -2020,6 +3070,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-078`)
+
 ### SA-078 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -2029,6 +3081,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-079`)
 
 ### SA-079 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 172d32a4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -2044,6 +3098,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-080`)
+
 ### SA-080 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from fdcc2c83) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -2053,6 +3109,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-081`)
 
 ### SA-081 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 588e9290) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -2065,6 +3123,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-082`)
+
 ### SA-082 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -2074,6 +3134,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-083`)
 
 ### SA-083 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier (P-025 Assets) · Target: `type:research workspace:inherit`
 
@@ -2097,6 +3159,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-084`)
 
 ### SA-084 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester (P-025 Assets) · Target: `type:self workspace:inherit`
 
@@ -2128,6 +3192,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-085`)
+
 ### SA-085 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter (P-025 Assets) · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2150,6 +3216,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-086`)
 
 ### SA-086 · 2026-12-16 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 54257fdc) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -2200,6 +3268,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-087`)
+
 ### SA-087 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from f0f010e2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -2239,6 +3309,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-088`)
 
 ### SA-088 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e47a580d) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -2306,6 +3378,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-089`)
+
 ### SA-089 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #2 (P-025 Final) · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2331,6 +3405,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-090`)
+
 ### SA-090 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #2 (P-025 Final) · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2350,6 +3426,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-091`)
 
 ### SA-091 · 2026-12-16 09:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from abd310d2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
@@ -2400,6 +3478,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-092`)
+
 ### SA-092 · 2026-12-16 09:53 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -2443,6 +3523,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-093`)
+
 ### SA-093 · 2026-12-16 09:54 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
@@ -2452,6 +3534,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-094`)
 
 ### SA-094 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `gemini-4-hydrogen-medium` · Effort: `Medium` · Role: GitHub Device Auth Browser Helper · Target: `type:browser workspace:inherit`
 
@@ -2468,6 +3552,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-095`)
 
 ### SA-095 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-4-hydrogen-medium` · Effort: `Medium` · Role: subagent message (from 610fa838) · Target: `recipient:3d5678c4-9930-4a76-8098-dfbb6c526e1f`
 
@@ -2487,6 +3573,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-096`)
+
 ### SA-096 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: Colab Browser Setup Helper · Target: `type:browser workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2499,6 +3587,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-097`)
 
 ### SA-097 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 8052b8f8) · Target: `recipient:93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
 
@@ -2519,6 +3609,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-098`)
+
 ### SA-098 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 93ffe9d2) · Target: `recipient:8052b8f8-abea-4240-b273-d62dc1ab8b8d`
 
 **Delegated Prompt (verbatim):**
@@ -2531,6 +3623,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-099`)
 
 ### SA-099 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 8052b8f8) · Target: `recipient:93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
 
@@ -2552,6 +3646,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-102`)
+
 ### SA-102 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Logo Image Generator · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2564,6 +3660,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-103`)
+
 ### SA-103 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Pottery Category Generator · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2574,6 +3672,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-104`)
 
 ### SA-104 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Jewelry Category Generator · Target: `type:image-generator workspace:inherit`
 
@@ -2586,6 +3686,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-105`)
+
 ### SA-105 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Leather Category Generator · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2596,6 +3698,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-106`)
 
 ### SA-106 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 1 Generator · Target: `type:image-generator workspace:inherit`
 
@@ -2608,6 +3712,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-107`)
+
 ### SA-107 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 2 Generator · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2618,6 +3724,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-108`)
 
 ### SA-108 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 3 Generator · Target: `type:image-generator workspace:inherit`
 
@@ -2630,6 +3738,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-109`)
+
 ### SA-109 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 4 Generator · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2640,6 +3750,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-110`)
 
 ### SA-110 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 5 Generator · Target: `type:image-generator workspace:inherit`
 
@@ -2652,6 +3764,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-111`)
+
 ### SA-111 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product 6 Generator · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2663,6 +3777,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-112`)
+
 ### SA-112 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ab0d1e98) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2673,6 +3789,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-113`)
 
 ### SA-113 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 153f2715) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -2686,6 +3804,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-114`)
+
 ### SA-114 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 71947c90) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2698,6 +3818,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-115`)
+
 ### SA-115 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 66423371) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2709,6 +3831,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-116`)
+
 ### SA-116 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ab0d1e98) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2718,6 +3842,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-117`)
 
 ### SA-117 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 71947c90) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -2729,6 +3855,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-118`)
+
 ### SA-118 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 66423371) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2738,6 +3866,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-119`)
 
 ### SA-119 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from f44f4e30) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -2749,6 +3879,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-120`)
 
 ### SA-120 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 123471d8) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -2764,6 +3896,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-121`)
+
 ### SA-121 · 2026-12-17 09:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 17616096) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2776,6 +3910,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-122`)
+
 ### SA-122 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 7cdbcb2a) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2786,6 +3922,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-123`)
 
 ### SA-123 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from c41dd6f3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -2798,6 +3936,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-124`)
+
 ### SA-124 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 123471d8) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2807,6 +3947,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-125`)
 
 ### SA-125 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e0013d58) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -2820,6 +3962,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-126`)
+
 ### SA-126 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 7cdbcb2a) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -2829,6 +3973,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-127`)
 
 ### SA-127 · 2026-12-17 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e0013d58) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -2840,6 +3986,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-133`)
+
 ### SA-133 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 01 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2849,6 +3997,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-134`)
 
 ### SA-134 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 02 · Target: `type:image-generator workspace:inherit`
 
@@ -2860,6 +4010,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-135`)
+
 ### SA-135 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 03 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2869,6 +4021,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-136`)
 
 ### SA-136 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 04 · Target: `type:image-generator workspace:inherit`
 
@@ -2880,6 +4034,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-137`)
+
 ### SA-137 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 05 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2889,6 +4045,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-138`)
 
 ### SA-138 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 06 · Target: `type:image-generator workspace:inherit`
 
@@ -2900,6 +4058,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-139`)
+
 ### SA-139 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 07 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2909,6 +4069,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-140`)
 
 ### SA-140 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 08 · Target: `type:image-generator workspace:inherit`
 
@@ -2920,6 +4082,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-141`)
+
 ### SA-141 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 09 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2929,6 +4093,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-142`)
 
 ### SA-142 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 10 · Target: `type:image-generator workspace:inherit`
 
@@ -2940,6 +4106,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-143`)
+
 ### SA-143 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 11 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2949,6 +4117,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-144`)
 
 ### SA-144 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 12 · Target: `type:image-generator workspace:inherit`
 
@@ -2960,6 +4130,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-145`)
+
 ### SA-145 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 13 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2969,6 +4141,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-146`)
 
 ### SA-146 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 14 · Target: `type:image-generator workspace:inherit`
 
@@ -2980,6 +4154,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-147`)
+
 ### SA-147 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 15 · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
@@ -2989,6 +4165,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-148`)
 
 ### SA-148 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 16 · Target: `type:image-generator workspace:inherit`
 
@@ -3000,6 +4178,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-149`)
+
 ### SA-149 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 19c81c5c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3009,6 +4189,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-150`)
 
 ### SA-150 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 4bcfa8fa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3020,6 +4202,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-151`)
+
 ### SA-151 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 551f34f2) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3029,6 +4213,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-152`)
 
 ### SA-152 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from dc27d862) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3040,6 +4226,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-153`)
+
 ### SA-153 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 78701dd3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3049,6 +4237,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-154`)
 
 ### SA-154 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 515448e5) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3060,6 +4250,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-155`)
+
 ### SA-155 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 194c56b9) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3069,6 +4261,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-156`)
 
 ### SA-156 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 95c14709) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3080,6 +4274,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-157`)
+
 ### SA-157 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from abafb1aa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3090,6 +4286,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-158`)
+
 ### SA-158 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 89b2cb15) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3099,6 +4297,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-159`)
 
 ### SA-159 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 6d90212c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3112,6 +4312,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-160`)
+
 ### SA-160 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 3a614145) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3121,6 +4323,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-161`)
 
 ### SA-161 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 341dee2c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3132,6 +4336,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-162`)
+
 ### SA-162 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 19c81c5c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3141,6 +4347,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-163`)
 
 ### SA-163 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 29a35baa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3153,6 +4361,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-164`)
+
 ### SA-164 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 78701dd3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3162,6 +4372,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-165`)
 
 ### SA-165 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 551f34f2) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3173,6 +4385,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-166`)
+
 ### SA-166 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 89b2cb15) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3182,6 +4396,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-167`)
 
 ### SA-167 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 194c56b9) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3193,6 +4409,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-168`)
+
 ### SA-168 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 6d90212c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3202,6 +4420,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-168`)
 
 ### SA-168 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 95c14709) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3213,6 +4433,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-169`)
+
 ### SA-169 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 96a75937) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3222,6 +4444,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-170`)
 
 ### SA-170 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e3e990b0) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
@@ -3234,6 +4458,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-171`)
+
 ### SA-171 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 29a35baa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Delegated Prompt (verbatim):**
@@ -3243,6 +4469,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `dispatched`
 
 ---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-172`)
 
 ### SA-172 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e3e990b0) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
 

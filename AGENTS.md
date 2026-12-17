@@ -8,8 +8,8 @@
 - Put **ALL application code, scripts, Dockerfiles, and deployment configs** inside `app/` (zero `.md` files inside `app/`).
 
 ## 1. Log Every Human & Sub-Agent Prompt Verbatim (Non-Negotiable)
-1. Append every human prompt **verbatim** to [`docs/prompts/PROMPTS_LOG.md`](./docs/prompts/PROMPTS_LOG.md) at turn start and fill in its 1–3 line **Outcome** at turn end using a unique placeholder (`L-001`).
-2. Save **EVERY prompt delegated to ANY sub-agent or external CLI agent** (Antigravity `invoke_subagent`/`send_message`, OpenCode DeepSeek, Cline CLI) verbatim to [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](./docs/prompts/SUBAGENT_PROMPTS_LOG.md) (`P-021`, `P-022` — automated via `.agents/hooks/log-subagent-prompt.py` and `app/scripts/log-delegated-prompt.py`).
+1. Append every human prompt **verbatim** to [`docs/prompts/PROMPTS_LOG.md`](./docs/prompts/PROMPTS_LOG.md) at turn start and fill in its 1–3 line **Outcome** at turn end using a unique placeholder (`L-001`). Automation (OpenCode / Cline / Qwen / Antigravity): `python3 app/scripts/log-human-prompt.py --harness ... --model ... --effort ... --session ... --prompt ... --outcome ...` (uses `fcntl.flock`, auto-refreshes [`docs/prompts/by-category/`](./docs/prompts/by-category/README.md); see [`docs/prompts/PROMPT_LOGGING_RULE.md`](./docs/prompts/PROMPT_LOGGING_RULE.md), `opencode.json`, `.clinerules`).
+2. Save **EVERY prompt delegated to ANY sub-agent or external CLI agent** (Antigravity `invoke_subagent`/`send_message`, OpenCode DeepSeek, Qwen Colab, Cline CLI) verbatim to [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](./docs/prompts/SUBAGENT_PROMPTS_LOG.md) (`P-021`, `P-022` — automated via `.agents/hooks/log-subagent-prompt.py` and `app/scripts/log-delegated-prompt.py`, both `fcntl.flock`-locked). `app/scripts/categorize_prompts.py` parses **both** logs into `by-category/{opencode,qwen-colab,cline,antigravity}.md` with human + delegated sections.
 3. Export full session transcripts via `python3 app/scripts/export_ai_session.py --latest` into `docs/prompts/sessions/`.
 
 ## 2. Multi-Agent Orchestration & 5-Tier Model Routing

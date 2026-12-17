@@ -27,6 +27,9 @@ docs/autoresearch/*/run.log
 docs/autoresearch/*/results.tsv
 docs/autoresearch/*/BUDGET
 
+# Prompt-log flock lockfile (created at runtime by log-*-prompt.py)
+docs/prompts/.prompt-logs.lock
+
 # Python & OS
 __pycache__/
 *.pyc

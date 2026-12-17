@@ -1,0 +1,31 @@
+# Haat — Cline Rules (AGENTS.md + mandatory prompt logging)
+
+You are working in the Haat repository at the repository root.
+
+## 1. Follow AGENTS.md (mandatory)
+
+- Read and strictly follow [`AGENTS.md`](./AGENTS.md) before acting.
+- All Markdown documents live in `docs/`; all application code, scripts, Dockerfiles and deployment configs live in `app/`.
+- Never guess on ambiguity: ask the human first.
+- Commit your work on your branch before stopping, and update the required trackers in `docs/trackers/` when relevant.
+
+## 2. Log EVERY prompt verbatim (mandatory — AGENTS.md Rule 1)
+
+At the **start of every user-facing turn**, before any other action, append the user's prompt verbatim to `docs/prompts/PROMPTS_LOG.md` using the logging script:
+
+```bash
+python3 app/scripts/log-human-prompt.py \
+  --harness "Cline" \
+  --model "<exact model name / model-id>" \
+  --effort "<Low | Medium | High | XHigh | Default>" \
+  --session "${CLINE_SESSION_ID:-unknown}" \
+  --prompt "<the user's exact prompt, verbatim>" \
+  --outcome "<1-3 lines; omit or use _pending_ if not known yet>"
+```
+
+- For multi-line prompts, use `--prompt -` and pipe the exact prompt on stdin.
+- Do NOT edit `docs/prompts/PROMPTS_LOG.md` by hand. The script takes an exclusive `fcntl.flock`, allocates the next `P-NNN` ID safely under parallel calls, redacts secrets, appends the entry, and automatically refreshes `docs/prompts/by-category/` (`opencode.md`, `qwen-colab.md`, `cline.md`, `antigravity.md`).
+- Do not correct typos, translate, or summarize the prompt. Fill in the `**Outcome:**` line at the end of the turn.
+- If this Cline session was launched as a delegated worker by `app/scripts/run-cline-free.sh`, the runner already records that delegated prompt in `docs/prompts/SUBAGENT_PROMPTS_LOG.md` via `app/scripts/log-delegated-prompt.py`; do not duplicate that same prompt, but log any new direct human prompt with the command above.
+
+Full details: [`docs/prompts/PROMPT_LOGGING_RULE.md`](./docs/prompts/PROMPT_LOGGING_RULE.md).

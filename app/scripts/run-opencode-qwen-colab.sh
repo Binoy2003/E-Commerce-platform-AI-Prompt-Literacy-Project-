@@ -60,6 +60,10 @@ OUTPUT_LIMIT=$(( QWEN_COLAB_CONTEXT < 65536 ? QWEN_COLAB_CONTEXT / 4 : 32768 ))
 cat >"$CFG_FILE" <<JSON
 {
   "\$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "$REPO_ROOT/AGENTS.md",
+    "$REPO_ROOT/docs/prompts/PROMPT_LOGGING_RULE.md"
+  ],
   "provider": {
     "colab": {
       "npm": "@ai-sdk/openai-compatible",

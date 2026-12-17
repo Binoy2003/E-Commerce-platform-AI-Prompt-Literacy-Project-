@@ -1,61 +1,83 @@
-# Delegated AI Prompts — Categorized Index
+# AI Prompts — Categorized Index
 
-> **Auto-generated** by [`app/scripts/categorize_prompts.py`](../../../app/scripts/categorize_prompts.py) from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Do not edit by hand — re-run the script (or log a prompt via `app/scripts/log-delegated-prompt.py`, which refreshes automatically).
+> **Auto-generated** by [`app/scripts/categorize_prompts.py`](../../../app/scripts/categorize_prompts.py) from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md) (human prompts) and [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md) (delegated prompts). Do not edit by hand — re-run the script (or log a prompt via `app/scripts/log-human-prompt.py` / `app/scripts/log-delegated-prompt.py`, which refresh automatically).
 
-This folder splits every delegated prompt (`SA-NNN`) recorded in the source log into one Markdown file per agent category. Every entry keeps its original ID, timestamp, harness, model, effort, role, target, dispatch status, and verbatim prompt text.
+This folder splits every recorded prompt — human main-harness prompts (`P-NNN`) and delegated sub-agent / CLI worker prompts (`SA-NNN`) — into one Markdown file per harness category, with clear Human and Delegated sections and counts. Every entry keeps its original header fields and verbatim prompt text.
 
-- **Total delegated prompts:** 174 (SA-001 – SA-173)
-- **Generated:** 2026-12-17 11:26 (+06:00)
-- **Source log (never modified here):** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
+- **Total prompts:** 247 (73 human `P-NNN` + 174 delegated `SA-NNN`)
+- **Human prompt IDs:** P-001 – P-072 · **Delegated prompt IDs:** SA-001 – SA-173
+- **Generated:** 2026-12-17 11:33 (+06:00)
+- **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
 
-| Category | File | Entries | Entry IDs | Models |
-|---|---|---:|---|---|
-| OpenCode CLI / DeepSeek | [`opencode.md`](./opencode.md) | 6 | SA-128, SA-129, SA-130, SA-131, SA-132, SA-173 | `opencode/deepseek-v4.1-flash-free` |
-| Qwen Colab (Tier-0) | [`qwen-colab.md`](./qwen-colab.md) | 2 | SA-100, SA-101 | `colab/qwen3.5-35b-a3b-int4` |
-| Cline CLI (Tier-0B) | [`cline.md`](./cline.md) | 0 | — | — |
-| Antigravity sub-agents | [`antigravity-subagents.md`](./antigravity-subagents.md) | 166 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+158 more) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-hydrogen-medium`, `gemini-3.5-flash-lite`, `gemini-4-neon-xhigh` |
-| **Total** | — | **174** | SA-001 – SA-173 | — |
+| Category | Harness tag | File | Human | Delegated | Total | Entry IDs | Models |
+|---|---|---|---:|---:|---:|---|---|
+| OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 1 | 6 | 7 | P-072 (P) · SA-128 – SA-173 (SA) | `opencode/deepseek-v4.1-flash-free`, `deepseek-v4.1-flash-free` |
+| Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 2 | 2 | — (P) · SA-100 – SA-101 (SA) | `colab/qwen3.5-35b-a3b-int4` |
+| Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 0 | 0 | — (P) · — (SA) | — |
+| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 72 | 166 | 238 | P-001 – P-071 (P) · SA-001 – SA-172 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `Gemini 4 Hydrogen (Medium)`, `gemini-4-neon-xhigh`, `claude-opus-5-5-high`, `gemini-4-hydrogen-medium`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
+| **Total** | — | — | **73** | **174** | **247** | P-001 – P-072 (P) · SA-001 – SA-173 (SA) | — |
 
 ## Category breakdown
 
-### OpenCode CLI / DeepSeek — `opencode.md` (6)
+### OpenCode — `opencode.md` (7 total: 1 human + 6 delegated)
 
-Prompts delegated to the free OpenCode CLI worker (`opencode/deepseek-v4.1-flash-free`, Tier-0A). See [`opencode.md`](./opencode.md).
+All prompts for the OpenCode harness — human main-harness prompts (`P-NNN`) and delegated worker prompts (`SA-NNN`, `opencode/deepseek-v4.1-flash-free`, Tier-0A). See [`opencode.md`](./opencode.md).
+
+| Source | Entries | Entry IDs |
+|---|---:|---|
+| Human prompts (`P-NNN`) | 1 | P-072 |
+| Delegated prompts (`SA-NNN`) | 6 | SA-128, SA-129, SA-130, SA-131, SA-132, SA-173 |
 
 | Model | Entries |
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 6 |
+| `deepseek-v4.1-flash-free` | 1 |
 
-### Qwen Colab (Tier-0) — `qwen-colab.md` (2)
+### Qwen Colab (Tier-0) — `qwen-colab.md` (2 total: 0 human + 2 delegated)
 
-Prompts delegated to Qwen3.5-35B-A3B served by vLLM on Colab A100 via the OpenCode CLI (Tier-0). See [`qwen-colab.md`](./qwen-colab.md).
+All prompts for the Qwen harness — Qwen3.5-35B-A3B served by vLLM on Colab A100 via the OpenCode CLI (human + delegated). See [`qwen-colab.md`](./qwen-colab.md).
+
+| Source | Entries | Entry IDs |
+|---|---:|---|
+| Human prompts (`P-NNN`) | 0 | — |
+| Delegated prompts (`SA-NNN`) | 2 | SA-100, SA-101 |
 
 | Model | Entries |
 |---|---:|
 | `colab/qwen3.5-35b-a3b-int4` | 2 |
 
-### Cline CLI (Tier-0B) — `cline.md` (0)
+### Cline (Tier-0B) — `cline.md` (0 total: 0 human + 0 delegated)
 
-Prompts delegated to the free Cline CLI agent. See [`cline.md`](./cline.md).
+All prompts for the Cline harness — human main-harness prompts and delegated free Cline CLI worker prompts (Tier-0B). See [`cline.md`](./cline.md).
 
 _No entries yet._
 
-### Antigravity sub-agents — `antigravity-subagents.md` (166)
+### Antigravity (human + sub-agents) — `antigravity.md` (238 total: 72 human + 166 delegated)
 
-Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` (Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies). See [`antigravity-subagents.md`](./antigravity-subagents.md).
+All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`) plus sub-agent prompts sent via `invoke_subagent` and `send_message` (`SA-NNN`: Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies). See [`antigravity.md`](./antigravity.md).
+
+| Source | Entries | Entry IDs |
+|---|---:|---|
+| Human prompts (`P-NNN`) | 72 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+64 more) |
+| Delegated prompts (`SA-NNN`) | 166 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+158 more) |
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
+| `Gemini 4 Hydrogen (Medium)` | 38 |
+| `gemini-4-neon-xhigh` | 26 |
+| `claude-opus-5-5-high` | 7 |
 | `gemini-4-hydrogen-medium` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
-| `gemini-4-neon-xhigh` | 2 |
+| `Gemini 4 Neon (High)` | 1 |
+| `Gemini 4 Neon (Medium)` | 1 |
+| `gemini-4-neon-medium` | 1 |
 
-| Role | Entries |
+| Role (delegated) | Entries |
 |---|---:|
 | subagent reply | 46 |
 | subagent message | 45 |
@@ -137,8 +159,8 @@ Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` 
 python3 app/scripts/categorize_prompts.py
 ```
 
-`app/scripts/log-delegated-prompt.py` (used by the Antigravity `PostToolUse` hook `.agents/hooks/log-subagent-prompt.py` and by the OpenCode / Qwen-Colab / Cline runners) calls this script automatically after appending each new `SA-NNN` entry.
+`app/scripts/log-delegated-prompt.py` and `app/scripts/log-human-prompt.py` call this script automatically after appending each new `SA-NNN` / `P-NNN` entry. The Antigravity `PostToolUse` hook `.agents/hooks/log-subagent-prompt.py` and the OpenCode / Qwen-Colab / Cline runners use `log-delegated-prompt.py`; direct OpenCode / Cline / Qwen main-harness sessions use `log-human-prompt.py` (configured in `opencode.json` and `.clinerules`).
 
 ---
 
-_Category files in this folder:_ [`opencode.md`](./opencode.md) · [`qwen-colab.md`](./qwen-colab.md) · [`cline.md`](./cline.md) · [`antigravity-subagents.md`](./antigravity-subagents.md)
+_Category files in this folder:_ [`opencode.md`](./opencode.md) · [`qwen-colab.md`](./qwen-colab.md) · [`cline.md`](./cline.md) · [`antigravity.md`](./antigravity.md)

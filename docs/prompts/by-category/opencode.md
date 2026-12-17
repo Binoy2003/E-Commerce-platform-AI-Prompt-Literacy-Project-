@@ -1,47 +1,91 @@
-# OpenCode CLI / DeepSeek Prompts
+# OpenCode Prompts (Human + Delegated)
 
-> **Auto-generated** by [`app/scripts/categorize_prompts.py`](../../../app/scripts/categorize_prompts.py) from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Do not edit by hand — re-run the script (or log a prompt via `app/scripts/log-delegated-prompt.py`, which refreshes automatically).
+> **Auto-generated** by [`app/scripts/categorize_prompts.py`](../../../app/scripts/categorize_prompts.py) from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md) (human prompts) and [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md) (delegated prompts). Do not edit by hand — re-run the script (or log a prompt via `app/scripts/log-human-prompt.py` / `app/scripts/log-delegated-prompt.py`, which refresh automatically).
 >
-> Prompts delegated to the free OpenCode CLI worker (`opencode/deepseek-v4.1-flash-free`, Tier-0A).
+> All prompts for the OpenCode harness — human main-harness prompts (`P-NNN`) and delegated worker prompts (`SA-NNN`, `opencode/deepseek-v4.1-flash-free`, Tier-0A).
 
-- **Category:** OpenCode CLI / DeepSeek
-- **Entries in this file:** 6
-- **Entry IDs:** SA-128 – SA-173
-- **Share of all delegated prompts:** 6 / 174
-- **Generated:** 2026-12-17 11:26 (+06:00)
-- **Index:** [`README.md`](./README.md) · **Source log:** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
+- **Category:** OpenCode
+- **Harness tag:** `OpenCode`
+- **Entries in this file:** 7
+- **Human prompts (`P-NNN`):** 1
+- **Delegated prompts (`SA-NNN`):** 6
+- **Entry IDs:** P-072 (human) · SA-128 – SA-173 (delegated)
+- **Share of all prompts:** 7 / 247
+- **Generated:** 2026-12-17 11:33 (+06:00)
+- **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 6** (SA-128 – SA-173)
+**Total entries: 7** — 1 human (`P-NNN`) + 6 delegated (`SA-NNN`)
+
+### Counts by source
+
+| Source | Entries |
+|---|---:|
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 1 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 6 |
+
+### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 6 |
+| `deepseek-v4.1-flash-free` | 1 |
+
+### Counts by harness tag
+
+| Harness tag | Entries |
+|---|---:|
+| `OpenCode` | 7 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 6 |
+| `OpenCode` | 1 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 6 |
+| `Default` | 7 |
 
-### Counts by dispatch status
+### Counts by status
 
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 6 |
+| `logged (human prompt)` | 1 |
 
-## Entries
+## Human Prompts (`P-NNN`) — 1
 
-_Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), the verbatim blockquoted prompt, and the dispatch status exactly as recorded in the source log._
+_Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
 ---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-072`)
+
+### P-072 · 2026-12-17 11:33 (+06:00) · Harness: `OpenCode` · Model: `DeepSeek V4.1 Flash 1214 Free (deepseek-v4.1-flash-free)` · Effort: `Default` · Session `ses_d7d8546f7ffeMJmRaWh0DwtrTQ`
+
+**Prompt (verbatim):**
+
+> Fix prompt logging and categorization so OpenCode, Cline, and Qwen harnesses ALWAYS update prompt files properly (both when used directly as the main harness AND when used as delegated workers):
+> 1) Add fcntl.flock file locking in app/scripts/log-delegated-prompt.py (and fix any duplicate SA-168 ID if safe, or ensure future SA-NNN IDs never collide under parallel calls).
+> 2) Create app/scripts/log-human-prompt.py (--harness, --model, --effort, --session, --prompt, --outcome) with fcntl.flock that appends a P-NNN entry to docs/prompts/PROMPTS_LOG.md and automatically refreshes docs/prompts/by-category/.
+> 3) Update app/scripts/categorize_prompts.py so it parses BOTH docs/prompts/SUBAGENT_PROMPTS_LOG.md AND docs/prompts/PROMPTS_LOG.md (tagging each entry's Harness: OpenCode, Cline, Qwen, Antigravity) so docs/prompts/by-category/{opencode,qwen-colab,cline,antigravity}.md include ALL prompts for that harness/model (human + delegated) with clear sections & counts, and regenerate docs/prompts/by-category/.
+> 4) Add .clinerules (for Cline CLI/extension) and opencode.json (pointing instructions to AGENTS.md + prompt logging rule using app/scripts/log-human-prompt.py) at repo root so OpenCode, Cline, and Qwen automatically follow AGENTS.md and log every prompt into PROMPTS_LOG.md + by-category/.
+> 5) Test app/scripts/categorize_prompts.py and app/scripts/log-human-prompt.py --help (without polluting real logs). Do NOT edit docs/prompts/PROMPTS_LOG.md directly with fake entries.
+
+**Outcome:** Added fcntl.flock locking to [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py) (future SA-NNN IDs safe under parallel calls; historical duplicate SA-168 left untouched per append-only rule), created [log-human-prompt.py](app/scripts/log-human-prompt.py) with flock + auto-refresh, upgraded [categorize_prompts.py](app/scripts/categorize_prompts.py) to merge PROMPTS_LOG.md + SUBAGENT_PROMPTS_LOG.md into by-category/{opencode,qwen-colab,cline,antigravity}.md with harness tags and Human/Delegated sections, added [.clinerules](.clinerules), [opencode.json](opencode.json), and [PROMPT_LOGGING_RULE.md](docs/prompts/PROMPT_LOGGING_RULE.md), wired Qwen runner instructions, and verified parallel writes + regeneration in temp tests.
+
+## Delegated Prompts (`SA-NNN`) — 6
+
+_Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-128`)
 
 ### SA-128 · 2026-12-17 09:50 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-glass-catalog) · Target: `worktree:p1-5-glass-catalog`
 
@@ -57,6 +101,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-129`)
+
 ### SA-129 · 2026-12-17 09:59 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-smooth-animations) · Target: `worktree:p1-5-smooth-animations`
 
 **Delegated Prompt (verbatim):**
@@ -69,6 +115,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `completed (exit 0)`
 
 ---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-130`)
 
 ### SA-130 · 2026-12-17 10:14 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-100plus-products) · Target: `worktree:p1-5-100plus-products`
 
@@ -83,6 +131,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 
 ---
 
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-131`)
+
 ### SA-131 · 2026-12-17 10:23 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-manual-product-panel) · Target: `worktree:p1-5-manual-product-panel`
 
 **Delegated Prompt (verbatim):**
@@ -96,6 +146,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `completed (exit 0)`
 
 ---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-132`)
 
 ### SA-132 · 2026-12-17 10:29 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-categorize-prompts) · Target: `worktree:p1-5-categorize-prompts`
 
@@ -115,6 +167,8 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Dispatch Status:** `completed (exit 0)`
 
 ---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-173`)
 
 ### SA-173 · 2026-12-17 11:26 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-unique-product-images) · Target: `worktree:p1-5-unique-product-images`
 
