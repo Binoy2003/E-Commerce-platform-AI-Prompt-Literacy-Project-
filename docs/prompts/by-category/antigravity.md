@@ -11,7 +11,7 @@
 - **Delegated prompts (`SA-NNN`):** 172
 - **Entry IDs:** P-001 – P-079 (human) · SA-001 – SA-184 (delegated)
 - **Share of all prompts:** 252 / 265
-- **Generated:** 2026-12-17 12:18 (+06:00)
+- **Generated:** 2026-12-17 12:21 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
@@ -1184,7 +1184,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > You can add multiple variants of a product in the modal Of each product, you can add colors or sizes or something like that which fits the most. .
 
-**Outcome:** _pending_P077_
+**Outcome:** Offloaded to `builder-lite` (`flash`, `934253b3`, after Colab Qwen / DeepSeek / Cline `exit 42`/abort): created idempotent [0007_multi_variants_catalog.sql](app/src/db/migrations/0007_multi_variants_catalog.sql) (+304 variants & inventory rows across all 108 active products = 4 variants each, applied to Postgres), updated [demo-catalog.ts](app/src/modules/catalog/demo-catalog.ts), [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts), and [queries.ts](app/src/modules/catalog/queries.ts), and built shared [BagContext.tsx](app/src/components/BagContext.tsx), [BagDrawer.tsx](app/src/components/BagDrawer.tsx), and [ProductQuickViewModal.tsx](app/src/components/ProductQuickViewModal.tsx) with interactive variant chips, dynamic BDT price/stock updates, and Bag integration across Home, `/shop`, and `/products/[slug]`. Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets`, 64 unit tests PASS; rebuilt Docker stack on `:3005`.
 
 ---
 

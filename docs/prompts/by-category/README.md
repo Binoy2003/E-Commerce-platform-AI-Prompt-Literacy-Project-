@@ -6,7 +6,7 @@ This folder splits every recorded prompt — human main-harness prompts (`P-NNN`
 
 - **Total prompts:** 265 (80 human `P-NNN` + 185 delegated `SA-NNN`)
 - **Human prompt IDs:** P-001 – P-079 · **Delegated prompt IDs:** SA-001 – SA-184
-- **Generated:** 2026-12-17 12:18 (+06:00)
+- **Generated:** 2026-12-17 12:21 (+06:00)
 - **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
