@@ -2276,3 +2276,35 @@
 > 3. Also verify that `SHTasin` is logged into GitHub in that Chrome instance, then let us know to retry opening `https://github.com/login/device` with code `8078-D667`.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-096 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: Colab Browser Setup Helper · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open https://colab.research.google.com/ in the browser.
+> 1. Check if the browser is connected and logged into the user's Google account in Colab.
+> 2. If you cannot connect to the browser (e.g. DevToolsActivePort error) or if Colab is not logged in, STOP immediately and report the exact error/state.
+> 3. If logged in, create a new notebook (or open a fresh notebook), open Runtime -> Change runtime type, check if A100 GPU and High-RAM are available and select them, and report back that the notebook is ready for the cell code. Do NOT guess or invent anything.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-097 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 8052b8f8) · Target: `recipient:93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Delegated Prompt (verbatim):**
+
+> Browser connection failed immediately on `list_pages`. Stopped per instructions.
+>
+> Exact error:
+> `Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.`
+> `Cause: Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort`
+> `Cause: ENOENT: no such file or directory, open '/home/tasin/.config/google-chrome/DevToolsActivePort'`
+>
+> State & Troubleshooting needed:
+> - Chrome remote debugging is not active or Chrome is not running with remote debugging enabled for `/home/tasin/.config/google-chrome/`.
+> - User action required: Open Chrome, navigate to `chrome://inspect/#remote-debugging` and enable remote debugging (or ensure Chrome is running with remote debugging enabled so `DevToolsActivePort` exists), then verify no conflicting processes are holding the port.
+
+**Dispatch Status:** `dispatched`
