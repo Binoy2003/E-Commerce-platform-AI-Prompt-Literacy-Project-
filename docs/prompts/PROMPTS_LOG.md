@@ -479,3 +479,13 @@
 > tell me what i have to give it to the mcp to full work
 
 **Outcome:** Called `open_colab_browser_connection` via `colab-mcp` — it connected (`true`) and unlocked 8 notebook tools (`get_cells`, `add_code_cell`, `add_text_cell`, `update_cell`, `delete_cell`, `move_cell`, `run_code_cell`). Ran a GPU/RAM check on the connected Colab runtime (`lIYdn1woOS1n`): currently attached to a **CPU-only 12 GiB RAM** runtime (no GPU). Informed the user of the exact steps needed in Colab (`Runtime -> Change runtime type -> A100 GPU + High-RAM`, and Drive/HF_TOKEN if needed) so we can deploy & test `qwen4_vllm_server.py` via `colab-mcp`.
+
+---
+
+### P-047 · 2026-12-17 08:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> do make the qwen thing full working.. do a simple task from this project using that
+
+**Outcome:** Re-checked the connected Colab runtime via `colab-mcp` (`run_code_cell` on `lIYdn1woOS1n`): it is still a CPU-only 12 GiB RAM runtime (`nvidia-smi` empty). Since `colab-mcp` has no runtime-switcher tool and `Qwen4-35B-A3B-FP8` requires an A100 GPU, reported the exact blocker and asked the user to switch **Runtime → Change runtime type → A100 GPU + High-RAM** in Colab so we can deploy, test, and run a project task on it.
