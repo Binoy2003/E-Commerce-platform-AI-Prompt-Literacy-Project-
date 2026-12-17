@@ -9,7 +9,7 @@
 ## Entry Template
 
 ```markdown
-### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Session `<conversation-id>` · Model: <human-readable model name>
+### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Harness: `<harness name>` · Model: `<human-readable model name (model-id)>` · Effort: `Default` · Session `<conversation-id>`
 
 **Prompt (verbatim):**
 
@@ -20,7 +20,7 @@
 
 ---
 
-### P-001 · 2026-12-15 13:52 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (Medium)
+### P-001 · 2026-12-15 13:52 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (Medium) (gemini-4-neon-medium)` · Effort: `Medium` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -30,7 +30,7 @@
 
 ---
 
-### P-002 · 2026-12-15 13:58 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Claude Opus 5.5 (High)
+### P-002 · 2026-12-15 13:58 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -42,7 +42,7 @@
 
 ---
 
-### P-003 · 2026-12-15 14:01 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-003 · 2026-12-15 14:01 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -52,7 +52,7 @@
 
 ---
 
-### P-004 · 2026-12-15 14:12 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-004 · 2026-12-15 14:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -62,7 +62,7 @@
 
 ---
 
-### P-005 · 2026-12-15 14:12 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-005 · 2026-12-15 14:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -72,7 +72,7 @@
 
 ---
 
-### P-006 · 2026-12-15 14:13 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-006 · 2026-12-15 14:13 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -82,7 +82,7 @@
 
 ---
 
-### P-007 · 2026-12-15 14:15 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-007 · 2026-12-15 14:15 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -92,7 +92,7 @@
 
 ---
 
-### P-008 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-008 · 2026-12-15 14:16 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -102,7 +102,7 @@
 
 ---
 
-### P-009 · 2026-12-15 14:16 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-009 · 2026-12-15 14:16 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -112,7 +112,7 @@
 
 ---
 
-### P-010 · 2026-12-15 14:19 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-010 · 2026-12-15 14:19 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -122,7 +122,7 @@
 
 ---
 
-### P-011 · 2026-12-15 14:28 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-011 · 2026-12-15 14:28 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -132,7 +132,7 @@
 
 ---
 
-### P-012 · 2026-12-15 14:30 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-012 · 2026-12-15 14:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -142,7 +142,7 @@
 
 ---
 
-### P-013 · 2026-12-15 14:32 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-013 · 2026-12-15 14:32 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -152,7 +152,7 @@
 
 ---
 
-### P-014 · 2026-12-15 14:50 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-014 · 2026-12-15 14:50 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -162,7 +162,7 @@
 
 ---
 
-### P-015 · 2026-12-15 14:51 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-015 · 2026-12-15 14:51 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -172,7 +172,7 @@
 
 ---
 
-### P-016 · 2026-12-15 14:54 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-016 · 2026-12-15 14:54 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -182,7 +182,7 @@
 
 ---
 
-### P-017 · 2026-12-15 14:56 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-017 · 2026-12-15 14:56 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -192,7 +192,7 @@
 
 ---
 
-### P-018 · 2026-12-15 14:57 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-018 · 2026-12-15 14:57 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -202,7 +202,7 @@
 
 ---
 
-### P-019 · 2026-12-15 15:00 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-019 · 2026-12-15 15:00 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -212,7 +212,7 @@
 
 ---
 
-### P-020 · 2026-12-15 15:02 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-020 · 2026-12-15 15:02 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -222,7 +222,7 @@
 
 ---
 
-### P-021 · 2026-12-15 15:04 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-021 · 2026-12-15 15:04 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -232,7 +232,7 @@
 
 ---
 
-### P-022 · 2026-12-15 15:07 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-022 · 2026-12-15 15:07 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -242,7 +242,7 @@
 
 ---
 
-### P-023 · 2026-12-15 15:11 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-023 · 2026-12-15 15:11 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
@@ -252,10 +252,783 @@
 
 ---
 
-### P-024 · 2026-12-15 18:46 (+06:00) · Session `173c116f-8fb8-4949-8778-48780cdc7275` · Model: Gemini 4 Neon (XHigh)
+### P-024 · 2026-12-15 18:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Prompt (verbatim):**
 
 > continue your job... and finish the unfinished jobs from the previous prompts
 
 **Outcome:** Fixed Phase 0 tracker drift and re-verified primary market stats (`P1-11`: Baymard 70.22%/39–40%, Worldpay 56% wallets, Adobe Analytics +42%→+60% AI conversion), then executed **Phase 1 Core Foundation** and **Phase 1.5 Pre-Frontend Visual Demo** on `feat/p1-next-scaffold`: built Next.js 15.5.29 + strict TS + `BRAND_ASSETS.md` tokens (0 raw hex) + `next-intl` en/bn + 8-division/64-district/486-upazila BD geo + Drizzle Postgres 16 with **21/21 tables Force-RLS** + Auth.js v5 with Postgres IP/email rate limiting & strict per-request CSP nonces (`25/25` scripts matched, 0 leaked headers) + 11 bespoke 35mm Bangladeshi WebP editorial/product photos (all under 80/140 KB budgets) + ambient WebM/MP4 hero film + interactive Demo live on Docker Compose (`http://localhost:3005`, ~105 MiB RAM); passed all 3 clean-session gates (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), saved Scout #1 proposal ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md)), merged cleanly to `main`, and updated all trackers/transcripts awaiting human visual sign-off (`P1.5-03`).
+
+---
+
+### P-025 · 2026-12-15 18:52 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> put all the assests on the project
+
+**Outcome:** Populated and wired all **45/45** planned visual assets under `app/public/assets/` (`brand/` SVGs + `1200×630` `og-image.webp`, 5 illustrated category banners, 3 documentary maker stills + lazy 4:5 WebM/MP4 loops including newly generated Dhamrai Brass artisan & Handicrafts photography, 12 product hero+macro WebPs so all 6 products have hover-macro inspection, 9:16 mobile hero video + `<picture>` LCP art direction, and 4 Nakshi Kantha empty-state SVGs), migrated all 4 font families (`Fraunces`, `Inter`, `Noto Serif Bengali`, `Hind Siliguri`) to 6 self-hosted `next/font/local` WOFF2s (`L-014`) for 100% offline builds, added `0003_demo_seed_assets_and_makers.sql` (Banik Brass attribution + macro rows), localized `[...rest]` 404, WCAG maker pause toggle, tightened CSP `font-src 'self'` + `/assets/*.svg` sandbox headers, and hardened `check-assets-budget.mjs`; rebuilt live Docker (`http://localhost:3005`, `45/45` HTTP 200, `7/7` RLS, `19/19` unit, Chromium 159 font/mobile checks) and passed all 3 clean-session gates (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`) on `feat/p1-5-complete-assets` (merge to `main` paused to avoid bundling concurrent session `4a5187bf`'s unverified `P-029`–`P-031` Colab worker commits).
+
+---
+
+### P-026 · 2026-12-15 20:08 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> im having token shortage issue here. i have have google ai pro subscription... so can i run qwen4 35b a3b with full context in it and make the best ai models in antigravity to work as a orchestration and the qwen model will do the jobs. only verfications will be done by the antigravity models. is it possible? if yes how much token per second will i get with the full context of the model... i need the best output of the model with the best thourghput... 
+
+**Outcome:** Advisory only, no code changed. Checked the hardware: Ryzen 5 PRO 4650U, about 7 GB RAM, no discrete GPU, so a 35B-A3B model can't run locally, and Google AI Pro doesn't include GPU compute for self-hosting. Laid out the workable setups: a hosted Qwen API or a rented 24–48 GB GPU, called through the existing OpenCode/Cline CLI routing, with Antigravity used only to orchestrate and verify. Gave rough, unbenchmarked tok/s estimates.
+
+---
+
+### P-027 · 2026-12-15 20:10 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> give me the answers
+
+**Outcome:** Gave short direct answers to P-026. Running it locally: no (about 7 GB RAM, no GPU). Running it with Google AI Pro: no (no GPU compute included). Orchestration: yes, through the OpenCode/Cline CLI pointed at a hosted Qwen API or a rented GPU. Speed with a full context: roughly 30–150 tok/s depending on the host.
+
+---
+
+### P-028 · 2026-12-15 20:12 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> i have google colab with a100 with it with 200 compute... i want to use the. my antigravity models will be the orchestrator and the colabs qwen models will be the works. antigravity models passes the work to the qwen models it do the works and antigravity models will verify them. is it doable?
+
+**Outcome:** Confirmed it's doable with this setup: vLLM serving Qwen3.5-35B-A3B on the Colab A100 (OpenAI-compatible, protected by an API key), a Cloudflare tunnel, OpenCode pointed at that endpoint, and Antigravity orchestrating and verifying. Explained what fits on a 40 GB vs 80 GB card, gave rough speeds, estimated the 200 units at roughly 15–18 A100 hours, and listed the Colab session and terms caveats. Offered to build the notebook and wrapper script once the user confirms the card size and model name.
+
+---
+
+### P-029 · 2026-12-15 20:15 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> it will be 80gb and the model will be qwen4 35b a3b. you can use it with mtp and quantized version but you can use the lower quantized version till its output makes disturb
+
+**Outcome:** Confirmed online that Qwen4-35B-A3B exists (official FP8, built-in MTP, 1M context) and corrected my earlier doubt. Built the Tier-0 Colab worker: `app/scripts/colab/qwen4_vllm_server.py` (vLLM, FP8 + MTP, context/KV fallback ladder, Drive weight cache, API key, Cloudflare tunnel), `app/scripts/run-opencode-qwen-colab.sh` (OpenCode runner, exit-42 failover, delegated-prompt logging) and `app/scripts/qwen-colab-check.py` (tok/s, needle, tool-call and coding checks with a fp8-vs-int4 ADOPT/KEEP verdict). Wrote the runbook `docs/plan/27-colab-qwen4-worker.md` and added Tier-0 to the AGENTS.md routing. Syntax-checked only; nothing has run on Colab yet.
+
+---
+
+### P-030 · 2026-12-15 20:21 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> will the model will be downloaded to the drive and colab will be using it so that i dont have to download it again and again?
+
+**Outcome:** Yes. Reworked the weight caching in `app/scripts/colab/qwen4_vllm_server.py`. The first session downloads from Hugging Face to the local SSD and starts serving, then copies the weights to `MyDrive/haat-models/<repo>/` in the background, writing a `.haat-complete` marker last. Later sessions copy from Drive to the local SSD with no re-download, and vLLM always loads from the local SSD rather than reading through the Drive mount. This replaces the earlier HF_HOME-on-Drive approach, which depended on symlinks.
+
+---
+
+### P-031 · 2026-12-15 20:25 (+06:00) · Harness: `Antigravity` · Model: `Claude Opus 5.5 (High) (claude-opus-5-5-high)` · Effort: `High` · Session `4a5187bf-0ff0-4e8d-8973-f3c283aa2378`
+
+**Prompt (verbatim):**
+
+> so can we make it like this after running this script one time it will download all the things of it in drive and fully setup it and when we run colab again it will auto fetch it from drive and run it so it dont have to download anything more. so we can save our time... and it will have its full context
+
+**Outcome:** _pending_P031_
+
+---
+
+### P-032 · 2026-12-15 18:55 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> on the prompt logs for main agent and sub agents add the harness name and the model name it has used. and i have told you to use opencode and cline where possible are you doing that?
+
+**Outcome:** Backfilled explicit `Harness` and transcript-verified exact `Model` names across all 32 main entries in [`PROMPTS_LOG.md`](./PROMPTS_LOG.md) and all 93 sub-agent entries in [`SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (0 unresolved), upgraded [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py), [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py), [`.agents/skills/log-ai-session/SKILL.md`](../../.agents/skills/log-ai-session/SKILL.md), and the 3 OpenCode/Cline wrapper scripts (`run-opencode-deepseek.sh`, `run-opencode-qwen-colab.sh`, `run-cline-free.sh`) to log `Harness` + exact `Model` automatically (plus fixed OpenCode `--worktree=`), gave an honest answer confirming OpenCode/Cline were not yet invoked in `P-024`/`P-025`, verified BOTH `/home/tasin/.opencode/bin/opencode` (`v2.5.1` with `opencode/deepseek-v4.1-flash-free`) and `/usr/bin/cline` (`v3.0.76`) ARE installed on the host (hidden inside sandbox), and recorded [`L-015`](../trackers/LESSONS_LEARNED.md) + updated [`HANDOFF.md`](../trackers/HANDOFF.md).
+
+---
+
+### P-033 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (High)` · Effort: `High` · Session `173c116f-8fb8-4949-8778-48780cdc7275`
+
+**Prompt (verbatim):**
+
+> we have to save tokens. we be running out of tokens soon
+
+**Outcome:** Activated **Token-Saver Mode** in [`AGENTS.md`](../../AGENTS.md) and [`HANDOFF.md`](../trackers/HANDOFF.md): offload all builder/coding/test/seed/i18n/doc work first to free external workers (Colab Qwen4 → OpenCode DeepSeek Free → Cline CLI Free), restrict Antigravity strictly to lean orchestration and verification (short line-range reads, concise responses, no redundant full-file reads, batched verification on minor diffs), and recommended `/compact` or a fresh session via `HANDOFF.md` to drop accumulated context overhead.
+
+---
+
+### P-034 · 2026-12-17 08:13 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> help me to add github to this project... in git cli i have another id login.... the  repo is on another... help me with that
+
+**Outcome:** Inspected `.git/config` and `~/.gitconfig` (`origin` is already `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` with `user.name=ShahriarHasan`, and global Git uses `/home/tasin/.local/bin/gh auth git-credential`). Provided two clean multi-account solutions (`gh auth login` + `gh auth switch --user SHTasin`, or a repo-scoped SSH key via `core.sshCommand` / repo-scoped PAT store) so the other `gh` account stays intact.
+
+---
+
+### P-035 · 2026-12-17 08:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> i cant get login with the brower when using gh auth login... use the chromium. i have gh logged in there. you do the login thing with the gh cli
+
+**Outcome:** Checked host `gh auth status` (`hacksawn` active), started `gh auth login --hostname github.com --git-protocol https --web` (`task-26`, device code `8078-D667`), and invoked the `browser` subagent; `chrome_devtools` MCP could not attach to Chromium (looks for Chrome's `DevToolsActivePort`), so gave the user `https://github.com/login/device` + `8078-D667` to authorize in Chromium.
+
+---
+
+### P-036 · 2026-12-17 08:20 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> done
+
+**Outcome:** Device login (`task-26`) completed and switched active `gh` account to `SHTasin` (alongside `hacksawn`); post-commit auto-push succeeded, pushing `feat/p1-5-complete-assets` (40 commits, `05f2c08`) to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`.
+
+---
+
+### P-037 · 2026-12-17 08:24 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (Medium)` · Effort: `Medium` · Session `8631d7a0-d8d4-402c-90c8-0d3647fef6ef`
+
+**Prompt (verbatim):**
+
+> im running out of tokens very fast... you make sure that i should spend less token without losing the quality of the work... can you do that for me? and also reminder that i have told you to use opencode deepseek model and cline free best models to do your task as sub agents. did you remember that? 
+
+**Outcome:** Confirmed **Token-Saver Mode (`P-033`)** and the verified host external-worker chain (`app/scripts/run-opencode-qwen-colab.sh` → `app/scripts/run-opencode-deepseek.sh` → `app/scripts/run-cline-free.sh`, run outside sandbox per `L-015`) are active in `AGENTS.md` and `HANDOFF.md`. Outlined the exact zero-quality-loss token-saving rules I will enforce (offload coding/scaffolding/tests/docs to free external workers, bounded file reads, terse replies, single clean-session merge-gate per feature/PR) plus quick user-side tips (`/compact` and fresh chats per feature).
+
+---
+
+### P-038 · 2026-12-17 08:25 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> do one thing on the sub agents prompt and the prompt log also add the harness name, model, effort to it. is this thing already done before?
+
+**Outcome:** Confirmed that `Harness` and `Model` were already added in `P-032`, while `Effort` was not yet a separate field. Added `Effort` (`--effort` / `infer_effort()`) to [`app/scripts/log-delegated-prompt.py`](../../app/scripts/log-delegated-prompt.py), [`.agents/hooks/log-subagent-prompt.py`](../../.agents/hooks/log-subagent-prompt.py), [`.agents/skills/log-ai-session/SKILL.md`](../../.agents/skills/log-ai-session/SKILL.md), and the 3 external worker scripts (`run-opencode-qwen-colab.sh`, `run-opencode-deepseek.sh`, `run-cline-free.sh`), and backfilled `Effort` across all 39 main entries in [`PROMPTS_LOG.md`](./PROMPTS_LOG.md) and all 95 sub-agent entries in [`SUBAGENT_PROMPTS_LOG.md`](./SUBAGENT_PROMPTS_LOG.md) (syntax checks passed).
+
+---
+
+### P-039 · 2026-12-17 08:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> and i also want you to use the @[/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/scripts/colab/qwen4_vllm_server.py] from my colab.. i have logged into this account in chromium. you setup it there and make sure you use it the most for the works... you make sure it uses the best output from the compute time. deploy it now test it. then add it to the main workflow... and in prompt log or in subagent log if it has been used mention it there also
+
+**Outcome:** Inspected [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py), [`docs/plan/27-colab-qwen4-worker.md`](../plan/27-colab-qwen4-worker.md), and confirmed `app/.env.qwen-colab` does not exist yet. Delegated Colab setup to the `browser` subagent (`SA-096`), which was blocked because `chrome_devtools` MCP could not find `/home/tasin/.config/google-chrome/DevToolsActivePort` (`ENOENT`). Reported the block and gave the user both options (enable remote debugging or paste the cell in Chromium and share the 4 `app/.env.qwen-colab` lines so we can test with `qwen-colab-check.py` and route via `run-opencode-qwen-colab.sh`).
+
+---
+
+### P-040 · 2026-12-17 08:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> is there any extention need for using the chromium browser for antigravity?
+
+**Outcome:** Answered that no browser extension is needed for `chrome_devtools` MCP: it connects via Chrome DevTools Protocol (`DevToolsActivePort`) at `/home/tasin/.config/google-chrome/DevToolsActivePort`, which is why it did not attach to Chromium (`~/.config/chromium/`) without remote debugging / Chrome path configuration.
+
+---
+
+### P-041 · 2026-12-17 08:33 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> fix this issue and do the job
+
+**Outcome:** Reported clearly that I am blocked from modifying host browser profiles (`~/.config/google-chrome/` / `~/.config/chromium/`) or enabling remote debugging on the user's behalf (outside workspace scope & requires explicit user action in `chrome://inspect/#remote-debugging`). Provided the exact user-side steps to either attach Chromium/Chrome or paste `app/scripts/colab/qwen4_vllm_server.py` into Colab directly.
+
+---
+
+### P-042 · 2026-12-17 08:34 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> i have allowed it chrome://inspect/#remote-debugging
+
+**Outcome:** Resumed `browser` subagent (`SA-097`) after user enabled `chrome://inspect/#remote-debugging`; `list_pages` still failed with `ENOENT: /home/tasin/.config/google-chrome/DevToolsActivePort` because Chromium stores `DevToolsActivePort` under `~/.config/chromium/` rather than `~/.config/google-chrome/`. Reported the exact cause and both quick options (symlink `~/.config/chromium` → `~/.config/google-chrome` or paste `qwen4_vllm_server.py` in Colab directly).
+
+---
+
+### P-043 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> find colab mcp and you will fix it using mcp
+
+**Outcome:** Searched Agent Marketplace (`search_marketplace` for `colab`, `google colab`, `jupyter`, `notebook`, `gpu`, `python`: 0 Colab plugins) and searched the web, finding Google's official open-source Colab MCP server [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`uvx git+https://github.com/googlecolab/colab-mcp`). Verified `uvx`/`uv` is not installed in the sandbox PATH and no `.mcp.json` exists yet, so MCP cannot be live-loaded mid-session without installing `uv` + configuring/reloading Antigravity MCP + OAuth; provided the exact `colab-mcp` config and reminded of the 1-minute manual Colab paste option.
+
+---
+
+### P-044 · 2026-12-17 08:36 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> install the mcp
+
+**Outcome:** Installed standalone `uv`/`uvx` (`0.13.17`) into `/home/tasin/.local/bin/`, built and verified [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`colab-mcp --help` exited 0), and registered `"colab-mcp"` in `/home/tasin/.gemini/config/mcp_config.json`. Antigravity needs an MCP reload/restart to expose the new `colab-mcp` tools in-session.
+
+---
+
+### P-045 · 2026-12-17 08:42 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> is it fully setuped?
+
+**Outcome:** Verified `list_resources(ServerName="colab-mcp")` succeeded (`MCP server colab-mcp does not have any resources`), confirming `colab-mcp` is installed and running in Antigravity. Reported honestly that `colab-mcp` is ready (needs a fresh chat to expose its tools in the session's tool schema), while `qwen4_vllm_server.py` has not yet been deployed to Colab and `app/.env.qwen-colab` does not exist yet.
+
+---
+
+### P-046 · 2026-12-17 08:43 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> tell me what i have to give it to the mcp to full work
+
+**Outcome:** Called `open_colab_browser_connection` via `colab-mcp` — it connected (`true`) and unlocked 8 notebook tools (`get_cells`, `add_code_cell`, `add_text_cell`, `update_cell`, `delete_cell`, `move_cell`, `run_code_cell`). Ran a GPU/RAM check on the connected Colab runtime (`lIYdn1woOS1n`): currently attached to a **CPU-only 12 GiB RAM** runtime (no GPU). Informed the user of the exact steps needed in Colab (`Runtime -> Change runtime type -> A100 GPU + High-RAM`, and Drive/HF_TOKEN if needed) so we can deploy & test `qwen4_vllm_server.py` via `colab-mcp`.
+
+---
+
+### P-047 · 2026-12-17 08:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> do make the qwen thing full working.. do a simple task from this project using that
+
+**Outcome:** Re-checked the connected Colab runtime via `colab-mcp` (`run_code_cell` on `lIYdn1woOS1n`): it is still a CPU-only 12 GiB RAM runtime (`nvidia-smi` empty). Since `colab-mcp` has no runtime-switcher tool and `Qwen4-35B-A3B-FP8` requires an A100 GPU, reported the exact blocker and asked the user to switch **Runtime → Change runtime type → A100 GPU + High-RAM** in Colab so we can deploy, test, and run a project task on it.
+
+---
+
+### P-048 · 2026-12-17 08:47 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> done
+
+**Outcome:** Attempted `run_code_cell` on `lIYdn1woOS1n` via `colab-mcp`, which was canceled while Colab was still provisioning/connecting the new A100 runtime.
+
+---
+
+### P-049 · 2026-12-17 08:49 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> it shows still connecting
+
+**Outcome:** Checked `get_cells` via `colab-mcp` (connection alive; cell `lIYdn1woOS1n` is empty after runtime switch). Explained that A100 provisioning in Colab normally takes ~15–60s ("Connecting..." until RAM/Disk bars appear) and asked the user to reply once the green connected indicator appears.
+
+---
+
+### P-050 · 2026-12-17 08:50 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> it is connected... its showing that i have 84gb ram and 40gb vram... can our model run on this?
+
+**Outcome:** Verified via `colab-mcp` that Colab provisioned **`NVIDIA A100-SXM4-40GB` (40,960 MiB VRAM, 83 GiB RAM)** and checked exact HuggingFace weights (`Qwen/Qwen4-35B-A3B-FP8` is **56.03 GiB**; user chose `Qwen/Qwen3.5-35B-A3B-GPTQ-Int4` at **22.74 GiB**). Deployed `qwen4_vllm_server.py` on Colab A100 (`vllm 0.35.0`, `ctx=262,144`, `mtp=2`, Cloudflare tunnel), saved `app/.env.qwen-colab`, ran `app/scripts/qwen-colab-check.py --label int4-40gb` (**240.8 tok/s** decode, **1.26s** TTFT, `tool_call_ok: True`, **116,887-token needle PASS**, **10/12** coding tasks), fixed `app/scripts/run-opencode-qwen-colab.sh` (`--standalone` flag), and ran a real Vitest edge-case task on Colab Qwen (`SA-101` in `SUBAGENT_PROMPTS_LOG.md`), adding 22 tests to `app/src/lib/__tests__/format.test.ts` (**37 passed**, 7 skipped).
+
+---
+
+### P-051 · 2026-12-17 08:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> make sure when i model is not used.. it auto turn off to save compute... 
+
+**Outcome:** Added idle auto-shutdown (`QWEN_IDLE_TIMEOUT_S`, default `900s` / 15 min, `0` = off) to [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) (`python3 -m py_compile` passed): monitors `"POST /v1/"` request count + `Running: N reqs` in `/content/vllm.log`, waits until Google Drive backup finishes (`DRIVE SAVE DONE`), then kills `tunnel`/`vllm` and calls `google.colab.runtime.unassign()` so compute billing stops automatically. Also started the same idle watchdog (`PID 10512`) on the live Colab runtime (`DRIVE SAVE DONE` confirmed).
+
+---
+
+### P-052 · 2026-12-17 09:18 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> did you added to the md file to use qwen4 model to do tasks?
+
+**Outcome:** Confirmed that [`AGENTS.md`](../../AGENTS.md) (Section 2 Tier-0 + Token-Saver Mode) and [`docs/trackers/HANDOFF.md`](../trackers/HANDOFF.md) already instruct all AI agents to route builder tasks first to `app/scripts/run-opencode-qwen-colab.sh`. Updated [`docs/plan/27-colab-qwen4-worker.md`](../plan/27-colab-qwen4-worker.md) and [`HANDOFF.md`](../trackers/HANDOFF.md) with today's verified 40 GB A100 setup (`Qwen/Qwen3.5-35B-A3B-GPTQ-Int4`, `240.8 tok/s`, `colab-mcp`, `--standalone`, `QWEN_IDLE_TIMEOUT_S=900`).
+
+---
+
+### P-053 · 2026-12-17 09:20 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> did you saved the model the settings and everything related to it in drive?
+> and will it use it again on the next session? so it dont have to waste time?
+
+**Outcome:** Checked `/content/drive/MyDrive/haat-qwen` via `colab-mcp` and caught that `drive.mount()` inside the detached `subprocess.Popen` had skipped Drive backup. Immediately ran the Drive backup from the IPython kernel cell (`state.json`, `cloudflared`, `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, and `models/Qwen3.5-35B-A3B-GPTQ-Int4` — 3 items copying now while `idle_watchdog.py` waits for `DRIVE SAVE DONE`), and patched [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) with `if not os.path.ismount("/content/drive"):` so future runs reuse the mounted Drive cleanly with zero internet re-downloads.
+
+---
+
+### P-054 · 2026-12-17 09:22 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> and i also see that the notebook has not been saved... so that it can be used in future... and can you now save all the things on the drive? so that i dont have to waste the compute
+
+**Outcome:** Saved the reusable Colab notebook [`haat_qwen_colab.ipynb`](../../app/scripts/colab/qwen4_vllm_server.py) directly to Google Drive (`/content/drive/MyDrive/Colab Notebooks/haat_qwen_colab.ipynb` and `/content/drive/MyDrive/haat-qwen/haat_qwen_colab.ipynb`) along with the latest `qwen4_vllm_server.py` (13,831 bytes, `6ca4967`), `state.json`, `cloudflared` (39M), `venv-py3.13.tar` (8.9G), and `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`. Confirmed `models/Qwen3.5-35B-A3B-GPTQ-Int4` (22.74 GiB) is actively copying to Drive while `idle_watchdog.py` (`PID 10512`) waits for `DRIVE SAVE DONE` before auto-unassigning the runtime.
+
+---
+
+### P-055 · 2026-12-17 09:24 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> the model isnt saved yet
+
+**Outcome:** Verified on Colab via `colab-mcp`: `drive_save.log` now reports **`DRIVE SAVE DONE`**, `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4.complete` is **`True`**, and the Drive model folder is **23G** (alongside `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, `cloudflared`, `state.json`, `qwen4_vllm_server.py`, and `haat_qwen_colab.ipynb`).
+
+---
+
+### P-056 · 2026-12-17 09:26 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> i see that the model file in 0kb
+
+**Outcome:** Verified all 14 `.safetensors` shards (`00001-of-00014` through `00014-of-00014`, 1.4G–3.6G each, 23G total) inside `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4/`. Clarified that the `0 KB` file is `Qwen3.5-35B-A3B-GPTQ-Int4.complete`, which is intentionally an empty completion-marker file next to the model folder.
+
+---
+
+### P-057 · 2026-12-17 09:27 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> you go to my drive and check... i think it hasnt been done properly
+
+**Outcome:** Audited Google Drive on Colab via `colab-mcp`: all files are present locally on `/content/drive/MyDrive/haat-qwen/` (`models/Qwen3.5-35B-A3B-GPTQ-Int4` `23G`, `venv-py3.13.tar` `8.9G`, `cloudflared` `39M`, `qwen4_vllm_server.py` `14K`, `state.json`, `haat_qwen_colab.ipynb`), and `df -h /content/drive` shows `73G` used. Identified why Google Drive Web UI still shows `0 KB`: the Drive FUSE daemon (`/opt/google/drive/drive`, PID 1476, `8.7%` CPU) is still actively uploading the ~32 GB queue to Google's servers in the background, so the runtime must stay alive until FUSE finishes flushing.
+
+---
+
+### P-058 · 2026-12-17 09:29 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> so in the mean time can i use it with my coding agents?
+
+**Outcome:** Confirmed **yes**: while Google Drive FUSE uploads in the background on CPU, vLLM + the Cloudflare tunnel remain 100% live on the A100 GPU and can be used immediately via `./app/scripts/run-opencode-qwen-colab.sh` or any OpenAI-compatible client using `app/.env.qwen-colab` (which also keeps the 15-minute idle watchdog active).
+
+---
+
+### P-059 · 2026-12-17 09:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> So now tell me where we left our work and what you want me to do. 
+
+**Outcome:** Reviewed [HANDOFF.md](docs/trackers/HANDOFF.md), [REMAINING.md](docs/trackers/REMAINING.md), recent [PROMPTS_LOG.md](docs/prompts/PROMPTS_LOG.md) entries (`P-056`–`P-058`), and git/Docker status; summarized current project state (Phase 1.5 visual demo verified, Colab Qwen3.5 worker + Drive backup just completed on `feat/p1-5-complete-assets`) and listed the immediate human actions needed before Phase 2.
+
+---
+
+### P-060 · 2026-12-17 09:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> I have logged into my GitHub account. You can now push it as usual. 
+
+**Outcome:** Pushed `main` (`045f3ea`) to `origin/main` (`git push -u origin main`) and cleared `H-01` in [REMAINING.md](docs/trackers/REMAINING.md) (`63` -> `62` remaining) and [HANDOFF.md](docs/trackers/HANDOFF.md); `feat/p1-5-complete-assets` is already synced with `origin`.
+
+---
+
+### P-061 · 2026-12-17 09:33 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Now tell me one after one what I have to do. Give me the first one. 
+
+**Outcome:** Presented the first required human step (`P1.5-03`: inspect and sign off on the Phase 1.5 Pre-Frontend Visual Demo, plus starting the local Docker stack on `:3005` if not already running) before unlocking Phase 2.
+
+---
+
+### P-062 · 2026-12-17 09:33 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Spin it, I want to see it. 
+
+**Outcome:** Started the local Docker Compose stack (`PORT=3005 docker compose up -d`) and verified `http://localhost:3005/api/health` returns `200` (`database: ok`, `mode: isolated_demo`) for human visual inspection (`P1.5-03`).
+
+---
+
+### P-063 · 2026-12-17 09:35 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You update the MD file and make sure you do as much as job done by the Qwen model. You should less spend your token unless it's very necessary. 
+
+**Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-063`) to enforce Strict Qwen-First & Token-Saver Mode: offload as much work as possible to Colab Qwen (`app/scripts/run-opencode-qwen-colab.sh`) first and restrict Antigravity token spend strictly to lean orchestration and necessary final verification.
+
+---
+
+### P-064 · 2026-12-17 09:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, the website looks cool, but I need more products and more categories in it and need more images of products. And for the logo, you use some AI images there. Make the header and footer portion glass style. Make it more attractive. And after doing that, you give me the second thing that you need me. 
+
+**Outcome:** Generated 10 new AI images via `image-generator` (AI brand logo + 3 category banners + 6 products), converted to 16 compressed WebP assets (`a81344c`), and offloaded coding/SQL/UI to OpenCode DeepSeek (`SA-128`, `34e93f5`, after Colab Qwen `exit 42`): added `0004_demo_seed_more_catalog.sql` (8 categories, 12 products with hero+macro), AI logo in [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx), and token-only glassmorphism header/footer in [globals.css](app/src/app/globals.css)/[Footer.tsx](app/src/components/Footer.tsx). Rebuilt & verified live Docker stack on `:3005` (`lint`, `typecheck`, `check:no-hex`, `check:assets`, 37 unit tests PASS).
+
+---
+
+### P-065 · 2026-12-17 09:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Add smooth animation to the whole UI. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-129`, `c16182c`, after Colab Qwen `exit 42`): added token-driven GPU-accelerated motion system in [globals.css](app/src/app/globals.css) (`--ease-haat`, `--dur-fast/med/slow`, stagger/scroll reveals, drawer/modal/toast entrances, badge float/shimmer, press/focus micro-interactions, and `prefers-reduced-motion: reduce` fallback) across [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx), [Footer.tsx](app/src/components/Footer.tsx), [AccountPortal.tsx](app/src/components/AccountPortal.tsx), [ThemeToggle.tsx](app/src/components/ThemeToggle.tsx), [LocaleSwitcher.tsx](app/src/components/LocaleSwitcher.tsx), and [BrandWordmark.tsx](app/src/components/BrandWordmark.tsx). Rebuilt live Docker stack on `:3005`; `lint`, `typecheck`, `check:no-hex`, `check:assets`, and 37 unit tests PASS.
+
+---
+
+### P-066 · 2026-12-17 10:02 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> In my website there should be 100+ products. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-130`, `e842c3e`, after Colab Qwen `exit 42`): added `0005_demo_seed_100plus_products.sql` (+96 bilingual Bangladeshi artisan products = **108 active products** across all 8 categories, 114 variants, 192 hero+macro `product_images`), expanded [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts) & [queries.ts](app/src/modules/catalog/queries.ts), and added bilingual search + 8-category filter + 12/page "Load more" pagination in [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (474 refs), 40 unit tests, and 7/7 live Postgres RLS tests PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+### P-067 · 2026-12-17 10:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You make sure you can make a panel where I can also manually insert products. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-131`, `8344222`, after Colab Qwen `exit 42`): built RLS-protected `POST /api/seller/products` ([route.ts](app/src/app/api/seller/products/route.ts), [seller-product-schema.ts](app/src/lib/seller-product-schema.ts) with Zod, `auth()`, `asUser()`, rate limit, and same-origin guard) and bilingual glassmorphic [ManualProductPanel.tsx](app/src/components/ManualProductPanel.tsx) at `/[locale]/seller/products/new` (plus header & [AccountPortal.tsx](app/src/components/AccountPortal.tsx) links and 1-click Seller/Admin demo persona switcher). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (499 refs), 50 unit tests, live Postgres RLS inserts, and `/en/seller/products/new` -> 200; rebuilt Docker stack on `:3005`.
+
+---
+
+### P-068 · 2026-12-17 10:27 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> opencode, cline, qwen all things prompts should be in the md file based on there catagories. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-132`, `2c6748b`, after Colab Qwen `exit 42`): created [categorize_prompts.py](app/scripts/categorize_prompts.py) and generated categorized prompt logs under [docs/prompts/by-category/](docs/prompts/by-category/README.md) (`opencode.md` = 5, `qwen-colab.md` = 2, `cline.md` = 0, `antigravity-subagents.md` = 125; 132/132 entries verified byte-for-byte), updated [docs/prompts/README.md](docs/prompts/README.md), and wired [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py) to auto-refresh `by-category/` on every new `SA-NNN`.
+
+---
+
+### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> My Google Colab Qwen model is turned off because you don't use it properly, so make sure you use it properly so that we can do the proper utilization of it. 
+
+**Outcome:** Checked Colab via `colab-mcp` (`open_colab_browser_connection: true`, `get_cells` shows a blank/new notebook). Explained that `qwen4_vllm_server.py` auto-unassigns after `QWEN_IDLE_TIMEOUT_S=900` (15m idle) and `colab-mcp` cannot switch GPU runtime types or open Drive notebooks; gave the exact 2-step wake-up (`MyDrive/haat-qwen/haat_qwen_colab.ipynb` on A100 High-RAM) so we can read `QWEN_COLAB_*` via `colab-mcp` and keep Qwen as our primary worker.
+
+---
+
+### P-070 · 2026-12-17 10:37 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> And make sure when you need the Qwen model, if the collab session is off, you should turn it on and use it. 
+
+**Outcome:** Added the **Colab Qwen Auto-Wake Rule (`P-070`)** to [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md): whenever `run-opencode-qwen-colab.sh` returns `exit 42`, orchestrators must first attempt to wake Colab via `colab-mcp` (`open_colab_browser_connection` -> `get_cells` -> `run_code_cell` -> sync `app/.env.qwen-colab`) before failing over to OpenCode DeepSeek / Cline.
+
+---
+
+### P-071 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> On this website, you have created many products, but they don't have proper images for them. Make those images and replace the same copied images. Make sure the images should be matched with their titles. 
+
+**Outcome:** Generated 3 Jamdani WebPs via `image-generator` (`9c7de9e`) before Nano Banana hit its 4h quota (`HTTP 429`), then offloaded to OpenCode DeepSeek (`SA-173`, `47a350e`): created [fetch_unique_product_images.py](app/scripts/fetch_unique_product_images.py) to fetch 93 unique title-matched Creative Commons photos via Openverse, converted all 96 expanded products into **192 distinct 900×900 WebP files** (`-hero.webp` + `-macro.webp`, all `<= 79,992` bytes), updated `0005_demo_seed_100plus_products.sql`, [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts), and live Postgres `product_images` (`192|192` distinct URLs, 0 mismatches). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (254 assets, 499 refs), and 50 unit tests PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+### P-072 · 2026-12-17 11:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> The prompt files are not properly updated when we use other harnesses or models rather than anti-gravities. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-174`, `40e12bd`): added `fcntl.flock` locking to [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py), created [log-human-prompt.py](app/scripts/log-human-prompt.py) for non-Antigravity harnesses, updated [categorize_prompts.py](app/scripts/categorize_prompts.py) to index BOTH human (`P-NNN`) + delegated (`SA-NNN`) prompts across `opencode.md`, `qwen-colab.md`, `cline.md`, and `antigravity.md` (`248` total entries), and added [.clinerules](.clinerules), [opencode.json](opencode.json), and [PROMPT_LOGGING_RULE.md](docs/prompts/PROMPT_LOGGING_RULE.md) so OpenCode, Cline, and Qwen always log and categorize prompts automatically.
+
+---
+
+### P-073 · 2026-12-17 11:36 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Make sure the Qwen model on Colab automatically wakes up with the call. No need to have a human in between it. 
+
+**Outcome:** Attempted zero-human Colab Qwen wake-up via `browser` subagent (`4f98ed47`): `chrome_devtools` reported `BLOCKED` (`DevToolsActivePort` missing — Chrome remote debugging not enabled at `chrome://inspect/#remote-debugging`), and `colab-mcp` still sees a blank notebook. Documented the exact 1-time setup (`chrome://inspect/#remote-debugging` OR keeping `haat_qwen_colab.ipynb` open for `colab-mcp`) so future auto-wake runs with zero human intervention.
+
+---
+
+### P-074 · 2026-12-17 11:38 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> This website should be a multi-page website. And make sure there are different types of users: the vendors, the sellers, the admins, the managers, the people of the vendors, etc., different types of peoples. You find the user list, make sure it's versatile, and then modify the plan and then implement them. Make sure they have different different panels of them.And also, they should have different types of accesses based on their roles. Modify them in the plan after making the plan.  
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-179`, `b8494c5`): updated plan docs (`06-data-model.md`, `07-api-and-rls.md`, `09-ux-and-pages.md`, `TODO.md`, `REMAINING.md`, [DEC-002.md](docs/decisions/DEC-002.md)) and implemented a **multi-page 6-role RBAC platform** (`customer`, `seller`, `vendor_staff`, `manager`, `support`, `admin`): Force-RLS migration `0006_rbac_multi_roles_and_staff.sql` + `vendor_staff_members` + 6 seeded personas, [rbac.ts](app/src/lib/rbac.ts), shared glassmorphic [SiteHeader.tsx](app/src/components/SiteHeader.tsx), multi-page storefront (`/shop`, `/products/[slug]`, `/makers`), 5 role-specific panels (`/seller`, `/vendor-staff`, `/manager`, `/support`, `/admin`), and guarded APIs (`/api/rbac/*`, `/api/admin/users/role`). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets`, 64 unit tests, 7/7 live RLS tests, and production build PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> My Google Colab Qwen model is turned off because you don't use it properly, so make sure you use it properly so that we can do the proper utilization of it. 
+
+**Outcome:** Checked Colab via `colab-mcp` (`open_colab_browser_connection: true`, `get_cells` shows a blank/new notebook). Explained that `qwen4_vllm_server.py` auto-unassigns after `QWEN_IDLE_TIMEOUT_S=900` (15m idle) and `colab-mcp` cannot switch GPU runtime types or open Drive notebooks; gave the exact 2-step wake-up (`MyDrive/haat-qwen/haat_qwen_colab.ipynb` on A100 High-RAM) so we can read `QWEN_COLAB_*` via `colab-mcp` and keep Qwen as our primary worker.
+
+---
+
+### P-075 · 2026-12-17 11:40 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> I want my Qwen model to run automatically when it has been called by these agents. I don't want a human to be a middleman between these agent and my collapsed Qwen model. Can you do that for me? Tell me what you need, I will give it to you. The main reason of this is because the queen model is running on Colab, gets shut down after some time of inactivity. If it goes shut down automatically, then it should be turned on automatically also by the call of AI agents. If you need some kind of API key or something like that, let me know. I will help you with that so that my coding agents don't get stopped while using these models in my Colab.
+
+**Outcome:** Verified current state (`colab-mcp` connected only to a blank notebook `lIYdn1woOS1n`; Chromium running without remote debugging enabled). Explained why Google Colab has no public REST API key to boot A100 runtimes and listed the exact 2 prerequisites needed from the user (`chrome://inspect/#remote-debugging` enabled in signed-in Chromium + the `haat_qwen_colab.ipynb` Colab URL, plus optional `CLOUDFLARE_TUNNEL_TOKEN`) to wire zero-human auto-wake into [run-opencode-qwen-colab.sh](app/scripts/run-opencode-qwen-colab.sh).
+
+---
+
+### P-076 · 2026-12-17 11:44 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> i have turned on the number 1 and for no2 i dont have the url of it... but i have this drive https://drive.google.com/drive/folders/15mG777IZvusDqvh7_mHFIoLc6SqJOaCI?usp=sharing
+>
+> The files for this model are saved on my drive and the settings also for it. You can use those when it gets turned on, so to set the time. If there is a better option than that, you can help me with that.
+
+**Outcome:** Located `haat_qwen_colab.ipynb` (`1HFI2ahhl1jJcA16AivqSuWFHKY02pcPy`) in the Drive folder via Chromium CDP (`~/.config/chromium/DevToolsActivePort`). Built [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) (zero-dep Node.js CDP auto-wake, `900s` timeout) and integrated it into [run-opencode-qwen-colab.sh](app/scripts/run-opencode-qwen-colab.sh). Verified end-to-end: auto-connected A100 High-RAM, restored from Drive, synced `app/.env.qwen-colab`, and passed `SA-181` smoke test (`QWEN_AUTOWAKE_OK`).
+
+---
+
+### P-077 · 2026-12-17 12:01 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You can add multiple variants of a product in the modal Of each product, you can add colors or sizes or something like that which fits the most. .
+
+**Outcome:** Offloaded to `builder-lite` (`flash`, `934253b3`, after Colab Qwen / DeepSeek / Cline `exit 42`/abort): created idempotent [0007_multi_variants_catalog.sql](app/src/db/migrations/0007_multi_variants_catalog.sql) (+304 variants & inventory rows across all 108 active products = 4 variants each, applied to Postgres), updated [demo-catalog.ts](app/src/modules/catalog/demo-catalog.ts), [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts), and [queries.ts](app/src/modules/catalog/queries.ts), and built shared [BagContext.tsx](app/src/components/BagContext.tsx), [BagDrawer.tsx](app/src/components/BagDrawer.tsx), and [ProductQuickViewModal.tsx](app/src/components/ProductQuickViewModal.tsx) with interactive variant chips, dynamic BDT price/stock updates, and Bag integration across Home, `/shop`, and `/products/[slug]`. Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets`, 64 unit tests PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+### P-078 · 2026-12-17 12:08 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> Do everything yourself. Every time I have to press allow for the debugging thing on Chrome. I don't want to do that every time. Can you make that thing also automated?
+
+**Outcome:** Updated [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) to auto-launch and connect to a dedicated Chromium profile (`~/.config/chromium-colab-qwen` on `--remote-debugging-port=9223`), which eliminates Chrome's per-connection "Allow remote debugging?" popup permanently (verified `/json/version` responds without any prompt) while keeping `DevToolsActivePort` as fallback. Note: sign into Google once in that dedicated Chromium window when it first opens.
+
+---
+
+### P-079 · 2026-12-17 12:12 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `dd2dcf25-081a-4fe1-b820-c8e75bda0ba5`
+
+**Prompt (verbatim):**
+
+> so it will do the task automatically write?
+
+**Outcome:** Confirmed the full zero-human auto-wake flow: once signed into Google once in the dedicated ~/.config/chromium-colab-qwen profile, run-opencode-qwen-colab.sh -> wake-qwen-colab.mjs automatically wakes Colab A100, syncs app/.env.qwen-colab, and runs Qwen tasks with zero Allow popups.
+
+---
+
+### P-080 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Some of the images don't fit with the product details. You have to make it using nanonets and replace them.
+
+**Outcome:** **Outcome:** Nano Banana (`ddbfbcd5`) hit HTTP 429 (`2h17m31s` cooldown remaining), so `builder-lite` (`41ccdcb4`) audited `.openverse-credits.json`, hardened [fetch_unique_product_images.py](app/scripts/fetch_unique_product_images.py) (strict title-only matching, `score >= 16.0`), re-fetched all **37** mismatched products (`93/93` unique URLs/hashes, `<= 80,000` bytes), and queued 10 approximate items for Nano Banana in [image-audit-mismatches.md](docs/benchmarks/image-audit-mismatches.md). Verified: `check:assets`, `lint`, `typecheck`, `check:no-hex`, and 64 unit tests PASS.
+
+---
+
+### P-081 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use colabs qwen model
+
+**Outcome:** _pending_P081_
+
+---
+
+### P-082 · 2026-12-17 12:25 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> run it on my main chromium profile there i have signed with the main gmail. so will be sign in to my colab. modify the code like that
+
+**Outcome:** **Outcome:** Updated [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) to default `CHROMIUM_PROFILE` to `~/.config/chromium` (the user's main signed-in Chromium profile) and prefer `DevToolsActivePort` on the running main Chromium instance before spawning a new process; tested live connection.
+
+---
+
+### P-083 · 2026-12-17 12:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i colab is not waking up... you have failed to wake it up and use it... your main job is now to fix it first.. then you can do the other jobs
+
+**Outcome:** **Outcome:** Fixed Drive OAuth + `.output_area` scraping in [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) (added `Target.activateTarget`, `"Connect to Google Drive"` dialog click, `accounts.google.com` OAuth popup `"Continue"` handler, and `.output_area` extraction); Colab Qwen A100 booted from Drive and synced to `app/.env.qwen-colab`.
+
+---
+
+### P-084 · 2026-12-17 12:32 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i see that the models are not loaded yet...not using
+
+**Outcome:** **Outcome:** Inspected live Colab tab via CDP and observed Drive restore (`117s`) + 23 GB model copy (`344s`) + `vLLM 0.35.0` startup completing on `058C881BC85D76315C647B9740681A10`.
+
+---
+
+### P-085 · 2026-12-17 12:55 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i think the model is up
+
+**Outcome:** **Outcome:** Confirmed Colab Qwen (`qwen3.5-35b-a3b-int4`, `ctx=262144`) is live at `https://crest-linear-template-after.trycloudflare.com/v1`, synced `app/.env.qwen-colab`, and verified `/v1/models` returns `200 OK`.
+
+---
+
+### P-086 · 2026-12-17 12:58 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> make sure after you run it successfully you should keep the code.. so that it dont have to modify each time
+
+**Outcome:** Confirmed [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) fixes are permanently committed and pushed (`b58a9e4`) so zero repeated edits are needed.
+
+---
+
+### P-087 · 2026-12-17 12:58 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> and use the qwen model
+
+**Outcome:** **Outcome:** Executed on **Colab Qwen (`qwen3.5-35b-a3b-int4`, `SA-192`, `407f670`)**: created [bd-delivery.test.ts](app/src/lib/__tests__/bd-delivery.test.ts) (43 unit tests for BD zones, free-shipping threshold, second-seller discount, and edge cases). Verified: `pnpm lint`, `pnpm typecheck`, and `pnpm test:run` (107 passed, 7 skipped) PASS.
+
+---
+
+### P-088 · 2026-12-17 13:05 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Till this part, you have built many things. You have to go for the testing, finding for features, finding for unfinished features, fix them, or if in any feature you can think that it can be modified or the real-world program doesn't work like that, you can also modify them and leave them on the plan and to-do. After you're done by doing all of these things, then start building. After building, you test them and run on the loop.
+
+**Outcome:** **Outcome:** Ran 3-agent clean-session audit (`TESTER`, `BUG_FINDER`, `FEATURE_FINDER`), updated plans/trackers (`06-data-model.md`, `TODO.md`, `REMAINING.md`), and ran 3 build+verify loops: Colab Qwen (`SA-199`, `SA-200`, `SA-203`) + `builder-lite` (`0fe00edb`, `b0bf5911`) + final 2-P1 surgical fixes (`rate-limit.ts` bodyless `DELETE`, multi-seller `shipments` in `orders/queries.ts` & `track/client.tsx`). Resolved all 8 P0s and all 9 P1s (0 P0 / 0 P1 remaining): `0008_rls_security_hardening.sql` applied, `/checkout` + `/track` + `/api/checkout` live, `lint`, `typecheck`, `check:no-hex`, `check:assets`, 107 unit tests, and 7/7 live RLS tests PASS.
+
+---
+
+### P-089 · 2026-12-17 13:06 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> use qwen where possilbe
+
+**Outcome:** Confirmed Colab Qwen () will execute all upcoming plan updates, bug fixes, and feature builds once the 3 parallel audit subagents report back.
+
+---
+
+### P-090 · 2026-12-17 13:44 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use DeepSeek at first, and then qwen if DeepSeek is out of token, then you can use Cline.
+
+**Outcome:** **Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-090`) to route free external workers in order: **1st → OpenCode DeepSeek** (`run-opencode-deepseek.sh`) → **2nd → Colab Qwen** (`run-opencode-qwen-colab.sh`, auto-waking via `wake-qwen-colab.mjs`) → **3rd → Cline CLI** (`run-cline-free.sh`) → **4th → Antigravity lower models**.
+
+---
+
+### P-091 · 2026-12-17 13:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> do opencode first, then cline then qwen
+
+**Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-091`): **1st -> OpenCode DeepSeek**, **2nd -> Cline CLI**, **3rd -> Colab Qwen**, **4th -> Antigravity lower models**.
+
+---
+
+### P-092 · 2026-12-17 13:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> push it to the github
+
+**Outcome:** **Outcome:** Committed and pushed `feat/p1-5-complete-assets` (including `0008_rls_security_hardening.sql`, `AGENTS.md`, `HANDOFF.md` routing `P-091`, and all prompt logs `P-088`–`P-092`) to `origin`. Colab Qwen Job 2 (`task-621`) is finishing in its isolated worktree and will be pushed next.
+
+---
+
+### P-093 · 2026-12-17 14:00 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Do git push frequently.
+
+**Outcome:** Pushed `feat/p1-5-complete-assets` to `origin` and will add `[push]` on commits going forward so every commit auto-pushes immediately.
+
+---
+
+### P-094 · 2026-12-17 15:18 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> make the scroll of the pages from fast to smooth slow
+
+**Outcome:** Created `app/src/components/SmoothScroll.tsx` (frame-rate independent damped wheel scroll, `prefers-reduced-motion` safe, dialog/inner-scroll aware) and mounted `<SmoothScroll />` in `app/src/app/[locale]/layout.tsx`; verified lint, typecheck, design-token, asset, unit tests, and Docker build.
+
+---
+
+### P-095 · 2026-12-17 15:19 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> qwen model working or using?
+
+**Outcome:** Answered routing status (DeepSeek running first per P-091; Colab Qwen on standby for fallback)
+
+---
+
+### P-096 · 2026-12-17 15:41 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Add the instruction to how to install it in Docker with one command and make it runnable. It will be on the GitHub README or in the front page.
+
+**Outcome:** Added a "Run in Docker (One Command)" Quick Start section to `README.md` with clone-and-run, in-repo run, custom port (`PORT=3005`), GHCR pull-and-run, and stop/reset commands, and pushed to GitHub.
+
+---
+
+### P-097 · 2026-12-17 15:42 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> wAdd also lazy load.
+
+**Outcome:** Added `next/dynamic` code splitting for `ProductQuickViewModal`, `BagDrawer`, and `ManualProductPanel`, `preload="metadata"` on hero `<video>`, and `loading="lazy"` on below-the-fold `<Image>` elements across storefront, catalog, makers, checkout, account, and product detail views; verified lint, typecheck, design tokens, assets, unit tests, and Docker build.
+
+---
+
+### P-098 · 2026-12-17 15:46 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Is there any inventory management system?
+
+**Outcome:** Explained the implemented inventory system (`inventory` table with `on_hand`, `reserved`, `low_stock_threshold`, RLS policies, atomic checkout reservation, `VendorStaffPanel` + `/api/rbac/staff-stock`, and initial stock in `ManualProductPanel`) and noted what is not yet built (e.g., seller-side bulk restock/threshold UI, low-stock alerts, stock history ledger).
+
+---
+
+### P-099 · 2026-12-17 15:49 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> what left? use qwen where possible
+
+**Outcome:** Summarized all remaining items from `docs/trackers/REMAINING.md` (human gates, Phase 1–6 tasks) and identified which upcoming tasks can be offloaded directly to Colab Qwen.
+
+---
+
+### P-100 · 2026-12-17 15:51 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, the visuals are good. Now we can continue building these things. You can use Qwen models now.
+
+**Outcome:** PENDING: recording P1.5-03 visual sign-off, merging to main, and launching Phase 2/3 build on Colab Qwen

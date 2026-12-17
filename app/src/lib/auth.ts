@@ -10,6 +10,7 @@ import { rawDb } from "@/db/raw";
 import { profiles, users } from "@/db/schema";
 import { assertSafeRuntimeMode, getValidatedAuthSecret } from "@/lib/demo-guard";
 import { consumeRateLimit, extractClientIp } from "@/lib/rate-limit";
+import { DEMO_PERSONA_EMAILS, isHaatRole } from "@/lib/rbac";
 import type { HaatRole } from "@/db";
 
 declare module "next-auth" {
@@ -29,11 +30,7 @@ const credentialsSchema = z.object({
   password: z.string().min(8).max(128),
 });
 
-const DEMO_PERSONA_EMAILS = new Set([
-  "ayesha@haat.demo",
-  "karim@haat.demo",
-  "admin@haat.demo",
-]);
+const DEMO_PERSONA_EMAIL_SET = new Set<string>(DEMO_PERSONA_EMAILS);
 
 // Constant-time dummy bcrypt hash used when email is not found (prevents timing enumeration)
 const DUMMY_BCRYPT_HASH =
@@ -108,7 +105,7 @@ const providers = [
       if (!isIsolatedDemo) return null;
 
       const email = String(rawCreds?.email ?? "").trim().toLowerCase();
-      if (!DEMO_PERSONA_EMAILS.has(email)) return null;
+      if (!DEMO_PERSONA_EMAIL_SET.has(email)) return null;
 
       const [row] = await rawDb
         .select({
@@ -236,10 +233,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       if (session.user && typeof token.uid === "string") {
         session.user.id = token.uid;
-        session.user.role =
-          token.role === "seller" || token.role === "admin"
-            ? token.role
-            : "customer";
+        session.user.role = isHaatRole(token.role) ? token.role : "customer";
       }
       return session;
     },

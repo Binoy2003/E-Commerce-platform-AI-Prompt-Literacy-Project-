@@ -1,0 +1,534 @@
+import "server-only";
+import { asc, desc, eq, inArray } from "drizzle-orm";
+import { asUser } from "@/db";
+import {
+  adminAuditLogs,
+  categories,
+  devEmailInbox,
+  inventory,
+  orders,
+  productVariants,
+  products,
+  profiles,
+  sellers,
+  users,
+  vendorStaffMembers,
+} from "@/db/schema";
+import type { HaatRole } from "@/lib/rbac";
+import { assertSafeRuntimeMode } from "@/lib/demo-guard";
+
+/* -------------------------------------------------------------------------- */
+/* Seller Studio                                                              */
+/* -------------------------------------------------------------------------- */
+
+export interface SellerWorkshopSummary {
+  id: string;
+  name: string;
+  nameBn: string;
+  slug: string;
+  regionEn: string;
+  regionBn: string;
+  status: string;
+}
+
+export interface SellerProductRow {
+  id: string;
+  slug: string;
+  titleEn: string;
+  titleBn: string;
+  status: string;
+  basePricePaisa: number;
+  categorySlug: string | null;
+  createdAt: string;
+  stockCount: number;
+  variantCount: number;
+}
+
+export interface SellerDashboardData {
+  seller: SellerWorkshopSummary | null;
+  products: SellerProductRow[];
+  totalStock: number;
+  activeCount: number;
+}
+
+export async function getSellerDashboard(
+  userId: string,
+  role: HaatRole
+): Promise<SellerDashboardData> {
+  return asUser({ userId, role }, async (tx) => {
+    const [seller] = await tx
+      .select({
+        id: sellers.id,
+        name: sellers.name,
+        nameBn: sellers.nameBn,
+        slug: sellers.slug,
+        regionEn: sellers.regionEn,
+        regionBn: sellers.regionBn,
+        status: sellers.status,
+      })
+      .from(sellers)
+      .where(eq(sellers.ownerId, userId))
+      .limit(1);
+
+    if (!seller) {
+      return { seller: null, products: [], totalStock: 0, activeCount: 0 };
+    }
+
+    const rows = await tx
+      .select({
+        id: products.id,
+        slug: products.slug,
+        titleEn: products.titleEn,
+        titleBn: products.titleBn,
+        status: products.status,
+        basePricePaisa: products.basePricePaisa,
+        createdAt: products.createdAt,
+        categorySlug: categories.slug,
+      })
+      .from(products)
+      .leftJoin(categories, eq(categories.id, products.categoryId))
+      .where(eq(products.sellerId, seller.id))
+      .orderBy(desc(products.createdAt))
+      .limit(120);
+
+    const productIds = rows.map((row) => row.id);
+    const stockByProduct = new Map<string, number>();
+    const variantCountByProduct = new Map<string, number>();
+
+    if (productIds.length > 0) {
+      const variants = await tx
+        .select({
+          productId: productVariants.productId,
+          onHand: inventory.onHand,
+          reserved: inventory.reserved,
+        })
+        .from(productVariants)
+        .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
+        .where(inArray(productVariants.productId, productIds));
+
+      for (const variant of variants) {
+        const available = Math.max(
+          0,
+          (variant.onHand ?? 0) - (variant.reserved ?? 0)
+        );
+        stockByProduct.set(
+          variant.productId,
+          (stockByProduct.get(variant.productId) ?? 0) + available
+        );
+        variantCountByProduct.set(
+          variant.productId,
+          (variantCountByProduct.get(variant.productId) ?? 0) + 1
+        );
+      }
+    }
+
+    const mapped: SellerProductRow[] = rows.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      titleEn: row.titleEn,
+      titleBn: row.titleBn,
+      status: row.status,
+      basePricePaisa: row.basePricePaisa,
+      categorySlug: row.categorySlug ?? null,
+      createdAt: row.createdAt.toISOString(),
+      stockCount: stockByProduct.get(row.id) ?? 0,
+      variantCount: variantCountByProduct.get(row.id) ?? 0,
+    }));
+
+    return {
+      seller,
+      products: mapped,
+      totalStock: mapped.reduce((sum, item) => sum + item.stockCount, 0),
+      activeCount: mapped.filter((item) => item.status === "active").length,
+    };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Vendor Staff (scoped to assigned seller_id)                                */
+/* -------------------------------------------------------------------------- */
+
+export interface VendorStaffAssignment {
+  id: string;
+  sellerId: string;
+  sellerName: string;
+  sellerNameBn: string;
+  sellerSlug: string;
+  status: string;
+  title: string | null;
+}
+
+export interface VendorInventoryRow {
+  variantId: string;
+  productId: string;
+  productSlug: string;
+  productTitleEn: string;
+  productTitleBn: string;
+  variantLabelEn: string;
+  variantLabelBn: string;
+  sku: string;
+  pricePaisa: number;
+  onHand: number;
+  reserved: number;
+  sellerId: string;
+  sellerName: string;
+}
+
+export interface VendorStaffDashboardData {
+  assignments: VendorStaffAssignment[];
+  items: VendorInventoryRow[];
+}
+
+export async function getVendorStaffDashboard(
+  userId: string,
+  role: HaatRole
+): Promise<VendorStaffDashboardData> {
+  return asUser({ userId, role }, async (tx) => {
+    const assignmentRows = await tx
+      .select({
+        id: vendorStaffMembers.id,
+        sellerId: vendorStaffMembers.sellerId,
+        status: vendorStaffMembers.status,
+        title: vendorStaffMembers.title,
+        sellerName: sellers.name,
+        sellerNameBn: sellers.nameBn,
+        sellerSlug: sellers.slug,
+      })
+      .from(vendorStaffMembers)
+      .innerJoin(sellers, eq(sellers.id, vendorStaffMembers.sellerId))
+      .where(eq(vendorStaffMembers.userId, userId))
+      .orderBy(asc(vendorStaffMembers.createdAt));
+
+    const assignments: VendorStaffAssignment[] = assignmentRows.map((row) => ({
+      id: row.id,
+      sellerId: row.sellerId,
+      sellerName: row.sellerName,
+      sellerNameBn: row.sellerNameBn,
+      sellerSlug: row.sellerSlug,
+      status: row.status,
+      title: row.title ?? null,
+    }));
+
+    const activeSellerIds = assignments
+      .filter((assignment) => assignment.status === "active")
+      .map((assignment) => assignment.sellerId);
+
+    if (activeSellerIds.length === 0) {
+      return { assignments, items: [] };
+    }
+
+    const variantRows = await tx
+      .select({
+        variantId: productVariants.id,
+        productId: products.id,
+        productSlug: products.slug,
+        productTitleEn: products.titleEn,
+        productTitleBn: products.titleBn,
+        variantLabelEn: productVariants.labelEn,
+        variantLabelBn: productVariants.labelBn,
+        sku: productVariants.sku,
+        pricePaisa: productVariants.pricePaisa,
+        onHand: inventory.onHand,
+        reserved: inventory.reserved,
+        sellerId: products.sellerId,
+        sellerName: sellers.name,
+      })
+      .from(productVariants)
+      .innerJoin(products, eq(products.id, productVariants.productId))
+      .innerJoin(sellers, eq(sellers.id, products.sellerId))
+      .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
+      .where(inArray(products.sellerId, activeSellerIds))
+      .orderBy(asc(products.titleEn), asc(productVariants.sku))
+      .limit(240);
+
+    const items: VendorInventoryRow[] = variantRows.map((row) => ({
+      variantId: row.variantId,
+      productId: row.productId,
+      productSlug: row.productSlug,
+      productTitleEn: row.productTitleEn,
+      productTitleBn: row.productTitleBn,
+      variantLabelEn: row.variantLabelEn,
+      variantLabelBn: row.variantLabelBn,
+      sku: row.sku,
+      pricePaisa: row.pricePaisa,
+      onHand: row.onHand ?? 0,
+      reserved: row.reserved ?? 0,
+      sellerId: row.sellerId,
+      sellerName: row.sellerName,
+    }));
+
+    return { assignments, items };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Operations & Catalog Manager                                               */
+/* -------------------------------------------------------------------------- */
+
+export interface ManagerProductRow {
+  id: string;
+  slug: string;
+  titleEn: string;
+  titleBn: string;
+  status: string;
+  basePricePaisa: number;
+  sellerId: string;
+  sellerName: string | null;
+  sellerNameBn: string | null;
+  categorySlug: string | null;
+  updatedLabel: string;
+}
+
+export interface OrderSummaryRow {
+  id: string;
+  number: string;
+  status: string;
+  totalPaisa: number;
+  createdAt: string;
+  buyerLabel: string;
+}
+
+export interface ManagerDashboardData {
+  products: ManagerProductRow[];
+  orders: OrderSummaryRow[];
+}
+
+function formatBuyerLabel(input: {
+  guestEmail?: string | null;
+  addressSnapshot?: Record<string, unknown> | null;
+}): string {
+  const snapshot = input.addressSnapshot ?? {};
+  const parts = [snapshot.recipientName, snapshot.phone, snapshot.upazila, snapshot.district, snapshot.division]
+    .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
+    .map((value) => value.trim());
+  if (parts.length > 0) return parts.join(", ");
+  return input.guestEmail ?? "—";
+}
+
+export async function getManagerDashboard(
+  userId: string,
+  role: HaatRole
+): Promise<ManagerDashboardData> {
+  return asUser({ userId, role }, async (tx) => {
+    const productRows = await tx
+      .select({
+        id: products.id,
+        slug: products.slug,
+        titleEn: products.titleEn,
+        titleBn: products.titleBn,
+        status: products.status,
+        basePricePaisa: products.basePricePaisa,
+        sellerId: products.sellerId,
+        sellerName: sellers.name,
+        sellerNameBn: sellers.nameBn,
+        categorySlug: categories.slug,
+        createdAt: products.createdAt,
+      })
+      .from(products)
+      .leftJoin(sellers, eq(sellers.id, products.sellerId))
+      .leftJoin(categories, eq(categories.id, products.categoryId))
+      .orderBy(desc(products.createdAt))
+      .limit(160);
+
+    const orderRows = await tx
+      .select({
+        id: orders.id,
+        number: orders.number,
+        status: orders.status,
+        totalPaisa: orders.totalPaisa,
+        createdAt: orders.createdAt,
+        guestEmail: orders.guestEmail,
+        addressSnapshot: orders.addressSnapshot,
+      })
+      .from(orders)
+      .orderBy(desc(orders.createdAt))
+      .limit(40);
+
+    return {
+      products: productRows.map((row) => ({
+        id: row.id,
+        slug: row.slug,
+        titleEn: row.titleEn,
+        titleBn: row.titleBn,
+        status: row.status,
+        basePricePaisa: row.basePricePaisa,
+        sellerId: row.sellerId,
+        sellerName: row.sellerName ?? null,
+        sellerNameBn: row.sellerNameBn ?? null,
+        categorySlug: row.categorySlug ?? null,
+        updatedLabel: row.createdAt.toISOString(),
+      })),
+      orders: orderRows.map((row) => ({
+        id: row.id,
+        number: row.number,
+        status: row.status,
+        totalPaisa: row.totalPaisa,
+        createdAt: row.createdAt.toISOString(),
+        buyerLabel: formatBuyerLabel({
+          guestEmail: row.guestEmail,
+          addressSnapshot: row.addressSnapshot as Record<string, unknown> | null,
+        }),
+      })),
+    };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Customer & Order Support                                                   */
+/* -------------------------------------------------------------------------- */
+
+export interface SupportEmailRow {
+  id: string;
+  toEmail: string;
+  subject: string;
+  preview: string;
+  createdAt: string;
+}
+
+export interface SupportDashboardData {
+  orders: OrderSummaryRow[];
+  emails: SupportEmailRow[];
+}
+
+export async function getSupportDashboard(
+  userId: string,
+  role: HaatRole
+): Promise<SupportDashboardData> {
+  // Gate devEmailInbox query in getSupportDashboard() behind assertSafeRuntimeMode()
+  assertSafeRuntimeMode();
+
+  return asUser({ userId, role }, async (tx) => {
+    const orderRows = await tx
+      .select({
+        id: orders.id,
+        number: orders.number,
+        status: orders.status,
+        totalPaisa: orders.totalPaisa,
+        createdAt: orders.createdAt,
+        guestEmail: orders.guestEmail,
+        addressSnapshot: orders.addressSnapshot,
+      })
+      .from(orders)
+      .orderBy(desc(orders.createdAt))
+      .limit(60);
+
+    const emailRows = await tx
+      .select({
+        id: devEmailInbox.id,
+        toEmail: devEmailInbox.toEmail,
+        subject: devEmailInbox.subject,
+        htmlBody: devEmailInbox.htmlBody,
+        createdAt: devEmailInbox.createdAt,
+      })
+      .from(devEmailInbox)
+      .orderBy(desc(devEmailInbox.createdAt))
+      .limit(30);
+
+    return {
+      orders: orderRows.map((row) => ({
+        id: row.id,
+        number: row.number,
+        status: row.status,
+        totalPaisa: row.totalPaisa,
+        createdAt: row.createdAt.toISOString(),
+        buyerLabel: formatBuyerLabel({
+          guestEmail: row.guestEmail,
+          addressSnapshot: row.addressSnapshot as Record<string, unknown> | null,
+        }),
+      })),
+      emails: emailRows.map((row) => ({
+        id: row.id,
+        toEmail: row.toEmail,
+        subject: row.subject,
+        preview: row.htmlBody
+          .replace(/<style[\s\S]*?<\/style>/gi, " ")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 360),
+        createdAt: row.createdAt.toISOString(),
+      })),
+    };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Super Admin                                                                */
+/* -------------------------------------------------------------------------- */
+
+export interface AdminUserRow {
+  id: string;
+  email: string;
+  fullName: string;
+  role: HaatRole;
+  createdAt: string;
+}
+
+export interface AdminAuditRow {
+  id: string;
+  actorName: string | null;
+  action: string;
+  targetType: string;
+  targetId: string;
+  createdAt: string;
+  diffPreview: string;
+}
+
+export interface AdminDashboardData {
+  users: AdminUserRow[];
+  audits: AdminAuditRow[];
+}
+
+export async function getAdminDashboard(
+  userId: string,
+  role: HaatRole
+): Promise<AdminDashboardData> {
+  return asUser({ userId, role }, async (tx) => {
+    const userRows = await tx
+      .select({
+        id: users.id,
+        email: users.email,
+        fullName: profiles.fullName,
+        role: profiles.role,
+        createdAt: users.createdAt,
+      })
+      .from(users)
+      .innerJoin(profiles, eq(profiles.id, users.id))
+      .orderBy(asc(users.email))
+      .limit(120);
+
+    const auditRows = await tx
+      .select({
+        id: adminAuditLogs.id,
+        actorName: profiles.fullName,
+        action: adminAuditLogs.action,
+        targetType: adminAuditLogs.targetType,
+        targetId: adminAuditLogs.targetId,
+        diff: adminAuditLogs.diff,
+        createdAt: adminAuditLogs.createdAt,
+      })
+      .from(adminAuditLogs)
+      .leftJoin(profiles, eq(profiles.id, adminAuditLogs.actorId))
+      .orderBy(desc(adminAuditLogs.createdAt))
+      .limit(20);
+
+    return {
+      users: userRows.map((row) => ({
+        id: row.id,
+        email: row.email,
+        fullName: row.fullName,
+        role: row.role,
+        createdAt: row.createdAt.toISOString(),
+      })),
+      audits: auditRows.map((row) => ({
+        id: row.id,
+        actorName: row.actorName ?? null,
+        action: row.action,
+        targetType: row.targetType,
+        targetId: row.targetId,
+        createdAt: row.createdAt.toISOString(),
+        diffPreview: JSON.stringify(row.diff ?? {}).slice(0, 180),
+      })),
+    };
+  });
+}

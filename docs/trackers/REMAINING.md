@@ -4,29 +4,39 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-15 19:57 (+06:00) · **Current Phase:** Phase 1 Core Foundation & Phase 1.5 Pre-Frontend Visual Demo MERGED TO `main` (`0 P0, 0 P1`, live on `http://localhost:3005/en`) → **Awaiting Human Visual Sign-Off (`P1.5-03`)** & `SHTasin` GitHub Push (`H-01`)
-
 ---
 
 ## 📊 Remaining Burn-Down Summary
 
 | Category | Remaining Items | Blocking? |
 |---|---|---|
-| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **6** | 🔴 Yes — blocks push & Phase 1 kickoff |
+| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
 | 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
-| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..02` DONE; live on `:3005`) | **1** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
+| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
+| 1.7 Phase 1.7 — RLS/API Security Hardening (`P-071`) | **[x] DONE** | ✅ Completed |
+| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
+| 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **10** | Depends on Phase 2 (added: Multi-variant ManualProductPanel, DB cart sync, /admin staff assignment) |
+| 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
+| 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
+| 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
+| **TOTAL REMAINING** | **66** | |
+
+| Category | Remaining Items | Blocking? |
+|---|---|---|
+| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
+| 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
+| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **63** | |
+| **TOTAL REMAINING** | **62** | |
 
 ---
 
-## 🔴 0. Immediate Human Actions Not Done Yet (6 items)
+## 🔴 0. Immediate Human Actions Not Done Yet (5 items)
 
-- [ ] **H-01 — Authenticate `SHTasin` GitHub & push `main`:** Run `gh auth login` → `gh auth switch --user SHTasin` (or add `hacksawn` as collaborator on `SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-`), then push local commits via `git push -u origin main`.
 - [ ] **H-02 — Confirm submission deadline (`D1`):** Give exact due date so `docs/14-roadmap.md` dates are locked.
 - [ ] **H-03 — Confirm project name (*Haat* / *হাট*) & solo vs team (`D3`, `D5`):** Confirm whether keeping *Haat* and solo mode.
 - [ ] **H-04 — Confirm Headline Feature (`D4`):** Confirm **Haat Concierge + Visual Search + Agent-Ready Storefront** (or ask for changes).
@@ -43,11 +53,9 @@
 
 ---
 
-## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Human Sign-Off Gate (1 item)
+## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Human Sign-Off Gate (`[x] DONE`)
 
-*Completed & live at `http://localhost:3005/en` & `http://localhost:3005/bn`: `P1.5-01` (11 bespoke 35mm BD WebP editorial/product photos all within 80 KB / 140 KB budgets + WebM/MP4 hero film loop + Frame-0 poster) and `P1.5-02` (interactive anti-AI-slop clickable Visual Demo with live Postgres 16 RLS data, macro weave hover, BD District delivery estimator, Concierge Approve-gated drawer, Bag drawer, Light/Dark, EN/BN, and Auth/Account portal).*
-
-- [ ] **P1.5-03** (**Human Visual Sign-Off Gate**): Human inspects live Demo (`http://localhost:3005/en` & `/bn`), approves the visual design & optional Scout #1 features ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md): `XF-26`–`XF-29`), and unlocks Phase 2 full frontend implementation.
+*Completed, verified (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), & human-approved on 2026-12-17 at `http://localhost:3005/en` & `http://localhost:3005/bn` (`P1.5-01..03` DONE).*
 
 ---
 
@@ -68,7 +76,7 @@
 
 ---
 
-## ⬜ 3. Phase 3 — Messaging, Seller Portal & Admin Console Not Done Yet (9 items)
+## ⬜ 3. Phase 3 — Messaging, Seller Portal & Admin Console Not Done Yet (10 items)
 
 *Target parallel branches: `feat/p3-seller-portal`, `feat/p3-realtime-messaging`, `feat/p3-admin-console`*
 
@@ -78,9 +86,16 @@
 - [ ] **P3-04** (`03-builder-fullstack`): Build Seller Order Queue (accept, pick BD courier, enter tracking number, mark shipped) `[FR-PM-03]`, portable cursor-poll live buyer order updates + Resend/dev-inbox emails `[FR-ORD-03]`, and pre-ship cancel / post-delivery return request `[FR-ORD-04]`.
 - [ ] **P3-05** (`03-builder-fullstack`): Build Portable Real-Time Buyer ↔ Seller Messaging (`/api/realtime/events`, typing indicator, read receipts, product/order/image attachments, 3 one-tap Bangla/English seller quick-replies, unread badges, 10-min unread email debounce) `[FR-MSG-01..03, 05, DEC-001]`.
 - [ ] **P3-06** (`03-builder-fullstack`): Build Coupons & Seller Discounts (`EID15`, `BOISHAKH10`) `[XF-06]` and Seller Earnings & COD Settlement Summary Dashboard `[XF-08, DEC-001]`.
-- [ ] **P3-07** (`03-builder-fullstack`): Build Consolidated Tabbed Admin Console (bulk seller/product moderation queue, support inbox, refund handling, Agent API key manager, `/admin/dev-inbox` in demo mode, `admin_audit_logs`) `[FR-PM-04, DEC-001]`.
+- [ ] **P3-07** (`03-builder-fullstack`): Build Consolidated Tabbed Admin Console (bulk seller/product moderation queue, support inbox, refund handling, Agent API key manager, `/admin/dev-inbox` in demo mode, `admin_audit_logs`, **staff assignment UI**) `[FR-PM-04, DEC-001]`.
 - [ ] **P3-08** (`03-builder-fullstack`): Build daily maintenance cron route (`/api/cron/daily-maintenance`) authorized by `CRON_SECRET` for Vercel Hobby daily schedule.
-- [ ] **P3-09** (**Phase 3 Gate — All 7 Required FRs Complete**): Pass E2E journeys 3, 5, 7, `TC-ORD-001..009`, `TC-SEL-001..008`, `TC-ADM-001..004`, `TC-MSG-001..009`, plus `09-feature-finder` scout #2.
+- [ ] **P3-09** (**Phase 3 Gate — All 8 Required FRs Complete**): Pass E2E journeys 3, 5, 7, `TC-ORD-001..009`, `TC-SEL-001..008`, `TC-ADM-001..004`, `TC-MSG-001..009`, plus `09-feature-finder` scout #2.
+
+### Additional Phase 3 Tasks (Multi-variant & Admin Staff Assignment)
+
+- [ ] **P3-10** (`04-ui-craftsman` + `03-builder-fullstack`): Build **Multi-variant ManualProductPanel** with variant selector chips, live stock display (onHand/reserved/available), and per-variant quick-edit `[FR-PM-01, XF-10]`.
+- [ ] **P3-11** (`03-builder-fullstack`): Implement **DB-backed cart sync** — merge guest cart → logged-in cart server-side on login, persist cart mutations to `cart_items`, and add `/api/cart/sync` endpoint `[FR-CART-01, NFR-UX-05]`.
+- [ ] **P3-12** (`03-builder-fullstack`): Build **/checkout** single-page checkout with address selection, shipping calculation, COD/SSLCommerz/Stripe integration, and order confirmation `[FR-PAY-01, FR-PAY-02, FR-PAY-03, FR-PAY-04]`.
+- [ ] **P3-13** (`03-builder-fullstack`): Build **/admin staff assignment panel** — UI for managers/admins to assign vendor_staff users to sellers, view assignments, and revoke access `[FR-ADM-05, DEC-002]`.
 
 ---
 

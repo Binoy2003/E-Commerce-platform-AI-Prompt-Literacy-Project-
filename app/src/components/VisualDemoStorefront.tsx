@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import Image, { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import {
   ArrowRight,
@@ -9,10 +10,10 @@ import {
   LayoutGrid,
   MapPin,
   MessageSquare,
-  Minus,
+  PackagePlus,
   Pause,
   Play,
-  Plus,
+  Search,
   Send,
   ShieldCheck,
   ShoppingBag,
@@ -23,24 +24,23 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import type { DemoProduct } from "@/modules/catalog/demo-catalog";
 import {
-  BD_FREE_SHIPPING_THRESHOLD_PAISA,
-  estimateBdShippingPaisa,
-  formatPaisaToBdt,
-} from "@/lib/format";
+  DEMO_CATEGORIES,
+  filterDemoProducts,
+  type DemoCategory,
+  type DemoProduct,
+} from "@/modules/catalog/demo-catalog";
+import { formatPaisaToBdt } from "@/lib/format";
+import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
+import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
-interface BagItem {
-  product: DemoProduct;
-  sku: string;
-  variantLabel: string;
-  unitPricePaisa: number;
-  maxStock: number;
-  qty: number;
-}
+const ProductQuickViewModal = dynamic(
+  () => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal),
+  { ssr: false }
+);
 
 interface ConciergeMessage {
   id: string;
@@ -50,52 +50,7 @@ interface ConciergeMessage {
   approved?: boolean;
 }
 
-const DEMO_BD_DISTRICTS: Array<{
-  division: string;
-  district: string;
-  upazila?: string;
-  labelEn: string;
-  labelBn: string;
-}> = [
-  {
-    division: "Dhaka",
-    district: "Dhaka",
-    upazila: "Dhanmondi",
-    labelEn: "Dhaka Metro (Dhanmondi / Gulshan / Uttara)",
-    labelBn: "ঢাকা মেট্রো (ধানমন্ডি / গুলশান / উত্তরা)",
-  },
-  {
-    division: "Dhaka",
-    district: "Dhaka",
-    upazila: "Savar",
-    labelEn: "Savar / Gazipur (Dhaka Suburb)",
-    labelBn: "সাভার / গাজীপুর (ঢাকা উপশহর)",
-  },
-  {
-    division: "Chattogram",
-    district: "Chattogram",
-    labelEn: "Chattogram City",
-    labelBn: "চট্টগ্রাম শহর",
-  },
-  {
-    division: "Sylhet",
-    district: "Sylhet",
-    labelEn: "Sylhet City",
-    labelBn: "সিলেট শহর",
-  },
-  {
-    division: "Rajshahi",
-    district: "Rajshahi",
-    labelEn: "Rajshahi",
-    labelBn: "রাজশাহী",
-  },
-  {
-    division: "Khulna",
-    district: "Jashore",
-    labelEn: "Khulna / Jashore",
-    labelBn: "খুলনা / যশোর",
-  },
-];
+const PRODUCT_PAGE_SIZE = 12;
 
 function makeId(prefix: string): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -107,44 +62,56 @@ function makeId(prefix: string): string {
 export function VisualDemoStorefront({
   locale,
   products,
+  categories = DEMO_CATEGORIES,
   catalogSource,
   isIsolatedDemo,
+  userRole = null,
 }: {
   locale: "en" | "bn";
   products: DemoProduct[];
+  categories?: DemoCategory[];
   catalogSource: "postgres_rls" | "static_fallback";
   isIsolatedDemo: boolean;
+  userRole?: HaatRole | null;
 }) {
   const tBrand = useTranslations("brand");
   const tNav = useTranslations("nav");
+  const tRoles = useTranslations("roles");
   const tHero = useTranslations("hero");
   const tCat = useTranslations("categories");
   const tCatalog = useTranslations("catalog");
   const tMakers = useTranslations("makers");
   const tPdp = useTranslations("pdp");
   const tCon = useTranslations("concierge");
-  const tBag = useTranslations("bag");
 
-  const [categoryFilter, setCategoryFilter] = useState<"all" | "fashion" | "home" | "craft">("all");
-  const [bag, setBag] = useState<BagItem[]>([]);
-  const [bagOpen, setBagOpen] = useState(false);
+  const { bagCount, setBagOpen, addToBag } = useBag();
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PRODUCT_PAGE_SIZE);
   const [conciergeOpen, setConciergeOpen] = useState(false);
   const [conciergeInput, setConciergeInput] = useState("");
   const [heroPrompt, setHeroPrompt] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<DemoProduct | null>(null);
-  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
-  const [showMacroInModal, setShowMacroInModal] = useState(false);
-  const [deliveryIdx, setDeliveryIdx] = useState(0);
   const [addedFlashId, setAddedFlashId] = useState<string | null>(null);
   // Lazy-mount macro weave images ONLY when hovered/focused (docs/plan/26)
   const [loadedMacroIds, setLoadedMacroIds] = useState<Record<string, boolean>>({});
   const flashTimerRef = useRef<number | null>(null);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const makerVideoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const makersSectionRef = useRef<HTMLElement | null>(null);
   const [allowVideo, setAllowVideo] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [makersPlaying, setMakersPlaying] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [makersVisible, setMakersVisible] = useState(false);
 
   useEffect(() => {
+    const mobileMq = window.matchMedia("(max-width: 767px)");
+    setIsMobileViewport(mobileMq.matches);
+    const onMqChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    mobileMq.addEventListener("change", onMqChange);
+
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const navConn = (
       navigator as Navigator & {
@@ -156,20 +123,38 @@ export function VisualDemoStorefront({
     if (!prefersReduced && !saveData && !slowNet) {
       setAllowVideo(true);
       setVideoPlaying(true);
+      setMakersPlaying(true);
     }
+
+    return () => mobileMq.removeEventListener("change", onMqChange);
   }, []);
+
+  // Lazy below-the-fold Maker documentary loops via IntersectionObserver (docs/plan/22 Section 5)
+  useEffect(() => {
+    const el = makersSectionRef.current;
+    if (!el || !allowVideo) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMakersVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "150px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [allowVideo]);
 
   // Keyboard Escape closes open dialogs cleanly (WCAG 2.2 AA)
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      if (selectedProduct) setSelectedProduct(null);
-      else if (conciergeOpen) setConciergeOpen(false);
-      else if (bagOpen) setBagOpen(false);
+      if (conciergeOpen) setConciergeOpen(false);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedProduct, conciergeOpen, bagOpen]);
+  }, [conciergeOpen]);
 
   useEffect(() => {
     return () => {
@@ -191,6 +176,40 @@ export function VisualDemoStorefront({
     }
   }
 
+  function toggleMakerVideos() {
+    const next = !makersPlaying;
+    for (const el of makerVideoRefs.current) {
+      if (!el) continue;
+      if (next) void el.play();
+      else el.pause();
+    }
+    setMakersPlaying(next);
+  }
+
+  // Native <picture> art direction via Next.js getImageProps prevents mobile LCP double-download
+  const heroAlt =
+    locale === "bn"
+      ? "ঢাকার ঐতিহ্যবাহী বারান্দায় টাঙ্গাইল জামদানি শাড়ি পরিহিতা নারী"
+      : "Bangladeshi woman wearing handwoven Tangail Jamdani saree in a sunlit Dhaka heritage verandah";
+  const {
+    props: { srcSet: mobileHeroPosterSrcSet },
+  } = getImageProps({
+    alt: heroAlt,
+    width: 720,
+    height: 1280,
+    priority: true,
+    sizes: "100vw",
+    src: "/assets/videos/hero-eid-mobile-poster.webp",
+  });
+  const { props: desktopHeroPosterProps } = getImageProps({
+    alt: heroAlt,
+    width: 1920,
+    height: 1080,
+    priority: true,
+    sizes: "100vw",
+    src: "/assets/videos/hero-eid-poster.webp",
+  });
+
   const [messages, setMessages] = useState<ConciergeMessage[]>([
     {
       id: "welcome",
@@ -202,68 +221,24 @@ export function VisualDemoStorefront({
     },
   ]);
 
-  const filteredProducts = useMemo(() => {
-    if (categoryFilter === "all") return products;
-    return products.filter((p) => p.categoryKey === categoryFilter);
-  }, [categoryFilter, products]);
-
-  const activeDelivery = DEMO_BD_DISTRICTS[deliveryIdx] ?? DEMO_BD_DISTRICTS[0]!;
-  const deliveryEstimate = estimateBdShippingPaisa(
-    activeDelivery.division,
-    activeDelivery.district,
-    activeDelivery.upazila
+  const filteredProducts = useMemo(
+    () => filterDemoProducts(products, categoryFilter, searchQuery),
+    [categoryFilter, products, searchQuery]
+  );
+  const visibleProducts = useMemo(
+    () => filteredProducts.slice(0, visibleCount),
+    [filteredProducts, visibleCount]
   );
 
-  const bagCount = bag.reduce((sum, item) => sum + item.qty, 0);
-  const bagSubtotal = bag.reduce((sum, item) => sum + item.unitPricePaisa * item.qty, 0);
-  const bagShipping =
-    bagSubtotal === 0 || bagSubtotal >= BD_FREE_SHIPPING_THRESHOLD_PAISA
-      ? 0
-      : deliveryEstimate.feePaisa;
-  const freeShippingRemaining = Math.max(0, BD_FREE_SHIPPING_THRESHOLD_PAISA - bagSubtotal);
+  useEffect(() => {
+    setVisibleCount(PRODUCT_PAGE_SIZE);
+  }, [categoryFilter, searchQuery]);
 
-  function addToBag(product: DemoProduct, variantIdx = 0) {
-    const variant = product.variants[variantIdx] ?? product.variants[0];
-    if (!variant || variant.stockCount <= 0) return;
-    const variantLabel = locale === "bn" ? variant.labelBn : variant.labelEn;
-
-    setBag((prev) => {
-      const existing = prev.find((i) => i.sku === variant.sku);
-      if (existing) {
-        return prev.map((i) =>
-          i.sku === variant.sku
-            ? { ...i, qty: Math.min(i.maxStock, i.qty + 1) }
-            : i
-        );
-      }
-      return [
-        ...prev,
-        {
-          product,
-          sku: variant.sku,
-          variantLabel,
-          unitPricePaisa: variant.pricePaisa,
-          maxStock: variant.stockCount,
-          qty: 1,
-        },
-      ];
-    });
-
+  function handleAddToBag(product: DemoProduct, variantIdx?: number) {
+    if (!addToBag(product, variantIdx)) return;
     setAddedFlashId(product.id);
     if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
     flashTimerRef.current = window.setTimeout(() => setAddedFlashId(null), 1400);
-  }
-
-  function updateBagQty(sku: string, delta: number) {
-    setBag((prev) =>
-      prev
-        .map((item) => {
-          const nextQty = item.qty + delta;
-          if (nextQty <= 0) return { ...item, qty: 0 };
-          return { ...item, qty: Math.min(Math.max(1, item.maxStock), nextQty) };
-        })
-        .filter((item) => item.qty > 0)
-    );
   }
 
   function handleConciergeAsk(rawQuery: string) {
@@ -293,6 +268,20 @@ export function VisualDemoStorefront({
         locale === "bn"
           ? `পদ্মা নকশী কাঁথা সংঘের ১৪ জন নারী শিল্পীর হাতে তৈরি "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "bn")}) এখন স্টকে আছে এবং এতে ফ্রি ডেলিভারি প্রযোজ্য।`
           : `Crafted by 14 women artisans at Padma Kantha Guild in Jhikargacha, "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "en")}) ships with free maker delivery and open-box COD.`;
+    } else if (
+      q.includes("banik") ||
+      q.includes("brass") ||
+      q.includes("lamp") ||
+      q.includes("dhamrai") ||
+      q.includes("পিতল") ||
+      q.includes("প্রদীপ") ||
+      q.includes("ধামরাই")
+    ) {
+      match = products.find((p) => p.slug.includes("brass-lamp")) ?? products[4];
+      reply =
+        locale === "bn"
+          ? `ধামরাইয়ের বণিক কাঁসা-পিতল কর্মশালার "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 285_000, "bn")}) হাতে পেটানো ঐতিহ্যবাহী পিতলের তৈরি এবং ফ্রি ডেলিভারি প্রযোজ্য।`
+          : `Cast and hand-hammered by Banik Brass Workshop in Dhamrai, "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 285_000, "en")}) ships with free delivery and open-box COD.`;
     } else if (
       q.includes("karim") ||
       q.includes("tangail") ||
@@ -333,14 +322,11 @@ export function VisualDemoStorefront({
   }
 
   function approveConciergeProposal(msgId: string, product: DemoProduct) {
-    addToBag(product, 0);
+    handleAddToBag(product);
     setMessages((prev) =>
       prev.map((m) => (m.id === msgId ? { ...m, approved: true } : m))
     );
   }
-
-  const activeVariant =
-    selectedProduct?.variants[selectedVariantIdx] ?? selectedProduct?.variants[0];
 
   return (
     <div className="min-h-screen bg-bg text-ink pb-20 md:pb-0">
@@ -375,8 +361,8 @@ export function VisualDemoStorefront({
         </div>
       </div>
 
-      {/* Calm Editorial Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
+      {/* Calm Editorial Sticky Glass Header */}
+      <header className="haat-glass sticky top-0 z-40 border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-8">
             <BrandWordmark locale={locale} />
@@ -384,16 +370,16 @@ export function VisualDemoStorefront({
               aria-label={locale === "bn" ? "মূল নেভিগেশন" : "Main navigation"}
               className="hidden md:flex items-center gap-6 text-sm text-ink-muted"
             >
-              <a href="#collections" className="hover:text-ink transition-colors">
-                {tNav("collections")}
-              </a>
-              <a href="#makers" className="hover:text-ink transition-colors">
+              <Link href="/shop" className="hover:text-ink transition-colors">
+                {tNav("shop")}
+              </Link>
+              <Link href="/makers" className="hover:text-ink transition-colors">
                 {tNav("makers")}
-              </a>
+              </Link>
               <button
                 type="button"
                 onClick={() => setConciergeOpen(true)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 hover:text-ink transition-colors"
+                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 hover:text-ink"
               >
                 <span className="h-2 w-2 rounded-full bg-marigold concierge-dot" />
                 {tNav("concierge")}
@@ -405,21 +391,33 @@ export function VisualDemoStorefront({
           </div>
 
           <div className="flex items-center gap-2.5">
+            {isHaatRole(userRole) && (
+              <Link
+                href={getPanelRouteForRole(userRole)}
+                aria-label={`${tNav("rolePanel")}: ${tRoles(userRole)}`}
+                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-primary/40 bg-surface px-3 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
+              >
+                <PackagePlus className="h-4 w-4" />
+                <span className="hidden lg:inline">
+                  {tNav("rolePanel")} · {tRoles(userRole)}
+                </span>
+              </Link>
+            )}
             <LocaleSwitcher />
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setConciergeOpen(true)}
-              className="hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink transition-colors hover:bg-surface-warm"
+              className="haat-press hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink hover:bg-surface-warm"
             >
-              <span className="h-2 w-2 rounded-full bg-marigold" />
+              <span className="h-2 w-2 rounded-full bg-marigold haat-badge-float" />
               {tNav("openConcierge")}
             </button>
             <button
               type="button"
               onClick={() => setBagOpen(true)}
               aria-label={tNav("cart")}
-              className="relative inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-4 text-xs font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+              className="haat-press relative inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="hidden sm:inline">{tNav("cart")}</span>
@@ -436,38 +434,54 @@ export function VisualDemoStorefront({
         <section className="relative overflow-hidden border-b border-border bg-surface-warm">
           <div className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[640px] flex items-center">
             <div className="absolute inset-0">
-              <Image
-                src="/assets/videos/hero-eid-poster.webp"
-                alt={
-                  locale === "bn"
-                    ? "ঢাকার ঐতিহ্যবাহী বারান্দায় টাঙ্গাইল জামদানি শাড়ি পরিহিতা নারী"
-                    : "Bangladeshi woman wearing handwoven Tangail Jamdani saree in a sunlit Dhaka heritage verandah"
-                }
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-right md:object-center"
-              />
+              <picture className="absolute inset-0 block h-full w-full">
+                <source media="(max-width: 767px)" srcSet={mobileHeroPosterSrcSet} />
+                <img
+                  {...desktopHeroPosterProps}
+                  alt={heroAlt}
+                  className="h-full w-full object-cover object-right md:object-center"
+                />
+              </picture>
               {allowVideo && (
                 <video
+                  key={isMobileViewport ? "mobile-hero" : "desktop-hero"}
                   ref={videoRef}
                   autoPlay
                   muted
                   loop
                   playsInline
-                  poster="/assets/videos/hero-eid-poster.webp"
+                  preload="metadata"
+                  poster={
+                    isMobileViewport
+                      ? "/assets/videos/hero-eid-mobile-poster.webp"
+                      : "/assets/videos/hero-eid-poster.webp"
+                  }
                   aria-hidden="true"
                   className="absolute inset-0 h-full w-full object-cover object-right md:object-center"
                 >
-                  <source src="/assets/videos/hero-eid-desktop.webm" type="video/webm" />
-                  <source src="/assets/videos/hero-eid-desktop.mp4" type="video/mp4" />
+                  <source
+                    src={
+                      isMobileViewport
+                        ? "/assets/videos/hero-eid-mobile.webm"
+                        : "/assets/videos/hero-eid-desktop.webm"
+                    }
+                    type="video/webm"
+                  />
+                  <source
+                    src={
+                      isMobileViewport
+                        ? "/assets/videos/hero-eid-mobile.mp4"
+                        : "/assets/videos/hero-eid-desktop.mp4"
+                    }
+                    type="video/mp4"
+                  />
                 </video>
               )}
               <div className="hero-editorial-scrim absolute inset-0" />
             </div>
 
             <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-              <div className="max-w-xl">
+              <div className="haat-stagger max-w-xl">
                 <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-accent">
                   <span className="h-px w-6 bg-accent" />
                   {tHero("eyebrow")}
@@ -484,7 +498,7 @@ export function VisualDemoStorefront({
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a
                     href="#collections"
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+                    className="haat-press inline-flex min-h-[48px] items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-fg hover:bg-primary-hover"
                   >
                     {tHero("primaryCta")}
                     <ArrowRight className="h-4 w-4" />
@@ -492,9 +506,9 @@ export function VisualDemoStorefront({
                   <button
                     type="button"
                     onClick={() => setConciergeOpen(true)}
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-border bg-surface/95 px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-surface-warm"
+                    className="haat-press inline-flex min-h-[48px] items-center gap-2 rounded-md border border-border bg-surface/95 px-5 py-3 text-sm font-medium text-ink hover:bg-surface-warm"
                   >
-                    <span className="h-2 w-2 rounded-full bg-marigold" />
+                    <span className="h-2 w-2 rounded-full bg-marigold concierge-dot" />
                     {tHero("secondaryCta")}
                   </button>
                 </div>
@@ -516,11 +530,11 @@ export function VisualDemoStorefront({
                     onChange={(e) => setHeroPrompt(e.target.value)}
                     placeholder={tHero("conciergePrompt")}
                     aria-label={tNav("openConcierge")}
-                    className="min-h-[44px] flex-1 bg-transparent px-3 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+                    className="haat-field min-h-[44px] flex-1 bg-transparent px-3 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-surface-warm px-4 text-xs font-medium text-ink transition-colors hover:bg-border/60"
+                    className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-surface-warm px-4 text-xs font-medium text-ink hover:bg-border/60"
                   >
                     <Send className="h-3.5 w-3.5 text-primary" />
                     {tCon("send")}
@@ -549,7 +563,7 @@ export function VisualDemoStorefront({
                 type="button"
                 onClick={toggleHeroVideo}
                 aria-label={videoPlaying ? tHero("pauseFilm") : tHero("playFilm")}
-                className="absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/90 text-ink transition-colors hover:bg-surface"
+                className="haat-icon-btn absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/90 text-ink hover:bg-surface"
               >
                 {videoPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </button>
@@ -559,7 +573,7 @@ export function VisualDemoStorefront({
 
         {/* Quiet 5-Pillar Category Strip */}
         <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-          <div>
+          <div className="haat-reveal-scroll">
             <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
               {tCat("eyebrow")}
             </p>
@@ -568,37 +582,51 @@ export function VisualDemoStorefront({
             </h2>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {(
-              [
-                { key: "fashion", title: tCat("fashion"), sub: tCat("fashionSub"), filter: "fashion" as const },
-                { key: "home", title: tCat("home"), sub: tCat("homeSub"), filter: "home" as const },
-                { key: "handicrafts", title: tCat("handicrafts"), sub: tCat("handicraftsSub"), filter: "craft" as const },
-                { key: "food", title: tCat("food"), sub: tCat("foodSub"), filter: "craft" as const },
-                { key: "gifting", title: tCat("gifting"), sub: tCat("giftingSub"), filter: "all" as const },
-              ] as const
-            ).map((cat) => (
-              <button
-                key={cat.key}
-                type="button"
-                onClick={() => {
-                  setCategoryFilter(cat.filter);
-                  document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="group flex min-h-[84px] flex-col items-start rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-primary/40 hover:bg-surface-warm/60"
-              >
-                <span className="font-display text-base font-medium text-ink group-hover:text-primary transition-colors">
-                  {cat.title}
-                </span>
-                <span className="mt-1 text-xs text-ink-muted">{cat.sub}</span>
-              </button>
-            ))}
+          <div className="haat-stagger mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {categories.map((cat) => {
+              const title = locale === "bn" ? cat.nameBn : cat.nameEn;
+              const sub = locale === "bn" ? cat.subtitleBn : cat.subtitleEn;
+              return (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  onClick={() => {
+                    setCategoryFilter(cat.slug);
+                    setSearchQuery("");
+                    document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  aria-pressed={categoryFilter === cat.slug}
+                  className={`haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border bg-surface text-left ${
+                    categoryFilter === cat.slug
+                      ? "border-primary/60 ring-1 ring-primary/30"
+                      : "border-border hover:border-primary/40"
+                  }`}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-warm">
+                    <Image
+                      src={cat.image}
+                      alt={title}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="haat-img-zoom object-cover"
+                    />
+                  </div>
+                  <div className="p-3.5">
+                    <span className="block font-display text-sm font-medium text-ink group-hover:text-primary transition-colors">
+                      {title}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-ink-muted">{sub}</span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 
         {/* Curated Editorial Product Grid with Lazy Macro-Weave Hover */}
         <section id="collections" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="haat-reveal-scroll flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
                 {tCatalog("eyebrow")}
@@ -610,14 +638,13 @@ export function VisualDemoStorefront({
             </div>
 
             <div className="flex flex-wrap gap-2" role="tablist" aria-label={tCatalog("eyebrow")}>
-              {(
-                [
-                  { id: "all", label: tCatalog("filterAll") },
-                  { id: "fashion", label: tCatalog("filterFashion") },
-                  { id: "home", label: tCatalog("filterHome") },
-                  { id: "craft", label: tCatalog("filterCraft") },
-                ] as const
-              ).map((tab) => {
+              {[
+                { id: "all", label: tCatalog("filterAll") },
+                ...categories.map((cat) => ({
+                  id: cat.slug,
+                  label: locale === "bn" ? cat.nameBn : cat.nameEn,
+                })),
+              ].map((tab) => {
                 const active = categoryFilter === tab.id;
                 return (
                   <button
@@ -625,8 +652,9 @@ export function VisualDemoStorefront({
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls="catalog-grid"
                     onClick={() => setCategoryFilter(tab.id)}
-                    className={`min-h-[44px] rounded-full px-4 text-xs font-medium transition-colors ${
+                    className={`haat-press min-h-[44px] rounded-full px-4 text-xs font-medium ${
                       active
                         ? "bg-primary text-primary-fg"
                         : "border border-border bg-surface text-ink-muted hover:text-ink"
@@ -639,15 +667,69 @@ export function VisualDemoStorefront({
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProducts.map((product) => {
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:max-w-sm">
+              <label htmlFor="catalog-search" className="sr-only">
+                {tCatalog("searchLabel")}
+              </label>
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              />
+              <input
+                id="catalog-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={tCatalog("searchPlaceholder")}
+                className="min-h-[44px] w-full rounded-full border border-border bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label={tCatalog("clearSearch")}
+                  className="haat-press absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:text-ink"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <p className="text-xs font-medium text-ink-muted" aria-live="polite">
+              {tCatalog("resultsCount", {
+                shown: visibleProducts.length,
+                total: filteredProducts.length,
+              })}
+            </p>
+          </div>
+
+          {filteredProducts.length === 0 ? (
+            <div className="mt-8 rounded-2xl border border-border bg-surface-warm/60 px-6 py-12 text-center">
+              <p className="text-sm text-ink-muted">{tCatalog("noResults")}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategoryFilter("all");
+                  setSearchQuery("");
+                }}
+                className="haat-press mt-4 min-h-[44px] rounded-full border border-border bg-surface px-5 text-xs font-medium text-ink hover:bg-surface-warm"
+              >
+                {tCatalog("clearFilters")}
+              </button>
+            </div>
+          ) : (
+            <div
+              id="catalog-grid"
+              key={categoryFilter}
+              className="haat-stagger mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+            {visibleProducts.map((product) => {
               const title = locale === "bn" ? product.titleBn : product.titleEn;
               const origin = locale === "bn" ? product.craftOriginBn : product.craftOriginEn;
               const maker = locale === "bn" ? product.makerBn : product.makerEn;
               const alt = locale === "bn" ? product.altBn : product.altEn;
               const isJustAdded = addedFlashId === product.id;
-              const firstVariantStock = product.variants[0]?.stockCount ?? 0;
-              const outOfStock = firstVariantStock <= 0;
+              const outOfStock = !product.variants.some((v) => v.stockCount > 0);
 
               return (
                 <article
@@ -666,20 +748,17 @@ export function VisualDemoStorefront({
                 >
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedProduct(product);
-                      setSelectedVariantIdx(0);
-                      setShowMacroInModal(false);
-                    }}
+                    onClick={() => setSelectedProduct(product)}
                     className="relative aspect-[4/5] w-full overflow-hidden bg-surface-warm text-left"
                   >
                     <Image
                       src={product.heroImage}
                       alt={alt}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className={`object-cover transition-opacity duration-300 ${
-                        product.macroImage ? "group-hover:opacity-0" : "group-hover:scale-[1.02] transition-transform"
+                      className={`haat-media-fade object-cover ${
+                        product.macroImage ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"
                       }`}
                     />
                     {product.macroImage && loadedMacroIds[product.id] && (
@@ -687,8 +766,9 @@ export function VisualDemoStorefront({
                         src={product.macroImage}
                         alt={locale === "bn" ? `${alt} — সূক্ষ্ম বুনন` : `${alt} — macro weave`}
                         fill
+                        loading="lazy"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className="haat-media-fade object-cover opacity-0 group-hover:opacity-100"
                       />
                     )}
 
@@ -696,15 +776,20 @@ export function VisualDemoStorefront({
                       <span className="rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
                         {origin}
                       </span>
+                      {product.variants.length > 1 && (
+                        <span className="rounded-full border border-border bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-primary">
+                          {tCatalog("optionsCount", { count: product.variants.length })}
+                        </span>
+                      )}
                       {product.compareAtPaisa && (
-                        <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg">
+                        <span className="haat-shimmer rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg">
                           {locale === "bn" ? "উৎসবের ছাড়" : "Festive Edit"}
                         </span>
                       )}
                     </div>
 
                     {product.macroImage && (
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink-muted">
+                      <span className="haat-badge-float absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink-muted">
                         <ZoomIn className="h-3 w-3 text-primary" />
                         {tCatalog("macroHint")}
                       </span>
@@ -724,11 +809,7 @@ export function VisualDemoStorefront({
                     <h3 className="mt-2 font-display text-lg font-medium leading-snug text-ink">
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedProduct(product);
-                          setSelectedVariantIdx(0);
-                          setShowMacroInModal(false);
-                        }}
+                        onClick={() => setSelectedProduct(product)}
                         className="text-left hover:text-primary transition-colors"
                       >
                         {title}
@@ -771,19 +852,17 @@ export function VisualDemoStorefront({
                       <button
                         type="button"
                         disabled={outOfStock}
-                        onClick={() => addToBag(product, 0)}
-                        className="flex-1 min-h-[44px] rounded-md bg-primary px-4 text-xs font-medium text-primary-fg transition-colors hover:bg-primary-hover disabled:opacity-50"
+                        onClick={() => handleAddToBag(product)}
+                        className={`haat-press flex-1 min-h-[44px] rounded-md bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50 ${
+                          isJustAdded ? "haat-pop" : ""
+                        }`}
                       >
                         {isJustAdded ? tPdp("addedToBag") : tCatalog("addToBag")}
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedProduct(product);
-                          setSelectedVariantIdx(0);
-                          setShowMacroInModal(false);
-                        }}
-                        className="min-h-[44px] rounded-md border border-border bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:bg-surface-warm"
+                        onClick={() => setSelectedProduct(product)}
+                        className="haat-press min-h-[44px] rounded-md border border-border bg-surface px-3.5 text-xs font-medium text-ink hover:bg-surface-warm"
                       >
                         {tCatalog("quickView")}
                       </button>
@@ -792,31 +871,71 @@ export function VisualDemoStorefront({
                 </article>
               );
             })}
-          </div>
+            </div>
+          )}
+
+          {visibleProducts.length < filteredProducts.length && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((count) => count + PRODUCT_PAGE_SIZE)}
+                className="haat-press min-h-[48px] rounded-full border border-border bg-surface px-6 text-sm font-medium text-ink hover:bg-surface-warm"
+              >
+                {tCatalog("loadMore")}
+              </button>
+            </div>
+          )}
         </section>
 
-        {/* Meet the Makers — Human Documentary Editorial Strip */}
+        {/* Meet the Makers — 3 Human Documentary Reels with Lazy IntersectionObserver Video */}
         <section
           id="makers"
+          ref={makersSectionRef}
           className="kantha-texture mt-20 border-y border-border bg-surface-warm/80 py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
-                {tMakers("eyebrow")}
-              </p>
-              <h2 className="mt-1 font-display text-3xl font-medium text-ink sm:text-4xl">
-                {tMakers("title")}
-              </h2>
-              <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                {tMakers("subtitle")}
-              </p>
+            <div className="haat-reveal-scroll flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
+                  {tMakers("eyebrow")}
+                </p>
+                <h2 className="mt-1 font-display text-3xl font-medium text-ink sm:text-4xl">
+                  {tMakers("title")}
+                </h2>
+                <p className="mt-3 text-sm text-ink-muted leading-relaxed">
+                  {tMakers("subtitle")}
+                </p>
+              </div>
+              {allowVideo && makersVisible && (
+                <button
+                  type="button"
+                  onClick={toggleMakerVideos}
+                  aria-pressed={!makersPlaying}
+                  className="haat-press inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink hover:bg-bg"
+                >
+                  {makersPlaying ? (
+                    <Pause className="h-3.5 w-3.5 text-primary" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5 text-primary" />
+                  )}
+                  {makersPlaying
+                    ? locale === "bn"
+                      ? "কর্মশালার ভিডিও বিরতি"
+                      : "Pause workshop films"
+                    : locale === "bn"
+                      ? "কর্মশালার ভিডিও চালান"
+                      : "Play workshop films"}
+                </button>
+              )}
             </div>
 
-            <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className="haat-stagger mt-10 grid gap-6 lg:grid-cols-3">
               {[
                 {
                   img: "/assets/editorial/maker-tangail-loom.webp",
+                  poster: "/assets/videos/makers/tangail-loom-poster.webp",
+                  webm: "/assets/videos/makers/tangail-loom.webm",
+                  mp4: "/assets/videos/makers/tangail-loom.mp4",
                   name: tMakers("tangailName"),
                   region: tMakers("tangailRegion"),
                   story: tMakers("tangailStory"),
@@ -831,6 +950,9 @@ export function VisualDemoStorefront({
                 },
                 {
                   img: "/assets/editorial/maker-jessore-kantha.webp",
+                  poster: "/assets/videos/makers/jessore-kantha-poster.webp",
+                  webm: "/assets/videos/makers/jessore-kantha.webm",
+                  mp4: "/assets/videos/makers/jessore-kantha.mp4",
                   name: tMakers("jessoreName"),
                   region: tMakers("jessoreRegion"),
                   story: tMakers("jessoreStory"),
@@ -843,34 +965,70 @@ export function VisualDemoStorefront({
                       ? "যশোরের নারী শিল্পী রোদেলা বারান্দায় নকশী কাঁথা সেলাই করছেন"
                       : "Jessore woman artisan hand-stitching Nakshi Kantha embroidery in sunlit verandah",
                 },
-              ].map((maker) => (
+                {
+                  img: "/assets/editorial/maker-dhamrai-brass.webp",
+                  poster: "/assets/videos/makers/dhamrai-brass-poster.webp",
+                  webm: "/assets/videos/makers/dhamrai-brass.webm",
+                  mp4: "/assets/videos/makers/dhamrai-brass.mp4",
+                  name: tMakers("dhamraiName"),
+                  region: tMakers("dhamraiRegion"),
+                  story: tMakers("dhamraiStory"),
+                  prompt:
+                    locale === "bn"
+                      ? "ধামরাইয়ের বণিক কাঁসা-পিতল কর্মশালা সম্পর্কে বলুন"
+                      : "Tell me about Banik Brass Workshop Dhamrai brass",
+                  alt:
+                    locale === "bn"
+                      ? "ধামরাইয়ের কারিগর হাতে পেটানো পিতলের পাত্র তৈরি করছেন"
+                      : "Master Dhamrai artisan hand-hammering an antique brass vessel over wooden anvil",
+                },
+              ].map((maker, idx) => (
                 <article
                   key={maker.name}
-                  className="grid overflow-hidden rounded-2xl border border-border bg-surface sm:grid-cols-12"
+                  className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
                 >
-                  <div className="relative aspect-[4/5] sm:col-span-5 sm:aspect-auto sm:min-h-[300px]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-warm">
                     <Image
                       src={maker.img}
                       alt={maker.alt}
                       fill
-                      sizes="(max-width: 640px) 100vw, 280px"
-                      className="object-cover"
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="haat-img-zoom object-cover"
                     />
+                    {allowVideo && makersVisible && (
+                      <video
+                        ref={(el) => {
+                          makerVideoRefs.current[idx] = el;
+                        }}
+                        autoPlay={makersPlaying}
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        poster={maker.poster}
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      >
+                        <source src={maker.webm} type="video/webm" />
+                        <source src={maker.mp4} type="video/mp4" />
+                      </video>
+                    )}
                   </div>
-                  <div className="flex flex-col justify-between p-6 sm:col-span-7">
+                  <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-warm px-3 py-1 text-[11px] font-medium text-success">
+                      <span className="haat-shimmer inline-flex items-center gap-1.5 rounded-full bg-surface-warm px-3 py-1 text-[11px] font-medium text-success">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         {tMakers("verifiedMaker")}
                       </span>
-                      <h3 className="mt-4 font-display text-2xl font-medium text-ink">
+                      <h3 className="mt-4 font-display text-xl font-medium text-ink">
                         {maker.name}
                       </h3>
                       <p className="mt-1 inline-flex items-center gap-1 text-xs text-ink-muted">
                         <MapPin className="h-3.5 w-3.5 text-accent" />
                         {maker.region}
                       </p>
-                      <p className="mt-4 text-sm text-ink-muted leading-relaxed">
+                      <p className="mt-3 text-sm text-ink-muted leading-relaxed">
                         {maker.story}
                       </p>
                     </div>
@@ -881,7 +1039,7 @@ export function VisualDemoStorefront({
                         setConciergeOpen(true);
                         handleConciergeAsk(maker.prompt);
                       }}
-                      className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-md border border-border px-4 text-xs font-medium text-ink transition-colors hover:bg-surface-warm"
+                      className="haat-press mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-md border border-border px-4 text-xs font-medium text-ink hover:bg-surface-warm"
                     >
                       <MessageSquare className="h-4 w-4 text-primary" />
                       {tMakers("viewWorkshop")}
@@ -895,181 +1053,12 @@ export function VisualDemoStorefront({
       </main>
 
       {/* PDP Quick-Inspect Modal */}
-      {selectedProduct && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={locale === "bn" ? selectedProduct.titleBn : selectedProduct.titleEn}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ backgroundColor: "var(--overlay-scrim)" }}
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div
-            className="relative grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-border bg-surface shadow-xl md:grid-cols-12"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProduct(null)}
-              aria-label={tPdp("close")}
-              className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-surface-warm"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="relative min-h-[360px] bg-surface-warm md:col-span-6 md:min-h-[480px]">
-              <Image
-                src={
-                  showMacroInModal && selectedProduct.macroImage
-                    ? selectedProduct.macroImage
-                    : selectedProduct.heroImage
-                }
-                alt={locale === "bn" ? selectedProduct.altBn : selectedProduct.altEn}
-                fill
-                sizes="(max-width: 768px) 100vw, 448px"
-                className="object-cover"
-              />
-              {selectedProduct.macroImage && (
-                <div className="absolute bottom-4 left-4 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowMacroInModal(false)}
-                    className={`min-h-[44px] rounded-full px-4 text-xs font-medium ${
-                      !showMacroInModal
-                        ? "bg-primary text-primary-fg"
-                        : "bg-surface/90 text-ink"
-                    }`}
-                  >
-                    {tPdp("viewFull")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowMacroInModal(true)}
-                    className={`min-h-[44px] rounded-full px-4 text-xs font-medium ${
-                      showMacroInModal
-                        ? "bg-primary text-primary-fg"
-                        : "bg-surface/90 text-ink"
-                    }`}
-                  >
-                    {tPdp("viewMacro")}
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-6">
-              <div>
-                <p className="text-xs font-medium text-accent">
-                  {tPdp("origin")}:{" "}
-                  {locale === "bn" ? selectedProduct.craftOriginBn : selectedProduct.craftOriginEn}
-                </p>
-                <h2 className="mt-1 font-display text-2xl font-medium text-ink">
-                  {locale === "bn" ? selectedProduct.titleBn : selectedProduct.titleEn}
-                </h2>
-                <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                  {locale === "bn"
-                    ? selectedProduct.descriptionBn
-                    : selectedProduct.descriptionEn}
-                </p>
-
-                <div className="mt-4 flex items-baseline gap-3">
-                  <span className="tabular-price text-2xl font-semibold text-ink">
-                    {formatPaisaToBdt(
-                      activeVariant?.pricePaisa ?? selectedProduct.pricePaisa,
-                      locale
-                    )}
-                  </span>
-                  {selectedProduct.compareAtPaisa && (
-                    <span className="tabular-price text-sm text-ink-muted line-through">
-                      {formatPaisaToBdt(selectedProduct.compareAtPaisa, locale)}
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-xs font-medium text-ink">{tPdp("selectSize")}</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {selectedProduct.variants.map((v, idx) => (
-                      <button
-                        key={v.sku}
-                        type="button"
-                        disabled={v.stockCount <= 0}
-                        onClick={() => setSelectedVariantIdx(idx)}
-                        className={`min-h-[44px] rounded-md border px-3.5 text-xs font-medium transition-colors disabled:opacity-45 ${
-                          selectedVariantIdx === idx
-                            ? "border-primary bg-primary text-primary-fg"
-                            : "border-border bg-surface text-ink hover:bg-surface-warm"
-                        }`}
-                      >
-                        {locale === "bn" ? v.labelBn : v.labelEn}
-                      </button>
-                    ))}
-                  </div>
-                  {activeVariant && (
-                    <p className="mt-2 text-xs text-ink-muted">
-                      {activeVariant.stockCount <= 3
-                        ? tCatalog("lowStock", { count: activeVariant.stockCount })
-                        : tCatalog("inStock")}
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-6 rounded-xl border border-border bg-surface-warm/70 p-4">
-                  <label
-                    htmlFor="bd-delivery-zone"
-                    className="flex items-center gap-1.5 text-xs font-medium text-ink"
-                  >
-                    <Truck className="h-4 w-4 text-primary" />
-                    {tPdp("deliveryTo")}
-                  </label>
-                  <select
-                    id="bd-delivery-zone"
-                    value={deliveryIdx}
-                    onChange={(e) => setDeliveryIdx(Number(e.target.value))}
-                    className="mt-2 min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-xs text-ink"
-                  >
-                    {DEMO_BD_DISTRICTS.map((d, i) => (
-                      <option key={`${d.district}-${d.upazila ?? "all"}`} value={i}>
-                        {locale === "bn" ? d.labelBn : d.labelEn}
-                      </option>
-                    ))}
-                  </select>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="text-ink-muted">
-                      {tPdp("eta", { days: deliveryEstimate.etaDays })}
-                    </span>
-                    {(activeVariant?.pricePaisa ?? selectedProduct.pricePaisa) >=
-                    BD_FREE_SHIPPING_THRESHOLD_PAISA ? (
-                      <span className="font-medium text-success">
-                        {tPdp("freeShippingUnlocked")}
-                      </span>
-                    ) : (
-                      <span className="tabular-price font-medium text-ink">
-                        {tPdp("shippingFee")}:{" "}
-                        {formatPaisaToBdt(deliveryEstimate.feePaisa, locale)}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 flex gap-3 pt-4 border-t border-border">
-                <button
-                  type="button"
-                  disabled={!activeVariant || activeVariant.stockCount <= 0}
-                  onClick={() => {
-                    addToBag(selectedProduct, selectedVariantIdx);
-                    setSelectedProduct(null);
-                    setBagOpen(true);
-                  }}
-                  className="flex-1 min-h-[46px] rounded-md bg-primary px-5 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover disabled:opacity-50"
-                >
-                  {tPdp("addToBag")}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+      {selectedProduct !== null && (
+        <ProductQuickViewModal
+          locale={locale}
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+        />
       )}
 
       {/* Calm Editorial Haat Concierge Side Drawer */}
@@ -1078,12 +1067,12 @@ export function VisualDemoStorefront({
           role="dialog"
           aria-modal="true"
           aria-label={tCon("title")}
-          className="fixed inset-0 z-50 flex justify-end"
+          className="haat-backdrop fixed inset-0 z-50 flex justify-end"
           style={{ backgroundColor: "var(--overlay-scrim)" }}
           onClick={() => setConciergeOpen(false)}
         >
           <div
-            className="flex h-full w-full max-w-md flex-col border-l border-border bg-bg shadow-2xl"
+            className="haat-drawer flex h-full w-full max-w-md flex-col border-l border-border bg-bg shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="kantha-texture flex items-start justify-between border-b border-border bg-surface-warm/90 p-5">
@@ -1100,7 +1089,7 @@ export function VisualDemoStorefront({
                 type="button"
                 onClick={() => setConciergeOpen(false)}
                 aria-label={tCon("close")}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink"
+                className="haat-icon-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-surface-warm"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1112,7 +1101,7 @@ export function VisualDemoStorefront({
                   key={chip}
                   type="button"
                   onClick={() => handleConciergeAsk(chip)}
-                  className="min-h-[44px] rounded-full border border-border bg-surface-warm/70 px-3.5 py-2 text-[11px] font-medium text-ink transition-colors hover:border-primary"
+                  className="haat-press min-h-[44px] rounded-full border border-border bg-surface-warm/70 px-3.5 py-2 text-[11px] font-medium text-ink hover:border-primary"
                 >
                   {chip}
                 </button>
@@ -1120,10 +1109,22 @@ export function VisualDemoStorefront({
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
+              {messages.length === 1 && (
+                <div className="flex justify-center pt-2">
+                  <Image
+                    src="/assets/empty-states/empty-messages.svg"
+                    alt=""
+                    width={72}
+                    height={72}
+                    loading="lazy"
+                    unoptimized
+                  />
+                </div>
+              )}
               {messages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`flex flex-col ${
+                  className={`haat-anim-reveal flex flex-col ${
                     msg.role === "user" ? "items-end" : "items-start"
                   }`}
                 >
@@ -1152,6 +1153,7 @@ export function VisualDemoStorefront({
                                 : msg.suggestedProduct.altEn
                             }
                             fill
+                            loading="lazy"
                             sizes="56px"
                             className="object-cover"
                           />
@@ -1174,7 +1176,7 @@ export function VisualDemoStorefront({
                         onClick={() =>
                           approveConciergeProposal(msg.id, msg.suggestedProduct!)
                         }
-                        className={`mt-3 min-h-[44px] w-full rounded-md px-4 text-xs font-medium transition-colors ${
+                        className={`haat-press mt-3 min-h-[44px] w-full rounded-md px-4 text-xs font-medium ${
                           msg.approved
                             ? "bg-success/15 text-success cursor-default"
                             : "bg-primary text-primary-fg hover:bg-primary-hover"
@@ -1201,11 +1203,11 @@ export function VisualDemoStorefront({
                 onChange={(e) => setConciergeInput(e.target.value)}
                 placeholder={tCon("placeholder")}
                 aria-label={tCon("placeholder")}
-                className="min-h-[44px] flex-1 rounded-md border border-border bg-bg px-3.5 text-sm text-ink placeholder:text-ink-muted"
+                className="haat-field min-h-[44px] flex-1 rounded-md border border-border bg-bg px-3.5 text-sm text-ink placeholder:text-ink-muted"
               />
               <button
                 type="submit"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover"
+                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover"
               >
                 <Send className="h-3.5 w-3.5" />
                 {tCon("send")}
@@ -1215,200 +1217,36 @@ export function VisualDemoStorefront({
         </div>
       )}
 
-      {/* Slide-Over Bag Drawer */}
-      {bagOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={tBag("title")}
-          className="fixed inset-0 z-50 flex justify-end"
-          style={{ backgroundColor: "var(--overlay-scrim)" }}
-          onClick={() => setBagOpen(false)}
-        >
-          <div
-            className="flex h-full w-full max-w-md flex-col border-l border-border bg-bg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-border bg-surface p-5">
-              <h2 className="font-display text-xl font-medium text-ink">
-                {tBag("title")} ({bagCount})
-              </h2>
-              <button
-                type="button"
-                onClick={() => setBagOpen(false)}
-                aria-label={tPdp("close")}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {bag.length > 0 && (
-              <div className="border-b border-border bg-surface-warm/70 px-5 py-3 text-xs">
-                {freeShippingRemaining === 0 ? (
-                  <p className="font-medium text-success">
-                    {tPdp("freeShippingUnlocked")}
-                  </p>
-                ) : (
-                  <p className="text-ink-muted">
-                    {locale === "bn"
-                      ? `আরো ${formatPaisaToBdt(freeShippingRemaining, "bn")} যোগ করলেই ফ্রি ডেলিভারি!`
-                      : `Add ${formatPaisaToBdt(freeShippingRemaining, "en")} more to unlock free delivery.`}
-                  </p>
-                )}
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border">
-                  <div
-                    className="h-full rounded-full bg-success transition-all"
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.round((bagSubtotal / BD_FREE_SHIPPING_THRESHOLD_PAISA) * 100)
-                      )}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="flex-1 overflow-y-auto p-5">
-              {bag.length === 0 ? (
-                <div className="flex h-full flex-col items-center justify-center text-center">
-                  <ShoppingBag className="h-10 w-10 text-ink-muted/60" />
-                  <p className="mt-4 font-display text-lg font-medium text-ink">
-                    {tBag("emptyTitle")}
-                  </p>
-                  <p className="mt-2 max-w-xs text-xs text-ink-muted">
-                    {tBag("emptySubtitle")}
-                  </p>
-                </div>
-              ) : (
-                <ul className="space-y-4">
-                  {bag.map((item) => (
-                    <li
-                      key={item.sku}
-                      className="flex gap-3.5 rounded-xl border border-border bg-surface p-3.5"
-                    >
-                      <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
-                        <Image
-                          src={item.product.heroImage}
-                          alt={locale === "bn" ? item.product.altBn : item.product.altEn}
-                          fill
-                          sizes="64px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between">
-                        <div>
-                          <p className="text-sm font-medium text-ink">
-                            {locale === "bn" ? item.product.titleBn : item.product.titleEn}
-                          </p>
-                          <p className="text-xs text-ink-muted">{item.variantLabel}</p>
-                        </div>
-                        <div className="mt-2 flex items-center justify-between">
-                          <div className="inline-flex items-center rounded-md border border-border">
-                            <button
-                              type="button"
-                              aria-label={locale === "bn" ? "পরিমাণ কমান" : "Decrease quantity"}
-                              onClick={() => updateBagQty(item.sku, -1)}
-                              className="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-surface-warm"
-                            >
-                              <Minus className="h-3.5 w-3.5" />
-                            </button>
-                            <span className="tabular-price px-2.5 text-xs font-medium">
-                              {item.qty}
-                            </span>
-                            <button
-                              type="button"
-                              disabled={item.qty >= item.maxStock}
-                              aria-label={locale === "bn" ? "পরিমাণ বাড়ান" : "Increase quantity"}
-                              onClick={() => updateBagQty(item.sku, 1)}
-                              className="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-surface-warm disabled:opacity-40"
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                          <span className="tabular-price text-sm font-semibold text-ink">
-                            {formatPaisaToBdt(item.unitPricePaisa * item.qty, locale)}
-                          </span>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {bag.length > 0 && (
-              <div className="border-t border-border bg-surface p-5">
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between text-ink-muted">
-                    <span>{tBag("subtotal")}</span>
-                    <span className="tabular-price">
-                      {formatPaisaToBdt(bagSubtotal, locale)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-ink-muted">
-                    <span>
-                      {tBag("shipping")} (
-                      {locale === "bn" ? activeDelivery.labelBn : activeDelivery.district})
-                    </span>
-                    <span className="tabular-price font-medium text-success">
-                      {bagShipping === 0
-                        ? tBag("freeLabel")
-                        : formatPaisaToBdt(bagShipping, locale)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between border-t border-border pt-2 font-semibold text-ink">
-                    <span>{tBag("total")}</span>
-                    <span className="tabular-price">
-                      {formatPaisaToBdt(bagSubtotal + bagShipping, locale)}
-                    </span>
-                  </div>
-                </div>
-                <p className="mt-2 text-[11px] text-ink-muted">{tBag("noSurpriseFees")}</p>
-                <Link
-                  href="/account"
-                  className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-fg hover:bg-primary-hover"
-                >
-                  {tBag("checkoutBtn")}
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label={locale === "bn" ? "মোবাইল নেভিগেশন" : "Mobile quick actions"}
         className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-4 border-t border-border bg-surface/95 backdrop-blur-sm md:hidden"
       >
-        <a
-          href="#collections"
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
+        <Link
+          href="/shop"
+          className="haat-press flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
         >
           <LayoutGrid className="h-4 w-4 text-primary" />
-          {tNav("collections")}
-        </a>
-        <button
-          type="button"
-          onClick={() => setConciergeOpen(true)}
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
+          {tNav("shop")}
+        </Link>
+        <Link
+          href="/makers"
+          className="haat-press flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
         >
-          <MessageSquare className="h-4 w-4 text-marigold" />
-          {tNav("concierge")}
-        </button>
+          <MapPin className="h-4 w-4 text-marigold" />
+          {tNav("makers")}
+        </Link>
         <button
           type="button"
           onClick={() => setBagOpen(true)}
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink"
+          className="haat-press flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink"
         >
           <ShoppingBag className="h-4 w-4 text-primary" />
           {tNav("cart")} ({bagCount})
         </button>
         <Link
           href="/account"
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
+          className="haat-press flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] text-ink-muted"
         >
           <User className="h-4 w-4 text-ink-muted" />
           {tNav("account")}

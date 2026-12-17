@@ -19,7 +19,7 @@ function buildCsp(nonce: string, isPrivateRoute: boolean): string {
       `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
-      "font-src 'self' data: https://fonts.gstatic.com",
+      "font-src 'self'",
       "connect-src 'self' https://api.stripe.com https://sandbox.sslcommerz.com",
       "frame-src https://js.stripe.com https://hooks.stripe.com https://sandbox.sslcommerz.com",
       "object-src 'none'",
@@ -35,7 +35,7 @@ function buildCsp(nonce: string, isPrivateRoute: boolean): string {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://*.supabase.co https://*.stripe.com",
     "media-src 'self' blob:",
-    "font-src 'self' data: https://fonts.gstatic.com",
+    "font-src 'self'",
     "connect-src 'self' https://*.supabase.co https://api.stripe.com https://sandbox.sslcommerz.com https://us.i.posthog.com",
     "frame-src https://js.stripe.com https://hooks.stripe.com https://sandbox.sslcommerz.com",
     "object-src 'none'",
@@ -65,12 +65,13 @@ function applySecurityHeaders(response: NextResponse, csp: string): NextResponse
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const normalizedPath = pathname.replace(/\/+/g, "/");
   const nonce = generateNonce();
   const isPrivateRoute =
-    /^\/(?:(?:en|bn)\/)?(?:account|seller|admin|auth|checkout|developers)/.test(pathname);
+    /^\/(?:(?:en|bn)\/)?(?:account|seller|admin|vendor-staff|manager|support|auth|checkout|developers)/.test(normalizedPath);
   const csp = buildCsp(nonce, isPrivateRoute);
 
-  if (pathname.startsWith("/api/")) {
+  if (normalizedPath.startsWith("/api/")) {
     return applySecurityHeaders(NextResponse.next(), csp);
   }
 

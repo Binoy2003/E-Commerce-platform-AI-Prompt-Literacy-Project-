@@ -30,6 +30,19 @@ All actions return `Result<T, AppError>`; no exceptions cross the boundary.
 | `GET /api/health` | Liveness and database ping | Public |
 | `GET /api/cron/*` | Release reservations, simulate courier, abandoned carts, re-embed | `CRON_SECRET` |
 
+### Role-guarded RBAC endpoints (`DEC-002`)
+
+These route handlers validate JSON with Zod, require an Auth.js session (`auth()`), check the role in application code, then run inside `asUser({ userId, role })` so PostgreSQL RLS remains authoritative. Cross-origin state-changing calls are rejected via `assertSameOriginJson`.
+
+| Method & path | Purpose | Body (Zod) | Auth / RLS scope |
+|---|---|---|---|
+| `POST /api/rbac/staff-stock` | Update on-hand stock for assigned workshop inventory | `{ variantId: uuid, onHand: int 0..1_000_000 }` | `vendor_staff` (assigned `seller_id` only) or `admin`; RLS rejects unassigned variants with 0 rows / `42501` |
+| `POST /api/rbac/moderate-product` | Publish, unpublish, or archive a catalog listing | `{ productId: uuid, status: 'draft' \| 'active' \| 'archived' }` | `manager` or `admin`; inserts `admin_audit_logs` entry |
+| `POST /api/admin/users/role` | Assign one of the six RBAC roles to an account | `{ userId: uuid, role: six-role enum }` | `admin` only; self-demotion blocked; writes audit entry |
+| `POST /api/seller/products` | Publish a seller product (existing flow) | seller product schema | `seller` or `admin`; guarded at `/seller/products/new` by `canAccessPanel(role, "seller_new")` |
+
+All errors return JSON `{ title, status, errors? }` with `400`/`401`/`403`/`404`/`500`; `403` is returned when RLS yields no visible/mutable row for the caller's role.
+
 ## 3. External Agent Commerce API (`/api/agent/v1`)
 
 Modeled on the public concepts of Google's **UCP** (merchant-hosted manifest plus checkout-session lifecycle) and OpenAI/Stripe's **ACP** (feeds plus agentic checkout). Spec conformance is checked in Phase 4. Until then, this is "UCP/ACP-inspired".

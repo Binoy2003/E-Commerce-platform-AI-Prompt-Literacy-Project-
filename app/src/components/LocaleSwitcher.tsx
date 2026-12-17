@@ -16,7 +16,7 @@ export function LocaleSwitcher() {
       type="button"
       onClick={() => router.replace(pathname, { locale: nextLocale })}
       aria-label={`Switch language to ${nextLocale === "bn" ? "Bangla" : "English"}`}
-      className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:bg-surface-warm"
+      className="haat-press inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-3.5 text-xs font-medium text-ink hover:bg-surface-warm hover:border-primary/40"
     >
       {t("switchLang")}
     </button>

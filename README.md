@@ -3,7 +3,31 @@
 > **Haat** is a full-stack, multi-vendor e-commerce platform built specifically for the **Bangladesh market** — combining calm, human-crafted Bangladeshi editorial design (*Aarong × Aranya*), **Haat Concierge** (Bangla/Banglish/English voice & visual AI shopping agent), **5 zero-GPU mind-bending features** (AI Virtual Dress Trial, AI *Dor-Dam* Bargain Negotiator, Bangla Voice Shopping, 60fps Dhaka Room Visualizer, South Asian Smart Fit), an **Agent-Ready Storefront** (`/.well-known/ucp`, `/api/agent/v1`), and **100% pull-and-run Docker portability** on **\$0 free-tier cloud**.
 
 **Course:** AI Prompt Literacy, Fall 2026 · **Brief:** [E-Commerce_Platform_Project_Proposal-v2.md](./docs/proposal/E-Commerce_Platform_Project_Proposal-v2.md) (original [PDF](./E-Commerce_Platform_Project_Proposal-v2.pdf))
-**Status:** 🟡 Phase 0 — Planning, 4-Seat Adversarial Council Audit (`DEC-001`) & Docker/GHCR Setup Complete
+**Status:** 🟢 Phase 1.5+ — Live Full-Stack Storefront, 108+ Seeded Products, Multi-Role RBAC & Docker Stack Ready
+
+---
+
+## Run in Docker (One Command)
+
+**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose v2). No Node.js, pnpm, or local Postgres install required.
+
+```bash
+git clone https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git haat && cd haat && docker compose up -d --build
+```
+
+Already inside the repo? Run:
+
+```bash
+docker compose up -d --build
+```
+
+Then open **`http://localhost:3000/en`** (English) or **`http://localhost:3000/bn`** (বাংলা) in your browser.
+
+- **Zero-config startup:** Automatically starts PostgreSQL 16 (`pgvector/pgvector:pg16`), runs all database migrations, seeds **108 artisan products** with variants and demo role accounts, and launches the production Next.js server.
+- **Custom port** (if `3000` is busy): `PORT=3005 docker compose up -d --build` (then open `http://localhost:3005/en`).
+- **Prebuilt GHCR image** (skip local build): `docker compose -f docker-compose.ghcr.yml up -d`
+- **Optional live AI/payment keys:** `docker compose --env-file .env.local up -d --build` (without keys, offline sandbox adapters work out of the box).
+- **Stop / Reset:** `docker compose down` (add `-v` to wipe & re-seed the database) · **Logs:** `docker compose logs -f app`
 
 ---
 

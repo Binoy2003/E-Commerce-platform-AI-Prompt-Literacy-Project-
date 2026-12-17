@@ -2,13 +2,16 @@
 
 > **Any new AI agent or AI model taking over this project: READ THIS FILE FIRST**, then check [`TODO.md`](./TODO.md), [`STATUS.md`](./STATUS.md), [`REMAINING.md`](./REMAINING.md), [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md), and [`AGENTS.md`](../../AGENTS.md). Do NOT redo completed work.
 
-- **Last updated:** 2026-12-15 19:57 (+06:00)
-- **Last session ID:** `173c116f-8fb8-4949-8778-48780cdc7275`
+- **Last updated:** 2026-12-17 09:18 (+06:00)
+- **Last session ID:** `93ffe9d2-c896-4fb1-bebf-9292a1f96be8` (`P-038`..`P-052`: added `Effort` to prompt logs/hooks/wrappers, installed `googlecolab/colab-mcp`, deployed & benchmarked `Qwen/Qwen3.5-35B-A3B-GPTQ-Int4` on Colab A100 40GB at `240.8 tok/s`, fixed `run-opencode-qwen-colab.sh --standalone`, ran `SA-101` Vitest task, added `QWEN_IDLE_TIMEOUT_S=900` auto-unassign) · prior `173c116f-8fb8-4949-8778-48780cdc7275` (`P-025` + `P-032`)
+- **Host CLI Workers Verified (`L-015`):** BOTH `/home/tasin/.opencode/bin/opencode` (`opencode v2.5.1`, with `opencode/deepseek-v4.1-flash-free` + `colab-mcp` + `app/.env.qwen-colab`) AND `/usr/bin/cline` (`3.0.76`, with `~/.cline/data`) ARE installed on the host (hidden inside the default sandbox — MUST run with `BypassSandbox: true`). Every fitting mechanical builder task from Phase 2 onward MUST call `run-opencode-qwen-colab.sh` (when Colab is up; `colab-mcp` can also launch Colab) → `run-opencode-deepseek.sh` → `run-cline-free.sh` FIRST before falling back to Antigravity lower models on `exit 42`.
+- **Free-First Routing & Token-Saver Mode (`P-033`, `P-063`, `P-070`, `P-091`, ACTIVE):** Offload **as much work as possible** (all coding, tests, i18n, seeds, scripts, refactors, docs) **1st → OpenCode DeepSeek Free** (`run-opencode-deepseek.sh`) → **2nd → Cline Free** (`run-cline-free.sh`) → **3rd → Colab Qwen** (`run-opencode-qwen-colab.sh`, auto-waking via `wake-qwen-colab.mjs`); spend Antigravity tokens **only when strictly necessary** (lean orchestration, user communication, and final merge-gate verification with bounded reads and terse replies).
+- **Branch / Merge Note:** `feat/p1-5-complete-assets` (`ef00864`) PASSED all 3 clean-session gates for `P-025` (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), but merging `feat/p1-5-complete-assets` straight into `main` is paused so we do NOT prematurely merge session `4a5187bf`'s unverified `P-029`/`P-030` Colab commits or disturb `P-031`'s uncommitted `app/scripts/colab/qwen4_vllm_server.py`. Next step on branch hygiene: cherry-pick verified `P-025` commits onto `main` and move `P-029`–`P-031` onto `feat/colab-qwen4-worker` once the user confirms.
 - **Last orchestrator model:** Gemini 4 Neon (XHigh)
 - **Current Phase:** **Phase 1 Core Foundation & Phase 1.5 Pre-Frontend Visual Demo COMPLETE & MERGED TO `main`** → **Awaiting Human Visual Sign-Off (`P1.5-03`)** before starting Phase 2 Core Commerce
 - **Live Local Docker Stack Running:** `http://localhost:3005/en`, `http://localhost:3005/bn`, `http://localhost:3005/en/account`, `http://localhost:3005/api/health` (`PORT=3005`, Postgres 16 on `127.0.0.1:5433`, ~105 MiB total RAM)
 - **Git identity configured:** `ShahriarHasan <shahriarhasantasin85@gmail.com>`
-- **Remote `origin`:** `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` (push still awaits `gh auth switch --user SHTasin` — local `gh` is currently signed in as `hacksawn`)
+- **Remote `origin`:** `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` (`main` and `feat/p1-5-complete-assets` both pushed and tracking `origin`).
 
 ---
 
@@ -26,18 +29,19 @@
    - Strict per-request cryptographic **CSP nonce** in `app/src/middleware.ts` verified live (`25/25` `<script>` tags on `/en` & `/bn` and `24/24` on `/en/account` carry matching nonce with 0 leaked middleware headers and 0 `'unsafe-inline'` in `script-src`).
    - Verified zero-config Docker Compose pull-and-run (`docker compose up --build`, ~105 MiB total RAM) and `app/Dockerfile.allinone` (`BYPASSRLS` DB owner + `NOBYPASSRLS` request roles).
    - **All 3 independent clean-session merge gates PASSED:** `VERIFIER: PASS` (`06-verifier-senior`), `TESTER: PASS` (`07-tester-qa`, 19/19 unit tests + 16/16 asset budgets), `BUG_FINDER: PASS (0 P0, 0 P1)` (`08-bug-finder-security`), plus Different-Model Feature Finder Scout #1 ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md): `XF-26`–`XF-29`).
-3. **Phase 1.5 — Pre-Frontend Visual Demo (Built & Live — Awaiting Human Approval):**
-   - 11 bespoke 35mm Kodak Portra Bangladeshi editorial & product `.webp` photographs (all under 80 KB / 140 KB budgets) + ambient `.webm`/`.mp4` hero loop + Frame-0 `.webp` poster under `app/public/assets/`.
-   - Interactive clickable anti-AI-slop storefront Demo (`VisualDemoStorefront.tsx` + `AccountPortal.tsx`) live on `http://localhost:3005/en` and `http://localhost:3005/bn`.
+3. **Phase 1.5 — Pre-Frontend Visual Demo & Complete Asset Pack (`P-025`, Verified & Live — Awaiting Human Approval):**
+   - **All 45/45 planned visual assets** from `BRAND_ASSETS.md` Section 5 & `docs/plan/22-visual-media-market-research.md` live under `app/public/assets/` (`brand/` 5 files incl. `1200×630` `og-image.webp`, `editorial/` 9 WebPs incl. 5 category banners & 3 maker portraits incl. Dhamrai Brass, `products/` 12 hero+macro WebPs so all 6 flagship products have hover-macro inspection, `videos/` 15 files incl. 16:9 desktop + 9:16 mobile hero loops + 3 lazy 4:5 maker loops with WCAG pause toggle, and `empty-states/` 4 Nakshi Kantha SVGs) — automated `check:assets` verifies all 45 budgets, SVG cleanliness, `.webm`/`.mp4`/`-poster.webp` trios, and 62 source references.
+   - **Self-hosted offline typography (`L-014`):** All 4 font families (`Fraunces`, `Inter`, `Noto Serif Bengali`, `Hind Siliguri`) bundled as 6 WOFF2s under `app/src/app/fonts/` via `next/font/local` with CSS `var()` fallbacks (zero Google Fonts build/runtime dependency; `font-src 'self'`; `/assets/*.svg` sandbox CSP).
+   - **Idempotent DB migration `0003_demo_seed_assets_and_makers.sql`** (Banik Brass Workshop seller attribution + 4 macro product rows) + localized `[...rest]` 404 route + `<picture>` art-directed mobile/desktop LCP hero poster.
+   - **Clean-session gates PASSED on `ef00864`:** `VERIFIER: PASS`, `TESTER: PASS` (incl. Chromium 159 computed font + responsive `<picture>` checks, `45/45` live HTTP 200, `7/7` RLS, `19/19` unit, 0 console errors), `BUG_FINDER: PASS (0 P0, 0 P1)`. Live at `http://localhost:3005/en` and `http://localhost:3005/bn`.
 
 ---
 
 ## 2. Waiting on Human Input (DO NOT GUESS)
 
 1. **`P1.5-03` — Human Visual Sign-Off on Phase 1.5 Demo:** Inspect `http://localhost:3005/en`, `http://localhost:3005/bn`, and `http://localhost:3005/en/account` (demo accounts: `ayesha@haat.demo`, `karim@haat.demo`, `admin@haat.demo` or 1-click Demo Persona Switcher) and approve visual direction (or request tweaks) BEFORE building Phase 2 full frontend routes.
-2. **`H-01` — Push `main` to GitHub:** Run `gh auth login -h github.com -p https -w && gh auth switch --user SHTasin` (or add `hacksawn` as collaborator), then `git push -u origin main`.
-3. **Optional Feature Scout #1 Selection:** Decide which of `XF-26` (Karigor Provenance Passport + QR), `XF-28` (COD-Smart Trust Shield), `XF-29` (30-Sec Bangla Voice-to-Listing), and `XF-27` (Eid Gift-Box Studio) from [`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md) to fold into Phase 2/3.
-4. **Remaining Open Decisions (`H-02`–`H-06`):** Submission deadline (`D1`), free-tier cloud accounts for `P1-09` (`H-05`), and clicking **Add** on the Superpowers Marketplace plugin card (`H-06`).
+2. **Optional Feature Scout #1 Selection:** Decide which of `XF-26` (Karigor Provenance Passport + QR), `XF-28` (COD-Smart Trust Shield), `XF-29` (30-Sec Bangla Voice-to-Listing), and `XF-27` (Eid Gift-Box Studio) from [`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md) to fold into Phase 2/3.
+3. **Remaining Open Decisions (`H-02`–`H-06`):** Submission deadline (`D1`), free-tier cloud accounts for `P1-09` (`H-05`), and clicking **Add** on the Superpowers Marketplace plugin card (`H-06`).
 
 ---
 

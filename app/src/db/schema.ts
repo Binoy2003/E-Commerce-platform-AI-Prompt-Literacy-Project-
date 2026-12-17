@@ -8,9 +8,10 @@ import {
   jsonb,
   numeric,
   primaryKey,
-  uniqueIndex,
   index,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { HAAT_ROLES } from "../lib/rbac";
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -27,7 +28,7 @@ export const profiles = pgTable("profiles", {
   fullName: text("full_name").notNull(),
   avatarUrl: text("avatar_url"),
   phone: text("phone"),
-  role: text("role", { enum: ["customer", "seller", "admin"] })
+  role: text("role", { enum: HAAT_ROLES })
     .default("customer")
     .notNull(),
   locale: text("locale", { enum: ["en", "bn"] }).default("en").notNull(),
@@ -81,6 +82,33 @@ export const sellers = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [index("idx_sellers_status").on(t.status)]
+);
+
+export const vendorStaffMembers = pgTable(
+  "vendor_staff_members",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    sellerId: uuid("seller_id")
+      .notNull()
+      .references(() => sellers.id, { onDelete: "cascade" }),
+    status: text("status", { enum: ["active", "invited", "suspended"] })
+      .default("active")
+      .notNull(),
+    title: text("title"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [
+    uniqueIndex("uq_vendor_staff_members_user_seller").on(t.userId, t.sellerId),
+    index("idx_vendor_staff_members_seller_id").on(t.sellerId),
+  ]
 );
 
 export const categories = pgTable("categories", {

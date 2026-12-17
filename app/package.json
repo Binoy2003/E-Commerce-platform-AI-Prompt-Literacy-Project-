@@ -15,7 +15,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/db-bootstrap.mjs",
     "check:headers": "node scripts/security/check-headers.mjs",
-    "check:no-hex": "node scripts/security/check-design-tokens.mjs"
+    "check:no-hex": "node scripts/security/check-design-tokens.mjs",
+    "check:assets": "node scripts/security/check-assets-budget.mjs"
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "^0.12.0",

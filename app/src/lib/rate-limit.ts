@@ -113,25 +113,94 @@ export function extractClientIp(request?: Request | null): string {
 
 export function assertSameOriginJson(request: Request): string | null {
   const method = request.method.toUpperCase();
-  if (method === "POST" || method === "PUT" || method === "PATCH") {
-    const contentType = request.headers.get("content-type") ?? "";
-    if (!contentType.toLowerCase().includes("application/json")) {
-      return "Content-Type must be application/json";
-    }
-  }
 
-  const origin = request.headers.get("origin");
-  if (origin) {
-    const allowedOrigin = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-    try {
-      const incoming = new URL(origin);
-      const expected = new URL(allowedOrigin);
-      const host = request.headers.get("host");
-      if (incoming.origin !== expected.origin && incoming.host !== host) {
+  // Require Origin or Sec-Fetch-Site: same-origin on mutating verbs
+  const isMutating = method === "POST" || method === "PUT" || method === "PATCH" || method === "DELETE";
+  if (isMutating) {
+    if (method !== "DELETE") {
+      const contentType = request.headers.get("content-type") ?? "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        return "Content-Type must be application/json";
+      }
+    }
+
+    const origin = request.headers.get("origin");
+    const secFetchSite = request.headers.get("sec-fetch-site");
+
+    if (!origin && secFetchSite !== "same-origin") {
+      return "Missing Origin or same-origin Sec-Fetch-Site header";
+    }
+
+    // Require Sec-Fetch-Site: same-origin whenever provided on mutating requests
+    if (secFetchSite && secFetchSite !== "same-origin") {
+      return "Sec-Fetch-Site must be same-origin for mutating requests";
+    }
+
+    if (origin) {
+      let incoming: URL;
+      try {
+        incoming = new URL(origin);
+      } catch {
+        return "Malformed Origin header";
+      }
+
+      if (incoming.protocol !== "http:" && incoming.protocol !== "https:") {
+        return "Invalid Origin protocol";
+      }
+
+      const nextUrlOrigin = (request as { nextUrl?: { origin?: string } }).nextUrl?.origin;
+      let requestOrigin = nextUrlOrigin && nextUrlOrigin !== "null" ? nextUrlOrigin : null;
+      if (!requestOrigin && request.url) {
+        try {
+          const parsedUrl = new URL(request.url);
+          if (parsedUrl.origin !== "null") {
+            requestOrigin = parsedUrl.origin;
+          }
+        } catch {
+          requestOrigin = null;
+        }
+      }
+
+      let configuredOrigin: string | null = null;
+      if (process.env.NEXT_PUBLIC_APP_URL) {
+        try {
+          configuredOrigin = new URL(process.env.NEXT_PUBLIC_APP_URL).origin;
+        } catch {
+          configuredOrigin = null;
+        }
+      }
+
+      const host = request.headers.get("host")?.trim().toLowerCase();
+      const forwardedProto = request.headers
+        .get("x-forwarded-proto")
+        ?.split(",")[0]
+        ?.trim()
+        .toLowerCase();
+      const reqProto =
+        forwardedProto === "https" || forwardedProto === "http"
+          ? forwardedProto
+          : incoming.protocol.replace(/:$/, "");
+
+      const allowedOrigins = new Set<string>();
+      if (requestOrigin) allowedOrigins.add(requestOrigin);
+      if (configuredOrigin) allowedOrigins.add(configuredOrigin);
+      if (
+        host &&
+        (host === "localhost" ||
+          host === "127.0.0.1" ||
+          host.startsWith("localhost:") ||
+          host.startsWith("127.0.0.1:"))
+      ) {
+        allowedOrigins.add(`${reqProto}://${host}`);
+      }
+
+      if (allowedOrigins.size === 0 || !allowedOrigins.has(incoming.origin)) {
         return "Invalid request origin";
       }
-    } catch {
-      return "Malformed Origin header";
+
+      if (host && incoming.host.toLowerCase() !== host) {
+        return "Origin host mismatch";
+      }
     }
   }
 

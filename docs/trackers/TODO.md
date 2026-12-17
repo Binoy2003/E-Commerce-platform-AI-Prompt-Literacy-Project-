@@ -61,10 +61,24 @@
 - [ ] Wire Vercel Hobby cloud deployment + GitHub Secrets (`DEPLOY_URL`, `DATABASE_URL`, `CRON_SECRET`, `BACKUP_PASSPHRASE`), Sentry Free & PostHog Free *(awaiting free-tier accounts `H-05`)*
 - [x] Re-verify key ⚠️-marked statistics in [docs/02-market-research.md](../plan/02-market-research.md) against primary sources (Baymard 70.22% / 39–40%, Worldpay 56% wallets, Adobe Analytics +42%→+60% AI conversion)
 - [x] **Phase 1 Gates:** Higher-Model Verifier (`VERIFIER: PASS`) + Clean-Session Tester (`TESTER: PASS`) + Clean-Session Bug Finder (`0 P0, 0 P1`) + Different-Model Feature Finder Scout #1 ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md))
-- [x] **Phase 1.5 Media & Interactive Visual Demo Built:** Generated 11 bespoke 35mm Kodak Portra Bangladeshi editorial & product WebP photos (all strictly under 80 KB / 140 KB budgets) + ambient WebM/MP4 hero film loop + interactive clickable anti-AI-slop storefront demo live on `http://localhost:3005/en` & `/bn`
-- [ ] **Phase 1.5 Human Visual Sign-Off (`P1.5-03`):** Awaiting human visual approval of the live Demo BEFORE building Phase 2 full frontend routes.
+- [x] **Phase 1.5 Complete 45-Asset Media Pack & Interactive Visual Demo Verified (`P-025`):** Populated & wired all 45/45 planned `BRAND_ASSETS.md` assets (5 brand SVGs + `1200×630` OG, 5 category banners, 3 maker portraits + lazy 4:5 loops with WCAG pause toggle, 12 hero+macro product WebPs, desktop+mobile hero videos + `<picture>` LCP art direction, 4 Nakshi Kantha empty-state SVGs), migrated 4 font families to 6 self-hosted `next/font/local` WOFF2s (`L-014`), added `0003_demo_seed_assets_and_makers.sql` (Banik Brass attribution), tightened CSP `font-src 'self'` + `/assets/*.svg` sandbox headers, and passed all 3 clean-session gates (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`) live on `http://localhost:3005/en` & `/bn`
+- [x] **Phase 1.7 RLS/API Security Hardening (`P-071`):** Applied `0008_rls_security_hardening.sql` (hardened products_write_seller, variants_write_seller, inventory_write_seller, images_write_seller, shipments_update_seller policies + admin_audit_manager insert guard + manager update trigger restricting to status-only + seller approval check); updated admin/users/role/route.ts (suspend sellers/vendor_staff_members on demotion, return AuditRow); updated seller/products/route.ts (live profile.role check inside TX); updated staff-stock/route.ts (consumeRateLimit, onHand >= reserved check, 409/400 errors); updated moderate-product/route.ts (consumeRateLimit, seller-approved check, 409 error, log previousStatus); updated assertSameOriginJson (Origin + Sec-Fetch-Site same-origin for mutating); updated queries.ts (gate devEmailInbox with assertSafeRuntimeMode); updated VendorStaffPanel (display reserved count, min={item.reserved}, handle 409); synced docs 06-data-model.md, REMAINING.md, TODO.md (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)` on `http://localhost:3005/en`)
+- [x] **Phase 1.5 Human Visual Sign-Off (`P1.5-03`):** Approved by human on 2026-12-17 (`http://localhost:3005/en` & `/bn`); Phase 2+ full frontend unlocked.
 
 ---
+
+## ✅ Phase 1.6 — Multi-Page Storefront & 6-Role RBAC (`DEC-002`)
+
+*Merged migration: `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql` · Decision record: [DEC-002](../decisions/DEC-002.md)*
+
+- [x] Extend authoritative `profiles.role` to six roles (`customer`, `seller`, `vendor_staff`, `manager`, `support`, `admin`) with Drizzle enum, Auth.js session typing, and pure `src/lib/rbac.ts` permission matrix/panel routes
+- [x] Add `vendor_staff_members` (ENABLE + FORCE RLS) scoping vendor staff to an assigned `seller_id`, plus `haat_is_vendor_staff_for()` helper, manager moderation/order-read policies, support order + `dev_email_inbox` read policies, and admin role-update grant
+- [x] Seed demo personas `rafiq@haat.demo` (`vendor_staff` → Karim Handloom), `nadia@haat.demo` (`manager`), `tariq@haat.demo` (`support`) and make migration 0006 idempotent/recorded in `_haat_migrations`
+- [x] Build shared glassmorphic `SiteHeader` + updated `Footer` and multi-page storefront: `/shop` (108+ catalog with craft filters/search/load-more), `/products/[slug]` PDP, `/makers` verified directory
+- [x] Build role panels: `/seller`, guarded `/seller/products/new`, `/vendor-staff` scoped inventory editor, `/manager` moderation + orders, `/support` read-only orders + dev inbox, `/admin` role manager + audit timeline
+- [x] Extend `/account` persona switcher to all 6 roles with one-click switching and panel links
+- [x] Add guarded API routes `POST /api/rbac/staff-stock`, `POST /api/rbac/moderate-product`, `POST /api/admin/users/role` (Zod + `auth()` + `asUser()` RLS)
+- [x] Add EN/BN message keys, 14 RBAC unit tests, update docs `06`–`09`/`DEC-002`, and verify lint + typecheck + `check:no-hex` + `check:assets` + 64 unit tests + 7/7 RLS integration tests
 
 ## ⬜ Phase 2 — Core Commerce (Weeks 2–3)
 

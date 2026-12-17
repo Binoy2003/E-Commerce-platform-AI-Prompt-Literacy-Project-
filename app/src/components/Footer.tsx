@@ -8,10 +8,10 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
   const nav = useTranslations("nav");
 
   return (
-    <footer className="mt-24 border-t border-border bg-surface-warm/70">
+    <footer className="haat-glass haat-glass-footer mt-24 border-t">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="haat-reveal-scroll md:col-span-5">
             <BrandWordmark locale={locale} />
             <p className="mt-4 max-w-md text-sm text-ink-muted">{t("about")}</p>
             <div className="mt-6 flex flex-wrap gap-4 text-xs text-ink-muted">
@@ -30,30 +30,35 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="haat-reveal-scroll md:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
               {t("colShop")}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
               <li>
-                <a href="#collections" className="hover:text-ink transition-colors">
-                  {nav("collections")}
-                </a>
+                <Link href="/shop" className="inline-block transition-colors hover:text-ink">
+                  {t("shopAll")}
+                </Link>
               </li>
               <li>
-                <a href="#makers" className="hover:text-ink transition-colors">
+                <Link href="/makers" className="inline-block transition-colors hover:text-ink">
                   {nav("makers")}
-                </a>
+                </Link>
               </li>
               <li>
-                <Link href="/account" className="hover:text-ink transition-colors">
+                <Link href="/account" className="inline-block transition-colors hover:text-ink">
                   {nav("account")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/seller" className="inline-block transition-colors hover:text-ink">
+                  {t("sellerPortal")}
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="haat-reveal-scroll md:col-span-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
               {t("colTrust")}
             </h3>

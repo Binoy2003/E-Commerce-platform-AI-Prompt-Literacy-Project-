@@ -36,7 +36,8 @@ fi
 LOG_FILE="$(mktemp -t haat-cline-XXXXXX.log)"
 trap 'rm -f "$LOG_FILE"' EXIT
 
-echo "[cline-free] Launching Tier-0B free worker ($MODEL_LABEL) in isolated worktree for '$TASK_LABEL'..."
+CLINE_VER="$("$CLINE_BIN" --version 2>/dev/null | head -n1 || echo "3.x")"
+echo "[cline-free] Launching Tier-0B free worker ($MODEL_LABEL) via Cline CLI v$CLINE_VER in isolated worktree for '$TASK_LABEL'..."
 CMD=("$CLINE_BIN" -P cline --worktree --cwd "$REPO_ROOT" --auto-approve true)
 if [ -n "${HAAT_CLINE_MODEL:-}" ]; then
   CMD+=(-m "$HAAT_CLINE_MODEL")
@@ -55,8 +56,9 @@ if [ "$STATUS" -ne 0 ] && grep -qiE '(429|rate[ _-]?limit|quota|limit exceeded|t
 fi
 
 python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
-  --engine "cline-cli" \
+  --harness "Cline CLI (v$CLINE_VER)" \
   --model "$MODEL_LABEL" \
+  --effort "${EFFORT:-Default}" \
   --role "Tier-0B Builder ($TASK_LABEL)" \
   --target "worktree:$TASK_LABEL" \
   --status "$DISPATCH_STATE" \

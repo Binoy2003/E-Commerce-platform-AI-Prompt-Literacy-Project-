@@ -13,13 +13,13 @@ Faculty grade this project partly on the AI process. The prompt log must be comp
 2. Append a new entry at the end using this template. Increment the number from the last entry.
 
    ```markdown
-   ### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Session `<conversation-id>` · Model: <human-readable model name>
+   ### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Harness: `<harness name>` · Model: `<human-readable model name (model-id)>` · Effort: `<Low|Medium|High|XHigh|Default>` · Session `<conversation-id>`
 
    **Prompt (verbatim):**
 
    > <paste the user's prompt exactly: same spelling, punctuation, line breaks; prefix each line with "> ">
 
-   **Outcome:** _pending_
+   **Outcome:** _pending_P<NNN>_
    ```
 
 3. Do not correct typos, translate or summarize the prompt. Only redact secrets as `[REDACTED]`, and add "(secret redacted)" after the heading if you did.

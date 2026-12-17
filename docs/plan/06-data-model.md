@@ -13,6 +13,8 @@ erDiagram
     PROFILES ||--o{ REVIEWS : writes
     PROFILES ||--o{ WISHLIST_ITEMS : saves
     PROFILES ||--o{ CONVERSATION_PARTICIPANTS : joins
+    PROFILES ||--o{ VENDOR_STAFF_MEMBERS : "works as staff"
+    SELLERS ||--o{ VENDOR_STAFF_MEMBERS : "assigned to"
 
     SELLERS ||--o{ PRODUCTS : lists
     CATEGORIES ||--o{ CATEGORIES : parent
@@ -52,16 +54,17 @@ erDiagram
 | Table | Key columns | Notes |
 |---|---|---|
 | `users` | `id (uuid PK)`, `email citext unique`, `password_hash`, `email_verified_at`, `created_at` | Auth.js v5 identity table (bcrypt hash; identical in Docker & Cloud) |
-| `profiles` | `id (= users.id)`, `full_name`, `avatar_url`, `phone`, `role ('customer','seller','admin')`, `locale`, `currency` | Column-level `REVOKE UPDATE (role)` + `BEFORE UPDATE` trigger prevents self-escalation (`SEC-05`) |
+| `profiles` | `id (= users.id)`, `full_name`, `avatar_url`, `phone`, `role ('customer','seller','vendor_staff','manager','support','admin')`, `locale`, `currency` | `DEC-002` six-role RBAC. `BEFORE UPDATE` trigger prevents self-escalation (`SEC-05`); only `admin` may change roles via guarded API |
 | `addresses` | `id`, `user_id`, `label`, `line1`, `division`, `district`, `upazila`, `postcode`, `country`, `is_default` | BD geo-hierarchy plus international |
-| `sellers` | `id`, `owner_id`, `name`, `slug (unique)`, `logo_url`, `bio`, `status ('pending','approved','suspended')`, `rating_avg` | |
+| `sellers` | `id`, `owner_id`, `name`, `name_bn`, `slug (unique)`, `region_en`, `region_bn`, `logo_url`, `bio`, `status ('pending','approved','suspended')`, `rating_avg` | Owning workshop; public storefront shows approved sellers only; **status auto-suspended on profile role demotion from 'seller'** |
+| `vendor_staff_members` | `id`, `user_id`, `seller_id`, `status ('active','suspended','revoked')`, `title`, `created_at`, `updated_at` | `DEC-002`: scopes a `vendor_staff` user to one assigned seller (`UNIQUE (user_id, seller_id)`, `ENABLE` + `FORCE RLS`) |
 | `categories` | `id`, `parent_id`, `slug`, `name_en`, `name_bn`, `position` | Tree |
-| `products` | `id`, `seller_id`, `category_id`, `slug`, `title_en`, `title_bn`, `description_*`, `base_price_paisa`, `min_negotiable_price_paisa nullable`, `status ('draft','active','archived')`, `rating_avg`, `rating_count`, `search_tsv (generated tsvector)`, `created_at` | GIN on `search_tsv`, trigram on titles; `min_negotiable_price_paisa` is server-only (never exposed to buyer client!) |
+| `products` | `id`, `seller_id`, `category_id`, `slug`, `title_en`, `title_bn`, `description_*`, `craft_origin_*`, `base_price_paisa`, `min_negotiable_price_paisa nullable`, `status ('draft','active','archived')`, `rating_avg`, `rating_count`, `search_tsv (generated tsvector)`, `created_at` | GIN on `search_tsv`, trigram on titles; `min_negotiable_price_paisa` is server-only (never exposed to buyer client!). Manager moderation updates `status` only with audit log |
 | `product_variants` | `id`, `product_id`, `sku (unique)`, `options jsonb {size,color}`, `price_paisa`, `compare_at_paisa` | Integer paisa (`৳2,900 = 290000`) |
 | `inventory` | `variant_id (PK)`, `on_hand`, `reserved`, `low_stock_threshold` | `CHECK (reserved <= on_hand AND on_hand >= 0)` |
 | `stock_reservations` | `id`, `variant_id`, `order_id`, `qty`, `expires_at`, `released_at` | 15-min lazy TTL expiry (`WHERE expires_at > now() AND released_at IS NULL`) |
 | `stock_movements` | `id`, `variant_id`, `delta`, `reason ('order','restock','adjust','release')`, `ref_id` | Audit trail |
-| `product_images` | `id`, `product_id`, `url`, `alt_en`, `alt_bn`, `position`, `blurhash` | |
+| `product_images` | `id`, `product_id`, `url`, `kind` (`hero`/`studio`/`macro`), `alt_en`, `alt_bn`, `position`, `blurhash` | |
 | `product_embeddings` | `product_id (PK)`, `text_vec vector(768)`, `image_vec vector(768)`, `model`, `updated_at` | HNSW indexes; fixed 768-dim Gemini embeddings |
 | `carts` / `cart_items` | `cart.id`, `user_id nullable`, `guest_token`; `item.variant_id`, `qty` | Guest cart merged on login |
 | `orders` | `id`, `number (human-friendly)`, `user_id nullable`, `guest_email`, `guest_token_hash`, `status`, `currency`, `subtotal_paisa`, `shipping_paisa`, `discount_paisa`, `tax_paisa`, `total_paisa`, `address_snapshot jsonb`, `cod_refund_wallet jsonb nullable`, `coupon_id`, `source ('web','concierge','agent_api')` | `guest_token_hash` powers signed `/track` lookups for guest buyers; `cod_refund_wallet` stores bKash/Nagad for COD returns |
@@ -90,10 +93,16 @@ erDiagram
 
 ## 3. Row-level security (summary)
 
+All public tables have `ENABLE` + `FORCE ROW LEVEL SECURITY`. `DEC-002` adds the six-role matrix enforced by helper functions (`haat_role()`, `haat_is_vendor_staff_for(seller_id)`). `MIGRATION-0008` hardens write policies and adds manager update restrictions:
+
 | Table | Read | Write |
 |---|---|---|
-| `products` (status `active`) | Everyone | Owning seller; admin |
-| `orders` | Owner, sellers with a shipment in the order (their shipment only), admin | Server only (service role via webhooks/actions) |
+| `products` | Active approved rows for all; owning seller sees own drafts; `manager`/`admin` see all | Owning seller (`haat_role() IN ('seller','admin')` + approved seller); `manager`/`admin` status moderation with `admin_audit_logs`; `vendor_staff` cannot edit products; **manager restricted to status-only updates** |
+| `product_variants`, `inventory` | Storefront reads active variants; owning seller, assigned `vendor_staff`, manager, admin | Owning seller (`haat_role() IN ('seller','admin')` + approved seller); `vendor_staff` may update `inventory` only for variants of an active assigned `seller_id`; admin |
+| `vendor_staff_members` | Own membership rows, seller owner, admin | Seller owner/admin; `vendor_staff` cannot grant or widen assignments |
+| `orders` | Owner, sellers with a shipment in the order (summary only), `manager`/`support`/`admin` (read-only), admin | Server only (service role via webhooks/actions) |
+| `dev_email_inbox` | `support`/`admin` read-only (plus admin write) in isolated demo mode | Admin/server only |
+| `admin_audit_logs` | Admin (manager insert gated: own actor_id) | Insert-only append via trigger/API; **manager insert requires `haat_role() = 'admin'` OR (`haat_role() = 'manager'` AND `actor_id = haat_uid()`)** |
 | `messages` | Conversation participants | Participants (insert only, `sender_id = auth.uid()`) |
 | `addresses`, `carts`, `wishlist_items` | Owner | Owner |
 | `concierge_*` | Owner, admin | Server |
@@ -104,4 +113,5 @@ erDiagram
 - 5 top-level categories and about 25 subcategories (bilingual).
 - 12 sellers, about 300 products, 2–4 variants each, 3–5 images each (AI-generated product photography, labeled as demo).
 - 50 users, about 400 orders spread across all statuses (so the dashboards look alive), about 1,200 reviews.
+- Nine demo personas (`ayesha@haat.demo`, `karim@haat.demo`, `rafiq@haat.demo`, `nadia@haat.demo`, `tariq@haat.demo`, `admin@haat.demo`, `shahnaz@haat.demo`, `bilal@haat.demo`, `zara@haat.demo`) mapped 1:1 to the `DEC-002` roles plus additional personas; `rafiq` is assigned to Karim Handloom via `vendor_staff_members`.
 - A scale seed script for 10,000 products and 1,000 users (used for NFR-SCALE-03 testing only).

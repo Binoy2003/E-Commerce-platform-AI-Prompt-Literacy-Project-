@@ -101,6 +101,21 @@ Components are documented in a **Storybook** (or a `/design` page in dev) with l
 - **Logo:** wordmark "haat" in Fraunces with a stitched underline motif, plus a Bengali variant "হাট".
 - **Demo video:** 2–3 minute walkthrough (the `video` skill) for the submission.
 
+### Multi-page shell & role panels (`DEC-002`)
+
+- **Shared shell:** `SiteHeader` and `Footer` wrap all storefront and panel pages (home keeps its immersive VisualDemoStorefront header/bottom nav until full redesign). Header exposes Home, Shop, Makers, Account, and a pill-shaped **Role Panel** link resolved by `getPanelRouteForRole(role)`. On mobile the header keeps large 44 px touch targets and a scrollable secondary nav.
+- **Glassmorphic panels:** `RoleRestricted` and all panel heroes use `.haat-glass` with token borders, not raw rgba/hex. Panel cards use `.haat-card-shadow` + `.haat-stagger` for entrance motion and `.haat-press` feedback on controls.
+- **Role panels:**
+  - `/seller` Seller Studio: workshop summary, stats pills, "Add a new product" feature card, listed pieces grid with status/stock/price.
+  - `/seller/products/new` guarded new-product composer (shared `ManualProductPanel`).
+  - `/vendor-staff` Vendor Staff Workspace: assigned seller scope note, inventory rows with numeric stock input + Save, inline status feedback.
+  - `/manager` Operations & Catalog Desk: product moderation actions (Publish / Move to draft / Archive) with optimistic status updates and toast alerts; read-only recent orders table.
+  - `/support` Support Desk: read-only orders table and captured dev mailbox cards with plain-text previews.
+  - `/admin` Super Admin Console: users table with role select + save (self-demotion disabled), visual six-role permission matrix cards, and recent audit timeline.
+- **Account persona switcher:** `/account` renders all six `DEMO_PERSONAS` as cards with role badge, email, one-click **Switch** button, and **Open panel** link. It is shown only in isolated demo mode.
+- **Storefront pages:** `/shop` uses filter chips + search field + responsive product grid with macro-image hover, load-more pagination; `/products/[slug]` uses breadcrumb, large gallery with macro toggle, variant chips with stock, maker link, delivery/COD trust panel; `/makers` uses verified cards with region, rating, bio, and catalog CTA.
+- **Bilingual & a11y:** all new strings exist in both `app/messages/en.json` and `app/messages/bn.json`; tables remain horizontally scrollable; inputs have labels; state messages use `role="status"` / `role="alert"`; reduced-motion rules apply via existing global CSS.
+
 ## 6. Design QA checklist (used by the `design-review` skill)
 
 - [ ] Uses tokens only (no raw hex values in components)
