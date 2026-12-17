@@ -9,19 +9,407 @@ import {
   PackagePlus,
   ShieldCheck,
   Sparkles,
+  TrendingDown,
+  TrendingUp,
+  AlertCircle,
 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
-import type { SellerDashboardData } from "@/modules/rbac/queries";
+import type { SellerDashboardData, SellerInventoryDashboardData, StockMovementRow } from "@/modules/rbac/queries";
+
+interface TempValues {
+  onHand: number;
+  threshold: number;
+}
+
+interface SellerInventoryTableProps {
+  locale: "en" | "bn";
+  variants: Array<{
+    variantId: string;
+    productId: string;
+    productSlug: string;
+    productTitleEn: string;
+    productTitleBn: string;
+    variantLabelEn: string;
+    variantLabelBn: string;
+    sku: string;
+    onHand: number;
+    reserved: number;
+    available: number;
+    lowStockThreshold: number;
+    isLowStock: boolean;
+  }>;
+  lowStockFilter: boolean;
+  onUpdateInventory: (variantId: string, onHand: number, lowStockThreshold?: number) => Promise<boolean>;
+}
+
+function SellerInventoryTable({ locale, variants, lowStockFilter, onUpdateInventory }: SellerInventoryTableProps) {
+  const t = useTranslations("panels");
+  const [loading, setLoading] = useState<Record<string, boolean>>({});
+  const [editing, setEditing] = useState<Record<string, boolean>>({});
+  const [tempValues, setTempValues] = useState<Record<string, TempValues | undefined>>({});
+
+  const filteredVariants = lowStockFilter
+    ? variants.filter((v) => v.isLowStock)
+    : variants;
+
+  const handleEdit = (variantId: string) => {
+    const v = variants.find((x) => x.variantId === variantId);
+    if (v) {
+      setEditing((prev) => ({ ...prev, [variantId]: true }));
+      setTempValues((prev) => ({
+        ...prev,
+        [variantId]: { onHand: v.onHand, threshold: v.lowStockThreshold },
+      }));
+    }
+  };
+
+  const handleSave = async (variantId: string) => {
+    const values = tempValues[variantId];
+    if (!values) return;
+
+    setLoading((prev) => ({ ...prev, [variantId]: true }));
+    try {
+      const ok = await onUpdateInventory(variantId, values.onHand, values.threshold);
+      if (ok === true) {
+        setEditing((prev) => ({ ...prev, [variantId]: false }));
+      }
+    } catch {
+      // Error handling via toast or notification
+    } finally {
+      setLoading((prev) => ({ ...prev, [variantId]: false }));
+    }
+  };
+
+  const handleCancel = (variantId: string) => {
+    const v = variants.find((x) => x.variantId === variantId);
+    if (v) {
+      setTempValues((prev) => ({
+        ...prev,
+        [variantId]: { onHand: v.onHand, threshold: v.lowStockThreshold },
+      }));
+      setEditing((prev) => ({ ...prev, [variantId]: false }));
+    }
+  };
+
+  return (
+    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+      <table className="min-w-full divide-y divide-border">
+        <thead className="bg-surface-warm">
+          <tr>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryProduct")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryVariant")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventorySku")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryOnHand")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryReserved")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryAvailable")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryThreshold")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryStatus")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryQuickEdit")}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border bg-surface">
+          {filteredVariants.map((v) => {
+            const isEditing = editing[v.variantId];
+            const temp = tempValues[v.variantId];
+            const statusClass = v.available === 0
+              ? "bg-surface-warm text-ink-muted"
+              : v.isLowStock
+                ? "bg-warning/10 text-warning"
+                : "bg-success/10 text-success";
+
+            return (
+              <tr key={v.variantId} className="hover:bg-surface-warm/50">
+                <td className="px-4 py-3 text-sm font-medium text-ink">
+                  {locale === "bn" ? v.productTitleBn : v.productTitleEn}
+                </td>
+                <td className="px-4 py-3 text-sm text-ink">
+                  {locale === "bn" ? v.variantLabelBn : v.variantLabelEn}
+                </td>
+                <td className="px-4 py-3 text-sm font-mono text-ink-muted">
+                  {v.sku}
+                </td>
+                <td className="px-4 py-3 text-sm">
+                  {isEditing ? (
+                    <input
+                      type="number"
+                      min={v.reserved}
+                      value={temp?.onHand ?? v.onHand}
+                      onChange={(e) =>
+                        setTempValues((prev) => {
+                          const current = prev?.[v.variantId];
+                          return {
+                            ...prev,
+                            [v.variantId]: {
+                              onHand: parseInt(e.target.value) || v.reserved,
+                              threshold: current?.threshold ?? v.lowStockThreshold,
+                            },
+                          };
+                        })
+                      }
+                      className="w-24 rounded-md border border-border bg-surface px-2 py-1 text-sm text-ink focus:border-primary focus:outline-none"
+                      aria-label={t("inventoryOnHand")}
+                    />
+                  ) : (
+                    <span className="tabular-nums">{v.onHand}</span>
+                  )}
+                </td>
+                <td className="px-4 py-3 text-sm tabular-nums text-ink-muted">
+                  {v.reserved}
+                </td>
+                <td className="px-4 py-3 text-sm tabular-nums">
+                  <span className={`font-semibold ${v.available === 0 ? "text-ink-muted" : "text-ink"}`}>
+                    {v.available}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-sm">
+                  {isEditing ? (
+                    <input
+                      type="number"
+                      min="0"
+                      max="10000"
+                      value={temp?.threshold ?? v.lowStockThreshold}
+                      onChange={(e) =>
+                        setTempValues((prev) => {
+                          const current = prev?.[v.variantId];
+                          return {
+                            ...prev,
+                            [v.variantId]: {
+                              onHand: current?.onHand ?? v.onHand,
+                              threshold: Math.max(0, parseInt(e.target.value) || 0),
+                            },
+                          };
+                        })
+                      }
+                      className="w-24 rounded-md border border-border bg-surface px-2 py-1 text-sm text-ink focus:border-primary focus:outline-none"
+                      aria-label={t("inventoryThreshold")}
+                    />
+                  ) : (
+                    <span className="tabular-nums">{v.lowStockThreshold}</span>
+                  )}
+                </td>
+                <td className="px-4 py-3 text-sm">
+                  <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium ${statusClass}`} aria-live="polite">
+                    {v.available === 0 ? (
+                      <>
+                        <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                        {t("inventoryOutOfStock")}
+                      </>
+                    ) : v.isLowStock ? (
+                      <>
+                        <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                        {t("inventoryLowStock")}
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                        {t("inventoryInStock")}
+                      </>
+                    )}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-sm">
+                  {isEditing ? (
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleSave(v.variantId)}
+                        disabled={loading[v.variantId]}
+                        className="haat-press inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 py-1 text-xs font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
+                        aria-label={`Save inventory for ${locale === "bn" ? v.productTitleBn + " " + v.variantLabelBn : v.productTitleEn + " " + v.variantLabelEn}`}
+                      >
+                        {loading[v.variantId] ? t("inventorySaving") : t("inventorySave")}
+                      </button>
+                      <button
+                        onClick={() => handleCancel(v.variantId)}
+                        className="haat-press inline-flex min-h-[44px] items-center rounded-md border border-border bg-surface px-3 py-1 text-xs font-medium text-ink hover:border-primary"
+                        aria-label={t("inventoryCancel")}
+                      >
+                        {t("inventoryCancel")}
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => handleEdit(v.variantId)}
+                      className="haat-press inline-flex min-h-[44px] items-center rounded-md border border-border bg-surface px-3 py-1 text-xs font-medium text-ink hover:border-primary"
+                      aria-label={t("inventoryEdit")}
+                    >
+                      {t("inventoryEdit")}
+                    </button>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+interface StockMovementsTableProps {
+  locale: "en" | "bn";
+  movements: StockMovementRow[];
+}
+
+function StockMovementsTable({ locale, movements }: StockMovementsTableProps) {
+  const t = useTranslations("panels");
+
+  return (
+    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+      <table className="min-w-full divide-y divide-border">
+        <thead className="bg-surface-warm">
+          <tr>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryMovementDate")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryVariant")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryMovementFrom")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryMovementTo")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryMovementDelta")}
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("inventoryMovementReason")}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border bg-surface">
+          {movements.length === 0 ? (
+            <tr>
+              <td colSpan={6} className="px-4 py-8 text-center text-sm text-ink-muted">
+                {t("inventoryNoMovements")}
+              </td>
+            </tr>
+          ) : (
+            movements.map((m) => (
+              <tr key={m.id} className="hover:bg-surface-warm/50">
+                <td className="px-4 py-3 text-sm text-ink-muted">
+                  {new Date(m.createdAt).toLocaleDateString(locale === "bn" ? "bn-BD" : "en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </td>
+                <td className="px-4 py-3 text-sm font-mono text-ink-muted">
+                  {m.variantId.slice(0, 8)}...
+                </td>
+                <td className="px-4 py-3 text-sm tabular-nums text-ink-muted">
+                  {m.previousOnHand}
+                </td>
+                <td className="px-4 py-3 text-sm tabular-nums text-ink">
+                  {m.newOnHand}
+                </td>
+                <td className="px-4 py-3 text-sm tabular-nums">
+                  <span className={`inline-flex items-center gap-1 ${m.delta >= 0 ? "text-success" : "text-warning"}`}>
+                    {m.delta >= 0 ? (
+                      <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    {m.delta >= 0 ? "+" : ""}{m.delta}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-sm text-ink-muted">
+                  {m.reason}
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export function SellerPanel({
   locale,
-  data,
+  dashboardData,
+  inventoryData,
 }: {
   locale: "en" | "bn";
-  data: SellerDashboardData;
+  dashboardData: SellerDashboardData;
+  inventoryData: SellerInventoryDashboardData;
 }) {
   const t = useTranslations("panels");
+  const router = useRouter();
+  const [lowStockFilter, setLowStockFilter] = useState(false);
+  const [updateMessage, setUpdateMessage] = useState<string | null>(null);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const [recentMovements, setRecentMovements] = useState(inventoryData.recentMovements);
+
+  // Sync variants and movements when props change
+  useEffect(() => {
+    setRecentMovements(inventoryData.recentMovements);
+  }, [inventoryData.recentMovements]);
+
+  const handleUpdateInventory = async (variantId: string, onHand: number, lowStockThreshold?: number): Promise<boolean> => {
+    try {
+      const res = await fetch("/api/seller/inventory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ variantId, onHand, lowStockThreshold }),
+      });
+
+      if (!res.ok) {
+        // Parse JSON error title
+        let errorTitle: string;
+        try {
+          const errorData = await res.json();
+          errorTitle = errorData.title || "Could not update inventory";
+        } catch {
+          errorTitle = "Could not update inventory";
+        }
+
+        setErrorBanner(errorTitle);
+        setTimeout(() => setErrorBanner(null), 5000);
+        return false; // Keep editing open, don't close it
+      }
+
+      const data = await res.json();
+      // Note: variants are synced via useEffect when props change
+      // Router refresh will trigger a re-fetch of inventoryData
+      void data; // silence unused warning
+
+      setUpdateMessage(t("inventorySaved"));
+      setTimeout(() => setUpdateMessage(null), 3000);
+      router.refresh();
+      return true;
+    } catch (err) {
+      console.error("[SellerPanel] Update inventory error:", err);
+      setErrorBanner(t("inventoryError"));
+      setTimeout(() => setErrorBanner(null), 5000);
+      return false;
+    }
+  };
 
   return (
     <main className="haat-stagger mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
@@ -38,7 +426,7 @@ export function SellerPanel({
         </p>
       </section>
 
-      {data.seller ? (
+      {dashboardData.seller ? (
         <>
           <section className="mt-6 grid gap-4 lg:grid-cols-12">
             <div className="haat-card-shadow rounded-2xl border border-border bg-surface p-6 lg:col-span-7">
@@ -46,28 +434,28 @@ export function SellerPanel({
                 {t("sellerWorkshop")}
               </p>
               <h2 className="mt-1.5 font-display text-2xl font-medium text-ink">
-                {locale === "bn" ? data.seller.nameBn : data.seller.name}
+                {locale === "bn" ? dashboardData.seller.nameBn : dashboardData.seller.name}
               </h2>
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-ink-muted">
                 <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                {locale === "bn" ? data.seller.regionBn : data.seller.regionEn}
+                {locale === "bn" ? dashboardData.seller.regionBn : dashboardData.seller.regionEn}
               </p>
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-medium text-success">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  {data.seller.status}
+                  {dashboardData.seller.status}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-warm px-3 py-1 text-ink-muted">
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                  {data.products.length} · {data.activeCount} {t("sellerStatusActive")}
+                  {dashboardData.products.length} · {dashboardData.activeCount} {t("sellerStatusActive")}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-warm px-3 py-1 text-ink-muted">
-                  {t("sellerStockLabel")}: {data.totalStock}
+                  {t("sellerStockLabel")}: {dashboardData.totalStock}
                 </span>
               </div>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
-                  href={`/shop?maker=${data.seller.slug}`}
+                  href={`/shop?maker=${dashboardData.seller.slug}`}
                   className="haat-press inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-bg px-4 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,17 +492,17 @@ export function SellerPanel({
                 {t("sellerCatalogTitle")}
               </h2>
               <span className="text-xs text-ink-muted">
-                {data.products.length}
+                {dashboardData.products.length}
               </span>
             </div>
 
-            {data.products.length === 0 ? (
+            {dashboardData.products.length === 0 ? (
               <p className="mt-4 rounded-xl border border-border bg-surface-warm/60 p-5 text-sm text-ink-muted">
                 {t("sellerCatalogEmpty")}
               </p>
             ) : (
               <div className="haat-stagger mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {data.products.map((product) => (
+                {dashboardData.products.map((product) => (
                   <article
                     key={product.id}
                     className="haat-card-shadow flex flex-col justify-between rounded-xl border border-border bg-bg p-4"
@@ -160,9 +548,9 @@ export function SellerPanel({
                           {product.stockCount}
                         </p>
                       </div>
-                      {product.status === "active" && data.seller?.slug && (
+                      {product.status === "active" && dashboardData.seller?.slug && (
                         <Link
-                          href={`/shop?maker=${data.seller.slug}`}
+                          href={`/shop?maker=${dashboardData.seller.slug}`}
                           className="haat-press inline-flex min-h-[40px] items-center rounded-md border border-border bg-surface px-3 text-[11px] font-medium text-ink hover:border-primary"
                         >
                           {t("sellerViewShop")}
@@ -185,6 +573,79 @@ export function SellerPanel({
             <PackagePlus className="h-4 w-4" aria-hidden="true" />
             {t("sellerNewProduct")}
           </Link>
+        </section>
+      )}
+
+      {(dashboardData.seller || inventoryData.variants.length > 0) && (
+        <section className="mt-8">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-display text-2xl font-medium text-ink">
+                {t("inventoryTitle")}
+              </h2>
+              <p className="mt-1 text-sm text-ink-muted">
+                {t("inventorySubtitle")}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-2 text-sm text-ink">
+                <input
+                  type="checkbox"
+                  checked={lowStockFilter}
+                  onChange={(e) => setLowStockFilter(e.target.checked)}
+                  className="h-4 w-4 rounded border-border bg-surface text-primary focus:ring-primary"
+                />
+                {t("inventoryLowStockAlert")}
+              </label>
+            </div>
+          </div>
+
+          {updateMessage && (
+            <div className="mb-4 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success">
+              {updateMessage}
+            </div>
+          )}
+          {errorBanner && (
+            <div
+              className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+              role="alert"
+              aria-live="assertive"
+            >
+              {errorBanner}
+            </div>
+          )}
+
+          {inventoryData.variants.length === 0 ? (
+            <div className="rounded-xl border border-border bg-surface-warm/60 p-8 text-center">
+              <p className="text-sm text-ink-muted">
+                {t("vendorInventoryEmpty")}
+              </p>
+            </div>
+          ) : (
+            <>
+              <SellerInventoryTable
+                locale={locale}
+                variants={inventoryData.variants}
+                lowStockFilter={lowStockFilter}
+                onUpdateInventory={handleUpdateInventory}
+              />
+
+              <div className="mt-8">
+                <h3 className="font-display text-xl font-medium text-ink">
+                  {t("inventoryStockMovements")}
+                </h3>
+                <p className="mt-1 text-sm text-ink-muted">
+                  {t("inventoryMovementSubtitle")}
+                </p>
+                <div className="mt-4">
+                  <StockMovementsTable
+                    locale={locale}
+                    movements={recentMovements}
+                  />
+                </div>
+              </div>
+            </>
+          )}
         </section>
       )}
     </main>

@@ -99,13 +99,12 @@ JSON
 
 OPENCODE_VER="$("$OPENCODE_BIN" --version 2>/dev/null | head -n1 || echo "opencode")"
 MODEL="colab/$QWEN_COLAB_MODEL"
-echo "[qwen-colab] Launching Tier-0 Colab worker ($MODEL, ctx=$QWEN_COLAB_CONTEXT) via $OPENCODE_VER in worktree '$WORKTREE_NAME'..."
-OPENCODE_CONFIG="$CFG_FILE" "$OPENCODE_BIN" run \
+echo "[qwen-colab] Launching Tier-0 Colab worker ($MODEL, ctx=$QWEN_COLAB_CONTEXT) via $OPENCODE_VER in '$REPO_ROOT' (tag: $WORKTREE_NAME)..."
+(cd "$REPO_ROOT" && OPENCODE_CONFIG="$CFG_FILE" "$OPENCODE_BIN" run \
   --standalone \
   --model "$MODEL" \
-  --worktree="$WORKTREE_NAME" \
   --auto \
-  "$TASK_PROMPT" >"$LOG_FILE" 2>&1
+  "$TASK_PROMPT") >"$LOG_FILE" 2>&1
 STATUS=$?
 
 cat "$LOG_FILE"

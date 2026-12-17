@@ -6,54 +6,54 @@
 
 - **Category:** Qwen Colab (Tier-0)
 - **Harness tag:** `Qwen`
-- **Entries in this file:** 8
+- **Entries in this file:** 12
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 8
-- **Entry IDs:** — (human) · SA-100 – SA-203 (delegated)
-- **Share of all prompts:** 8 / 322
-- **Generated:** 2026-12-17 15:51 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 12
+- **Entry IDs:** — (human) · SA-100 – SA-229 (delegated)
+- **Share of all prompts:** 12 / 344
+- **Generated:** 2026-12-17 21:22 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 8** — 0 human (`P-NNN`) + 8 delegated (`SA-NNN`)
+**Total entries: 12** — 0 human (`P-NNN`) + 12 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 8 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 12 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 8 |
+| `colab/qwen3.5-35b-a3b-int4` | 12 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Qwen` | 8 |
+| `Qwen` | 12 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 8 |
+| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 12 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 8 |
+| `Default` | 12 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 6 |
+| `completed (exit 0)` | 10 |
 | `completed (exit 1)` | 1 |
 | `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)` | 1 |
 
@@ -63,7 +63,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 8
+## Delegated Prompts (`SA-NNN`) — 12
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -217,5 +217,156 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 9) app/src/components/ManualProductPanel.tsx:
 >    - Rename unused user prop to _user (or remove unused destructure) to clear the lint warning.
 > Verify: cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-221`)
+
+### SA-221 · 2026-12-17 16:03 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p3-seller-inventory) · Target: `worktree:p3-seller-inventory`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P3-03 (Seller Inventory Manager, low-stock threshold alerts, and stock_movements audit trail) on the current Next.js 15 + Drizzle + Postgres 16 RLS codebase:
+> 1. Database migration app/src/db/migrations/0009_stock_movements_audit.sql (idempotent, recorded in _haat_migrations):
+>    - Create public.stock_movements table (id uuid PK default gen_random_uuid(), variant_id uuid NOT NULL FK -> product_variants(id) on delete cascade, seller_id uuid NOT NULL FK -> sellers(id) on delete cascade, actor_id uuid FK -> profiles(id) on delete set null, previous_on_hand integer NOT NULL, new_on_hand integer NOT NULL, delta integer NOT NULL, reason text NOT NULL, created_at timestamptz NOT NULL default now()).
+>    - Enable + FORCE RLS on public.stock_movements; grant SELECT, INSERT to haat_app; create RLS policy allowing seller owner (approved or active), assigned active vendor_staff, or admin to read/insert movements for their seller_id.
+> 2. Drizzle schema in app/src/db/schema.ts: add stockMovements pgTable matching 0009_stock_movements_audit.sql.
+> 3. API route app/src/app/api/seller/inventory/route.ts:
+>    - POST: assertSameOriginJson, rate-limited via consumeRateLimit, auth() required (seller, vendor_staff, or admin), Zod-validated { variantId: uuid, onHand: int(0..1_000_000), lowStockThreshold?: int(0..10_000), reason?: string(max 120) }.
+>    - Inside db.asUser(...) transaction: verify variant belongs to caller's seller (or assigned seller for vendor_staff, or any for admin), verify onHand >= reserved (return 409 if not), update inventory.onHand (and lowStockThreshold if provided), and insert a row into stock_movements with delta = newOnHand - previousOnHand. Return updated inventory + movement row.
+> 4. Queries in app/src/modules/rbac/queries.ts: add getSellerInventoryDashboardData(userId, role) returning variant rows (productTitleEn/Bn, sku, variantLabel, onHand, reserved, available, lowStockThreshold, isLowStock) and recent 20 stockMovements.
+> 5. UI in app/src/components/panels/SellerPanel.tsx (and en.json / bn.json translations): add a Seller Inventory Manager section with a Low-Stock Alert filter toggle, inline onHand + lowStockThreshold quick-edit saving to POST /api/seller/inventory, and a Recent Stock Movements audit log table. Use CSS tokens only (zero raw hex colors).
+> 6. Unit test in app/src/lib/__tests__/seller-inventory-schema.test.ts for the Zod validation schema.
+> 7. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-222`)
+
+### SA-222 · 2026-12-17 16:18 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p3-seller-inventory) · Target: `worktree:p3-seller-inventory`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P3-03 (Seller Inventory Manager, low-stock threshold alerts, and stock_movements audit trail) on the current Next.js 15 + Drizzle + Postgres 16 RLS codebase:
+> 1. Database migration app/src/db/migrations/0009_stock_movements_audit.sql (idempotent, recorded in _haat_migrations):
+>    - Create public.stock_movements table (id uuid PK default gen_random_uuid(), variant_id uuid NOT NULL FK -> product_variants(id) on delete cascade, seller_id uuid NOT NULL FK -> sellers(id) on delete cascade, actor_id uuid FK -> profiles(id) on delete set null, previous_on_hand integer NOT NULL, new_on_hand integer NOT NULL, delta integer NOT NULL, reason text NOT NULL, created_at timestamptz NOT NULL default now()).
+>    - Enable + FORCE RLS on public.stock_movements; grant SELECT, INSERT to haat_app; create RLS policy allowing seller owner (approved or active), assigned active vendor_staff, or admin to read/insert movements for their seller_id.
+> 2. Drizzle schema in app/src/db/schema.ts: add stockMovements pgTable matching 0009_stock_movements_audit.sql.
+> 3. API route app/src/app/api/seller/inventory/route.ts:
+>    - POST: assertSameOriginJson, rate-limited via consumeRateLimit, auth() required (seller, vendor_staff, or admin), Zod-validated { variantId: uuid, onHand: int(0..1_000_000), lowStockThreshold?: int(0..10_000), reason?: string(max 120) }.
+>    - Inside db.asUser(...) transaction: verify variant belongs to caller's seller (or assigned seller for vendor_staff, or any for admin), verify onHand >= reserved (return 409 if not), update inventory.onHand (and lowStockThreshold if provided), and insert a row into stock_movements with delta = newOnHand - previousOnHand. Return updated inventory + movement row.
+> 4. Queries in app/src/modules/rbac/queries.ts: add getSellerInventoryDashboardData(userId, role) returning variant rows (productTitleEn/Bn, sku, variantLabel, onHand, reserved, available, lowStockThreshold, isLowStock) and recent 20 stockMovements.
+> 5. UI in app/src/components/panels/SellerPanel.tsx, app/src/app/[locale]/seller/page.tsx, and app/messages/en.json + app/messages/bn.json: wire getSellerInventoryDashboardData in seller/page.tsx and pass it to SellerPanel.tsx; add a Seller Inventory Manager section with a Low-Stock Alert filter toggle, inline onHand + lowStockThreshold quick-edit saving to POST /api/seller/inventory, and a Recent Stock Movements audit log table. Use CSS tokens only (zero raw hex colors).
+> 6. Unit test in app/src/lib/__tests__/seller-inventory-schema.test.ts for the Zod validation schema.
+> 7. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-225`)
+
+### SA-225 · 2026-12-17 16:36 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p3-seller-inventory-fixes) · Target: `worktree:p3-seller-inventory-fixes`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL 1 P0, 7 P1, and 5 P2 findings from the Senior Audit on branch feat/p3-seller-inventory:
+>
+> 1. [P0 + P2-4] Move sellerInventoryUpdateSchema out of app/src/app/api/seller/inventory/route.ts into a new file app/src/lib/seller-inventory-schema.ts (matching app/src/lib/seller-product-schema.ts). Import it in BOTH app/src/app/api/seller/inventory/route.ts and app/src/lib/__tests__/seller-inventory-schema.test.ts (remove the inline duplicate schema from the test).
+>
+> 2. [P1-1 + P1-2 + P2-5] Fix app/src/db/migrations/0009_stock_movements_audit.sql:
+>    - Drop the unused haat_is_seller_owner_or_staff function (or replace cleanly).
+>    - Mirror 0008_rls_security_hardening.sql and 0006_rbac_multi_roles_and_staff.sql in stock_movements_read_seller:
+>      (public.haat_role() = 'admin')
+>      OR EXISTS (SELECT 1 FROM public.sellers s WHERE s.id = stock_movements.seller_id AND ((public.haat_role() = 'seller' AND s.owner_id = public.haat_uid() AND s.status = 'approved') OR (public.haat_role() = 'vendor_staff' AND s.status = 'approved' AND public.haat_is_vendor_staff_for(s.id))))
+>    - In stock_movements_write_seller (FOR INSERT TO haat_app):
+>      Require the same seller/staff/admin ownership check PLUS:
+>      (public.haat_role() = 'admin' OR stock_movements.actor_id = public.haat_uid())
+>      AND EXISTS (SELECT 1 FROM public.product_variants pv JOIN public.products p ON p.id = pv.product_id WHERE pv.id = stock_movements.variant_id AND p.seller_id = stock_movements.seller_id).
+>    - Note: keep seller_id/previous_on_hand/new_on_hand ADD COLUMN IF NOT EXISTS idempotent, and ensure schema.ts matches (e.g. if existing 0000_init rows could exist without seller_id, or keep nullable in schema.ts if needed, or backfill any null rows from product_variants->products if any).
+>
+> 3. [P1-3 + P1-4 + P2-1] Fix app/src/app/api/seller/inventory/route.ts:
+>    - Check auth() and role ('seller' | 'vendor_staff' | 'admin') BEFORE consumeRateLimit.
+>    - Determine allowed seller scope cleanly: for 'seller' match ownerId = session.user.id & status = 'approved'; for 'vendor_staff' match active vendor_staff_members for the variant's actual seller_id (so staff with multiple assignments work); for 'admin' allow any approved seller's variant without picking an arbitrary .limit(1) seller!
+>    - Lock the inventory row with .for('update') when selecting from inventory!
+>    - If !currentInventory: if role === 'vendor_staff', return 403/404; otherwise insert { variantId, onHand, reserved: 0, lowStockThreshold: lowStockThreshold ?? 3 } directly (so onHand is actually saved, not 0!) and insert stock_movements with previousOnHand: 0, newOnHand: onHand, delta: onHand.
+>    - In the catch block, map Postgres SQLSTATE '23514' (err.code === '23514' || err.cause?.code === '23514') to 409 Conflict ({ title: 'Cannot set on-hand below reserved quantity', status: 409 }).
+>
+> 4. [P1-5 + P2-1] Fix app/src/modules/rbac/queries.ts (getSellerInventoryDashboardData):
+>    - For 'vendor_staff': filter vendorStaffMembers with BOTH eq(vendorStaffMembers.userId, userId) AND eq(vendorStaffMembers.status, 'active') (support all active assigned sellerIds if multiple).
+>    - For 'admin': do NOT pick an arbitrary .limit(1) seller; return variants/movements across approved sellers (or first approved ordered by createdAt if scoped, or all approved sellers' variants).
+>
+> 5. [P1-6 + P1-7 + P2-2 + P2-3] Fix app/src/components/panels/SellerPanel.tsx & app/messages/en.json & app/messages/bn.json:
+>    - Lift variants and recentMovements into client state in SellerPanel (or sync when props change) AND update them immediately from the POST /api/seller/inventory JSON response (plus call router.refresh()).
+>    - On !res.ok: parse JSON error title, keep the inline editor OPEN (do not close editing[variantId]), and display error in a red danger banner (border-danger/40 bg-danger/10 text-danger with role='alert') instead of green success banner!
+>    - Replace hardcoded English strings ('Out of stock', 'Low stock', 'In stock', 'Save', 'Cancel', 'Edit', 'Recent stock changes for your workshop products.') with proper translation keys in en.json and bn.json.
+>    - Fix status badge order: check v.available === 0 ('Out of stock') BEFORE v.isLowStock ('Low stock') so out-of-stock is reachable!
+>    - Add accessible aria-label to the inline onHand and lowStockThreshold inputs, and ensure Edit/Save/Cancel buttons meet min-h-[44px] or clean accessible sizing.
+>    - Fix Bengali typos in app/messages/bn.json: 'মুভমেন্ট' (Bengali U+09C2, not Devanagari), use '।' instead of '.' at end of Bengali sentences, and fix 'inventoryMovementTo' ('হয়েছে' or 'পর্যন্ত' instead of 'ব্যাপে').
+>
+> 6. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && pnpm build and fix any issues.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-229`)
+
+### SA-229 · 2026-12-17 16:50 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p3-seller-inventory-r2) · Target: `worktree:p3-seller-inventory-r2`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL P0, P1, and P2 findings from the R2 Senior Audit on branch feat/p3-seller-inventory:
+>
+> 1. [P0] app/src/db/migrations/0009_stock_movements_audit.sql:
+>    - Fix stock_movements_write_seller WITH CHECK so admin is NOT blocked by the EXISTS subquery:
+>      WITH CHECK (
+>        public.haat_role() = 'admin'
+>        OR (
+>          stock_movements.actor_id = public.haat_uid()
+>          AND EXISTS (
+>            SELECT 1
+>            FROM public.product_variants v
+>            JOIN public.products p ON p.id = v.product_id
+>            JOIN public.sellers s ON s.id = p.seller_id
+>            WHERE v.id = stock_movements.variant_id
+>              AND s.id = stock_movements.seller_id
+>              AND s.status = 'approved'
+>              AND (
+>                (public.haat_role() = 'seller' AND s.owner_id = public.haat_uid())
+>                OR (public.haat_role() = 'vendor_staff' AND public.haat_is_vendor_staff_for(s.id))
+>              )
+>          )
+>        )
+>      );
+>
+> 2. [P1-2, P1-4, P1-5, P2-1, P2-2, P2-3] app/src/app/api/seller/inventory/route.ts:
+>    - Return 403 Forbidden (not 401) when an authenticated user lacks role 'seller' | 'vendor_staff' | 'admin'.
+>    - In the admin branch, join sellers and enforce eq(sellers.status, 'approved') so admin only mutates approved workshops.
+>    - Lock the parent productVariants row with .for('update') before querying inventory (preventing concurrent initial inventory insert race).
+>    - Remove unused 'active' seller status checks (sellers.status enum is 'pending' | 'approved' | 'suspended').
+>    - Use revalidatePath('/en/seller') and revalidatePath('/bn/seller').
+>    - In the catch block, extract pgCode = (err as { code?: string } | null)?.code ?? (err instanceof Error ? (err.cause as { code?: string } | null)?.code : undefined); and handle '23514' -> 409, '23505' -> 409, '23503' -> 400, '42501' -> 403.
+>
+> 3. [P1-3, P1-5, P2-6] app/src/components/panels/SellerPanel.tsx:
+>    - Change onUpdateInventory return type to Promise<boolean> (return false on !res.ok or network error, true on success). In handleSave, only setEditing false if ok === true!
+>    - Render the Seller Inventory Manager section whenever dashboardData.seller OR inventoryData.variants.length > 0 (so admin also sees it on /seller!).
+>    - Remove duplicate router.refresh() call.
+>    - Replace hover:bg-primary-disabled with hover:bg-primary-hover.
+>    - In status badge class/label order, check v.available === 0 BEFORE v.isLowStock so Out of stock is reachable.
+>    - Set min={v.reserved} on the onHand input and allow typing cleanly (parse on Save or store string draft in state so users can clear/type freely).
+>
+> 4. [P2-4, P2-5] app/src/modules/rbac/queries.ts & app/src/app/[locale]/seller/page.tsx:
+>    - In queries.ts vendor_staff branch, return { variants: [], recentMovements: [] } immediately if activeSellerIds.length === 0 (never run inArray(..., [])).
+>    - In queries.ts admin branch, add .limit(200) on variantRows.
+>    - In app/src/app/[locale]/seller/page.tsx, use Promise.all([getSellerDashboard(...), getSellerInventoryDashboardData(...)]) when allowed.
+>
+> 5. [P2-7] Add an RLS integration test for stock_movements in app/src/db/__tests__/rls.integration.test.ts (testing sellerA can read/insert own stock_movements, sellerB/custA cannot, and admin can read/insert).
+>
+> 6. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
 
 **Dispatch Status:** `completed (exit 0)`

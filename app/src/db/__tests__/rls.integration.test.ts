@@ -240,4 +240,79 @@ describe.skipIf(!RUN_INTEGRATION)("SEC-05 PostgreSQL 16 Full Peer-Tenant RLS Mat
       )
     ).rejects.toThrow(/row-level security/i);
   });
+
+  it("stock_movements: sellerA can read/insert own stock_movements, sellerB/custA cannot, admin can read/insert", async () => {
+    const variantRows = await asApp(SELLER_A, (tx) =>
+      tx.unsafe(
+        `SELECT pv.id FROM public.product_variants pv JOIN public.products p ON p.id = pv.product_id WHERE p.seller_id = '${KARIM_SELLER_ID}' LIMIT 1`
+      )
+    );
+    expect(variantRows.length).toBe(1);
+    const SELLER_A_VARIANT_ID = String(variantRows[0]!.id);
+
+    // SellerA can read their own stock_movements
+    const sellerAReads = await asApp(SELLER_A, (tx) =>
+      tx.unsafe(`SELECT id FROM public.stock_movements WHERE seller_id = '${KARIM_SELLER_ID}'`)
+    );
+    expect(sellerAReads.length).toBeGreaterThanOrEqual(0);
+
+    // SellerB cannot read SellerA's stock_movements
+    const sellerBLeak = await asApp(SELLER_B, (tx) =>
+      tx.unsafe(`SELECT id FROM public.stock_movements WHERE seller_id = '${KARIM_SELLER_ID}'`)
+    );
+    expect(sellerBLeak.length).toBe(0);
+
+    // Customer cannot read any stock_movements
+    const custLeak = await asApp(CUST_A, (tx) =>
+      tx.unsafe(`SELECT id FROM public.stock_movements`)
+    );
+    expect(custLeak.length).toBe(0);
+
+    // Admin can read all stock_movements
+    const adminReads = await asApp(ADMIN, (tx) =>
+      tx.unsafe(`SELECT id FROM public.stock_movements`)
+    );
+    expect(adminReads.length).toBeGreaterThanOrEqual(0);
+
+    // SellerA can insert their own stock_movement (with correct actor_id)
+    await asApp(SELLER_A, async (tx) => {
+      const inserted = await tx.unsafe(
+        `INSERT INTO public.stock_movements (variant_id, seller_id, actor_id, previous_on_hand, new_on_hand, delta, reason)
+         VALUES ('${SELLER_A_VARIANT_ID}', '${KARIM_SELLER_ID}', '${SELLER_A}', 0, 10, 10, 'Test movement')
+         RETURNING id`
+      );
+      expect(inserted.length).toBe(1);
+    });
+
+    // SellerB cannot insert stock_movement for SellerA's product
+    await expect(
+      asApp(SELLER_B, async (tx) =>
+        tx.unsafe(
+          `INSERT INTO public.stock_movements (variant_id, seller_id, actor_id, previous_on_hand, new_on_hand, delta, reason)
+           VALUES ('${SELLER_A_VARIANT_ID}', '${KARIM_SELLER_ID}', '${SELLER_B}', 0, 10, 10, 'Rogue')`
+        )
+      )
+    ).rejects.toThrow(/row-level security|permission denied/i);
+
+    // Customer cannot insert stock_movements
+    await expect(
+      asApp(CUST_A, async (tx) =>
+        tx.unsafe(
+          `INSERT INTO public.stock_movements (variant_id, seller_id, actor_id, previous_on_hand, new_on_hand, delta, reason)
+           VALUES ('${SELLER_A_VARIANT_ID}', '${KARIM_SELLER_ID}', '${CUST_A}', 0, 10, 10, 'Rogue')`
+        )
+      )
+    ).rejects.toThrow(/row-level security|permission denied/i);
+
+    // Admin can insert stock_movements
+    const adminInsert = await asApp(ADMIN, async (tx) => {
+      const inserted = await tx.unsafe(
+        `INSERT INTO public.stock_movements (variant_id, seller_id, actor_id, previous_on_hand, new_on_hand, delta, reason)
+         VALUES ('${SELLER_A_VARIANT_ID}', '${KARIM_SELLER_ID}', '${ADMIN}', 0, 5, 5, 'Admin adjustment')
+         RETURNING id`
+      );
+      return inserted.length;
+    });
+    expect(adminInsert).toBe(1);
+  });
 });

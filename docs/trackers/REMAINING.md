@@ -15,7 +15,7 @@
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
 | 1.7 Phase 1.7 — RLS/API Security Hardening (`P-071`) | **[x] DONE** | ✅ Completed |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
-| 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **10** | Depends on Phase 2 (added: Multi-variant ManualProductPanel, DB cart sync, /admin staff assignment) |
+| 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 (P3-03 Seller Inventory DONE; remaining: Multi-variant ManualProductPanel, DB cart sync, /admin staff assignment) |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
@@ -82,7 +82,6 @@
 
 - [ ] **P3-01** (`03-builder-fullstack` + `04-ui-craftsman`): Build `/sell` "Become a BD Maker/Seller" onboarding + admin approval workflow `[FR-AUTH-05]`.
 - [ ] **P3-02** (`03-builder-fullstack`): Build Seller Product & Variant CRUD + `StorageProvider` uploads + **inline stock/price quick-edit** + **single-photo `en↔bn` AI auto-draft lite (`FR-PM-05`, pulled forward per `DEC-001`)** `[FR-PM-01]`.
-- [ ] **P3-03** (`03-builder-fullstack`): Build Seller Inventory manager, low-stock threshold alerts, and `stock_movements` audit trail `[FR-PM-02]`.
 - [ ] **P3-04** (`03-builder-fullstack`): Build Seller Order Queue (accept, pick BD courier, enter tracking number, mark shipped) `[FR-PM-03]`, portable cursor-poll live buyer order updates + Resend/dev-inbox emails `[FR-ORD-03]`, and pre-ship cancel / post-delivery return request `[FR-ORD-04]`.
 - [ ] **P3-05** (`03-builder-fullstack`): Build Portable Real-Time Buyer ↔ Seller Messaging (`/api/realtime/events`, typing indicator, read receipts, product/order/image attachments, 3 one-tap Bangla/English seller quick-replies, unread badges, 10-min unread email debounce) `[FR-MSG-01..03, 05, DEC-001]`.
 - [ ] **P3-06** (`03-builder-fullstack`): Build Coupons & Seller Discounts (`EID15`, `BOISHAKH10`) `[XF-06]` and Seller Earnings & COD Settlement Summary Dashboard `[XF-08, DEC-001]`.

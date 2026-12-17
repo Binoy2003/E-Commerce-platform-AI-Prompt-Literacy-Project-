@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { asUser } from "@/db";
 import {
   adminAuditLogs,
@@ -11,6 +11,7 @@ import {
   products,
   profiles,
   sellers,
+  stockMovements,
   users,
   vendorStaffMembers,
 } from "@/db/schema";
@@ -530,5 +531,352 @@ export async function getAdminDashboard(
         diffPreview: JSON.stringify(row.diff ?? {}).slice(0, 180),
       })),
     };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Seller Inventory Dashboard                                                 */
+/* -------------------------------------------------------------------------- */
+
+export interface SellerInventoryRow {
+  variantId: string;
+  productId: string;
+  productSlug: string;
+  productTitleEn: string;
+  productTitleBn: string;
+  variantLabelEn: string;
+  variantLabelBn: string;
+  sku: string;
+  onHand: number;
+  reserved: number;
+  available: number;
+  lowStockThreshold: number;
+  isLowStock: boolean;
+}
+
+export interface StockMovementRow {
+  id: string;
+  variantId: string;
+  sellerId: string;
+  actorId: string | null;
+  actorName: string | null;
+  previousOnHand: number;
+  newOnHand: number;
+  delta: number;
+  reason: string;
+  createdAt: string;
+}
+
+export interface SellerInventoryDashboardData {
+  variants: SellerInventoryRow[];
+  recentMovements: StockMovementRow[];
+}
+
+export async function getSellerInventoryDashboardData(
+  userId: string,
+  role: HaatRole
+): Promise<SellerInventoryDashboardData> {
+  return asUser({ userId, role }, async (tx) => {
+    // Determine seller_id based on role
+    let sellerId: string | null = null;
+
+    if (role === "seller") {
+      const [ownSeller] = await tx
+        .select({ id: sellers.id, status: sellers.status })
+        .from(sellers)
+        .where(eq(sellers.ownerId, userId))
+        .limit(1);
+
+      if (!ownSeller || !ownSeller.status || !["approved", "active"].includes(ownSeller.status)) {
+        return { variants: [], recentMovements: [] };
+      }
+      sellerId = ownSeller.id;
+    } else if (role === "vendor_staff") {
+      // Vendor staff can see variants for ALL their active assigned sellers
+      const assignmentRows = await tx
+        .select({ sellerId: vendorStaffMembers.sellerId, status: sellers.status })
+        .from(vendorStaffMembers)
+        .innerJoin(sellers, eq(sellers.id, vendorStaffMembers.sellerId))
+        .where(
+          and(
+            eq(vendorStaffMembers.userId, userId),
+            eq(vendorStaffMembers.status, "active")
+          )
+        )
+        .orderBy(asc(vendorStaffMembers.createdAt));
+
+      if (assignmentRows.length === 0) {
+        return { variants: [], recentMovements: [] };
+      }
+
+      const activeSellerIds = assignmentRows
+        .filter(a => a.status === "approved")
+        .map(a => a.sellerId);
+
+      if (activeSellerIds.length === 0) {
+        return { variants: [], recentMovements: [] };
+      }
+
+      // Fetch variants across all active assigned seller IDs
+      const variantRows = await tx
+        .select({
+          variantId: productVariants.id,
+          productId: products.id,
+          productSlug: products.slug,
+          productTitleEn: products.titleEn,
+          productTitleBn: products.titleBn,
+          variantLabelEn: productVariants.labelEn,
+          variantLabelBn: productVariants.labelBn,
+          sku: productVariants.sku,
+          onHand: inventory.onHand,
+          reserved: inventory.reserved,
+          lowStockThreshold: inventory.lowStockThreshold,
+          sellerId: products.sellerId,
+        })
+        .from(productVariants)
+        .innerJoin(products, eq(products.id, productVariants.productId))
+        .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
+        .where(inArray(products.sellerId, activeSellerIds))
+        .orderBy(asc(products.titleEn), asc(productVariants.sku));
+
+      const variants: SellerInventoryRow[] = variantRows.map((row) => {
+        const onHand = row.onHand ?? 0;
+        const reserved = row.reserved ?? 0;
+        const available = Math.max(0, onHand - reserved);
+        const lowStockThreshold = row.lowStockThreshold ?? 3;
+        const isLowStock = available <= lowStockThreshold;
+
+        return {
+          variantId: row.variantId,
+          productId: row.productId,
+          productSlug: row.productSlug,
+          productTitleEn: row.productTitleEn,
+          productTitleBn: row.productTitleBn,
+          variantLabelEn: row.variantLabelEn,
+          variantLabelBn: row.variantLabelBn,
+          sku: row.sku,
+          onHand,
+          reserved,
+          available,
+          lowStockThreshold,
+          isLowStock,
+        };
+      });
+
+      // Fetch recent 20 stock movements across all active assigned seller IDs
+      const movementRows = await tx
+        .select({
+          id: stockMovements.id,
+          variantId: stockMovements.variantId,
+          sellerId: stockMovements.sellerId,
+          actorId: stockMovements.actorId,
+          previousOnHand: stockMovements.previousOnHand,
+          newOnHand: stockMovements.newOnHand,
+          delta: stockMovements.delta,
+          reason: stockMovements.reason,
+          createdAt: stockMovements.createdAt,
+          actorName: profiles.fullName,
+        })
+        .from(stockMovements)
+        .leftJoin(profiles, eq(profiles.id, stockMovements.actorId))
+        .where(inArray(stockMovements.sellerId, activeSellerIds))
+        .orderBy(desc(stockMovements.createdAt))
+        .limit(20);
+
+      const recentMovements: StockMovementRow[] = movementRows.map((row) => ({
+        id: row.id,
+        variantId: row.variantId,
+        sellerId: row.sellerId,
+        actorId: row.actorId ?? null,
+        actorName: row.actorName ?? null,
+        previousOnHand: row.previousOnHand,
+        newOnHand: row.newOnHand,
+        delta: row.delta,
+        reason: row.reason,
+        createdAt: row.createdAt.toISOString(),
+      }));
+
+      return { variants, recentMovements };
+    } else if (role === "admin") {
+      // Admin can see ALL variants from ALL approved sellers (do NOT pick arbitrary .limit(1))
+      const approvedSellerRows = await tx
+        .select({ id: sellers.id })
+        .from(sellers)
+        .where(eq(sellers.status, "approved"));
+
+      if (approvedSellerRows.length === 0) {
+        return { variants: [], recentMovements: [] };
+      }
+
+      const approvedSellerIds = approvedSellerRows.map(s => s.id);
+
+      // Fetch variants across ALL approved sellers
+      const variantRows = await tx
+        .select({
+          variantId: productVariants.id,
+          productId: products.id,
+          productSlug: products.slug,
+          productTitleEn: products.titleEn,
+          productTitleBn: products.titleBn,
+          variantLabelEn: productVariants.labelEn,
+          variantLabelBn: productVariants.labelBn,
+          sku: productVariants.sku,
+          onHand: inventory.onHand,
+          reserved: inventory.reserved,
+          lowStockThreshold: inventory.lowStockThreshold,
+          sellerId: products.sellerId,
+        })
+        .from(productVariants)
+        .innerJoin(products, eq(products.id, productVariants.productId))
+        .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
+        .where(inArray(products.sellerId, approvedSellerIds))
+        .orderBy(asc(products.titleEn), asc(productVariants.sku))
+        .limit(200);
+
+      const variants: SellerInventoryRow[] = variantRows.map((row) => {
+        const onHand = row.onHand ?? 0;
+        const reserved = row.reserved ?? 0;
+        const available = Math.max(0, onHand - reserved);
+        const lowStockThreshold = row.lowStockThreshold ?? 3;
+        const isLowStock = available <= lowStockThreshold;
+
+        return {
+          variantId: row.variantId,
+          productId: row.productId,
+          productSlug: row.productSlug,
+          productTitleEn: row.productTitleEn,
+          productTitleBn: row.productTitleBn,
+          variantLabelEn: row.variantLabelEn,
+          variantLabelBn: row.variantLabelBn,
+          sku: row.sku,
+          onHand,
+          reserved,
+          available,
+          lowStockThreshold,
+          isLowStock,
+        };
+      });
+
+      // Fetch recent 20 stock movements across ALL approved sellers
+      const movementRows = await tx
+        .select({
+          id: stockMovements.id,
+          variantId: stockMovements.variantId,
+          sellerId: stockMovements.sellerId,
+          actorId: stockMovements.actorId,
+          previousOnHand: stockMovements.previousOnHand,
+          newOnHand: stockMovements.newOnHand,
+          delta: stockMovements.delta,
+          reason: stockMovements.reason,
+          createdAt: stockMovements.createdAt,
+          actorName: profiles.fullName,
+        })
+        .from(stockMovements)
+        .leftJoin(profiles, eq(profiles.id, stockMovements.actorId))
+        .where(inArray(stockMovements.sellerId, approvedSellerIds))
+        .orderBy(desc(stockMovements.createdAt))
+        .limit(20);
+
+      const recentMovements: StockMovementRow[] = movementRows.map((row) => ({
+        id: row.id,
+        variantId: row.variantId,
+        sellerId: row.sellerId,
+        actorId: row.actorId ?? null,
+        actorName: row.actorName ?? null,
+        previousOnHand: row.previousOnHand,
+        newOnHand: row.newOnHand,
+        delta: row.delta,
+        reason: row.reason,
+        createdAt: row.createdAt.toISOString(),
+      }));
+
+      return { variants, recentMovements };
+    } else {
+      return { variants: [], recentMovements: [] };
+    }
+
+    if (!sellerId) {
+      return { variants: [], recentMovements: [] };
+    }
+
+    // Fetch variants with inventory and product info
+    const variantRows = await tx
+      .select({
+        variantId: productVariants.id,
+        productId: products.id,
+        productSlug: products.slug,
+        productTitleEn: products.titleEn,
+        productTitleBn: products.titleBn,
+        variantLabelEn: productVariants.labelEn,
+        variantLabelBn: productVariants.labelBn,
+        sku: productVariants.sku,
+        onHand: inventory.onHand,
+        reserved: inventory.reserved,
+        lowStockThreshold: inventory.lowStockThreshold,
+      })
+      .from(productVariants)
+      .innerJoin(products, eq(products.id, productVariants.productId))
+      .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
+      .where(eq(products.sellerId, sellerId))
+      .orderBy(asc(products.titleEn), asc(productVariants.sku));
+
+    const variants: SellerInventoryRow[] = variantRows.map((row) => {
+      const onHand = row.onHand ?? 0;
+      const reserved = row.reserved ?? 0;
+      const available = Math.max(0, onHand - reserved);
+      const lowStockThreshold = row.lowStockThreshold ?? 3;
+      const isLowStock = available <= lowStockThreshold;
+
+      return {
+        variantId: row.variantId,
+        productId: row.productId,
+        productSlug: row.productSlug,
+        productTitleEn: row.productTitleEn,
+        productTitleBn: row.productTitleBn,
+        variantLabelEn: row.variantLabelEn,
+        variantLabelBn: row.variantLabelBn,
+        sku: row.sku,
+        onHand,
+        reserved,
+        available,
+        lowStockThreshold,
+        isLowStock,
+      };
+    });
+
+    // Fetch recent 20 stock movements for this seller
+    const movementRows = await tx
+      .select({
+        id: stockMovements.id,
+        variantId: stockMovements.variantId,
+        sellerId: stockMovements.sellerId,
+        actorId: stockMovements.actorId,
+        previousOnHand: stockMovements.previousOnHand,
+        newOnHand: stockMovements.newOnHand,
+        delta: stockMovements.delta,
+        reason: stockMovements.reason,
+        createdAt: stockMovements.createdAt,
+        actorName: profiles.fullName,
+      })
+      .from(stockMovements)
+      .leftJoin(profiles, eq(profiles.id, stockMovements.actorId))
+      .where(eq(stockMovements.sellerId, sellerId))
+      .orderBy(desc(stockMovements.createdAt))
+      .limit(20);
+
+    const recentMovements: StockMovementRow[] = movementRows.map((row) => ({
+      id: row.id,
+      variantId: row.variantId,
+      sellerId: row.sellerId,
+      actorId: row.actorId ?? null,
+      actorName: row.actorName ?? null,
+      previousOnHand: row.previousOnHand,
+      newOnHand: row.newOnHand,
+      delta: row.delta,
+      reason: row.reason,
+      createdAt: row.createdAt.toISOString(),
+    }));
+
+    return { variants, recentMovements };
   });
 }

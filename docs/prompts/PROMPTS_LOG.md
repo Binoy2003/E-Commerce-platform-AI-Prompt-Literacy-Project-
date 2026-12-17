@@ -1032,3 +1032,73 @@
 > Okay, the visuals are good. Now we can continue building these things. You can use Qwen models now.
 
 **Outcome:** PENDING: recording P1.5-03 visual sign-off, merging to main, and launching Phase 2/3 build on Colab Qwen
+
+---
+
+### P-101 · 2026-12-17 15:52 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Do the tasks that are left.
+
+**Outcome:** PENDING: executing P3-03 Seller Inventory Manager & stock_movements audit trail via Colab Qwen
+
+---
+
+### P-102 · 2026-12-17 16:48 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, now I'm going out for some work. I want you to work on a loop and do all the tasks that are left. You will build them, fix them, edit them, find new features, implement them, again fix them, find bugs, and again fix them. That will be the task of you. You will use Qwen 4 for it. Make sure you properly utilize the Qwen thing. And on Gemini, I have a lower usage credit right now, so Qwen will be your best friend right now, I think. You can also try for the open code and the client. See that if there is any usage left. If not, then you can go with Qwen. I'll be back in three or five hours.
+
+**Outcome:** PENDING: autonomous Qwen-first build/test/fix/feature-find loop across remaining Phase 2/3/4 tasks
+
+---
+
+### P-103 · 2026-12-17 16:48 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You have the permission to do whatever you want to do with this project. Carry on your own.
+
+**Outcome:** PENDING: autonomous loop in progress
+
+---
+
+### P-104 · 2026-12-17 21:05 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> the model isnt up on the colab
+
+**Outcome:** PENDING: checking Colab Qwen wake status and failing over per P-091 if needed
+
+---
+
+### P-105 · 2026-12-17 21:07 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> it is now working iguess
+
+**Outcome:** PENDING: checking task-1046 Colab Qwen execution
+
+---
+
+### P-106 · 2026-12-17 21:12 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> how much time it need to load?
+
+**Outcome:** Answered Colab Qwen vLLM boot time and checked task-1046 status
+
+---
+
+### P-107 · 2026-12-17 21:20 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> fix qwen run it and do the works with it
+
+**Outcome:** PENDING: inspecting qwen4_vllm_server.py and wake-qwen-colab.mjs to fix Colab Qwen startup
