@@ -1012,3 +1012,13 @@
 > Is there any inventory management system?
 
 **Outcome:** Explained the implemented inventory system (`inventory` table with `on_hand`, `reserved`, `low_stock_threshold`, RLS policies, atomic checkout reservation, `VendorStaffPanel` + `/api/rbac/staff-stock`, and initial stock in `ManualProductPanel`) and noted what is not yet built (e.g., seller-side bulk restock/threshold UI, low-stock alerts, stock history ledger).
+
+---
+
+### P-099 · 2026-12-17 15:49 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> what left? use qwen where possible
+
+**Outcome:** Summarized all remaining items from `docs/trackers/REMAINING.md` (human gates, Phase 1–6 tasks) and identified which upcoming tasks can be offloaded directly to Colab Qwen.

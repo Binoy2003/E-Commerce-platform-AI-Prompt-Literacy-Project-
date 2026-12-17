@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 300
-- **Human prompts (`P-NNN`):** 99
+- **Entries in this file:** 301
+- **Human prompts (`P-NNN`):** 100
 - **Delegated prompts (`SA-NNN`):** 201
-- **Entry IDs:** P-001 – P-098 (human) · SA-001 – SA-220 (delegated)
-- **Share of all prompts:** 300 / 320
-- **Generated:** 2026-12-17 15:46 (+06:00)
+- **Entry IDs:** P-001 – P-099 (human) · SA-001 – SA-220 (delegated)
+- **Share of all prompts:** 301 / 321
+- **Generated:** 2026-12-17 15:49 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 300** — 99 human (`P-NNN`) + 201 delegated (`SA-NNN`)
+**Total entries: 301** — 100 human (`P-NNN`) + 201 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 99 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 100 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 201 |
 
 ### Counts by model
@@ -36,7 +36,7 @@
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `gemini-neon` | 5 |
+| `gemini-neon` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -46,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 300 |
+| `Antigravity` | 301 |
 
 ### Counts by role (delegated prompts)
 
@@ -151,7 +151,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 114 |
 | `Antigravity` | 94 |
 | `Antigravity (invoke_subagent)` | 87 |
-| `antigravity` | 5 |
+| `antigravity` | 6 |
 
 ### Counts by effort
 
@@ -160,7 +160,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 148 |
 | `Medium` | 73 |
 | `XHigh` | 72 |
-| `medium` | 5 |
+| `medium` | 6 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -168,7 +168,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 193 |
-| `logged (human prompt)` | 99 |
+| `logged (human prompt)` | 100 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -271,7 +271,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 99
+## Human Prompts (`P-NNN`) — 100
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1466,7 +1466,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Is there any inventory management system?
 
-**Outcome:** PENDING: auditing implemented inventory and stock management features
+**Outcome:** Explained the implemented inventory system (`inventory` table with `on_hand`, `reserved`, `low_stock_threshold`, RLS policies, atomic checkout reservation, `VendorStaffPanel` + `/api/rbac/staff-stock`, and initial stock in `ManualProductPanel`) and noted what is not yet built (e.g., seller-side bulk restock/threshold UI, low-stock alerts, stock history ledger).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-099`)
+
+### P-099 · 2026-12-17 15:49 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> what left? use qwen where possible
+
+**Outcome:** PENDING: summarizing remaining work from trackers
 
 ## Delegated Prompts (`SA-NNN`) — 201
 
