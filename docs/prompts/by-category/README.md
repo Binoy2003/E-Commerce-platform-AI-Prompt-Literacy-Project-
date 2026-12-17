@@ -4,9 +4,9 @@
 
 This folder splits every recorded prompt — human main-harness prompts (`P-NNN`) and delegated sub-agent / CLI worker prompts (`SA-NNN`) — into one Markdown file per harness category, with clear Human and Delegated sections and counts. Every entry keeps its original header fields and verbatim prompt text.
 
-- **Total prompts:** 265 (80 human `P-NNN` + 185 delegated `SA-NNN`)
-- **Human prompt IDs:** P-001 – P-079 · **Delegated prompt IDs:** SA-001 – SA-184
-- **Generated:** 2026-12-17 12:21 (+06:00)
+- **Total prompts:** 278 (86 human `P-NNN` + 192 delegated `SA-NNN`)
+- **Human prompt IDs:** P-001 – P-085 · **Delegated prompt IDs:** SA-001 – SA-191
+- **Generated:** 2026-12-17 12:57 (+06:00)
 - **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
@@ -14,10 +14,10 @@ This folder splits every recorded prompt — human main-harness prompts (`P-NNN`
 | Category | Harness tag | File | Human | Delegated | Total | Entry IDs | Models |
 |---|---|---|---:|---:|---:|---|---|
 | OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 0 | 9 | 9 | — (P) · SA-128 – SA-180 (SA) | `opencode/deepseek-v4.1-flash-free` |
-| Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 3 | 3 | — (P) · SA-100 – SA-181 (SA) | `colab/qwen3.5-35b-a3b-int4` |
+| Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 4 | 4 | — (P) · SA-100 – SA-189 (SA) | `colab/qwen3.5-35b-a3b-int4` |
 | Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 1 | 1 | — (P) · SA-182 (SA) | `cline-default-free` |
-| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 80 | 172 | 252 | P-001 – P-079 (P) · SA-001 – SA-184 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
-| **Total** | — | — | **80** | **185** | **265** | P-001 – P-079 (P) · SA-001 – SA-184 (SA) | — |
+| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 86 | 178 | 264 | P-001 – P-085 (P) · SA-001 – SA-191 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
+| **Total** | — | — | **86** | **192** | **278** | P-001 – P-085 (P) · SA-001 – SA-191 (SA) | — |
 
 ## Category breakdown
 
@@ -34,18 +34,18 @@ All prompts for the OpenCode harness — human main-harness prompts (`P-NNN`) an
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 9 |
 
-### Qwen Colab (Tier-0) — `qwen-colab.md` (3 total: 0 human + 3 delegated)
+### Qwen Colab (Tier-0) — `qwen-colab.md` (4 total: 0 human + 4 delegated)
 
 All prompts for the Qwen harness — Qwen3.5-35B-A3B served by vLLM on Colab A100 via the OpenCode CLI (human + delegated). See [`qwen-colab.md`](./qwen-colab.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
 | Human prompts (`P-NNN`) | 0 | — |
-| Delegated prompts (`SA-NNN`) | 3 | SA-100, SA-101, SA-181 |
+| Delegated prompts (`SA-NNN`) | 4 | SA-100, SA-101, SA-181, SA-189 |
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 3 |
+| `colab/qwen3.5-35b-a3b-int4` | 4 |
 
 ### Cline (Tier-0B) — `cline.md` (1 total: 0 human + 1 delegated)
 
@@ -60,20 +60,20 @@ All prompts for the Cline harness — human main-harness prompts and delegated f
 |---|---:|
 | `cline-default-free` | 1 |
 
-### Antigravity (human + sub-agents) — `antigravity.md` (252 total: 80 human + 172 delegated)
+### Antigravity (human + sub-agents) — `antigravity.md` (264 total: 86 human + 178 delegated)
 
 All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`) plus sub-agent prompts sent via `invoke_subagent` and `send_message` (`SA-NNN`: Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies). See [`antigravity.md`](./antigravity.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
-| Human prompts (`P-NNN`) | 80 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+72 more) |
-| Delegated prompts (`SA-NNN`) | 172 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+164 more) |
+| Human prompts (`P-NNN`) | 86 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+78 more) |
+| Delegated prompts (`SA-NNN`) | 178 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+170 more) |
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 49 |
-| `Gemini 4 Hydrogen (Medium)` | 46 |
+| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 54 |
+| `Gemini 4 Hydrogen (Medium)` | 52 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
@@ -85,7 +85,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 
 | Role (delegated) | Entries |
 |---|---:|
-| subagent message | 48 |
+| subagent message | 52 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -131,6 +131,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 | Maker Story Photographer - Kantha | 1 |
 | Maker Story Photographer - Loom | 1 |
 | Multi-Variant Catalog Builder | 1 |
+| Nano Banana Quota Probe | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
 | Product 2 Generator | 1 |
@@ -138,6 +139,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 | Product 4 Generator | 1 |
 | Product 5 Generator | 1 |
 | Product 6 Generator | 1 |
+| Product Image Mismatch Auditor | 1 |
 | Product Img 01 | 1 |
 | Product Img 02 | 1 |
 | Product Img 03 | 1 |

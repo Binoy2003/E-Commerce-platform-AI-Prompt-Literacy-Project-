@@ -6,48 +6,48 @@
 
 - **Category:** Qwen Colab (Tier-0)
 - **Harness tag:** `Qwen`
-- **Entries in this file:** 3
+- **Entries in this file:** 4
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 3
-- **Entry IDs:** — (human) · SA-100 – SA-181 (delegated)
-- **Share of all prompts:** 3 / 265
-- **Generated:** 2026-12-17 12:21 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 4
+- **Entry IDs:** — (human) · SA-100 – SA-189 (delegated)
+- **Share of all prompts:** 4 / 278
+- **Generated:** 2026-12-17 12:57 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 3** — 0 human (`P-NNN`) + 3 delegated (`SA-NNN`)
+**Total entries: 4** — 0 human (`P-NNN`) + 4 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 3 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 4 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 3 |
+| `colab/qwen3.5-35b-a3b-int4` | 4 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Qwen` | 3 |
+| `Qwen` | 4 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 3 |
+| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 4 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 3 |
+| `Default` | 4 |
 
 ### Counts by status
 
@@ -55,6 +55,7 @@
 |---|---:|
 | `completed (exit 0)` | 2 |
 | `completed (exit 1)` | 1 |
+| `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)` | 1 |
 
 ## Human Prompts (`P-NNN`) — 0
 
@@ -62,7 +63,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 3
+## Delegated Prompts (`SA-NNN`) — 4
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -101,3 +102,19 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > Reply with exactly: QWEN_AUTOWAKE_OK
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-189`)
+
+### SA-189 · 2026-12-17 12:33 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-qwen-fix-images) · Target: `worktree:p1-5-qwen-fix-images`
+
+**Delegated Prompt (verbatim):**
+
+> Audit and fix mismatched product images in app/public/assets/products/ using app/scripts/fetch_unique_product_images.py and app/public/assets/products/.openverse-credits.json:
+> 1) Inspect app/public/assets/products/.openverse-credits.json and app/src/modules/catalog/demo-catalog-expanded.ts. Identify every product whose Openverse image query/title poorly matches its actual product titleEn (for example: generic 1-word queries like 'brass', 'kurta', 'craft', or off-topic Openverse matches).
+> 2) Improve app/scripts/fetch_unique_product_images.py with tighter, product-specific multi-word queries + strict title/tag relevance filtering (rejecting off-topic results like random portraits, unrelated buildings, or generic textures) and re-fetch ONLY the mismatched products (keeping unique URLs & hashes, 900x900 -hero.webp and -macro.webp, <= 80,000 bytes each).
+> 3) Also write a concise manifest docs/benchmarks/image-audit-mismatches.md listing which products were replaced and any remaining products queued for Nano Banana once its 2h17m cooldown resets.
+> 4) Verify: cd app && pnpm check:assets && pnpm lint && pnpm typecheck && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)`

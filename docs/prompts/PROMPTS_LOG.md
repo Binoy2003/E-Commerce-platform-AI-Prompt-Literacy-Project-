@@ -822,3 +822,63 @@
 > so it will do the task automatically write?
 
 **Outcome:** Confirmed the full zero-human auto-wake flow: once signed into Google once in the dedicated ~/.config/chromium-colab-qwen profile, run-opencode-qwen-colab.sh -> wake-qwen-colab.mjs automatically wakes Colab A100, syncs app/.env.qwen-colab, and runs Qwen tasks with zero Allow popups.
+
+---
+
+### P-080 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Some of the images don't fit with the product details. You have to make it using nanonets and replace them.
+
+**Outcome:** **Outcome:** Nano Banana (`ddbfbcd5`) hit HTTP 429 (`2h17m31s` cooldown remaining), so `builder-lite` (`41ccdcb4`) audited `.openverse-credits.json`, hardened [fetch_unique_product_images.py](app/scripts/fetch_unique_product_images.py) (strict title-only matching, `score >= 16.0`), re-fetched all **37** mismatched products (`93/93` unique URLs/hashes, `<= 80,000` bytes), and queued 10 approximate items for Nano Banana in [image-audit-mismatches.md](docs/benchmarks/image-audit-mismatches.md). Verified: `check:assets`, `lint`, `typecheck`, `check:no-hex`, and 64 unit tests PASS.
+
+---
+
+### P-081 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use colabs qwen model
+
+**Outcome:** _pending_P081_
+
+---
+
+### P-082 · 2026-12-17 12:25 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> run it on my main chromium profile there i have signed with the main gmail. so will be sign in to my colab. modify the code like that
+
+**Outcome:** **Outcome:** Updated [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) to default `CHROMIUM_PROFILE` to `~/.config/chromium` (the user's main signed-in Chromium profile) and prefer `DevToolsActivePort` on the running main Chromium instance before spawning a new process; tested live connection.
+
+---
+
+### P-083 · 2026-12-17 12:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i colab is not waking up... you have failed to wake it up and use it... your main job is now to fix it first.. then you can do the other jobs
+
+**Outcome:** **Outcome:** Fixed Drive OAuth + `.output_area` scraping in [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) (added `Target.activateTarget`, `"Connect to Google Drive"` dialog click, `accounts.google.com` OAuth popup `"Continue"` handler, and `.output_area` extraction); Colab Qwen A100 booted from Drive and synced to `app/.env.qwen-colab`.
+
+---
+
+### P-084 · 2026-12-17 12:32 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i see that the models are not loaded yet...not using
+
+**Outcome:** **Outcome:** Inspected live Colab tab via CDP and observed Drive restore (`117s`) + 23 GB model copy (`344s`) + `vLLM 0.35.0` startup completing on `058C881BC85D76315C647B9740681A10`.
+
+---
+
+### P-085 · 2026-12-17 12:55 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i think the model is up
+
+**Outcome:** **Outcome:** Confirmed Colab Qwen (`qwen3.5-35b-a3b-int4`, `ctx=262144`) is live at `https://crest-linear-template-after.trycloudflare.com/v1`, synced `app/.env.qwen-colab`, and verified `/v1/models` returns `200 OK`.

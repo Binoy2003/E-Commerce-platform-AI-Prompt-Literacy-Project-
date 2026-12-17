@@ -6,32 +6,32 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 252
-- **Human prompts (`P-NNN`):** 80
-- **Delegated prompts (`SA-NNN`):** 172
-- **Entry IDs:** P-001 – P-079 (human) · SA-001 – SA-184 (delegated)
-- **Share of all prompts:** 252 / 265
-- **Generated:** 2026-12-17 12:21 (+06:00)
+- **Entries in this file:** 264
+- **Human prompts (`P-NNN`):** 86
+- **Delegated prompts (`SA-NNN`):** 178
+- **Entry IDs:** P-001 – P-085 (human) · SA-001 – SA-191 (delegated)
+- **Share of all prompts:** 264 / 278
+- **Generated:** 2026-12-17 12:57 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 252** — 80 human (`P-NNN`) + 172 delegated (`SA-NNN`)
+**Total entries: 264** — 86 human (`P-NNN`) + 178 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 80 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 172 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 86 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 178 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 49 |
-| `Gemini 4 Hydrogen (Medium)` | 46 |
+| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 54 |
+| `Gemini 4 Hydrogen (Medium)` | 52 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 252 |
+| `Antigravity` | 264 |
 
 ### Counts by role (delegated prompts)
 
@@ -53,7 +53,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 48 |
+| subagent message | 52 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -99,6 +99,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Kantha | 1 |
 | Maker Story Photographer - Loom | 1 |
 | Multi-Variant Catalog Builder | 1 |
+| Nano Banana Quota Probe | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
 | Product 2 Generator | 1 |
@@ -106,6 +107,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product 4 Generator | 1 |
 | Product 5 Generator | 1 |
 | Product 6 Generator | 1 |
+| Product Image Mismatch Auditor | 1 |
 | Product Img 01 | 1 |
 | Product Img 02 | 1 |
 | Product Img 03 | 1 |
@@ -134,32 +136,32 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 98 |
-| `Antigravity` | 80 |
-| `Antigravity (invoke_subagent)` | 74 |
+| `Antigravity (send_message)` | 102 |
+| `Antigravity` | 86 |
+| `Antigravity (invoke_subagent)` | 76 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 126 |
+| `High` | 132 |
 | `XHigh` | 66 |
-| `Medium` | 58 |
+| `Medium` | 64 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 164 |
-| `logged (human prompt)` | 80 |
+| `dispatched` | 170 |
+| `logged (human prompt)` | 86 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 42 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 46 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-4-hydrogen-medium` | 6 |
@@ -208,6 +210,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Kantha | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Maker Story Photographer - Loom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Multi-Variant Catalog Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| Nano Banana Quota Probe | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 2 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -215,6 +218,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product 4 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 5 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 6 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Image Mismatch Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Product Img 01 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Img 02 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Img 03 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -241,7 +245,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 80
+## Human Prompts (`P-NNN`) — 86
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1210,7 +1214,79 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Confirmed the full zero-human auto-wake flow: once signed into Google once in the dedicated ~/.config/chromium-colab-qwen profile, run-opencode-qwen-colab.sh -> wake-qwen-colab.mjs automatically wakes Colab A100, syncs app/.env.qwen-colab, and runs Qwen tasks with zero Allow popups.
 
-## Delegated Prompts (`SA-NNN`) — 172
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-080`)
+
+### P-080 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Some of the images don't fit with the product details. You have to make it using nanonets and replace them.
+
+**Outcome:** **Outcome:** Nano Banana (`ddbfbcd5`) hit HTTP 429 (`2h17m31s` cooldown remaining), so `builder-lite` (`41ccdcb4`) audited `.openverse-credits.json`, hardened [fetch_unique_product_images.py](app/scripts/fetch_unique_product_images.py) (strict title-only matching, `score >= 16.0`), re-fetched all **37** mismatched products (`93/93` unique URLs/hashes, `<= 80,000` bytes), and queued 10 approximate items for Nano Banana in [image-audit-mismatches.md](docs/benchmarks/image-audit-mismatches.md). Verified: `check:assets`, `lint`, `typecheck`, `check:no-hex`, and 64 unit tests PASS.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-081`)
+
+### P-081 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use colabs qwen model
+
+**Outcome:** _pending_P081_
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-082`)
+
+### P-082 · 2026-12-17 12:25 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> run it on my main chromium profile there i have signed with the main gmail. so will be sign in to my colab. modify the code like that
+
+**Outcome:** **Outcome:** Updated [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) to default `CHROMIUM_PROFILE` to `~/.config/chromium` (the user's main signed-in Chromium profile) and prefer `DevToolsActivePort` on the running main Chromium instance before spawning a new process; tested live connection.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-083`)
+
+### P-083 · 2026-12-17 12:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i colab is not waking up... you have failed to wake it up and use it... your main job is now to fix it first.. then you can do the other jobs
+
+**Outcome:** **Outcome:** Fixed Drive OAuth + `.output_area` scraping in [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) (added `Target.activateTarget`, `"Connect to Google Drive"` dialog click, `accounts.google.com` OAuth popup `"Continue"` handler, and `.output_area` extraction); Colab Qwen A100 booted from Drive and synced to `app/.env.qwen-colab`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-084`)
+
+### P-084 · 2026-12-17 12:32 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i see that the models are not loaded yet...not using
+
+**Outcome:** **Outcome:** Inspected live Colab tab via CDP and observed Drive restore (`117s`) + 23 GB model copy (`344s`) + `vLLM 0.35.0` startup completing on `058C881BC85D76315C647B9740681A10`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-085`)
+
+### P-085 · 2026-12-17 12:55 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i think the model is up
+
+**Outcome:** **Outcome:** Confirmed Colab Qwen (`qwen3.5-35b-a3b-int4`, `ctx=262144`) is live at `https://crest-linear-template-after.trycloudflare.com/v1`, synced `app/.env.qwen-colab`, and verified `/v1/models` returns `200 OK`.
+
+## Delegated Prompts (`SA-NNN`) — 178
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -4722,5 +4798,102 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - `pnpm check:assets`: PASS (`All 254 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 504 source asset references verified`)
 > - `pnpm test:run`: PASS (`6 passed | 1 skipped (7)` test files; `64 passed | 7 skipped (71)` tests — `src/db/__tests__/rls.integration.test.ts` skipped in default unit run; `src/modules/catalog/__tests__/demo-catalog.test.ts` 3/3 passed).
 > - `docs/prompts/PROMPTS_LOG.md` was NOT edited.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-185`)
+
+### SA-185 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Nano Banana Quota Probe · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Narayanganj Fine Cotton Summer Panjabi" (lightweight breathable sky-ivory Bangladeshi men's panjabi kurta shirt with subtle mandarin collar embroidery) on a wooden hanger against a warm plaster wall, crisp editorial lighting, no text or watermarks.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-186`)
+
+### SA-186 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ddbfbcd5) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the "Narayanganj Fine Cotton Summer Panjabi" 1:1 studio product photograph because the image generation tool returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 2h17m31s."). No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-187`)
+
+### SA-187 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ddbfbcd5) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My subagent termination was blocked by `[HAAT HANDOFF GUARD]` due to pre-existing uncommitted changes on branch `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `by-category/*`). As an image-generation subagent, I have no shell or file-editing tools to modify trackers or create git commits. Please handle those uncommitted changes in the main session.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-188`)
+
+### SA-188 · 2026-12-17 12:24 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Product Image Mismatch Auditor · Target: `type:builder-lite workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Audit and fix mismatched product images in app/public/assets/products/ using app/scripts/fetch_unique_product_images.py and app/public/assets/products/.openverse-credits.json:
+> 1) Inspect app/public/assets/products/.openverse-credits.json and app/src/modules/catalog/demo-catalog-expanded.ts. Identify every product whose Openverse image query/title poorly matches its actual product titleEn (for example: generic 1-word queries like 'brass', 'kurta', 'craft', or off-topic Openverse matches where score == 0 or title has 0 overlap).
+> 2) Improve app/scripts/fetch_unique_product_images.py with tighter, product-specific multi-word queries + strict title/tag relevance filtering (rejecting off-topic results) and re-fetch ONLY the mismatched products (keeping unique URLs & hashes, 900x900 -hero.webp and -macro.webp, <= 80,000 bytes each).
+> 3) Also write a concise manifest docs/benchmarks/image-audit-mismatches.md listing which products were replaced and any remaining products queued for Nano Banana once its 2h17m HTTP 429 cooldown resets.
+> 4) Verify: cd app && pnpm check:assets && pnpm lint && pnpm typecheck && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-190`)
+
+### SA-190 · 2026-12-17 12:49 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 41ccdcb4) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Completed the product image audit and targeted Openverse replacement:
+>
+> 1. **Audit & Root Causes (`app/scripts/fetch_unique_product_images.py`, `app/public/assets/products/.openverse-credits.json`)**:
+>    - Inspected all 96 expanded catalog entries in `app/src/modules/catalog/demo-catalog-expanded.ts` (3 bespoke Jamdani assets + 93 Openverse entries) and visually verified suspicious thumbnails.
+>    - Identified 37 off-topic/mismatched images caused by `level == 2` relaxed fallback, bare 1-word queries (`brass`, `honey`, `rice`, `bangle`, `dupatta`), and `SLUG_TITLE_TERMS` matching noisy user tags/descriptions (e.g., `narayanganj-fine-cotton-summer-panjabi` -> women's dupatta set, `newborn-blessing-muslin-honey-hamper` -> Bobby Goldsboro LP cover, `pital-hand-engraved-bangle-set` -> The Bangles band on stage, `heritage-kansa-waist-chain-kamarbandh` -> prison waist chains, `traditional-kansa-nath-nose-pin` -> archival Wellcome photo, `unglazed-terracotta-rice-bowl-set` -> beef/chopsticks bowl, `bogura-doi-starter-culture` -> US plastic supplement bottle, etc.).
+>
+> 2. **Fetcher Hardening (`app/scripts/fetch_unique_product_images.py`)**:
+>    - Removed `level == 2` zero-title-match fallback and bare generic queries (`craft`, `handicraft`, `brass`, `honey`, `rice`, `bangle`, `dupatta`, `kurta`, `box`, `set`, `plate`).
+>    - Added strict title-only checking for `SLUG_TITLE_TERMS`, plus `SLUG_REQUIRED_CONTEXT`, `SLUG_EXCLUDE_TERMS`, expanded `BAD_PHRASES`, tighter `QUERY_OVERRIDES`, and a minimum score threshold (`score >= 16.0`).
+>    - Made `--force` non-destructive until replacement succeeds while recording old URLs in `failed_urls`.
+>
+> 3. **Targeted Re-Fetch & Manifest (`docs/benchmarks/image-audit-mismatches.md`)**:
+>    - Re-fetched all **37** mismatched products (`93/93` unique Openverse source URLs and SHA-256 hashes; all `192` expanded `-hero.webp` and `-macro.webp` files verified `900x900` and `<= 80,000` bytes).
+>    - Wrote `docs/benchmarks/image-audit-mismatches.md` documenting all 37 replaced products plus 10 items with approximate Openverse stand-ins queued for bespoke Nano Banana photography once the 429 cooldown resets.
+>
+> 4. **Verification (`cd app && ...`)**:
+>    - `pnpm check:assets`: PASS (254 assets within budgets, SVGs clean, video trios paired, 504 source asset references verified)
+>    - `pnpm lint`: PASS
+>    - `pnpm typecheck`: PASS
+>    - `pnpm check:no-hex`: PASS (0 raw hex colors)
+>    - `pnpm test:run`: 6 test files passed, 1 skipped (`src/db/__tests__/rls.integration.test.ts`); 64 tests passed, 7 skipped (71 total).
+>    - `docs/prompts/PROMPTS_LOG.md` was not edited.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-191`)
+
+### SA-191 · 2026-12-17 12:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 41ccdcb4) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Committed our image audit & replacement changes on branch `feat/p1-5-complete-assets` in commit `af8458f` (`fix(assets): audit and replace 37 mismatched Openverse product images`, 77 files: `app/scripts/fetch_unique_product_images.py`, `app/public/assets/products/.openverse-credits.json`, 74 replaced `-hero.webp`/`-macro.webp` files, and `docs/benchmarks/image-audit-mismatches.md`), leaving `docs/prompts/*` and `app/scripts/wake-qwen-colab.mjs` untouched.
 
 **Dispatch Status:** `dispatched`

@@ -27,10 +27,10 @@ const CDP_PORT = Number(process.env.QWEN_CDP_PORT || "9223");
 const CHROMIUM_BIN = process.env.QWEN_CHROMIUM_BIN || "/usr/bin/chromium";
 const CHROMIUM_PROFILE =
   process.env.QWEN_CHROMIUM_PROFILE ||
-  path.join(process.env.HOME || "", ".config/chromium-colab-qwen");
+  path.join(process.env.HOME || "", ".config/chromium");
 const DEVTOOLS_FILE =
   process.env.CHROME_DEVTOOLS_PORT_FILE ||
-  path.join(process.env.HOME || "", ".config/chromium/DevToolsActivePort");
+  path.join(CHROMIUM_PROFILE, "DevToolsActivePort");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -140,7 +140,7 @@ async function scanAllTargetsForEnv(cdp, pageSessionId = null) {
       const text = await evalInSession(
         cdp,
         pageSessionId,
-        "document.body ? document.body.innerText : ''",
+        "(document.querySelector('.output_area, .output')?.innerText || document.body?.innerText || '')",
       );
       const parsed = extractQwenEnv(text);
       if (parsed) return parsed;
@@ -221,14 +221,22 @@ async function main() {
     process.exit(0);
   }
 
-  let wsUrl = await getDedicatedBrowserWsUrl();
+  // Prefer the user's already-running main Chromium DevToolsActivePort first
+  let wsUrl = null;
+  if (fs.existsSync(DEVTOOLS_FILE)) {
+    try {
+      const [port, wsPath] = fs.readFileSync(DEVTOOLS_FILE, "utf8").trim().split(/\r?\n/);
+      if (port && wsPath) wsUrl = `ws://127.0.0.1:${port}${wsPath}`;
+    } catch {}
+  }
   if (!wsUrl) {
-    if (!fs.existsSync(DEVTOOLS_FILE)) {
-      console.error(`[wake-qwen] Could not connect to dedicated Chromium (${CDP_PORT}) or ${DEVTOOLS_FILE}.`);
-      process.exit(1);
-    }
-    const [port, wsPath] = fs.readFileSync(DEVTOOLS_FILE, "utf8").trim().split(/\r?\n/);
-    wsUrl = `ws://127.0.0.1:${port}${wsPath}`;
+    wsUrl = await getDedicatedBrowserWsUrl();
+  }
+  if (!wsUrl) {
+    console.error(
+      `[wake-qwen] Could not connect to main Chromium (${CHROMIUM_PROFILE}). Enable chrome://inspect/#remote-debugging in Chromium once or restart Chromium with --remote-debugging-port=${CDP_PORT}.`,
+    );
+    process.exit(1);
   }
 
   const cdp = new CDPClient(wsUrl);
@@ -245,6 +253,9 @@ async function main() {
     } else {
       console.error(`[wake-qwen] Found existing Colab tab (${page.targetId}).`);
     }
+
+    console.error(`[wake-qwen] Activating Colab tab (${page.targetId})...`);
+    await cdp.send("Target.activateTarget", { targetId: page.targetId }).catch(() => {});
 
     const { sessionId } = await cdp.send("Target.attachToTarget", {
       targetId: page.targetId,
@@ -302,15 +313,15 @@ async function main() {
           return 'no-run-button';
         })()`,
       );
-      // Also handle any "Run anyway" / "Connect" confirmation dialog if shown
+      // Handle confirmation dialogs ("Run anyway", "Connect", "Connect to Google Drive")
       await sleep(2500);
       await evalInSession(
         cdp,
         sessionId,
         `(() => {
-          for (const b of document.querySelectorAll('md-text-button, mwc-button, button')) {
+          for (const b of document.querySelectorAll('md-text-button, md-filled-button, mwc-button, button')) {
             const t = (b.innerText || b.textContent || '').trim();
-            if (/^run anyway$/i.test(t) || /^connect$/i.test(t)) { b.click(); return t; }
+            if (/^(run anyway|connect|connect to google drive)$/i.test(t)) { b.click(); return t; }
           }
           return null;
         })()`,
@@ -321,7 +332,75 @@ async function main() {
 
     const deadline = Date.now() + WAKE_TIMEOUT_S * 1000;
     let lastLog = 0;
+    let retriedMount = false;
     while (Date.now() < deadline) {
+      // Auto-dismiss any mid-run Drive / runtime confirmation dialog
+      const clickedDialog = await evalInSession(
+        cdp,
+        sessionId,
+        `(() => {
+          for (const b of document.querySelectorAll('md-text-button, md-filled-button, mwc-button, button')) {
+            const t = (b.innerText || b.textContent || '').trim();
+            if (/^(run anyway|connect|connect to google drive)$/i.test(t)) { b.click(); return t; }
+          }
+          return null;
+        })()`,
+      );
+      if (clickedDialog) {
+        console.error(`[wake-qwen] Clicked Colab dialog button: "${clickedDialog}"`);
+        await sleep(2000);
+      }
+
+      // Handle any Google OAuth popup opened by drive.mount()
+      try {
+        const { targetInfos: allTargets } = await cdp.send("Target.getTargets");
+        for (const pt of allTargets) {
+          if (pt.type === "page" && pt.url.includes("accounts.google.com")) {
+            const { sessionId: psid } = await cdp.send("Target.attachToTarget", {
+              targetId: pt.targetId,
+              flatten: true,
+            });
+            const acted = await evalInSession(
+              cdp,
+              psid,
+              `(() => {
+                const emailEl = document.querySelector('[data-identifier], [data-email]');
+                if (emailEl) { emailEl.click(); return 'account'; }
+                for (const b of document.querySelectorAll('button, [role=button]')) {
+                  const t = (b.innerText || b.textContent || '').trim();
+                  if (/^(continue|allow|next|sign in|yes)$/i.test(t)) { b.click(); return t; }
+                }
+                return null;
+              })()`,
+            );
+            if (acted) console.error(`[wake-qwen] Handled Google OAuth popup: ${acted}`);
+          }
+        }
+      } catch {}
+
+      // If cell stopped (e.g. after mount timeout), re-trigger Run once
+      const stillRunning = await evalInSession(
+        cdp,
+        sessionId,
+        `(() => {
+          const btn = document.querySelector('colab-run-button');
+          const aria = btn?.getAttribute('aria-label') || btn?.shadowRoot?.querySelector('button')?.getAttribute('aria-label') || '';
+          return /interrupt|stop|running/i.test(aria) || !!document.querySelector('.cell.running');
+        })()`,
+      );
+      if (!stillRunning && !retriedMount) {
+        retriedMount = true;
+        console.error("[wake-qwen] Cell stopped before serving; re-triggering cell execution...");
+        await evalInSession(
+          cdp,
+          sessionId,
+          `(() => {
+            const btn = document.querySelector('colab-run-button');
+            const inner = btn?.shadowRoot?.querySelector('button,[role=button]') || btn;
+            if (inner) inner.click();
+          })()`,
+        );
+      }
       const found = await scanAllTargetsForEnv(cdp, sessionId);
       if (found && found.QWEN_COLAB_BASE_URL !== current.QWEN_COLAB_BASE_URL) {
         if (await probeModels(found.QWEN_COLAB_BASE_URL, found.QWEN_COLAB_API_KEY, 8000)) {

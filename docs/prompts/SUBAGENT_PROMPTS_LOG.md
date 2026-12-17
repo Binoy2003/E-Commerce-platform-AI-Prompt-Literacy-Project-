@@ -3361,3 +3361,102 @@
 > - `docs/prompts/PROMPTS_LOG.md` was NOT edited.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-185 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Nano Banana Quota Probe · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Narayanganj Fine Cotton Summer Panjabi" (lightweight breathable sky-ivory Bangladeshi men's panjabi kurta shirt with subtle mandarin collar embroidery) on a wooden hanger against a warm plaster wall, crisp editorial lighting, no text or watermarks.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-186 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ddbfbcd5) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate the "Narayanganj Fine Cotton Summer Panjabi" 1:1 studio product photograph because the image generation tool returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 2h17m31s."). No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-187 · 2026-12-17 12:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from ddbfbcd5) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My subagent termination was blocked by `[HAAT HANDOFF GUARD]` due to pre-existing uncommitted changes on branch `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `by-category/*`). As an image-generation subagent, I have no shell or file-editing tools to modify trackers or create git commits. Please handle those uncommitted changes in the main session.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-188 · 2026-12-17 12:24 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Product Image Mismatch Auditor · Target: `type:builder-lite workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Audit and fix mismatched product images in app/public/assets/products/ using app/scripts/fetch_unique_product_images.py and app/public/assets/products/.openverse-credits.json:
+> 1) Inspect app/public/assets/products/.openverse-credits.json and app/src/modules/catalog/demo-catalog-expanded.ts. Identify every product whose Openverse image query/title poorly matches its actual product titleEn (for example: generic 1-word queries like 'brass', 'kurta', 'craft', or off-topic Openverse matches where score == 0 or title has 0 overlap).
+> 2) Improve app/scripts/fetch_unique_product_images.py with tighter, product-specific multi-word queries + strict title/tag relevance filtering (rejecting off-topic results) and re-fetch ONLY the mismatched products (keeping unique URLs & hashes, 900x900 -hero.webp and -macro.webp, <= 80,000 bytes each).
+> 3) Also write a concise manifest docs/benchmarks/image-audit-mismatches.md listing which products were replaced and any remaining products queued for Nano Banana once its 2h17m HTTP 429 cooldown resets.
+> 4) Verify: cd app && pnpm check:assets && pnpm lint && pnpm typecheck && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-189 · 2026-12-17 12:33 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-qwen-fix-images) · Target: `worktree:p1-5-qwen-fix-images`
+
+**Delegated Prompt (verbatim):**
+
+> Audit and fix mismatched product images in app/public/assets/products/ using app/scripts/fetch_unique_product_images.py and app/public/assets/products/.openverse-credits.json:
+> 1) Inspect app/public/assets/products/.openverse-credits.json and app/src/modules/catalog/demo-catalog-expanded.ts. Identify every product whose Openverse image query/title poorly matches its actual product titleEn (for example: generic 1-word queries like 'brass', 'kurta', 'craft', or off-topic Openverse matches).
+> 2) Improve app/scripts/fetch_unique_product_images.py with tighter, product-specific multi-word queries + strict title/tag relevance filtering (rejecting off-topic results like random portraits, unrelated buildings, or generic textures) and re-fetch ONLY the mismatched products (keeping unique URLs & hashes, 900x900 -hero.webp and -macro.webp, <= 80,000 bytes each).
+> 3) Also write a concise manifest docs/benchmarks/image-audit-mismatches.md listing which products were replaced and any remaining products queued for Nano Banana once its 2h17m cooldown resets.
+> 4) Verify: cd app && pnpm check:assets && pnpm lint && pnpm typecheck && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)`
+
+---
+
+### SA-190 · 2026-12-17 12:49 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 41ccdcb4) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Completed the product image audit and targeted Openverse replacement:
+>
+> 1. **Audit & Root Causes (`app/scripts/fetch_unique_product_images.py`, `app/public/assets/products/.openverse-credits.json`)**:
+>    - Inspected all 96 expanded catalog entries in `app/src/modules/catalog/demo-catalog-expanded.ts` (3 bespoke Jamdani assets + 93 Openverse entries) and visually verified suspicious thumbnails.
+>    - Identified 37 off-topic/mismatched images caused by `level == 2` relaxed fallback, bare 1-word queries (`brass`, `honey`, `rice`, `bangle`, `dupatta`), and `SLUG_TITLE_TERMS` matching noisy user tags/descriptions (e.g., `narayanganj-fine-cotton-summer-panjabi` -> women's dupatta set, `newborn-blessing-muslin-honey-hamper` -> Bobby Goldsboro LP cover, `pital-hand-engraved-bangle-set` -> The Bangles band on stage, `heritage-kansa-waist-chain-kamarbandh` -> prison waist chains, `traditional-kansa-nath-nose-pin` -> archival Wellcome photo, `unglazed-terracotta-rice-bowl-set` -> beef/chopsticks bowl, `bogura-doi-starter-culture` -> US plastic supplement bottle, etc.).
+>
+> 2. **Fetcher Hardening (`app/scripts/fetch_unique_product_images.py`)**:
+>    - Removed `level == 2` zero-title-match fallback and bare generic queries (`craft`, `handicraft`, `brass`, `honey`, `rice`, `bangle`, `dupatta`, `kurta`, `box`, `set`, `plate`).
+>    - Added strict title-only checking for `SLUG_TITLE_TERMS`, plus `SLUG_REQUIRED_CONTEXT`, `SLUG_EXCLUDE_TERMS`, expanded `BAD_PHRASES`, tighter `QUERY_OVERRIDES`, and a minimum score threshold (`score >= 16.0`).
+>    - Made `--force` non-destructive until replacement succeeds while recording old URLs in `failed_urls`.
+>
+> 3. **Targeted Re-Fetch & Manifest (`docs/benchmarks/image-audit-mismatches.md`)**:
+>    - Re-fetched all **37** mismatched products (`93/93` unique Openverse source URLs and SHA-256 hashes; all `192` expanded `-hero.webp` and `-macro.webp` files verified `900x900` and `<= 80,000` bytes).
+>    - Wrote `docs/benchmarks/image-audit-mismatches.md` documenting all 37 replaced products plus 10 items with approximate Openverse stand-ins queued for bespoke Nano Banana photography once the 429 cooldown resets.
+>
+> 4. **Verification (`cd app && ...`)**:
+>    - `pnpm check:assets`: PASS (254 assets within budgets, SVGs clean, video trios paired, 504 source asset references verified)
+>    - `pnpm lint`: PASS
+>    - `pnpm typecheck`: PASS
+>    - `pnpm check:no-hex`: PASS (0 raw hex colors)
+>    - `pnpm test:run`: 6 test files passed, 1 skipped (`src/db/__tests__/rls.integration.test.ts`); 64 tests passed, 7 skipped (71 total).
+>    - `docs/prompts/PROMPTS_LOG.md` was not edited.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-191 · 2026-12-17 12:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 41ccdcb4) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Committed our image audit & replacement changes on branch `feat/p1-5-complete-assets` in commit `af8458f` (`fix(assets): audit and replace 37 mismatched Openverse product images`, 77 files: `app/scripts/fetch_unique_product_images.py`, `app/public/assets/products/.openverse-credits.json`, 74 replaced `-hero.webp`/`-macro.webp` files, and `docs/benchmarks/image-audit-mismatches.md`), leaving `docs/prompts/*` and `app/scripts/wake-qwen-colab.mjs` untouched.
+
+**Dispatch Status:** `dispatched`
