@@ -570,3 +570,13 @@
 > the model isnt saved yet
 
 **Outcome:** Verified on Colab via `colab-mcp`: `drive_save.log` now reports **`DRIVE SAVE DONE`**, `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4.complete` is **`True`**, and the Drive model folder is **23G** (alongside `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, `cloudflared`, `state.json`, `qwen4_vllm_server.py`, and `haat_qwen_colab.ipynb`).
+
+---
+
+### P-056 · 2026-12-17 09:26 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> i see that the model file in 0kb
+
+**Outcome:** Verified all 14 `.safetensors` shards (`00001-of-00014` through `00014-of-00014`, 1.4G–3.6G each, 23G total) inside `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4/`. Clarified that the `0 KB` file is `Qwen3.5-35B-A3B-GPTQ-Int4.complete`, which is intentionally an empty completion-marker file next to the model folder.
