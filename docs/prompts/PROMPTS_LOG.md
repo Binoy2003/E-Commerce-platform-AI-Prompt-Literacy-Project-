@@ -1002,3 +1002,13 @@
 > wAdd also lazy load.
 
 **Outcome:** Added `next/dynamic` code splitting for `ProductQuickViewModal`, `BagDrawer`, and `ManualProductPanel`, `preload="metadata"` on hero `<video>`, and `loading="lazy"` on below-the-fold `<Image>` elements across storefront, catalog, makers, checkout, account, and product detail views; verified lint, typecheck, design tokens, assets, unit tests, and Docker build.
+
+---
+
+### P-098 · 2026-12-17 15:46 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Is there any inventory management system?
+
+**Outcome:** Explained the implemented inventory system (`inventory` table with `on_hand`, `reserved`, `low_stock_threshold`, RLS policies, atomic checkout reservation, `VendorStaffPanel` + `/api/rbac/staff-stock`, and initial stock in `ManualProductPanel`) and noted what is not yet built (e.g., seller-side bulk restock/threshold UI, low-stock alerts, stock history ledger).
