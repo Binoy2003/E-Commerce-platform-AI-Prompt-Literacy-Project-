@@ -1101,4 +1101,4 @@
 
 > fix qwen run it and do the works with it
 
-**Outcome:** PENDING: inspecting qwen4_vllm_server.py and wake-qwen-colab.mjs to fix Colab Qwen startup
+**Outcome:** Completed & merged P3-03 Seller Inventory Manager (`VERDICT: PASS (0 P0, 0 P1)`, 118 unit tests + 8/8 live Postgres RLS tests) to `main` (`482d12b`); inspected Colab cell output over CDP and found Colab fell back to a Tesla T4 (15,360 MiB VRAM), which cannot fit `Qwen3.5-35B-A3B-GPTQ-Int4` (~20+ GB).
