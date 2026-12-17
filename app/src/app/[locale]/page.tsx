@@ -3,6 +3,7 @@ import {
   getFeaturedStorefrontCategories,
   getFeaturedStorefrontProducts,
 } from "@/modules/catalog/queries";
+import { auth } from "@/lib/auth";
 import { assertSafeRuntimeMode } from "@/lib/demo-guard";
 import { VisualDemoStorefront } from "@/components/VisualDemoStorefront";
 import { Footer } from "@/components/Footer";
@@ -19,6 +20,7 @@ export default async function HomePage({
   const safeLocale = locale === "bn" ? "bn" : "en";
 
   const isIsolatedDemo = assertSafeRuntimeMode();
+  const session = await auth();
   const [{ products, source }, { categories }] = await Promise.all([
     getFeaturedStorefrontProducts(),
     getFeaturedStorefrontCategories(),
@@ -32,6 +34,7 @@ export default async function HomePage({
         categories={categories}
         catalogSource={source}
         isIsolatedDemo={isIsolatedDemo}
+        userRole={session?.user?.role ?? null}
       />
       <Footer locale={safeLocale} />
     </>

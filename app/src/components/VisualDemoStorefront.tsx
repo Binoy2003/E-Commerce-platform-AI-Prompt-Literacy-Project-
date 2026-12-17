@@ -10,6 +10,7 @@ import {
   MapPin,
   MessageSquare,
   Minus,
+  PackagePlus,
   Pause,
   Play,
   Plus,
@@ -118,12 +119,14 @@ export function VisualDemoStorefront({
   categories = DEMO_CATEGORIES,
   catalogSource,
   isIsolatedDemo,
+  userRole = null,
 }: {
   locale: "en" | "bn";
   products: DemoProduct[];
   categories?: DemoCategory[];
   catalogSource: "postgres_rls" | "static_fallback";
   isIsolatedDemo: boolean;
+  userRole?: "customer" | "seller" | "admin" | null;
 }) {
   const tBrand = useTranslations("brand");
   const tNav = useTranslations("nav");
@@ -503,6 +506,16 @@ export function VisualDemoStorefront({
           </div>
 
           <div className="flex items-center gap-2.5">
+            {(userRole === "seller" || userRole === "admin") && (
+              <Link
+                href="/seller/products/new"
+                aria-label={tNav("sellerPanel")}
+                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-primary/40 bg-surface px-3 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
+              >
+                <PackagePlus className="h-4 w-4" />
+                <span className="hidden lg:inline">{tNav("sellerPanel")}</span>
+              </Link>
+            )}
             <LocaleSwitcher />
             <ThemeToggle />
             <button

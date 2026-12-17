@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { signIn, signOut } from "next-auth/react";
-import { MapPin, ShieldCheck, Trash2, UserCheck } from "lucide-react";
+import { MapPin, PackagePlus, ShieldCheck, Trash2, UserCheck } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import {
   getDivisions,
@@ -413,6 +413,25 @@ export function AccountPortal({
                   {t("signOutBtn")}
                 </button>
               </div>
+
+              {(user.role === "seller" || user.role === "admin") && (
+                <Link
+                  href="/seller/products/new"
+                  className="haat-press mt-6 flex items-start gap-3 rounded-xl border border-primary/30 bg-bg p-4 text-xs hover:border-primary"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <PackagePlus className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-ink">
+                      {t("sellerPanelLink")}
+                    </span>
+                    <span className="mt-1 block text-ink-muted">
+                      {t("sellerPanelBody")}
+                    </span>
+                  </span>
+                </Link>
+              )}
 
               <h3 className="mt-8 font-display text-lg font-medium text-ink">
                 {t("addressesTitle")}
