@@ -12,7 +12,7 @@
 |---|---|---|
 | 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
 | 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
-| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..02` DONE; live on `:3005`) | **1** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
+| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
 | 1.7 Phase 1.7 — RLS/API Security Hardening (`P-071`) | **[x] DONE** | ✅ Completed |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **10** | Depends on Phase 2 (added: Multi-variant ManualProductPanel, DB cart sync, /admin staff assignment) |
@@ -25,7 +25,7 @@
 |---|---|---|
 | 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
 | 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
-| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..02` DONE; live on `:3005`) | **1** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
+| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
@@ -53,11 +53,9 @@
 
 ---
 
-## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Human Sign-Off Gate (1 item)
+## 🎨 1.5 Phase 1.5 — Pre-Frontend Visual Demo & Human Sign-Off Gate (`[x] DONE`)
 
-*Completed, verified (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), & live at `http://localhost:3005/en` & `http://localhost:3005/bn`: `P1.5-01` (all **45/45** planned `BRAND_ASSETS.md` assets — brand SVGs + `1200×630` OG, 5 category banners, 3 documentary maker stills + lazy 4:5 loops with WCAG pause toggle, 6×2 hero/macro product WebPs, 16:9 desktop & 9:16 mobile hero videos with `<picture>` LCP art direction, 4 Nakshi Kantha empty-state SVGs — plus 6 self-hosted offline `next/font/local` WOFF2 fonts) and `P1.5-02` (interactive anti-AI-slop clickable Visual Demo with live Postgres 16 RLS data + `0003_demo_seed_assets_and_makers.sql`, macro weave hover on all 6 products, BD District delivery estimator, Concierge Approve-gated drawer, Bag drawer, localized 404, Light/Dark, EN/BN, and Auth/Account portal).*
-
-- [ ] **P1.5-03** (**Human Visual Sign-Off Gate**): Human inspects live Demo (`http://localhost:3005/en` & `/bn`), approves the visual design & optional Scout #1 features ([`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md): `XF-26`–`XF-29`), and unlocks Phase 2 full frontend implementation.
+*Completed, verified (`VERIFIER: PASS`, `TESTER: PASS`, `BUG_FINDER: PASS (0 P0, 0 P1)`), & human-approved on 2026-12-17 at `http://localhost:3005/en` & `http://localhost:3005/bn` (`P1.5-01..03` DONE).*
 
 ---
 
