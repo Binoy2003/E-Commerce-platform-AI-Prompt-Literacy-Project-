@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { asAnon } from "@/db";
 import {
   categories,
@@ -60,7 +60,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
         .innerJoin(sellers, eq(sellers.id, products.sellerId))
         .innerJoin(categories, eq(categories.id, products.categoryId))
         .where(and(eq(products.status, "active"), eq(sellers.status, "approved")))
-        .orderBy(asc(products.createdAt))
+        .orderBy(desc(products.isFeatured), desc(products.createdAt))
         .limit(250);
 
       if (activeProducts.length === 0) return [];
@@ -103,6 +103,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
                 labelBn: v.labelBn,
                 options: v.options,
                 pricePaisa: v.pricePaisa,
+                compareAtPaisa: v.compareAtPaisa,
                 stockCount: Math.max(0, (v.onHand ?? 0) - (v.reserved ?? 0)),
               }))
             : [
@@ -111,6 +112,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
                   labelEn: "Standard",
                   labelBn: "স্ট্যান্ডার্ড",
                   pricePaisa: p.basePricePaisa,
+                  compareAtPaisa: undefined,
                   stockCount: 0,
                 },
               ];
@@ -144,13 +146,13 @@ export async function getFeaturedStorefrontProducts(): Promise<{
       });
     });
 
-    if (rows.length > 0) {
-      return { products: rows, source: "postgres_rls" };
-    }
-    return { products: ALL_DEMO_PRODUCTS, source: "static_fallback" };
+    return { products: rows, source: "postgres_rls" };
   } catch (err) {
     console.error("[catalog/queries] Failed to query active products:", err);
-    return { products: ALL_DEMO_PRODUCTS, source: "static_fallback" };
+    if (process.env.SKIP_ENV_VALIDATION === "1") {
+      return { products: ALL_DEMO_PRODUCTS, source: "static_fallback" };
+    }
+    return { products: [], source: "postgres_rls" };
   }
 }
 
@@ -204,6 +206,7 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
             eq(sellers.status, "approved")
           )
         )
+        .orderBy(desc(products.isFeatured), desc(products.createdAt))
         .limit(1);
 
       if (!row) return null;
@@ -282,18 +285,16 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
       } satisfies DemoProduct;
     });
 
-    if (product) {
-      return { product, source: "postgres_rls" };
-    }
-    const fallback =
-      ALL_DEMO_PRODUCTS.find((item) => item.slug === normalized) ?? null;
-    return { product: fallback, source: fallback ? "static_fallback" : "postgres_rls" };
+    return { product, source: "postgres_rls" };
   } catch (err) {
     console.error("[catalog/queries] Failed to query product by slug:", err);
-    return {
-      product: ALL_DEMO_PRODUCTS.find((item) => item.slug === normalized) ?? null,
-      source: "static_fallback",
-    };
+    if (process.env.SKIP_ENV_VALIDATION === "1") {
+      return {
+        product: ALL_DEMO_PRODUCTS.find((item) => item.slug === normalized) ?? null,
+        source: "static_fallback",
+      };
+    }
+    return { product: null, source: "postgres_rls" };
   }
 }
 

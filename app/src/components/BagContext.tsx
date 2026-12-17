@@ -9,7 +9,36 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { z } from "zod";
 import type { DemoProduct } from "@/modules/catalog/demo-catalog";
+
+const BagItemSchema = z.object({
+  product: z.object({
+    id: z.string(),
+    slug: z.string(),
+    heroImage: z.string(),
+    titleEn: z.string(),
+    titleBn: z.string(),
+    altEn: z.string(),
+    altBn: z.string(),
+    variants: z.array(
+      z.object({
+        sku: z.string(),
+        pricePaisa: z.number(),
+        stockCount: z.number(),
+        compareAtPaisa: z.number().optional(),
+      })
+    ),
+  }),
+  sku: z.string(),
+  variantLabelEn: z.string(),
+  variantLabelBn: z.string(),
+  unitPricePaisa: z.number().finite().nonnegative(),
+  maxStock: z.number().int().positive(),
+  qty: z.number().int().min(1),
+  sellerName: z.string().optional(),
+  sellerSlug: z.string().optional(),
+});
 
 export interface BagItem {
   product: DemoProduct;
@@ -19,6 +48,8 @@ export interface BagItem {
   unitPricePaisa: number;
   maxStock: number;
   qty: number;
+  sellerName?: string;
+  sellerSlug?: string;
 }
 
 interface BagContextValue {
@@ -51,15 +82,10 @@ export function BagProvider({ children }: { children: ReactNode }) {
         const parsed = JSON.parse(raw) as unknown;
         if (Array.isArray(parsed)) {
           const valid = parsed.filter(
-            (item): item is BagItem =>
-              typeof item === "object" &&
-              item !== null &&
-              typeof item.sku === "string" &&
-              typeof item.qty === "number" &&
-              item.qty > 0 &&
-              typeof item.unitPricePaisa === "number" &&
-              typeof item.product === "object" &&
-              item.product !== null
+            (item): item is BagItem => {
+              const result = BagItemSchema.safeParse(item);
+              return result.success;
+            }
           );
           setBag(valid);
         }
@@ -94,6 +120,9 @@ export function BagProvider({ children }: { children: ReactNode }) {
     setBag((prev) => {
       const existing = prev.find((i) => i.sku === variant.sku);
       if (existing) {
+        if (existing.qty >= existing.maxStock) {
+          return prev;
+        }
         return prev.map((i) =>
           i.sku === variant.sku
             ? { ...i, qty: Math.min(i.maxStock, i.qty + 1) }
@@ -110,6 +139,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
           unitPricePaisa: variant.pricePaisa,
           maxStock: variant.stockCount,
           qty: 1,
+          sellerName: product.makerEn,
+          sellerSlug: product.slug.includes("-") ? product.slug.split("-")[0] : undefined,
         },
       ];
     });

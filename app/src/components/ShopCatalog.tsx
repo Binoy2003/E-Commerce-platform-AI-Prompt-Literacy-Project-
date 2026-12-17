@@ -11,6 +11,7 @@ import {
   Star,
   X,
 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
 import {
@@ -32,12 +33,17 @@ export function ShopCatalog({
   products: DemoProduct[];
   categories: DemoCategory[];
 }) {
+  const searchParams = useSearchParams();
   const t = useTranslations("shop");
   const tCatalog = useTranslations("catalog");
   const tPdp = useTranslations("pdp");
   const { addToBag } = useBag();
-  const [categorySlug, setCategorySlug] = useState("all");
-  const [query, setQuery] = useState("");
+  const [categorySlug, setCategorySlug] = useState(
+    searchParams.get("category") ?? "all"
+  );
+  const [makerSlug, setMakerSlug] = useState(searchParams.get("maker") ?? "all");
+  const [sortBy, setSortBy] = useState<"featured" | "price_asc" | "price_desc" | "rating">("featured");
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedProduct, setSelectedProduct] = useState<DemoProduct | null>(null);
   const [addedFlashId, setAddedFlashId] = useState<string | null>(null);
@@ -56,11 +62,41 @@ export function ShopCatalog({
     flashTimerRef.current = window.setTimeout(() => setAddedFlashId(null), 1400);
   }
 
-  const filtered = useMemo(
-    () => filterDemoProducts(products, categorySlug, query),
-    [products, categorySlug, query]
-  );
+  const filtered = useMemo(() => {
+    let result = filterDemoProducts(products, categorySlug, query);
+    
+    // Filter by maker if specified
+    if (makerSlug && makerSlug !== "all") {
+      result = result.filter((p) => {
+        const maker = locale === "bn" ? p.makerBn : p.makerEn;
+        return maker.toLowerCase().includes(makerSlug.toLowerCase());
+      });
+    }
+    
+    // Sort results
+    result = [...result].sort((a, b) => {
+      switch (sortBy) {
+        case "price_asc":
+          return a.pricePaisa - b.pricePaisa;
+        case "price_desc":
+          return b.pricePaisa - a.pricePaisa;
+        case "rating":
+          return b.rating - a.rating;
+        case "featured":
+        default:
+          return 0; // Default order from filterDemoProducts
+      }
+    });
+    
+    return result;
+  }, [products, categorySlug, makerSlug, sortBy, query, locale]);
+  
   const visible = filtered.slice(0, visibleCount);
+
+  function clearSearch() {
+    setQuery("");
+    setVisibleCount(PAGE_SIZE);
+  }
 
   return (
     <main className="pb-16">
@@ -90,11 +126,12 @@ export function ShopCatalog({
               type="button"
               onClick={() => {
                 setCategorySlug("all");
+                setMakerSlug("all");
                 setVisibleCount(PAGE_SIZE);
               }}
-              aria-pressed={categorySlug === "all"}
+              aria-pressed={categorySlug === "all" && makerSlug === "all"}
               className={`haat-press inline-flex min-h-[44px] items-center rounded-full border px-4 text-xs font-medium transition-colors ${
-                categorySlug === "all"
+                categorySlug === "all" && makerSlug === "all"
                   ? "border-primary bg-primary text-primary-fg"
                   : "border-border bg-surface text-ink hover:border-primary hover:bg-surface-warm"
               }`}
@@ -121,35 +158,61 @@ export function ShopCatalog({
             ))}
           </div>
 
-          <div className="relative w-full lg:max-w-sm">
-            <label htmlFor="shop-search" className="sr-only">
-              {t("searchLabel")}
-            </label>
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
-            />
-            <input
-              id="shop-search"
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setVisibleCount(PAGE_SIZE);
-              }}
-              placeholder={t("searchPlaceholder")}
-              className="haat-field min-h-[44px] w-full rounded-full border border-border bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label={tCatalog("clearSearch")}
-                className="haat-press absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:text-ink"
+          <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
+            <div className="relative w-full lg:max-w-sm">
+              <label htmlFor="shop-search" className="sr-only">
+                {t("searchLabel")}
+              </label>
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              />
+              <input
+                id="shop-search"
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                placeholder={t("searchPlaceholder")}
+                className="haat-field min-h-[44px] w-full rounded-full border border-border bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  aria-label={tCatalog("clearSearch")}
+                  className="haat-press absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:text-ink"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <svg
+                className="h-4 w-4 text-ink-muted"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
+                <path d="M3 6h18M7 12h10M11 18h6" />
+              </svg>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as "featured" | "price_asc" | "price_desc" | "rating")}
+                className="haat-field min-h-[44px] rounded-full border border-border bg-surface px-3 text-xs text-ink"
+                aria-label="Sort by"
+              >
+                <option value="featured">Featured</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -190,10 +253,8 @@ export function ShopCatalog({
                   key={product.id}
                   className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(product)}
-                    aria-label={`${tCatalog("quickView")}: ${title}`}
+                  <Link
+                    href={`/products/${product.slug}`}
                     className="relative block aspect-[4/5] w-full overflow-hidden bg-surface-warm text-left"
                   >
                     <Image
@@ -228,7 +289,7 @@ export function ShopCatalog({
                         </span>
                       )}
                     </div>
-                  </button>
+                  </Link>
 
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">

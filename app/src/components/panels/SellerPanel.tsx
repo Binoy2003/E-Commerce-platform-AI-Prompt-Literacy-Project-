@@ -67,7 +67,7 @@ export function SellerPanel({
               </div>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
-                  href={`/makers`}
+                  href={`/shop?maker=${data.seller.slug}`}
                   className="haat-press inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-bg px-4 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -162,7 +162,7 @@ export function SellerPanel({
                       </div>
                       {product.status === "active" && (
                         <Link
-                          href={`/products/${product.slug}`}
+                          href={`/shop?maker=${data.seller.slug}`}
                           className="haat-press inline-flex min-h-[40px] items-center rounded-md border border-border bg-surface px-3 text-[11px] font-medium text-ink hover:border-primary"
                         >
                           {t("sellerViewShop")}

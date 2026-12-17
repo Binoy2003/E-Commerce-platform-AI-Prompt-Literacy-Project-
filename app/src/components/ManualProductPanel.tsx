@@ -3,29 +3,40 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { signIn } from "next-auth/react";
 import {
-  ArrowLeft,
   Check,
   CheckCircle2,
   ImageIcon,
-  LockKeyhole,
   PackagePlus,
-  ShieldCheck,
-  UserCheck,
 } from "lucide-react";
-import { Link } from "@/i18n/routing";
 import {
   SELLER_PRODUCT_CATEGORIES,
   VERIFIED_HERO_ASSET_OPTIONS,
   VERIFIED_MACRO_ASSET_OPTIONS,
+  SELLER_PRODUCT_CATEGORY_SLUGS,
   type VerifiedHeroImage,
   type VerifiedMacroImage,
 } from "@/lib/seller-product-schema";
+import { z } from "zod";
+
+const CreateSellerProductSchema = z.object({
+  categorySlug: z.enum(SELLER_PRODUCT_CATEGORY_SLUGS),
+  titleEn: z.string().min(1).max(160),
+  titleBn: z.string().min(1).max(160),
+  descriptionEn: z.string().min(1).max(3000),
+  descriptionBn: z.string().min(1).max(3000),
+  craftOriginEn: z.string().min(1).max(120),
+  craftOriginBn: z.string().min(1).max(120),
+  priceBdt: z.string().min(1).transform((val) => Number(val)),
+  stockQty: z.string().min(1).transform((val) => Number(val)),
+  variantLabelEn: z.string().min(1).max(120),
+  variantLabelBn: z.string().min(1).max(120),
+  heroImage: z.string().url(),
+  macroImage: z.string().url(),
+});
 import { formatPaisaToBdt } from "@/lib/format";
-import { BrandWordmark } from "./BrandWordmark";
-import { LocaleSwitcher } from "./LocaleSwitcher";
-import { ThemeToggle } from "./ThemeToggle";
+import { SiteHeader } from "./SiteHeader";
+import { Footer } from "./Footer";
 
 interface PanelUser {
   id: string;
@@ -51,14 +62,11 @@ const FIELD_CLASS =
 export function ManualProductPanel({
   locale,
   user,
-  isIsolatedDemo,
 }: {
   locale: "en" | "bn";
   user: PanelUser | null;
-  isIsolatedDemo: boolean;
 }) {
   const t = useTranslations("sellerPanel");
-  const isPublisher = user?.role === "seller" || user?.role === "admin";
 
   const [categorySlug, setCategorySlug] = useState("");
   const [titleEn, setTitleEn] = useState("");
@@ -79,19 +87,9 @@ export function ManualProductPanel({
   );
 
   const [busy, setBusy] = useState(false);
-  const [switchingEmail, setSwitchingEmail] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [createdProduct, setCreatedProduct] = useState<CreatedProduct | null>(null);
-
-  const roleLabel =
-    user?.role === "seller"
-      ? t("roleSeller")
-      : user?.role === "admin"
-        ? t("roleAdmin")
-        : user?.role === "customer"
-          ? t("roleCustomer")
-          : t("roleGuest");
 
   const numericPrice = Number(priceBdt);
   const hasValidPrice =
@@ -115,29 +113,6 @@ export function ManualProductPanel({
       selectedCategory ||
       pricePreview
   );
-
-  async function handleDemoPersona(personaEmail: string) {
-    if (busy) return;
-    setBusy(true);
-    setSwitchingEmail(personaEmail);
-    setErrorMsg(null);
-    try {
-      const result = await signIn("demo-persona", {
-        email: personaEmail,
-        redirect: false,
-      });
-      if (result?.error) {
-        setErrorMsg(t("demoUnavailable"));
-        return;
-      }
-      window.location.reload();
-    } catch {
-      setErrorMsg(t("demoUnavailable"));
-    } finally {
-      setBusy(false);
-      setSwitchingEmail(null);
-    }
-  }
 
   function resetForm() {
     setCategorySlug("");
@@ -168,23 +143,10 @@ export function ManualProductPanel({
     setErrorMsg(null);
     setFieldErrors({});
 
-    const stockNumber = Number(stockQty);
-    if (
-      !categorySlug ||
-      priceBdt.trim() === "" ||
-      !Number.isFinite(numericPrice) ||
-      numericPrice <= 0 ||
-      stockQty.trim() === "" ||
-      !Number.isInteger(stockNumber) ||
-      stockNumber < 0
-    ) {
-      setErrorMsg(t("errorValidation"));
-      return;
-    }
-
     setBusy(true);
     try {
-      const payload = {
+      // Client-side schema validation
+      const result = CreateSellerProductSchema.safeParse({
         categorySlug,
         titleEn: titleEn.trim(),
         titleBn: titleBn.trim(),
@@ -192,12 +154,40 @@ export function ManualProductPanel({
         descriptionBn: descriptionBn.trim(),
         craftOriginEn: craftOriginEn.trim(),
         craftOriginBn: craftOriginBn.trim(),
-        priceBdt: numericPrice,
-        stockQty: stockNumber,
+        priceBdt: priceBdt.trim(),
+        stockQty: stockQty.trim(),
         variantLabelEn: variantLabelEn.trim(),
         variantLabelBn: variantLabelBn.trim(),
         heroImage,
         macroImage,
+      });
+
+      if (!result.success) {
+        const errors: Record<string, string[]> = {};
+        result.error.errors.forEach((err) => {
+          const field = err.path.join(".");
+          errors[field] = [err.message];
+        });
+        setFieldErrors(errors);
+        setErrorMsg(t("errorValidation"));
+        setBusy(false);
+        return;
+      }
+
+      const payload = {
+        categorySlug: result.data.categorySlug,
+        titleEn: result.data.titleEn,
+        titleBn: result.data.titleBn,
+        descriptionEn: result.data.descriptionEn,
+        descriptionBn: result.data.descriptionBn,
+        craftOriginEn: result.data.craftOriginEn,
+        craftOriginBn: result.data.craftOriginBn,
+        priceBdt: result.data.priceBdt,
+        stockQty: result.data.stockQty,
+        variantLabelEn: result.data.variantLabelEn,
+        variantLabelBn: result.data.variantLabelBn,
+        heroImage: result.data.heroImage,
+        macroImage: result.data.macroImage,
       };
 
       const res = await fetch("/api/seller/products", {
@@ -249,28 +239,7 @@ export function ManualProductPanel({
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <header className="haat-glass sticky top-0 z-40 border-b">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-          <BrandWordmark locale={locale} />
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <Link
-              href="/"
-              className="haat-press inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t("backToStorefront")}</span>
-            </Link>
-            <Link
-              href="/account"
-              className="haat-press hidden min-h-[44px] items-center text-xs font-medium text-ink-muted hover:text-ink md:inline-flex"
-            >
-              {t("backToAccount")}
-            </Link>
-            <LocaleSwitcher />
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <SiteHeader locale={locale} active="panel" />
 
       <main className="haat-stagger mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <section className="haat-glass rounded-2xl border p-6 sm:p-8">
@@ -282,23 +251,9 @@ export function ManualProductPanel({
             {t("title")}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-muted">{t("subtitle")}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-ink-muted">
-              <ShieldCheck className="h-3.5 w-3.5 text-success" />
-              {t("signedInAs", {
-                name: user?.name ?? user?.email ?? user?.id ?? t("roleGuest"),
-                role: roleLabel,
-              })}
-            </span>
-            {isPublisher && (
-              <span className="inline-flex min-h-[32px] items-center rounded-full bg-surface-warm px-3 py-1 text-ink-muted">
-                {user?.role === "admin" ? t("adminNote") : t("sellerNote")}
-              </span>
-            )}
-          </div>
         </section>
 
-        {errorMsg && !isPublisher && (
+        {errorMsg && (
           <div
             role="alert"
             className="haat-toast mt-6 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
@@ -307,57 +262,7 @@ export function ManualProductPanel({
           </div>
         )}
 
-        {!isPublisher ? (
-          <section className="haat-glass mx-auto mt-8 max-w-2xl rounded-2xl border p-6 sm:p-8">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-warm text-accent">
-              <LockKeyhole className="h-5 w-5" />
-            </div>
-            <h2 className="mt-4 font-display text-2xl font-medium text-ink">
-              {t("restrictedTitle")}
-            </h2>
-            <p className="mt-2 text-sm text-ink-muted">{t("restrictedBody")}</p>
-            <p className="mt-2 text-sm text-ink-muted">
-              {user ? t("restrictedCustomer") : t("restrictedGuest")}
-            </p>
-
-            {isIsolatedDemo ? (
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void handleDemoPersona("karim@haat.demo")}
-                  className="haat-press inline-flex min-h-[44px] items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
-                >
-                  <UserCheck className="h-4 w-4" />
-                  {switchingEmail === "karim@haat.demo"
-                    ? t("switching")
-                    : t("switchSellerBtn")}
-                </button>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void handleDemoPersona("admin@haat.demo")}
-                  className="haat-press inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-medium text-ink hover:border-primary hover:bg-surface-warm disabled:opacity-50"
-                >
-                  <UserCheck className="h-4 w-4 text-primary" />
-                  {switchingEmail === "admin@haat.demo"
-                    ? t("switching")
-                    : t("switchAdminBtn")}
-                </button>
-              </div>
-            ) : (
-              <div className="mt-6 rounded-xl border border-border bg-surface-warm/70 p-4">
-                <p className="text-sm text-ink-muted">{t("demoUnavailable")}</p>
-                <Link
-                  href="/account"
-                  className="haat-press mt-3 inline-flex min-h-[44px] items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-fg hover:bg-primary-hover"
-                >
-                  {t("goToAccount")}
-                </Link>
-              </div>
-            )}
-          </section>
-        ) : createdProduct ? (
+        {createdProduct ? (
           <section className="haat-glass mt-8 rounded-2xl border p-6 sm:p-8">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-success/15 text-success">
               <CheckCircle2 className="h-6 w-6" />
@@ -804,7 +709,7 @@ export function ManualProductPanel({
                         : t("previewEmptyTitle")}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-medium text-ink">
-                      {displayTitle.trim() || t("previewEmptyTitle")}
+                      {displayTitle.trim() || titleEn.trim() || titleBn.trim() || t("previewEmptyTitle")}
                     </h3>
                     <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-ink-muted">
                       {displayDescription.trim() || t("previewEmptyBody")}
@@ -850,6 +755,8 @@ export function ManualProductPanel({
           </div>
         )}
       </main>
+
+      <Footer locale={locale} />
     </div>
   );
 }

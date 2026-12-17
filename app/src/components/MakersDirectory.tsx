@@ -105,7 +105,7 @@ export function MakersDirectory({
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Link
-                      href="/shop"
+                      href={`/shop?maker=${maker.slug}`}
                       className="haat-press inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover"
                     >
                       {t("viewCatalog")}

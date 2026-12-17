@@ -51,7 +51,6 @@ export default async function NewSellerProductPage({
               }
             : null
         }
-        isIsolatedDemo={isIsolatedDemo}
       />
       <Footer locale={safeLocale} />
     </>
