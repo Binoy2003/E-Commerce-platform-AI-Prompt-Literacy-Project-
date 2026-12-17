@@ -529,3 +529,13 @@
 > make sure when i model is not used.. it auto turn off to save compute... 
 
 **Outcome:** Added idle auto-shutdown (`QWEN_IDLE_TIMEOUT_S`, default `900s` / 15 min, `0` = off) to [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) (`python3 -m py_compile` passed): monitors `"POST /v1/"` request count + `Running: N reqs` in `/content/vllm.log`, waits until Google Drive backup finishes (`DRIVE SAVE DONE`), then kills `tunnel`/`vllm` and calls `google.colab.runtime.unassign()` so compute billing stops automatically. Also started the same idle watchdog (`PID 10512`) on the live Colab runtime (`DRIVE SAVE DONE` confirmed).
+
+---
+
+### P-052 · 2026-12-17 09:18 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> did you added to the md file to use qwen4 model to do tasks?
+
+**Outcome:** Confirmed that [`AGENTS.md`](../../AGENTS.md) (Section 2 Tier-0 + Token-Saver Mode) and [`docs/trackers/HANDOFF.md`](../trackers/HANDOFF.md) already instruct all AI agents to route builder tasks first to `app/scripts/run-opencode-qwen-colab.sh`. Updated [`docs/plan/27-colab-qwen4-worker.md`](../plan/27-colab-qwen4-worker.md) and [`HANDOFF.md`](../trackers/HANDOFF.md) with today's verified 40 GB A100 setup (`Qwen/Qwen3.5-35B-A3B-GPTQ-Int4`, `240.8 tok/s`, `colab-mcp`, `--standalone`, `QWEN_IDLE_TIMEOUT_S=900`).

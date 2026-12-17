@@ -28,14 +28,13 @@ flowchart LR
 3. Never go below 4-bit for builder work.
 
 ## Session runbook
-1. Colab: A100 + High-RAM runtime, then paste and run `qwen4_vllm_server.py`. Keep the tab open.
-2. Laptop: copy the printed lines into `app/.env.qwen-colab`. Install OpenCode if `opencode` isn't on `PATH`.
-3. First time only: `python3 app/scripts/qwen-colab-check.py --label fp8` for the baseline speed and quality.
-4. Orchestrator dispatches: `./app/scripts/run-opencode-qwen-colab.sh <worktree> "<task>"`. Antigravity's sandbox has no network, so this command needs network approval.
-5. **Stop the Colab runtime when done.** An A100 burns about 11–13 compute units per hour whether it's idle or busy (200 units ≈ 15–18 h).
+1. **Colab (manual or via `colab-mcp`):** A100 + High-RAM runtime, then run `app/scripts/colab/qwen4_vllm_server.py` (auto-unassigns runtime after `QWEN_IDLE_TIMEOUT_S=900`s / 15m idle once Drive backup completes).
+2. **40 GB vs 80 GB A100:** `Qwen/Qwen4-35B-A3B-FP8` is **56.03 GiB** (requires 80 GB A100). On **40 GB A100**, set `QWEN_QUANT=int4`, `QWEN_INT4_REPO=Qwen/Qwen3.5-35B-A3B-GPTQ-Int4` (**22.74 GiB**), `QWEN_SERVED_NAME=qwen3.5-35b-a3b-int4`, `QWEN_CTX_LADDER=262144,131072,65536,32768`.
+3. **Laptop:** copy the 4 printed `QWEN_COLAB_*` lines into `app/.env.qwen-colab` (git-ignored).
+4. **Benchmark:** `python3 app/scripts/qwen-colab-check.py --label int4-40gb`.
+5. **Orchestrator dispatches:** `./app/scripts/run-opencode-qwen-colab.sh <worktree> "<task>"` (`BypassSandbox: true` in Antigravity; uses `--standalone` so OpenCode v2.5.1 loads `OPENCODE_CONFIG`, and auto-logs to `docs/prompts/SUBAGENT_PROMPTS_LOG.md`).
 
-## Known unknowns (record the real numbers after the first run)
-- Whether the full 1M context fits on 80 GB with FP8 KV on Ampere. The ladder finds the largest that fits automatically.
-- vLLM tool and reasoning parser names for Qwen4. The cell detects them (`qwen4` → `qwen3_coder` → `hermes`) and they can be overridden with the `QWEN_TOOL_PARSER` / `QWEN_REASONING_PARSER` secrets.
-- Real tok/s. Pre-run estimates for a single stream on an A100 80 GB with FP8 and MTP: about 120–200 tok/s decode on short prompts, about 50–100 tok/s near a very long context. Prefilling a ~1M-token prompt can take minutes.
-- Colab terms of use and session limits for tunneled servers. Check the Colab FAQ for your plan.
+## Verified 40 GB A100 numbers (`docs/benchmarks/qwen-colab/int4-40gb.json`)
+- **Hardware:** `NVIDIA A100-SXM4-40GB` (40 GiB VRAM, 83 GiB RAM), `vllm 0.35.0`, `ctx=262,144`, `kv=auto`, `mtp=2`, `tool-call-parser=qwen3_coder`.
+- **Throughput & quality:** `240.8 tok/s` decode, `1.26s` TTFT, `tool_call_ok: True`, `116,887`-token needle PASS (`6,237.7 tok/s` prefill), `10/12` coding tasks passed.
+- **Real project task (`SA-101`):** `run-opencode-qwen-colab.sh` added 22 Vitest edge-case tests to `app/src/lib/__tests__/format.test.ts` (`37 passed, 7 skipped`).
