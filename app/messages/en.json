@@ -31,7 +31,7 @@
   },
   "categories": {
     "eyebrow": "Browse by Craft",
-    "title": "Five pillars of Bangladeshi craft",
+    "title": "Eight crafts of Bangladesh",
     "fashion": "Handloom & Jamdani",
     "fashionSub": "Tangail, Dhakai, Monipuri",
     "home": "Kantha & Living",
@@ -41,7 +41,13 @@
     "food": "Regional Pantry",
     "foodSub": "Sylhet tea & Sundarbans honey",
     "gifting": "Festival Gifting",
-    "giftingSub": "Eid & Pohela Boishakh boxes"
+    "giftingSub": "Eid & Pohela Boishakh boxes",
+    "pottery": "Terracotta Pottery",
+    "potterySub": "Dhamrai kiln-fired clay",
+    "jewelry": "Heritage Jewelry",
+    "jewelrySub": "Heirloom Bangladeshi adornments",
+    "leather": "Artisanal Leather",
+    "leatherSub": "Hazaribagh hand-stitched leather"
   },
   "catalog": {
     "eyebrow": "Curated Pieces",

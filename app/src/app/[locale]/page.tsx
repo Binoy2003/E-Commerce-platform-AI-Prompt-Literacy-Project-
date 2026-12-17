@@ -1,5 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
-import { getFeaturedStorefrontProducts } from "@/modules/catalog/queries";
+import {
+  getFeaturedStorefrontCategories,
+  getFeaturedStorefrontProducts,
+} from "@/modules/catalog/queries";
 import { assertSafeRuntimeMode } from "@/lib/demo-guard";
 import { VisualDemoStorefront } from "@/components/VisualDemoStorefront";
 import { Footer } from "@/components/Footer";
@@ -16,13 +19,17 @@ export default async function HomePage({
   const safeLocale = locale === "bn" ? "bn" : "en";
 
   const isIsolatedDemo = assertSafeRuntimeMode();
-  const { products, source } = await getFeaturedStorefrontProducts();
+  const [{ products, source }, { categories }] = await Promise.all([
+    getFeaturedStorefrontProducts(),
+    getFeaturedStorefrontCategories(),
+  ]);
 
   return (
     <>
       <VisualDemoStorefront
         locale={safeLocale}
         products={products}
+        categories={categories}
         catalogSource={source}
         isIsolatedDemo={isIsolatedDemo}
       />

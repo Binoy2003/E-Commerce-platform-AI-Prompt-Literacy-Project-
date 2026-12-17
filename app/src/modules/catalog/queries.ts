@@ -9,12 +9,18 @@ import {
   productVariants,
   sellers,
 } from "@/db/schema";
-import { FLAGSHIP_DEMO_PRODUCTS, type DemoProduct } from "./demo-catalog";
+import {
+  DEMO_CATEGORIES,
+  FLAGSHIP_DEMO_PRODUCTS,
+  categoryFilterForSlug,
+  type DemoCategory,
+  type DemoProduct,
+} from "./demo-catalog";
 
 function mapCategorySlugToKey(slug: string): "fashion" | "home" | "craft" {
-  if (slug.includes("handloom") || slug.includes("fashion")) return "fashion";
-  if (slug.includes("kantha") || slug.includes("living")) return "home";
-  return "craft";
+  const filter = categoryFilterForSlug(slug);
+  if (filter === "all") return "craft";
+  return filter;
 }
 
 /**
@@ -141,5 +147,54 @@ export async function getFeaturedStorefrontProducts(): Promise<{
   } catch (err) {
     console.error("[catalog/queries] Failed to query active products:", err);
     return { products: FLAGSHIP_DEMO_PRODUCTS, source: "static_fallback" };
+  }
+}
+
+/**
+ * Loads all storefront categories via the read-only `haat_anon` RLS pool and
+ * merges their localized DB labels with the canonical editorial banner manifest.
+ */
+export async function getFeaturedStorefrontCategories(): Promise<{
+  categories: DemoCategory[];
+  source: "postgres_rls" | "static_fallback";
+}> {
+  if (process.env.SKIP_ENV_VALIDATION === "1") {
+    return { categories: DEMO_CATEGORIES, source: "static_fallback" };
+  }
+
+  try {
+    const rows = await asAnon((tx) =>
+      tx
+        .select({
+          id: categories.id,
+          slug: categories.slug,
+          nameEn: categories.nameEn,
+          nameBn: categories.nameBn,
+        })
+        .from(categories)
+        .orderBy(asc(categories.position))
+        .limit(8)
+    );
+
+    if (rows.length === 0) {
+      return { categories: DEMO_CATEGORIES, source: "static_fallback" };
+    }
+
+    const rowsBySlug = new Map(rows.map((row) => [row.slug, row]));
+    const merged = DEMO_CATEGORIES.map((fallback) => {
+      const row = rowsBySlug.get(fallback.slug);
+      if (!row) return fallback;
+      return {
+        ...fallback,
+        id: row.id,
+        nameEn: row.nameEn,
+        nameBn: row.nameBn,
+      };
+    });
+
+    return { categories: merged, source: "postgres_rls" };
+  } catch (err) {
+    console.error("[catalog/queries] Failed to query categories:", err);
+    return { categories: DEMO_CATEGORIES, source: "static_fallback" };
   }
 }

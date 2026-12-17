@@ -23,7 +23,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import type { DemoProduct } from "@/modules/catalog/demo-catalog";
+import { DEMO_CATEGORIES, type DemoCategory, type DemoProduct } from "@/modules/catalog/demo-catalog";
 import {
   BD_FREE_SHIPPING_THRESHOLD_PAISA,
   estimateBdShippingPaisa,
@@ -107,11 +107,13 @@ function makeId(prefix: string): string {
 export function VisualDemoStorefront({
   locale,
   products,
+  categories = DEMO_CATEGORIES,
   catalogSource,
   isIsolatedDemo,
 }: {
   locale: "en" | "bn";
   products: DemoProduct[];
+  categories?: DemoCategory[];
   catalogSource: "postgres_rls" | "static_fallback";
   isIsolatedDemo: boolean;
 }) {
@@ -453,8 +455,8 @@ export function VisualDemoStorefront({
         </div>
       </div>
 
-      {/* Calm Editorial Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
+      {/* Calm Editorial Sticky Glass Header */}
+      <header className="haat-glass sticky top-0 z-40 border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-8">
             <BrandWordmark locale={locale} />
@@ -661,42 +663,38 @@ export function VisualDemoStorefront({
             </h2>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {(
-              [
-                { key: "fashion", title: tCat("fashion"), sub: tCat("fashionSub"), filter: "fashion" as const, img: "/assets/editorial/cat-fashion.webp" },
-                { key: "home", title: tCat("home"), sub: tCat("homeSub"), filter: "home" as const, img: "/assets/editorial/cat-home.webp" },
-                { key: "handicrafts", title: tCat("handicrafts"), sub: tCat("handicraftsSub"), filter: "craft" as const, img: "/assets/editorial/cat-handicrafts.webp" },
-                { key: "food", title: tCat("food"), sub: tCat("foodSub"), filter: "craft" as const, img: "/assets/editorial/cat-food.webp" },
-                { key: "gifting", title: tCat("gifting"), sub: tCat("giftingSub"), filter: "all" as const, img: "/assets/editorial/cat-gifting.webp" },
-              ] as const
-            ).map((cat) => (
-              <button
-                key={cat.key}
-                type="button"
-                onClick={() => {
-                  setCategoryFilter(cat.filter);
-                  document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-left transition-colors hover:border-primary/40"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-warm">
-                  <Image
-                    src={cat.img}
-                    alt={cat.title}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-3.5">
-                  <span className="block font-display text-sm font-medium text-ink group-hover:text-primary transition-colors">
-                    {cat.title}
-                  </span>
-                  <span className="mt-0.5 block text-xs text-ink-muted">{cat.sub}</span>
-                </div>
-              </button>
-            ))}
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {categories.map((cat) => {
+              const title = locale === "bn" ? cat.nameBn : cat.nameEn;
+              const sub = locale === "bn" ? cat.subtitleBn : cat.subtitleEn;
+              return (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  onClick={() => {
+                    setCategoryFilter(cat.filter);
+                    document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-left transition-colors hover:border-primary/40"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-warm">
+                    <Image
+                      src={cat.image}
+                      alt={title}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-3.5">
+                    <span className="block font-display text-sm font-medium text-ink group-hover:text-primary transition-colors">
+                      {title}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-ink-muted">{sub}</span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 

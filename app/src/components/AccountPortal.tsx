@@ -231,7 +231,7 @@ export function AccountPortal({
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <header className="border-b border-border bg-bg/95">
+      <header className="haat-glass border-b">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <BrandWordmark locale={locale} />
           <div className="flex items-center gap-2.5">

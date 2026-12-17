@@ -8,7 +8,7 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
   const nav = useTranslations("nav");
 
   return (
-    <footer className="mt-24 border-t border-border bg-surface-warm/70">
+    <footer className="haat-glass haat-glass-footer mt-24 border-t">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">

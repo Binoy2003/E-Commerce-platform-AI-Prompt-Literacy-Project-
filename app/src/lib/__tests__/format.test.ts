@@ -175,7 +175,7 @@ describe("Bangladesh Formatting & Utilities (format.ts)", () => {
       expect(estimateBdShippingPaisa("Dhaka", "Dhaka", "").zone).toBe(
         "dhaka_metro"
       );
-      expect(estimateBdShippingPaisa("Dhaka", "Dhaka", undefined as any).zone).toBe(
+      expect(estimateBdShippingPaisa("Dhaka", "Dhaka", undefined).zone).toBe(
         "dhaka_metro"
       );
     });

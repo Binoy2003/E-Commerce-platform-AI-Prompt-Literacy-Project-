@@ -6,6 +6,19 @@ export interface DemoVariant {
   stockCount: number;
 }
 
+export type DemoCategoryFilter = "all" | "fashion" | "home" | "craft";
+
+export interface DemoCategory {
+  id: string;
+  slug: string;
+  nameEn: string;
+  nameBn: string;
+  subtitleEn: string;
+  subtitleBn: string;
+  image: string;
+  filter: DemoCategoryFilter;
+}
+
 export interface DemoProduct {
   id: string;
   slug: string;
@@ -221,4 +234,292 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
       },
     ],
   },
+  {
+    id: "98888888-8888-4888-8888-888888888888",
+    slug: "muslin-shawl",
+    categoryKey: "fashion",
+    titleEn: "Dhaka Handspun Muslin Cotton Shawl",
+    titleBn: "ঢাকাই হাতে কাটা মসলিন সুতির শাল",
+    descriptionEn:
+      "Airy 300-count handspun Dhaka muslin shawl edged with a fine hand-rolled selvedge, woven by heritage weavers on traditional pit looms for cool summer evenings.",
+    descriptionBn:
+      "ঢাকার ঐতিহ্যবাহী তাঁতিদের হাতে বোনা ৩০০-কাউন্ট মসলিন সুতির হালকা শাল — গরমের সন্ধ্যায় আরামদায়ক ও নিখুঁত পার্শ্ব-সেলাইসহ।",
+    craftOriginEn: "Narayanganj, Dhaka",
+    craftOriginBn: "নারায়ণগঞ্জ, ঢাকা",
+    makerEn: "Karim Handloom Collective",
+    makerBn: "করিম হ্যান্ডলুম কালেক্টিভ",
+    pricePaisa: 315_000,
+    compareAtPaisa: 350_000,
+    rating: 4.89,
+    reviewCount: 24,
+    stockCount: 9,
+    heroImage: "/assets/products/muslin-shawl-hero.webp",
+    macroImage: "/assets/products/muslin-shawl-macro.webp",
+    altEn: "Handspun Dhaka muslin cotton shawl draped over a sunlit cane rail",
+    altBn: "রৌদ্রোজ্জ্বল বেতের রেলে ঝোলানো ঢাকাই মসলিন সুতির শাল",
+    variants: [
+      {
+        sku: "HAAT-MSL-01",
+        labelEn: "Handspun Muslin Shawl (200 × 70 cm)",
+        labelBn: "হাতে বোনা মসলিন শাল (২০০ × ৭০ সেমি)",
+        pricePaisa: 315_000,
+        stockCount: 9,
+      },
+    ],
+  },
+  {
+    id: "99999999-9999-4999-8999-999999999999",
+    slug: "terracotta-tea-set",
+    categoryKey: "craft",
+    titleEn: "Terracotta Hand-Thrown Tea Set (Kettle & 4 Cups)",
+    titleBn: "হাতে গড়া পোড়ামাটির চায়ের সেট (কেটলি ও ৪ কাপ)",
+    descriptionEn:
+      "High-fired unglazed Dhamrai river-clay teapot with four matching handleless cups that keep Sylhet tea warm and mellow.",
+    descriptionBn:
+      "ধামরাইয়ের নদীর মাটি দিয়ে হাতে গড়া ও ভাটিতে পোড়ানো কেটলি ও চারটি কাপ — সিলেটের চা অনেকক্ষণ গরম ও সুস্বাদু রাখে।",
+    craftOriginEn: "Dhamrai, Dhaka",
+    craftOriginBn: "ধামরাই, ঢাকা",
+    makerEn: "Padma Kantha Guild",
+    makerBn: "পদ্মা নকশী কাঁথা সংঘ",
+    pricePaisa: 145_000,
+    compareAtPaisa: 165_000,
+    rating: 4.87,
+    reviewCount: 31,
+    stockCount: 14,
+    heroImage: "/assets/products/terracotta-tea-set-hero.webp",
+    macroImage: "/assets/products/terracotta-tea-set-macro.webp",
+    altEn: "Hand-thrown Dhamrai terracotta teapot and four cups on a warm table",
+    altBn: "উষ্ণ টেবিলে ধামরাইয়ের হাতে গড়া পোড়ামাটির কেটলি ও চারটি কাপ",
+    variants: [
+      {
+        sku: "HAAT-TER-01",
+        labelEn: "Kettle + 4 Terracotta Cups",
+        labelBn: "কেটলি + ৪ পোড়ামাটির কাপ",
+        pricePaisa: 145_000,
+        stockCount: 14,
+      },
+    ],
+  },
+  {
+    id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    slug: "nakshi-cushion-set",
+    categoryKey: "home",
+    titleEn: "Nakshi Kantha Embroidered Cushion Cover Set (2 Pieces)",
+    titleBn: "নকশী কাঁথা সেলাইয়ের কুশন কভার সেট (২টি)",
+    descriptionEn:
+      "Pair of 16-inch hand-stitched kora cotton cushion covers featuring indigo and marigold running-stitch motifs from Jashore women artisans.",
+    descriptionBn:
+      "যশোরের নারী শিল্পীদের হাতে সেলাই করা ১৬ ইঞ্চি কোরা সুতির দুইটি কুশন কভার — নীল ও গাঁদা রঙের নকশী ফোঁড়ের কাজ।",
+    craftOriginEn: "Jhikargacha, Jashore",
+    craftOriginBn: "ঝিকরগাছা, যশোর",
+    makerEn: "Padma Kantha Guild",
+    makerBn: "পদ্মা নকশী কাঁথা সংঘ",
+    pricePaisa: 125_000,
+    compareAtPaisa: 145_000,
+    rating: 4.93,
+    reviewCount: 47,
+    stockCount: 16,
+    heroImage: "/assets/products/nakshi-cushion-set-hero.webp",
+    macroImage: "/assets/products/nakshi-cushion-set-macro.webp",
+    altEn: "Pair of hand-stitched Nakshi Kantha cotton cushion covers on a linen sofa",
+    altBn: "লিনেন সোফায় রাখা হাতে সেলাই করা নকশী কাঁথা কুশন কভারের জোড়া",
+    variants: [
+      {
+        sku: "HAAT-KNC-02",
+        labelEn: "2 Covers (16 × 16 in)",
+        labelBn: "২টি কভার (১৬ × ১৬ ইঞ্চি)",
+        pricePaisa: 125_000,
+        stockCount: 16,
+      },
+    ],
+  },
+  {
+    id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+    slug: "kansa-thali-set",
+    categoryKey: "craft",
+    titleEn: "Hand-Beaten Kansa Thali & Bowl Set (5 Pieces)",
+    titleBn: "হাতে পেটানো কাঁসার থালি ও বাটি সেট (৫ পিস)",
+    descriptionEn:
+      "Traditional Dhamrai kansa brass dinner thali with four serving bowls, hand-hammered and finished with a food-safe tin lining.",
+    descriptionBn:
+      "ধামরাইয়ের কারিগরদের হাতে পেটানো ঐতিহ্যবাহী কাঁসার থালি ও চারটি বাটি — খাবারের উপযোগী টিন প্রলেপসহ।",
+    craftOriginEn: "Dhamrai, Dhaka",
+    craftOriginBn: "ধামরাই, ঢাকা",
+    makerEn: "Banik Brass Workshop",
+    makerBn: "বণিক কাঁসা-পিতল কর্মশালা",
+    pricePaisa: 385_000,
+    compareAtPaisa: 440_000,
+    rating: 4.94,
+    reviewCount: 21,
+    stockCount: 6,
+    heroImage: "/assets/products/kansa-thali-set-hero.webp",
+    macroImage: "/assets/products/kansa-thali-set-macro.webp",
+    altEn: "Hand-beaten Dhamrai kansa thali with four matching bowls on muslin cloth",
+    altBn: "মসলিনের ওপর রাখা হাতে পেটানো ধামরাইয়ের কাঁসার থালি ও চারটি বাটি",
+    variants: [
+      {
+        sku: "HAAT-KNS-05",
+        labelEn: "Thali + 4 Bowls (5-piece)",
+        labelBn: "থালি + ৪ বাটি (৫ পিস)",
+        pricePaisa: 385_000,
+        stockCount: 6,
+      },
+    ],
+  },
+  {
+    id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+    slug: "shitalpati-mat",
+    categoryKey: "home",
+    titleEn: "Sylhet Hand-Braided Shitalpati Cooling Mat",
+    titleBn: "সিলেটের হাতে বোনা শীতলপাটি মাদুর",
+    descriptionEn:
+      "Naturally cooling murta reed mat hand-braided in Sylhet with geometric green and natural motifs, ideal for summer floor seating.",
+    descriptionBn:
+      "সিলেটের কারিগরদের হাতে বোনা প্রাকৃতিক শীতলপাটি — গরমে মেঝেতে বসার জন্য আরামদায়ক ও টেকসই।",
+    craftOriginEn: "Jaintiapur, Sylhet",
+    craftOriginBn: "জৈন্তাপুর, সিলেট",
+    makerEn: "Padma Kantha Guild",
+    makerBn: "পদ্মা নকশী কাঁথা সংঘ",
+    pricePaisa: 185_000,
+    rating: 4.86,
+    reviewCount: 18,
+    stockCount: 12,
+    heroImage: "/assets/products/shitalpati-mat-hero.webp",
+    macroImage: "/assets/products/shitalpati-mat-macro.webp",
+    altEn: "Sylhet hand-braided shitalpati cooling mat unrolled on a teak floor",
+    altBn: "সেগুন কাঠের মেঝেতে পাতা সিলেটের হাতে বোনা শীতলপাটি মাদুর",
+    variants: [
+      {
+        sku: "HAAT-SHP-01",
+        labelEn: "Single Mat (180 × 90 cm)",
+        labelBn: "একটি মাদুর (১৮০ × ৯০ সেমি)",
+        pricePaisa: 185_000,
+        stockCount: 12,
+      },
+    ],
+  },
+  {
+    id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    slug: "leather-satchel",
+    categoryKey: "fashion",
+    titleEn: "Artisanal Full-Grain Leather Satchel",
+    titleBn: "কারুশিল্পীদের তৈরি খাঁটি চামড়ার স্যাচেল",
+    descriptionEn:
+      "Vegetable-tanned full-grain cowhide satchel hand-stitched in Hazaribagh, Dhaka with solid brass buckles and a padded 14-inch laptop sleeve.",
+    descriptionBn:
+      "ঢাকার হাজারীবাগের কারিগরদের হাতে সেলাই করা উদ্ভিজ্জ-ট্যানড চামড়ার স্যাচেল — পিতলের বাকল ও ল্যাপটপ পকেটসহ।",
+    craftOriginEn: "Hazaribagh, Dhaka",
+    craftOriginBn: "হাজারীবাগ, ঢাকা",
+    makerEn: "Padma Kantha Guild",
+    makerBn: "পদ্মা নকশী কাঁথা সংঘ",
+    pricePaisa: 295_000,
+    compareAtPaisa: 340_000,
+    rating: 4.9,
+    reviewCount: 28,
+    stockCount: 7,
+    heroImage: "/assets/products/leather-satchel-hero.webp",
+    macroImage: "/assets/products/leather-satchel-macro.webp",
+    altEn: "Artisanal full-grain leather satchel with brass buckles on a wooden bench",
+    altBn: "কাঠের বেঞ্চে পিতলের বাকলসহ কারুশিল্পীদের তৈরি চামড়ার স্যাচেল",
+    variants: [
+      {
+        sku: "HAAT-LTH-01",
+        labelEn: "Full-Grain Satchel (14-inch laptop)",
+        labelBn: "ফুল-গ্রেইন স্যাচেল (১৪ ইঞ্চি ল্যাপটপ)",
+        pricePaisa: 295_000,
+        stockCount: 7,
+      },
+    ],
+  },
 ];
+
+export const DEMO_CATEGORIES: DemoCategory[] = [
+  {
+    id: "c1111111-1111-4111-8111-111111111111",
+    slug: "handloom-jamdani",
+    nameEn: "Handloom & Jamdani",
+    nameBn: "তাঁত ও জামদানি",
+    subtitleEn: "Tangail, Dhakai, Monipuri",
+    subtitleBn: "টাঙ্গাইল, ঢাকাই, মণিপুরী",
+    image: "/assets/editorial/cat-fashion.webp",
+    filter: "fashion",
+  },
+  {
+    id: "c2222222-2222-4222-8222-222222222222",
+    slug: "kantha-living",
+    nameEn: "Kantha & Living",
+    nameBn: "কাঁথা ও অন্দরসজ্জা",
+    subtitleEn: "Jessore quilts, cane & linen",
+    subtitleBn: "যশোরের কাঁথা, বেত ও লিনেন",
+    image: "/assets/editorial/cat-home.webp",
+    filter: "home",
+  },
+  {
+    id: "c3333333-3333-4333-8333-333333333333",
+    slug: "dhamrai-craft",
+    nameEn: "Dhamrai Metal & Clay",
+    nameBn: "ধামরাই কাঁসা ও মাটি",
+    subtitleEn: "Brasswork & fired terracotta",
+    subtitleBn: "পিতল ও পোড়ামাটির শিল্প",
+    image: "/assets/editorial/cat-handicrafts.webp",
+    filter: "craft",
+  },
+  {
+    id: "c4444444-4444-4444-8444-444444444444",
+    slug: "regional-pantry",
+    nameEn: "Regional Pantry",
+    nameBn: "আঞ্চলিক খাঁটি খাবার",
+    subtitleEn: "Sylhet tea & Sundarbans honey",
+    subtitleBn: "সিলেটের চা ও সুন্দরবনের মধু",
+    image: "/assets/editorial/cat-food.webp",
+    filter: "craft",
+  },
+  {
+    id: "c5555555-5555-4555-8555-555555555555",
+    slug: "festival-gifting",
+    nameEn: "Festival Gifting",
+    nameBn: "উৎসবের উপহার",
+    subtitleEn: "Eid & Pohela Boishakh boxes",
+    subtitleBn: "ঈদ ও পহেলা বৈশাখ উপহার বক্স",
+    image: "/assets/editorial/cat-gifting.webp",
+    filter: "all",
+  },
+  {
+    id: "c6666666-6666-4666-8666-666666666666",
+    slug: "terracotta-pottery",
+    nameEn: "Terracotta Pottery",
+    nameBn: "পোড়ামাটি ও মৃৎশিল্প",
+    subtitleEn: "Dhamrai kiln-fired clay",
+    subtitleBn: "ধামরাইয়ের ভাটিতে পোড়ানো মাটি",
+    image: "/assets/editorial/cat-pottery.webp",
+    filter: "craft",
+  },
+  {
+    id: "c7777777-7777-4777-8777-777777777777",
+    slug: "heritage-jewelry",
+    nameEn: "Heritage Jewelry",
+    nameBn: "ঐতিহ্যবাহী অলংকার",
+    subtitleEn: "Heirloom Bangladeshi adornments",
+    subtitleBn: "বাংলার ঐতিহ্যবাহী অলংকার",
+    image: "/assets/editorial/cat-jewelry.webp",
+    filter: "fashion",
+  },
+  {
+    id: "c8888888-8888-4888-8888-888888888888",
+    slug: "artisanal-leather",
+    nameEn: "Artisanal Leather",
+    nameBn: "কারু চর্মশিল্প",
+    subtitleEn: "Hazaribagh hand-stitched leather",
+    subtitleBn: "হাজারীবাগের হাতে সেলাই চামড়া",
+    image: "/assets/editorial/cat-leather.webp",
+    filter: "fashion",
+  },
+];
+
+export function categoryFilterForSlug(slug: string): DemoCategoryFilter {
+  if (slug.includes("handloom") || slug.includes("fashion") || slug.includes("jewelry") || slug.includes("leather")) {
+    return "fashion";
+  }
+  if (slug.includes("kantha") || slug.includes("living")) return "home";
+  return "craft";
+}

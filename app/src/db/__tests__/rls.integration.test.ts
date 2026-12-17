@@ -54,7 +54,7 @@ describe.skipIf(!RUN_INTEGRATION)("SEC-05 PostgreSQL 16 Full Peer-Tenant RLS Mat
     await sql.begin(async (tx) => {
       await tx.unsafe(`SET LOCAL ROLE haat_anon`);
       const visible = await tx.unsafe(`SELECT id, status FROM public.products`);
-      expect(visible.length).toBe(6);
+      expect(visible.length).toBe(12);
       expect(visible.some((r) => r.id === DRAFT_PRODUCT_ID)).toBe(false);
 
       const pendingSellers = await tx.unsafe(
