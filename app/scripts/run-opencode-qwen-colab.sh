@@ -102,6 +102,7 @@ fi
 python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
   --harness "OpenCode CLI ($OPENCODE_VER · Colab A100 vLLM)" \
   --model "$MODEL (Qwen4-35B-A3B on Colab A100 80GB)" \
+  --effort "${EFFORT:-Default}" \
   --role "Tier-0 Colab Qwen Builder ($WORKTREE_NAME)" \
   --target "worktree:$WORKTREE_NAME" \
   --status "$DISPATCH_STATE" \

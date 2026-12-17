@@ -8,7 +8,7 @@
 
 ---
 
-### SA-001 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Systems Architect · Target: `session:3d441766-2ad0-4ec0-b902-b78cec3c12e5` (DEC-001 Round 1 Blind Audit)
+### SA-001 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Systems Architect · Target: `session:3d441766-2ad0-4ec0-b902-b78cec3c12e5` (DEC-001 Round 1 Blind Audit)
 
 **Delegated Prompt (verbatim):**
 
@@ -37,7 +37,7 @@
 
 ---
 
-### SA-002 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Devil's Advocate · Target: `session:376cc69e-208e-463f-adb1-17f25eb912fb` (DEC-001 Round 1 Blind Audit)
+### SA-002 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Devil's Advocate · Target: `session:376cc69e-208e-463f-adb1-17f25eb912fb` (DEC-001 Round 1 Blind Audit)
 
 **Delegated Prompt (verbatim):**
 
@@ -67,7 +67,7 @@
 
 ---
 
-### SA-003 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Pragmatist · Target: `session:405d5a45-b166-4741-af7b-5713de50f0ea` (DEC-001 Round 1 Blind Audit)
+### SA-003 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Pragmatist · Target: `session:405d5a45-b166-4741-af7b-5713de50f0ea` (DEC-001 Round 1 Blind Audit)
 
 **Delegated Prompt (verbatim):**
 
@@ -92,7 +92,7 @@
 
 ---
 
-### SA-004 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Security Critic · Target: `session:fb94d6cc-caaa-418d-8711-171658f2b0f9` (DEC-001 Round 1 Blind Audit)
+### SA-004 · 2026-12-15 14:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Security Critic · Target: `session:fb94d6cc-caaa-418d-8711-171658f2b0f9` (DEC-001 Round 1 Blind Audit)
 
 **Delegated Prompt (verbatim):**
 
@@ -117,7 +117,7 @@
 
 ---
 
-### SA-005 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Systems Architect (Round 2 Grilling) · Target: `recipient:3d441766-2ad0-4ec0-b902-b78cec3c12e5`
+### SA-005 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Systems Architect (Round 2 Grilling) · Target: `recipient:3d441766-2ad0-4ec0-b902-b78cec3c12e5`
 
 **Delegated Prompt (verbatim):**
 
@@ -128,7 +128,7 @@
 
 ---
 
-### SA-006 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Devil's Advocate (Round 2 Grilling) · Target: `recipient:376cc69e-208e-463f-adb1-17f25eb912fb`
+### SA-006 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Devil's Advocate (Round 2 Grilling) · Target: `recipient:376cc69e-208e-463f-adb1-17f25eb912fb`
 
 **Delegated Prompt (verbatim):**
 
@@ -139,7 +139,7 @@
 
 ---
 
-### SA-007 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Pragmatist (Round 2 Grilling) · Target: `recipient:405d5a45-b166-4741-af7b-5713de50f0ea`
+### SA-007 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Pragmatist (Round 2 Grilling) · Target: `recipient:405d5a45-b166-4741-af7b-5713de50f0ea`
 
 **Delegated Prompt (verbatim):**
 
@@ -150,7 +150,7 @@
 
 ---
 
-### SA-008 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Council - Security Critic (Round 2 Grilling) · Target: `recipient:fb94d6cc-caaa-418d-8711-171658f2b0f9`
+### SA-008 · 2026-12-15 14:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Council - Security Critic (Round 2 Grilling) · Target: `recipient:fb94d6cc-caaa-418d-8711-171658f2b0f9`
 
 **Delegated Prompt (verbatim):**
 
@@ -161,7 +161,7 @@
 
 ---
 
-### SA-009 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Hero Editorial Photographer · Target: `type:image-generator workspace:inherit`
+### SA-009 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Hero Editorial Photographer · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -181,7 +181,7 @@
 
 ---
 
-### SA-010 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Maker Story Photographer - Loom · Target: `type:image-generator workspace:inherit`
+### SA-010 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Story Photographer - Loom · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -200,7 +200,7 @@
 
 ---
 
-### SA-011 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Product Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
+### SA-011 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -218,7 +218,7 @@
 
 ---
 
-### SA-012 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Macro Texture Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
+### SA-012 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Texture Photographer - Jamdani · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -237,7 +237,7 @@
 
 ---
 
-### SA-013 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Maker Story Photographer - Kantha · Target: `type:image-generator workspace:inherit`
+### SA-013 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Story Photographer - Kantha · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -256,7 +256,7 @@
 
 ---
 
-### SA-014 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Product Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
+### SA-014 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -274,7 +274,7 @@
 
 ---
 
-### SA-015 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Macro Texture Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
+### SA-015 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Texture Photographer - Panjabi · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -293,7 +293,7 @@
 
 ---
 
-### SA-016 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Product Photographer - Sylhet Tea · Target: `type:image-generator workspace:inherit`
+### SA-016 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Sylhet Tea · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -311,7 +311,7 @@
 
 ---
 
-### SA-017 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Product Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+### SA-017 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -329,7 +329,7 @@
 
 ---
 
-### SA-018 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-018 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -345,7 +345,7 @@
 
 ---
 
-### SA-019 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-019 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -361,7 +361,7 @@
 
 ---
 
-### SA-020 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 6bd843a5) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-020 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 6bd843a5) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -372,7 +372,7 @@
 
 ---
 
-### SA-021 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-021 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -387,7 +387,7 @@
 
 ---
 
-### SA-022 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-022 · 2026-12-15 18:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -397,7 +397,7 @@
 
 ---
 
-### SA-023 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-023 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 9d8231c1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -407,7 +407,7 @@
 
 ---
 
-### SA-024 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 843dc36a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-024 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 843dc36a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -420,7 +420,7 @@
 
 ---
 
-### SA-025 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-025 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -432,7 +432,7 @@
 
 ---
 
-### SA-026 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-026 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -448,7 +448,7 @@
 
 ---
 
-### SA-027 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 46383cba) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-027 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 46383cba) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -462,7 +462,7 @@
 
 ---
 
-### SA-028 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-028 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from e8f015f1) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -478,7 +478,7 @@
 
 ---
 
-### SA-029 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Product Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
+### SA-029 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -496,7 +496,7 @@
 
 ---
 
-### SA-030 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Product Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
+### SA-030 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -514,7 +514,7 @@
 
 ---
 
-### SA-031 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-031 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from dc15a531) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -524,7 +524,7 @@
 
 ---
 
-### SA-032 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 457070e0) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-032 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 457070e0) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -540,7 +540,7 @@
 
 ---
 
-### SA-033 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 4dc4c608) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-033 · 2026-12-15 18:51 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 4dc4c608) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -556,7 +556,7 @@
 
 ---
 
-### SA-034 · 2026-12-15 19:01 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Role: Tier-1 Builder Lite (BD Geo & Tests) · Target: `type:self workspace:inherit`
+### SA-034 · 2026-12-15 19:01 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Effort: `Default` · Role: Tier-1 Builder Lite (BD Geo & Tests) · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -588,7 +588,7 @@
 
 ---
 
-### SA-035 · 2026-12-15 19:03 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Role: subagent reply (from f500461a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-035 · 2026-12-15 19:03 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 3.5 Flash Lite (gemini-3.5-flash-lite)` · Effort: `Default` · Role: subagent reply (from f500461a) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -605,7 +605,7 @@
 
 ---
 
-### SA-036 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Role: Chrome Visual Design Reviewer · Target: `type:browser workspace:inherit`
+### SA-036 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Role: Chrome Visual Design Reviewer · Target: `type:browser workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -631,7 +631,7 @@
 
 ---
 
-### SA-037 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Role: subagent reply (from 973fa649) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-037 · 2026-12-15 19:15 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 973fa649) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -660,7 +660,7 @@
 
 ---
 
-### SA-038 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Higher-Model Verifier · Target: `type:research workspace:inherit`
+### SA-038 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Higher-Model Verifier · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -684,7 +684,7 @@
 
 ---
 
-### SA-039 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session QA Tester · Target: `type:self workspace:inherit`
+### SA-039 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -708,7 +708,7 @@
 
 ---
 
-### SA-040 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Bug & Security Hunter · Target: `type:research workspace:inherit`
+### SA-040 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Bug & Security Hunter · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -727,7 +727,7 @@
 
 ---
 
-### SA-041 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Role: Different-Model Feature Finder Scout #1 · Target: `type:research workspace:inherit`
+### SA-041 · 2026-12-15 19:17 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Different-Model Feature Finder Scout #1 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -746,7 +746,7 @@
 
 ---
 
-### SA-042 · 2026-12-15 19:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Role: subagent reply (from 34c041ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-042 · 2026-12-15 19:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 34c041ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -891,7 +891,7 @@
 
 ---
 
-### SA-043 · 2026-12-15 19:19 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 55f5ad57) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-043 · 2026-12-15 19:19 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 55f5ad57) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -995,7 +995,7 @@
 
 ---
 
-### SA-044 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-044 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1046,7 +1046,7 @@
 
 ---
 
-### SA-045 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-045 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 2eaf4b1e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1056,7 +1056,7 @@
 
 ---
 
-### SA-046 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 0bb63991) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-046 · 2026-12-15 19:21 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 0bb63991) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1108,7 +1108,7 @@
 
 ---
 
-### SA-047 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Verifier #2 · Target: `type:research workspace:inherit`
+### SA-047 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #2 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1129,7 +1129,7 @@
 
 ---
 
-### SA-048 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session QA Tester #2 · Target: `type:self workspace:inherit`
+### SA-048 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #2 · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1149,7 +1149,7 @@
 
 ---
 
-### SA-049 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Security Hunter #2 · Target: `type:research workspace:inherit`
+### SA-049 · 2026-12-15 19:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #2 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1167,7 +1167,7 @@
 
 ---
 
-### SA-050 · 2026-12-15 19:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from e7d18b72) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-050 · 2026-12-15 19:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e7d18b72) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1242,7 +1242,7 @@
 
 ---
 
-### SA-051 · 2026-12-15 19:42 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 51bf3c86) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-051 · 2026-12-15 19:42 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 51bf3c86) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1292,7 +1292,7 @@
 
 ---
 
-### SA-052 · 2026-12-15 19:43 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 04d10565) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-052 · 2026-12-15 19:43 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 04d10565) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1334,7 +1334,7 @@
 
 ---
 
-### SA-053 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Verifier #3 · Target: `type:research workspace:inherit`
+### SA-053 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #3 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1352,7 +1352,7 @@
 
 ---
 
-### SA-054 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session QA Tester #3 · Target: `type:self workspace:inherit`
+### SA-054 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #3 · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1371,7 +1371,7 @@
 
 ---
 
-### SA-055 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Security Hunter #3 · Target: `type:research workspace:inherit`
+### SA-055 · 2026-12-15 19:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #3 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1387,7 +1387,7 @@
 
 ---
 
-### SA-056 · 2026-12-15 19:49 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 24f0519e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-056 · 2026-12-15 19:49 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 24f0519e) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1424,7 +1424,7 @@
 
 ---
 
-### SA-057 · 2026-12-15 19:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from c035e09c) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-057 · 2026-12-15 19:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from c035e09c) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1465,7 +1465,7 @@
 
 ---
 
-### SA-058 · 2026-12-15 19:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from aa6b5c00) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-058 · 2026-12-15 19:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from aa6b5c00) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1515,7 +1515,7 @@
 
 ---
 
-### SA-059 · 2026-12-15 19:53 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Security Hunter #4 · Target: `type:research workspace:inherit`
+### SA-059 · 2026-12-15 19:53 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter #4 · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1535,7 +1535,7 @@
 
 ---
 
-### SA-060 · 2026-12-15 19:56 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from f3a95391) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-060 · 2026-12-15 19:56 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from f3a95391) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1597,7 +1597,7 @@
 
 ---
 
-### SA-061 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Maker Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+### SA-061 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Maker Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1611,7 +1611,7 @@
 
 ---
 
-### SA-062 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Category Photographer - Handloom · Target: `type:image-generator workspace:inherit`
+### SA-062 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Handloom · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1625,7 +1625,7 @@
 
 ---
 
-### SA-063 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Category Photographer - Living · Target: `type:image-generator workspace:inherit`
+### SA-063 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Living · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1639,7 +1639,7 @@
 
 ---
 
-### SA-064 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Category Photographer - Metal & Clay · Target: `type:image-generator workspace:inherit`
+### SA-064 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Metal & Clay · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1653,7 +1653,7 @@
 
 ---
 
-### SA-065 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Category Photographer - Regional Pantry · Target: `type:image-generator workspace:inherit`
+### SA-065 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Regional Pantry · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1667,7 +1667,7 @@
 
 ---
 
-### SA-066 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Category Photographer - Festival Gifting · Target: `type:image-generator workspace:inherit`
+### SA-066 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Category Photographer - Festival Gifting · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1681,7 +1681,7 @@
 
 ---
 
-### SA-067 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 3c4ac0a9) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-067 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 3c4ac0a9) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1691,7 +1691,7 @@
 
 ---
 
-### SA-068 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 5ffee224) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-068 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 5ffee224) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1701,7 +1701,7 @@
 
 ---
 
-### SA-069 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-069 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1715,7 +1715,7 @@
 
 ---
 
-### SA-070 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 402395ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-070 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 402395ff) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1725,7 +1725,7 @@
 
 ---
 
-### SA-071 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Macro Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
+### SA-071 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Kantha Throw · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1739,7 +1739,7 @@
 
 ---
 
-### SA-072 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Macro Photographer - Terracotta & Tea · Target: `type:image-generator workspace:inherit`
+### SA-072 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Terracotta & Tea · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1753,7 +1753,7 @@
 
 ---
 
-### SA-073 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Macro Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
+### SA-073 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Dhamrai Brass · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1767,7 +1767,7 @@
 
 ---
 
-### SA-074 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: Macro Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
+### SA-074 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Macro Photographer - Sundarbans Honey · Target: `type:image-generator workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1781,7 +1781,7 @@
 
 ---
 
-### SA-075 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-075 · 2026-12-15 20:00 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 4a6ec1c2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1791,7 +1791,7 @@
 
 ---
 
-### SA-076 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 57cbea6b) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-076 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 57cbea6b) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1802,7 +1802,7 @@
 
 ---
 
-### SA-077 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 6182f8c4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-077 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 6182f8c4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1812,7 +1812,7 @@
 
 ---
 
-### SA-078 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-078 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1822,7 +1822,7 @@
 
 ---
 
-### SA-079 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 172d32a4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-079 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 172d32a4) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1836,7 +1836,7 @@
 
 ---
 
-### SA-080 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from fdcc2c83) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-080 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from fdcc2c83) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1846,7 +1846,7 @@
 
 ---
 
-### SA-081 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Role: subagent reply (from 588e9290) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-081 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: subagent reply (from 588e9290) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1857,7 +1857,7 @@
 
 ---
 
-### SA-082 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-082 · 2026-12-15 20:01 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent reply (from 11f572eb) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1867,7 +1867,7 @@
 
 ---
 
-### SA-083 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Verifier (P-025 Assets) · Target: `type:research workspace:inherit`
+### SA-083 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier (P-025 Assets) · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1890,7 +1890,7 @@
 
 ---
 
-### SA-084 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session QA Tester (P-025 Assets) · Target: `type:self workspace:inherit`
+### SA-084 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester (P-025 Assets) · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1920,7 +1920,7 @@
 
 ---
 
-### SA-085 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Security Hunter (P-025 Assets) · Target: `type:research workspace:inherit`
+### SA-085 · 2026-12-16 09:36 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Security Hunter (P-025 Assets) · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -1943,7 +1943,7 @@
 
 ---
 
-### SA-086 · 2026-12-16 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from 54257fdc) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-086 · 2026-12-16 09:40 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from 54257fdc) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -1992,7 +1992,7 @@
 
 ---
 
-### SA-087 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from f0f010e2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-087 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from f0f010e2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -2032,7 +2032,7 @@
 
 ---
 
-### SA-088 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from e47a580d) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-088 · 2026-12-16 09:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e47a580d) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -2098,7 +2098,7 @@
 
 ---
 
-### SA-089 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session Verifier #2 (P-025 Final) · Target: `type:research workspace:inherit`
+### SA-089 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Verifier #2 (P-025 Final) · Target: `type:research workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -2123,7 +2123,7 @@
 
 ---
 
-### SA-090 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: Clean-Session QA Tester #2 (P-025 Final) · Target: `type:self workspace:inherit`
+### SA-090 · 2026-12-16 09:50 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session QA Tester #2 (P-025 Final) · Target: `type:self workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -2143,7 +2143,7 @@
 
 ---
 
-### SA-091 · 2026-12-16 09:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from abd310d2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-091 · 2026-12-16 09:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from abd310d2) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -2192,7 +2192,7 @@
 
 ---
 
-### SA-092 · 2026-12-16 09:53 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-092 · 2026-12-16 09:53 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -2235,7 +2235,7 @@
 
 ---
 
-### SA-093 · 2026-12-16 09:54 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
+### SA-093 · 2026-12-16 09:54 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent reply (from e3bc41ee) · Target: `recipient:173c116f-8fb8-4949-8778-48780cdc7275`
 
 **Delegated Prompt (verbatim):**
 
@@ -2245,7 +2245,7 @@
 
 ---
 
-### SA-094 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `gemini-4-hydrogen-medium` · Role: GitHub Device Auth Browser Helper · Target: `type:browser workspace:inherit`
+### SA-094 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `gemini-4-hydrogen-medium` · Effort: `Medium` · Role: GitHub Device Auth Browser Helper · Target: `type:browser workspace:inherit`
 
 **Delegated Prompt (verbatim):**
 
@@ -2261,7 +2261,7 @@
 
 ---
 
-### SA-095 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-4-hydrogen-medium` · Role: subagent message (from 610fa838) · Target: `recipient:3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+### SA-095 · 2026-12-17 08:18 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-4-hydrogen-medium` · Effort: `Medium` · Role: subagent message (from 610fa838) · Target: `recipient:3d5678c4-9930-4a76-8098-dfbb6c526e1f`
 
 **Delegated Prompt (verbatim):**
 

@@ -13,6 +13,9 @@ from pathlib import Path
 MODEL_LABELS = {
     "gemini-4-neon-medium": "Gemini 4 Neon (Medium) (gemini-4-neon-medium)",
     "gemini-4-neon-xhigh": "Gemini 4 Neon (XHigh) (gemini-4-neon-xhigh)",
+    "gemini-4-hydrogen-medium": "Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)",
+    "gemini-4-hydrogen-high": "Gemini 4 Hydrogen (High) (gemini-4-hydrogen-high)",
+    "gemini-4-hydrogen-xhigh": "Gemini 4 Hydrogen (XHigh) (gemini-4-hydrogen-xhigh)",
     "claude-opus-5-5-high": "Claude Opus 5.5 (High) (claude-opus-5-5-high)",
     "gemini-4-hydrogen-tiered-xhigh": "Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)",
     "gemini-4-hydrogen-tiered-high": "Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)",
@@ -28,6 +31,19 @@ def format_model(raw: str) -> str:
     if not clean:
         return "unknown"
     return MODEL_LABELS.get(clean, clean)
+
+
+def infer_effort(model_str: str) -> str:
+    low = (model_str or "").lower()
+    if "xhigh" in low:
+        return "XHigh"
+    if "high" in low:
+        return "High"
+    if "medium" in low:
+        return "Medium"
+    if "low" in low:
+        return "Low"
+    return "Default"
 
 
 def main() -> None:
@@ -78,6 +94,7 @@ def main() -> None:
 
     if prompt_text:
         status = f"error ({err})" if err else "dispatched"
+        effort = infer_effort(model)
         try:
             subprocess.run(
                 [
@@ -87,6 +104,8 @@ def main() -> None:
                     harness,
                     "--model",
                     model,
+                    "--effort",
+                    effort,
                     "--role",
                     role,
                     "--target",

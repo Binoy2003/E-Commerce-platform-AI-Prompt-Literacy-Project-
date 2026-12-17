@@ -13,7 +13,7 @@ Faculty grade this project partly on the AI process. The prompt log must be comp
 2. Append a new entry at the end using this template. Increment the number from the last entry.
 
    ```markdown
-   ### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Harness: `<harness name>` · Model: `<human-readable model name (model-id)>` · Session `<conversation-id>`
+   ### P-<NNN> · <YYYY-MM-DD HH:MM> (+06:00) · Harness: `<harness name>` · Model: `<human-readable model name (model-id)>` · Effort: `<Low|Medium|High|XHigh|Default>` · Session `<conversation-id>`
 
    **Prompt (verbatim):**
 

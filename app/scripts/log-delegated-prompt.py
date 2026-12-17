@@ -40,6 +40,7 @@ def main() -> None:
         help="Harness name (e.g. 'Antigravity (invoke_subagent)', 'OpenCode CLI (v2.5.1)', 'Cline CLI (v3.0.76)')",
     )
     p.add_argument("--model", required=True, help="Exact model name / ID used")
+    p.add_argument("--effort", default="Default", help="Reasoning effort (e.g. Low, Medium, High, XHigh, Default)")
     p.add_argument("--role", required=True)
     p.add_argument("--target", default="", help="worktree / branch / recipient conversationId")
     p.add_argument("--status", default="dispatched")
@@ -65,7 +66,7 @@ def main() -> None:
 
     entry = (
         f"\n---\n\n"
-        f"### SA-{sa_num:03d} · {ts} · Harness: `{args.harness}` · Model: `{args.model}` · Role: {args.role}{target_part}\n\n"
+        f"### SA-{sa_num:03d} · {ts} · Harness: `{args.harness}` · Model: `{args.model}` · Effort: `{args.effort}` · Role: {args.role}{target_part}\n\n"
         f"**Delegated Prompt (verbatim):**\n\n"
         f"{quoted}\n\n"
         f"**Dispatch Status:** `{args.status}`\n"

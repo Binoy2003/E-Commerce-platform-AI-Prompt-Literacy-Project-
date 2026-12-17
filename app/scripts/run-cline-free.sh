@@ -58,6 +58,7 @@ fi
 python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
   --harness "Cline CLI (v$CLINE_VER)" \
   --model "$MODEL_LABEL" \
+  --effort "${EFFORT:-Default}" \
   --role "Tier-0B Builder ($TASK_LABEL)" \
   --target "worktree:$TASK_LABEL" \
   --status "$DISPATCH_STATE" \

@@ -53,6 +53,7 @@ fi
 python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
   --harness "OpenCode CLI ($OPENCODE_VER)" \
   --model "$MODEL" \
+  --effort "${EFFORT:-Default}" \
   --role "Tier-0A Builder ($WORKTREE_NAME)" \
   --target "worktree:$WORKTREE_NAME" \
   --status "$DISPATCH_STATE" \
