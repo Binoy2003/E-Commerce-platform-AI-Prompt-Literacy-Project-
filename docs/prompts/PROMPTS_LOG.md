@@ -681,3 +681,13 @@
 
 **Outcome:** Offloaded to OpenCode DeepSeek (`SA-130`, `e842c3e`, after Colab Qwen `exit 42`): added `0005_demo_seed_100plus_products.sql` (+96 bilingual Bangladeshi artisan products = **108 active products** across all 8 categories, 114 variants, 192 hero+macro `product_images`), expanded [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts) & [queries.ts](app/src/modules/catalog/queries.ts), and added bilingual search + 8-category filter + 12/page "Load more" pagination in [VisualDemoStorefront.tsx](app/src/components/VisualDemoStorefront.tsx). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (474 refs), 40 unit tests, and 7/7 live Postgres RLS tests PASS; rebuilt Docker stack on `:3005`.
 
+---
+
+### P-067 · 2026-12-17 10:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You make sure you can make a panel where I can also manually insert products. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-131`, `8344222`, after Colab Qwen `exit 42`): built RLS-protected `POST /api/seller/products` ([route.ts](app/src/app/api/seller/products/route.ts), [seller-product-schema.ts](app/src/lib/seller-product-schema.ts) with Zod, `auth()`, `asUser()`, rate limit, and same-origin guard) and bilingual glassmorphic [ManualProductPanel.tsx](app/src/components/ManualProductPanel.tsx) at `/[locale]/seller/products/new` (plus header & [AccountPortal.tsx](app/src/components/AccountPortal.tsx) links and 1-click Seller/Admin demo persona switcher). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (499 refs), 50 unit tests, live Postgres RLS inserts, and `/en/seller/products/new` -> 200; rebuilt Docker stack on `:3005`.
+
