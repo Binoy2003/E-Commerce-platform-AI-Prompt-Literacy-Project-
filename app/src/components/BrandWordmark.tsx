@@ -14,7 +14,7 @@ export function BrandWordmark({ locale }: { locale: "en" | "bn" }) {
         width={40}
         height={40}
         priority
-        className="h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-border/70 transition-transform duration-200 group-hover:scale-[1.03]"
+        className="haat-img-zoom h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-border/70"
       />
       <span className="inline-flex flex-col items-start">
         <span className="font-display text-2xl font-semibold leading-none tracking-tight text-ink">

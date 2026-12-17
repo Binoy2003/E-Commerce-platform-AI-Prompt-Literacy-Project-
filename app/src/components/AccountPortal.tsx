@@ -237,7 +237,7 @@ export function AccountPortal({
           <div className="flex items-center gap-2.5">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center text-xs font-medium text-ink-muted hover:text-ink transition-colors"
+              className="haat-press inline-flex min-h-[44px] items-center text-xs font-medium text-ink-muted hover:text-ink"
             >
               &larr; {locale === "bn" ? "হাটে ফিরুন" : "Back to Storefront"}
             </Link>
@@ -247,14 +247,14 @@ export function AccountPortal({
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <main className="haat-stagger mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <h1 className="font-display text-3xl font-medium text-ink">{t("title")}</h1>
         <p className="mt-1.5 text-sm text-ink-muted">{t("subtitle")}</p>
 
         {errorMsg && (
           <div
             role="alert"
-            className="mt-6 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+            className="haat-toast mt-6 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
           >
             {errorMsg}
           </div>
@@ -262,7 +262,7 @@ export function AccountPortal({
         {statusMsg && (
           <div
             role="status"
-            className="mt-6 rounded-lg border border-success/40 bg-success/10 px-4 py-3 text-sm text-success"
+            className="haat-toast mt-6 rounded-lg border border-success/40 bg-success/10 px-4 py-3 text-sm text-success"
           >
             {statusMsg}
           </div>
@@ -285,7 +285,7 @@ export function AccountPortal({
                   type="button"
                   disabled={busy}
                   onClick={() => handleDemoPersona(persona.email)}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-surface px-4 text-xs font-medium text-ink transition-colors hover:border-primary hover:bg-bg disabled:opacity-50"
+                  className="haat-press inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-surface px-4 text-xs font-medium text-ink hover:border-primary hover:bg-bg disabled:opacity-50"
                 >
                   <UserCheck className="h-3.5 w-3.5 text-primary" />
                   {persona.label}
@@ -296,12 +296,12 @@ export function AccountPortal({
         )}
 
         {!user ? (
-          <section className="mt-8 max-w-md rounded-2xl border border-border bg-surface p-6">
+          <section className="mt-8 max-w-md rounded-2xl border border-border bg-surface p-6 haat-card-shadow">
             <div className="flex gap-2 border-b border-border pb-4">
               <button
                 type="button"
                 onClick={() => setMode("signin")}
-                className={`min-h-[44px] flex-1 rounded-md text-xs font-medium ${
+                className={`haat-press min-h-[44px] flex-1 rounded-md text-xs font-medium ${
                   mode === "signin"
                     ? "bg-primary text-primary-fg"
                     : "bg-surface-warm text-ink-muted"
@@ -312,7 +312,7 @@ export function AccountPortal({
               <button
                 type="button"
                 onClick={() => setMode("register")}
-                className={`min-h-[44px] flex-1 rounded-md text-xs font-medium ${
+                className={`haat-press min-h-[44px] flex-1 rounded-md text-xs font-medium ${
                   mode === "register"
                     ? "bg-primary text-primary-fg"
                     : "bg-surface-warm text-ink-muted"
@@ -335,7 +335,7 @@ export function AccountPortal({
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                      className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -348,7 +348,7 @@ export function AccountPortal({
                       placeholder="+8801711223344"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                      className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
                     />
                   </div>
                 </>
@@ -364,7 +364,7 @@ export function AccountPortal({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                  className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
                 />
               </div>
 
@@ -379,14 +379,14 @@ export function AccountPortal({
                   minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                  className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="min-h-[44px] w-full rounded-md bg-primary px-4 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
+                className="haat-press min-h-[44px] w-full rounded-md bg-primary px-4 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
               >
                 {mode === "signin" ? t("signInBtn") : t("registerBtn")}
               </button>
@@ -394,7 +394,7 @@ export function AccountPortal({
           </section>
         ) : (
           <div className="mt-8 grid gap-8 lg:grid-cols-12">
-            <section className="rounded-2xl border border-border bg-surface p-6 lg:col-span-5">
+            <section className="haat-card-shadow rounded-2xl border border-border bg-surface p-6 lg:col-span-5">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-success font-semibold">
@@ -408,7 +408,7 @@ export function AccountPortal({
                 <button
                   type="button"
                   onClick={() => void signOut({ callbackUrl: `/${locale}/account` })}
-                  className="min-h-[44px] rounded-md border border-border px-3.5 text-xs font-medium text-ink hover:bg-surface-warm"
+                  className="haat-press min-h-[44px] rounded-md border border-border px-3.5 text-xs font-medium text-ink hover:bg-surface-warm"
                 >
                   {t("signOutBtn")}
                 </button>
@@ -417,11 +417,11 @@ export function AccountPortal({
               <h3 className="mt-8 font-display text-lg font-medium text-ink">
                 {t("addressesTitle")}
               </h3>
-              <ul className="mt-3 space-y-3">
+              <ul className="haat-stagger mt-3 space-y-3">
                 {addresses.map((addr) => (
                   <li
                     key={addr.id}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-border bg-bg p-3.5 text-xs"
+                    className="flex items-start justify-between gap-3 rounded-xl border border-border bg-bg p-3.5 text-xs transition-colors hover:border-primary/30"
                   >
                     <div>
                       <p className="font-semibold text-ink">
@@ -439,7 +439,7 @@ export function AccountPortal({
                       disabled={busy}
                       onClick={() => void handleDeleteAddress(addr.id)}
                       aria-label={locale === "bn" ? "ঠিকানা মুছুন" : "Delete address"}
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-danger/10 hover:text-danger disabled:opacity-40"
+                      className="haat-icon-btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-danger/10 hover:text-danger disabled:opacity-40"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -478,7 +478,7 @@ export function AccountPortal({
                     required
                     value={label}
                     onChange={(e) => setLabel(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -491,7 +491,7 @@ export function AccountPortal({
                     required
                     value={recipientName}
                     onChange={(e) => setRecipientName(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -504,7 +504,7 @@ export function AccountPortal({
                     required
                     value={addrPhone}
                     onChange={(e) => setAddrPhone(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -518,7 +518,7 @@ export function AccountPortal({
                     pattern="\d{4}"
                     value={postcode}
                     onChange={(e) => setPostcode(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   />
                 </div>
 
@@ -537,7 +537,7 @@ export function AccountPortal({
                       const nextUpa = getUpazilasByDistrict(nextDiv, nextDist)[0] ?? "";
                       setUpazila(nextUpa);
                     }}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   >
                     {divisions.map((div) => (
                       <option key={div.name_en} value={div.name_en}>
@@ -560,7 +560,7 @@ export function AccountPortal({
                       const nextUpa = getUpazilasByDistrict(division, nextDist)[0] ?? "";
                       setUpazila(nextUpa);
                     }}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   >
                     {districts.map((dist) => (
                       <option key={dist.name_en} value={dist.name_en}>
@@ -578,7 +578,7 @@ export function AccountPortal({
                     id="addr-upazila"
                     value={upazila}
                     onChange={(e) => setUpazila(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   >
                     {upazilas.map((u) => (
                       <option key={u} value={u}>
@@ -599,7 +599,7 @@ export function AccountPortal({
                     placeholder="House 18, Road 9/A, Dhanmondi"
                     value={line1}
                     onChange={(e) => setLine1(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
+                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm"
                   />
                 </div>
 
@@ -607,7 +607,7 @@ export function AccountPortal({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="min-h-[44px] rounded-md bg-primary px-6 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
+                    className="haat-press min-h-[44px] rounded-md bg-primary px-6 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
                   >
                     {t("addAddress")}
                   </button>
