@@ -419,3 +419,13 @@
 > is there any extention need for using the chromium browser for antigravity?
 
 **Outcome:** Answered that no browser extension is needed for `chrome_devtools` MCP: it connects via Chrome DevTools Protocol (`DevToolsActivePort`) at `/home/tasin/.config/google-chrome/DevToolsActivePort`, which is why it did not attach to Chromium (`~/.config/chromium/`) without remote debugging / Chrome path configuration.
+
+---
+
+### P-041 · 2026-12-17 08:33 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> fix this issue and do the job
+
+**Outcome:** Reported clearly that I am blocked from modifying host browser profiles (`~/.config/google-chrome/` / `~/.config/chromium/`) or enabling remote debugging on the user's behalf (outside workspace scope & requires explicit user action in `chrome://inspect/#remote-debugging`). Provided the exact user-side steps to either attach Chromium/Chrome or paste `app/scripts/colab/qwen4_vllm_server.py` into Colab directly.
