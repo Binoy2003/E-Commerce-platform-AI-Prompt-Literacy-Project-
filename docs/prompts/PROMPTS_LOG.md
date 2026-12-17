@@ -721,3 +721,23 @@
 
 **Outcome:** Added the **Colab Qwen Auto-Wake Rule (`P-070`)** to [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md): whenever `run-opencode-qwen-colab.sh` returns `exit 42`, orchestrators must first attempt to wake Colab via `colab-mcp` (`open_colab_browser_connection` -> `get_cells` -> `run_code_cell` -> sync `app/.env.qwen-colab`) before failing over to OpenCode DeepSeek / Cline.
 
+---
+
+### P-071 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> On this website, you have created many products, but they don't have proper images for them. Make those images and replace the same copied images. Make sure the images should be matched with their titles. 
+
+**Outcome:** Generated 3 Jamdani WebPs via `image-generator` (`9c7de9e`) before Nano Banana hit its 4h quota (`HTTP 429`), then offloaded to OpenCode DeepSeek (`SA-173`, `47a350e`): created [fetch_unique_product_images.py](app/scripts/fetch_unique_product_images.py) to fetch 93 unique title-matched Creative Commons photos via Openverse, converted all 96 expanded products into **192 distinct 900×900 WebP files** (`-hero.webp` + `-macro.webp`, all `<= 79,992` bytes), updated `0005_demo_seed_100plus_products.sql`, [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts), and live Postgres `product_images` (`192|192` distinct URLs, 0 mismatches). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (254 assets, 499 refs), and 50 unit tests PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> My Google Colab Qwen model is turned off because you don't use it properly, so make sure you use it properly so that we can do the proper utilization of it. 
+
+**Outcome:** Checked Colab via `colab-mcp` (`open_colab_browser_connection: true`, `get_cells` shows a blank/new notebook). Explained that `qwen4_vllm_server.py` auto-unassigns after `QWEN_IDLE_TIMEOUT_S=900` (15m idle) and `colab-mcp` cannot switch GPU runtime types or open Drive notebooks; gave the exact 2-step wake-up (`MyDrive/haat-qwen/haat_qwen_colab.ipynb` on A100 High-RAM) so we can read `QWEN_COLAB_*` via `colab-mcp` and keep Qwen as our primary worker.
+

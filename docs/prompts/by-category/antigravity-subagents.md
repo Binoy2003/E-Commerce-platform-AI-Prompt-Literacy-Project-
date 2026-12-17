@@ -5,21 +5,21 @@
 > Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` (Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies).
 
 - **Category:** Antigravity sub-agents
-- **Entries in this file:** 125
-- **Entry IDs:** SA-001 – SA-127
-- **Share of all delegated prompts:** 125 / 132
-- **Generated:** 2026-12-17 10:29 (+06:00)
+- **Entries in this file:** 166
+- **Entry IDs:** SA-001 – SA-172
+- **Share of all delegated prompts:** 166 / 174
+- **Generated:** 2026-12-17 11:26 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source log:** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 125** (SA-001 – SA-127)
+**Total entries: 166** (SA-001 – SA-172)
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 53 |
+| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 22 |
 | `gemini-4-hydrogen-medium` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
 | `gemini-4-neon-xhigh` | 2 |
@@ -31,7 +31,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Role | Entries |
 |---|---:|
 | subagent reply | 46 |
-| subagent message | 20 |
+| subagent message | 45 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
 | Council - Security Critic | 2 |
@@ -80,6 +80,22 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product 4 Generator | 1 |
 | Product 5 Generator | 1 |
 | Product 6 Generator | 1 |
+| Product Img 01 | 1 |
+| Product Img 02 | 1 |
+| Product Img 03 | 1 |
+| Product Img 04 | 1 |
+| Product Img 05 | 1 |
+| Product Img 06 | 1 |
+| Product Img 07 | 1 |
+| Product Img 08 | 1 |
+| Product Img 09 | 1 |
+| Product Img 10 | 1 |
+| Product Img 11 | 1 |
+| Product Img 12 | 1 |
+| Product Img 13 | 1 |
+| Product Img 14 | 1 |
+| Product Img 15 | 1 |
+| Product Img 16 | 1 |
 | Product Photographer - Dhamrai Brass | 1 |
 | Product Photographer - Jamdani | 1 |
 | Product Photographer - Kantha Throw | 1 |
@@ -92,14 +108,14 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 70 |
-| `Antigravity (invoke_subagent)` | 55 |
+| `Antigravity (send_message)` | 95 |
+| `Antigravity (invoke_subagent)` | 71 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 75 |
+| `High` | 116 |
 | `XHigh` | 42 |
 | `Medium` | 6 |
 | `Default` | 2 |
@@ -108,16 +124,16 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 117 |
+| `dispatched` | 158 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models
 
 | Role | Model | Entries |
 |---|---|---:|
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 41 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 16 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
 | subagent message | `gemini-4-hydrogen-medium` | 4 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -168,6 +184,22 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product 4 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 5 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 6 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 01 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 02 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 03 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 04 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 05 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 06 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 07 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 08 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 09 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 10 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 11 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 12 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 13 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 14 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 15 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Product Img 16 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Dhamrai Brass | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Jamdani | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Kantha Throw | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -2803,5 +2835,419 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 **Delegated Prompt (verbatim):**
 
 > Note: The workspace Stop hook (`[HAAT HANDOFF GUARD]`) blocked my turn termination due to uncommitted files on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`, and untracked `.webp` assets in `app/public/assets/`). As an image-generation subagent without file-editing or shell/git tools, I cannot update tracker docs or create a git commit—please handle committing or cleaning those changes in the parent session.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-133 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 01 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Half-Silk Tangail Jamdani Saree with Crimson Floral Motif", neatly folded on a warm travertine stone surface, soft editorial daylight, authentic Bangladeshi handloom weave, no text or watermarks. Slug: halfsilk-tangail-jamdani-saree
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-134 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 02 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Dhakai White Silk Jamdani Saree with Grey Buti", gracefully folded on warm linen, crisp editorial studio lighting, delicate silver-grey geometric buti motifs on sheer white silk, no text or watermarks. Slug: dhakai-white-silk-jamdani-saree
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-135 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 03 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Manipuri Handwoven Phanek & Longi Set" with vibrant traditional Bangladeshi Manipuri geometric border stripes in maroon, mustard, and forest green, folded on a wooden plinth, no text or watermarks. Slug: manipuri-phanek-longi-set
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-136 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 04 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Tangail Cotton Check Handloom Saree" in warm indigo, terracotta, and ivory woven checks, neatly draped over a travertine block, soft natural lighting, no text or watermarks. Slug: tangail-cotton-check-handloom-saree
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-137 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 05 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Handspun Muslin Bengal Jamdani Dupatta" in translucent cream muslin with fine gold-thread floral jamdani motifs, softly pleated on warm beige stone, no text or watermarks. Slug: bengal-muslin-jamdani-dupatta
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-138 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 06 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Narayanganj Fine Cotton Summer Panjabi" (lightweight breathable sky-ivory Bangladeshi men's panjabi shirt with subtle mandarin collar embroidery) on a wooden hanger against warm plaster wall, no text or watermarks. Slug: narayanganj-fine-cotton-summer-panjabi
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-139 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 07 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of an "Ivory Handwoven Jamdani Cotton Stole" with delicate fringe and subtle terracotta border motifs, folded neatly on raw teakwood, editorial studio lighting, no text or watermarks. Slug: ivory-handwoven-jamdani-cotton-stole
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-140 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 08 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Tangail Wax-Batik Handloom Cotton Saree" featuring rich earthy rust, indigo, and ochre crackle batik patterns on soft cotton, folded on a warm stone plinth, no text or watermarks. Slug: tangail-wax-batik-cotton-saree
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-141 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 09 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Dhakai Handspun Khadi Panjabi Kurta" in natural oatmeal-beige slubbed khadi cotton with wooden buttons and subtle hand-stitched placket, styled flat-lay on warm linen, no text or watermarks. Slug: dhakai-khadi-panjabi-kurta
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-142 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 10 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Sylhet Woven Cotton Gamcha (Set of 2)" in classic vibrant red, saffron, and green Bangladeshi handloom checks, neatly rolled and tied with jute twine on a wooden board, no text or watermarks. Slug: sylhet-cotton-gamcha-set
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-143 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 11 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Handwoven Jamdani Cotton Table Runner" in warm ivory and antique brass-gold geometric motifs laid flat on a rustic teak dining table with a ceramic bowl, no text or watermarks. Slug: jamdani-cotton-table-runner
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-144 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 12 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Natural-Dyed Tangail Cotton Dupatta" in soft turmeric-yellow and madder-terracotta botanical tie-dye tones, softly draped on travertine, editorial lighting, no text or watermarks. Slug: natural-dyed-tangail-cotton-dupatta
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-145 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 13 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Queen Size Hand-Quilted Nakshi Kantha Bedspread" in warm cream cotton densely embroidered with traditional Bangladeshi red, indigo, and mustard floral running stitches, folded on a wooden bench, no text or watermarks. Slug: nakshi-kantha-queen-bedspread
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-146 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 14 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Soft Kora Cotton Kantha Baby Blanket" in unbleached organic cotton with gentle pastel terracotta and sage hand-stitched motifs, neatly folded with a wooden rattle, no text or watermarks. Slug: kora-cotton-kantha-baby-blanket
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-147 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 15 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of an "Indigo Running-Stitch Kantha Table Runner" in deep natural indigo-dyed cotton with crisp white running-stitch geometric embroidery on a light oak table, no text or watermarks. Slug: indigo-kantha-table-runner
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-148 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high) + Nano Banana (generate_image)` · Effort: `High` · Role: Product Img 16 · Target: `type:image-generator workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Generate a clean square 1:1 studio product photograph of a "Hand-Embroidered Kantha Placemat Set (4 Pieces)" stacked neatly on a sunlit dining table, featuring colorful Bangladeshi folk embroidery on natural cotton, no text or watermarks. Slug: kantha-placemat-set-4
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-149 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 19c81c5c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `tangail-wax-batik-cotton-saree`: `generate_image` returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h59m55s."). Per instructions, did not retry quota errors. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-150 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 4bcfa8fa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `tangail-cotton-check-handloom-saree`: `generate_image` failed with a quota/capacity error (`RESOURCE_EXHAUSTED` / HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h59m55s."). Per instructions, did not retry quota errors; no image file was produced.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-151 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 551f34f2) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `manipuri-phanek-longi-set` (1:1 studio product photograph): `generate_image` failed with a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h59m55s."). Per instructions, I did not retry the quota error. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-152 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from dc27d862) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `natural-dyed-tangail-cotton-dupatta`: `generate_image` returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429 — "You have exhausted your capacity on this model. Your quota will reset after 3h59m54s."). Per instructions, did not retry. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-153 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 78701dd3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `sylhet-cotton-gamcha-set`: `generate_image` failed due to a quota/capacity error (`ResourceExhausted, HTTP 429`: "You have exhausted your capacity on this model. Your quota will reset after 3h59m53s."). Per instructions, did not retry quota/capacity errors. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-154 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 515448e5) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `nakshi-kantha-queen-bedspread` (1:1 studio product photograph of Queen Size Hand-Quilted Nakshi Kantha Bedspread): `generate_image` failed with a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h59m53s."). No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-155 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 194c56b9) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `kora-cotton-kantha-baby-blanket`: `generate_image` failed with a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h59m53s."). No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-156 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 95c14709) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `indigo-kantha-table-runner` (1:1 studio product photograph of the Indigo Running-Stitch Kantha Table Runner) because `generate_image` returned an HTTP 429 `RESOURCE_EXHAUSTED` quota/capacity error: "You have exhausted your capacity on this model. Your quota will reset after 3h59m53s." Per instructions, did not retry. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-157 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from abafb1aa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `narayanganj-fine-cotton-summer-panjabi`: `generate_image` failed due to quota exhaustion (`RESOURCE_EXHAUSTED`, HTTP 429 — "You have exhausted your capacity on this model. Your quota will reset after 3h59m54s."). Per instructions, did not retry quota error.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-158 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 89b2cb15) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `ivory-handwoven-jamdani-cotton-stole`: `generate_image` failed with a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h59m52s."). Per instructions, did not retry. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-159 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 6d90212c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `jamdani-cotton-table-runner` (1:1 studio product photograph of a Handwoven Jamdani Cotton Table Runner in warm ivory and antique brass-gold geometric motifs on a rustic teak dining table with a ceramic bowl).
+>
+> Error: `generate_image` failed with `RESOURCE_EXHAUSTED` (HTTP 429) — image generation quota/capacity exceeded on this model; quota resets in ~3h59m53s. Per instructions, did not retry quota errors.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-160 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 3a614145) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `kantha-placemat-set-4` (1:1 studio product photograph of Hand-Embroidered Kantha Placemat Set (4 Pieces)) because the image generation tool returned a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429: "You have exhausted your capacity on this model. Your quota will reset after 3h59m50s."). Per instructions, did not retry. No image file was produced.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-161 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 341dee2c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Could not generate `dhakai-khadi-panjabi-kurta` (1:1 studio product photograph of a Dhakai Handspun Khadi Panjabi Kurta): `generate_image` failed due to a quota/capacity error (`RESOURCE_EXHAUSTED`, HTTP 429 — image generation quota exceeded, resets in ~3h59m54s). Per instructions, did not retry. No image file was created.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-162 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 19c81c5c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My termination was blocked by the repo's `[HAAT HANDOFF GUARD]` Stop hook due to pre-existing uncommitted changes in `docs/prompts/` on branch `feat/p1-5-complete-assets`. As an image-generation subagent, I do not have shell or file-editing tools to commit those files. Please commit/handle those files from the parent session if needed.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-163 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 29a35baa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> /home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/dhakai_white_silk_jamdani_saree_1797482368630.jpg
+> Clean 1:1 editorial studio product photograph of a sheer white silk Dhakai Jamdani saree with silver-grey geometric buti motifs and woven border, gracefully folded on warm oatmeal linen under crisp natural studio lighting with no text or watermarks.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-164 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 78701dd3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My turn termination was blocked by `[HAAT HANDOFF GUARD]` due to pre-existing uncommitted changes on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `docs/prompts/by-category/*.md`). As an image subagent without file-edit or shell/git tools, I cannot commit those files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-165 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 551f34f2) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Stop hook `[HAAT HANDOFF GUARD]` blocked my subagent termination due to uncommitted `docs/prompts/*` changes on `feat/p1-5-complete-assets` from the main session. As an image-generation subagent, I have no shell or file-editing tools to stage/commit those files or update trackers. Please handle the commit in the parent session if needed.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-166 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 89b2cb15) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The workspace Stop hook blocked termination due to pre-existing uncommitted changes in `docs/prompts/` on branch `feat/p1-5-complete-assets`. As an image-generation subagent without shell or file-editing tools, I cannot commit or modify repository files; leaving git state to the parent orchestrator.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-167 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 194c56b9) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The `[HAAT HANDOFF GUARD]` stop hook blocked my subagent termination due to pre-existing uncommitted changes on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `docs/prompts/by-category/*`). As an image-generation subagent without file-edit or shell tools, I cannot commit those files; please handle the commit on the parent session.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-168 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 6d90212c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My turn termination was blocked by the `[HAAT HANDOFF GUARD]` Stop hook due to pre-existing uncommitted changes on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `by-category/*`). As an image subagent without shell or file-write tools, I cannot stage/commit those files; please handle committing/updating trackers on your side.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-168 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 95c14709) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Workspace Stop hook `[HAAT HANDOFF GUARD]` blocked my termination because of pre-existing uncommitted files on `feat/p1-5-complete-assets` (`docs/prompts/PROMPTS_LOG.md`, `SUBAGENT_PROMPTS_LOG.md`, `by-category/*`). As an image-generation subagent I have no shell/git or file-edit tools to commit those files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-169 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 96a75937) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> /home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/bengal_muslin_jamdani_dupatta_1797482372036.jpg — Clean 1:1 studio photograph of a translucent cream handspun muslin Bengal Jamdani dupatta with fine gold-thread floral jamdani motifs and woven borders, softly pleated on warm beige stone with no text or watermarks.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-170 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e3e990b0) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> /home/tasin/.gemini/antigravity/brain/4505980c-9bc7-415c-ba1c-531829e7da22/halfsilk_tangail_jamdani_saree_1797482372813.jpg
+> Clean 1:1 studio product photograph of a neatly folded ivory Half-Silk Tangail Jamdani saree with crimson floral motifs and woven border on a warm travertine stone surface in soft editorial daylight, free of text or watermarks.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-171 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 29a35baa) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The repo Stop hook (`[HAAT HANDOFF GUARD]`) flagged uncommitted `docs/prompts/*` files on `feat/p1-5-complete-assets`. As an image-generation subagent without shell or file-edit tools, I cannot commit workspace files—leaving those parent-session changes untouched.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-172 · 2026-12-17 10:39 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e3e990b0) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: My subagent Stop hook (`HAAT HANDOFF GUARD`) blocked exit due to uncommitted `docs/prompts/*` changes on `feat/p1-5-complete-assets`, and I have no shell/git/file-edit tools to commit them. Image generation is complete.
 
 **Dispatch Status:** `dispatched`

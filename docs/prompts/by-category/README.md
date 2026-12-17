@@ -4,29 +4,29 @@
 
 This folder splits every delegated prompt (`SA-NNN`) recorded in the source log into one Markdown file per agent category. Every entry keeps its original ID, timestamp, harness, model, effort, role, target, dispatch status, and verbatim prompt text.
 
-- **Total delegated prompts:** 132 (SA-001 – SA-132)
-- **Generated:** 2026-12-17 10:29 (+06:00)
+- **Total delegated prompts:** 174 (SA-001 – SA-173)
+- **Generated:** 2026-12-17 11:26 (+06:00)
 - **Source log (never modified here):** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
 
 | Category | File | Entries | Entry IDs | Models |
 |---|---|---:|---|---|
-| OpenCode CLI / DeepSeek | [`opencode.md`](./opencode.md) | 5 | SA-128, SA-129, SA-130, SA-131, SA-132 | `opencode/deepseek-v4.1-flash-free` |
+| OpenCode CLI / DeepSeek | [`opencode.md`](./opencode.md) | 6 | SA-128, SA-129, SA-130, SA-131, SA-132, SA-173 | `opencode/deepseek-v4.1-flash-free` |
 | Qwen Colab (Tier-0) | [`qwen-colab.md`](./qwen-colab.md) | 2 | SA-100, SA-101 | `colab/qwen3.5-35b-a3b-int4` |
 | Cline CLI (Tier-0B) | [`cline.md`](./cline.md) | 0 | — | — |
-| Antigravity sub-agents | [`antigravity-subagents.md`](./antigravity-subagents.md) | 125 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+117 more) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `Gemini 4 Flash / Hydrogen Tiered High`, `gemini-4-hydrogen-medium`, `gemini-3.5-flash-lite`, `gemini-4-neon-xhigh` |
-| **Total** | — | **132** | SA-001 – SA-132 | — |
+| Antigravity sub-agents | [`antigravity-subagents.md`](./antigravity-subagents.md) | 166 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+158 more) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-hydrogen-medium`, `gemini-3.5-flash-lite`, `gemini-4-neon-xhigh` |
+| **Total** | — | **174** | SA-001 – SA-173 | — |
 
 ## Category breakdown
 
-### OpenCode CLI / DeepSeek — `opencode.md` (5)
+### OpenCode CLI / DeepSeek — `opencode.md` (6)
 
 Prompts delegated to the free OpenCode CLI worker (`opencode/deepseek-v4.1-flash-free`, Tier-0A). See [`opencode.md`](./opencode.md).
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 5 |
+| `opencode/deepseek-v4.1-flash-free` | 6 |
 
 ### Qwen Colab (Tier-0) — `qwen-colab.md` (2)
 
@@ -42,15 +42,15 @@ Prompts delegated to the free Cline CLI agent. See [`cline.md`](./cline.md).
 
 _No entries yet._
 
-### Antigravity sub-agents — `antigravity-subagents.md` (125)
+### Antigravity sub-agents — `antigravity-subagents.md` (166)
 
 Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` (Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies). See [`antigravity-subagents.md`](./antigravity-subagents.md).
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 53 |
+| `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 22 |
 | `gemini-4-hydrogen-medium` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
 | `gemini-4-neon-xhigh` | 2 |
@@ -58,7 +58,7 @@ Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` 
 | Role | Entries |
 |---|---:|
 | subagent reply | 46 |
-| subagent message | 20 |
+| subagent message | 45 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
 | Council - Security Critic | 2 |
@@ -107,6 +107,22 @@ Prompts sent to Antigravity sub-agents via `invoke_subagent` and `send_message` 
 | Product 4 Generator | 1 |
 | Product 5 Generator | 1 |
 | Product 6 Generator | 1 |
+| Product Img 01 | 1 |
+| Product Img 02 | 1 |
+| Product Img 03 | 1 |
+| Product Img 04 | 1 |
+| Product Img 05 | 1 |
+| Product Img 06 | 1 |
+| Product Img 07 | 1 |
+| Product Img 08 | 1 |
+| Product Img 09 | 1 |
+| Product Img 10 | 1 |
+| Product Img 11 | 1 |
+| Product Img 12 | 1 |
+| Product Img 13 | 1 |
+| Product Img 14 | 1 |
+| Product Img 15 | 1 |
+| Product Img 16 | 1 |
 | Product Photographer - Dhamrai Brass | 1 |
 | Product Photographer - Jamdani | 1 |
 | Product Photographer - Kantha Throw | 1 |
