@@ -6,24 +6,24 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 239
-- **Human prompts (`P-NNN`):** 73
-- **Delegated prompts (`SA-NNN`):** 166
-- **Entry IDs:** P-001 – P-072 (human) · SA-001 – SA-172 (delegated)
-- **Share of all prompts:** 239 / 248
-- **Generated:** 2026-12-17 11:35 (+06:00)
+- **Entries in this file:** 242
+- **Human prompts (`P-NNN`):** 74
+- **Delegated prompts (`SA-NNN`):** 168
+- **Entry IDs:** P-001 – P-073 (human) · SA-001 – SA-176 (delegated)
+- **Share of all prompts:** 242 / 251
+- **Generated:** 2026-12-17 11:36 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 239** — 73 human (`P-NNN`) + 166 delegated (`SA-NNN`)
+**Total entries: 242** — 74 human (`P-NNN`) + 168 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 73 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 166 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 74 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 168 |
 
 ### Counts by model
 
@@ -31,11 +31,11 @@
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
+| `Gemini 4 Hydrogen (Medium)` | 40 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
-| `Gemini 4 Hydrogen (Medium)` | 39 |
 | `gemini-4-neon-xhigh` | 26 |
+| `gemini-4-hydrogen-medium` | 8 |
 | `claude-opus-5-5-high` | 7 |
-| `gemini-4-hydrogen-medium` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 239 |
+| `Antigravity` | 242 |
 
 ### Counts by role (delegated prompts)
 
@@ -53,8 +53,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
+| subagent message | 46 |
 | subagent reply | 46 |
-| subagent message | 45 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
 | Council - Security Critic | 2 |
@@ -81,6 +81,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Verifier #3 | 1 |
 | Clean-Session Verifier (P-025 Assets) | 1 |
 | Colab Browser Setup Helper | 1 |
+| Colab Qwen Auto-Waker | 1 |
 | Different-Model Feature Finder Scout #1 | 1 |
 | GitHub Device Auth Browser Helper | 1 |
 | Hero Editorial Photographer | 1 |
@@ -131,9 +132,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 95 |
-| `Antigravity` | 73 |
-| `Antigravity (invoke_subagent)` | 71 |
+| `Antigravity (send_message)` | 96 |
+| `Antigravity` | 74 |
+| `Antigravity (invoke_subagent)` | 72 |
 
 ### Counts by effort
 
@@ -141,15 +142,15 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 |---|---:|
 | `High` | 124 |
 | `XHigh` | 66 |
-| `Medium` | 47 |
+| `Medium` | 50 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 158 |
-| `logged (human prompt)` | 73 |
+| `dispatched` | 160 |
+| `logged (human prompt)` | 74 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -159,8 +160,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 41 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
+| subagent message | `gemini-4-hydrogen-medium` | 5 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
-| subagent message | `gemini-4-hydrogen-medium` | 4 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Security Critic | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -187,6 +188,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Verifier #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Verifier (P-025 Assets) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Colab Browser Setup Helper | `gemini-4-hydrogen-medium` | 1 |
+| Colab Qwen Auto-Waker | `gemini-4-hydrogen-medium` | 1 |
 | Different-Model Feature Finder Scout #1 | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | GitHub Device Auth Browser Helper | `gemini-4-hydrogen-medium` | 1 |
 | Hero Editorial Photographer | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -235,7 +237,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 73
+## Human Prompts (`P-NNN`) — 74
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1118,7 +1120,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Offloaded to OpenCode DeepSeek (`SA-174`, `40e12bd`): added `fcntl.flock` locking to [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py), created [log-human-prompt.py](app/scripts/log-human-prompt.py) for non-Antigravity harnesses, updated [categorize_prompts.py](app/scripts/categorize_prompts.py) to index BOTH human (`P-NNN`) + delegated (`SA-NNN`) prompts across `opencode.md`, `qwen-colab.md`, `cline.md`, and `antigravity.md` (`248` total entries), and added [.clinerules](.clinerules), [opencode.json](opencode.json), and [PROMPT_LOGGING_RULE.md](docs/prompts/PROMPT_LOGGING_RULE.md) so OpenCode, Cline, and Qwen always log and categorize prompts automatically.
 
-## Delegated Prompts (`SA-NNN`) — 166
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-073`)
+
+### P-073 · 2026-12-17 11:36 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Make sure the Qwen model on Colab automatically wakes up with the call. No need to have a human in between it. 
+
+**Outcome:** _pending_P073_
+
+## Delegated Prompts (`SA-NNN`) — 168
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -4489,5 +4503,48 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 **Delegated Prompt (verbatim):**
 
 > Note: My subagent Stop hook (`HAAT HANDOFF GUARD`) blocked exit due to uncommitted `docs/prompts/*` changes on `feat/p1-5-complete-assets`, and I have no shell/git/file-edit tools to commit them. Image generation is complete.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-175`)
+
+### SA-175 · 2026-12-17 11:35 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: Colab Qwen Auto-Waker · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open https://colab.research.google.com/ in Chrome and wake up our Qwen vLLM worker automatically:
+> 1. Open the saved notebook `haat_qwen_colab.ipynb` (look in Recent notebooks or Google Drive -> `MyDrive/haat-qwen/haat_qwen_colab.ipynb`).
+> 2. Once open, copy its exact URL (`https://colab.research.google.com/drive/...`).
+> 3. Ensure Runtime -> Change runtime type is set to **A100 GPU** with **High-RAM** enabled (if not already connected to A100).
+> 4. Run the cell (click the Play button or Runtime -> Run all) and wait until the output prints the 4 `QWEN_COLAB_*` lines (`QWEN_COLAB_BASE_URL=...`, `QWEN_COLAB_API_KEY=...`, `QWEN_COLAB_MODEL=...`, `QWEN_COLAB_CONTEXT=...`).
+>    - Note: Since weights + venv are already backed up in `MyDrive/haat-qwen/`, restoring and booting vLLM should take ~1–3 minutes with zero downloads.
+> 5. Return:
+>    - The exact Colab notebook URL
+>    - All 4 `QWEN_COLAB_*` lines verbatim from the cell output.
+> If Google login or a CAPTCHA/human-only gate blocks you, stop immediately and report BLOCKED.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-176`)
+
+### SA-176 · 2026-12-17 11:36 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 4f98ed47) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> BLOCKED: Could not connect to Google Chrome via chrome_devtools MCP.
+>
+> Error:
+> `Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort` (`ENOENT`).
+>
+> Troubleshooting / Action needed from user:
+> 1. Ensure Google Chrome is running with remote debugging enabled (navigate to `chrome://inspect/#remote-debugging` in Chrome and enable remote debugging, or start Chrome with `--remote-debugging-port`).
+> 2. Check that `/home/tasin/.config/google-chrome/DevToolsActivePort` exists and the debugging port is open.
+> 3. Verify there are no conflicting/multiple Chrome processes holding the port.
+>
+> Once Chrome remote debugging is enabled, please re-invoke the browser agent. (Note: any session recording is saved in the conversation artifacts.)
 
 **Dispatch Status:** `dispatched`

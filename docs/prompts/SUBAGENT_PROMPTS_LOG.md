@@ -3165,3 +3165,42 @@
 > 5) Test app/scripts/categorize_prompts.py and app/scripts/log-human-prompt.py --help (without polluting real logs). Do NOT edit docs/prompts/PROMPTS_LOG.md directly with fake entries.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-175 · 2026-12-17 11:35 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: Colab Qwen Auto-Waker · Target: `type:browser workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Open https://colab.research.google.com/ in Chrome and wake up our Qwen vLLM worker automatically:
+> 1. Open the saved notebook `haat_qwen_colab.ipynb` (look in Recent notebooks or Google Drive -> `MyDrive/haat-qwen/haat_qwen_colab.ipynb`).
+> 2. Once open, copy its exact URL (`https://colab.research.google.com/drive/...`).
+> 3. Ensure Runtime -> Change runtime type is set to **A100 GPU** with **High-RAM** enabled (if not already connected to A100).
+> 4. Run the cell (click the Play button or Runtime -> Run all) and wait until the output prints the 4 `QWEN_COLAB_*` lines (`QWEN_COLAB_BASE_URL=...`, `QWEN_COLAB_API_KEY=...`, `QWEN_COLAB_MODEL=...`, `QWEN_COLAB_CONTEXT=...`).
+>    - Note: Since weights + venv are already backed up in `MyDrive/haat-qwen/`, restoring and booting vLLM should take ~1–3 minutes with zero downloads.
+> 5. Return:
+>    - The exact Colab notebook URL
+>    - All 4 `QWEN_COLAB_*` lines verbatim from the cell output.
+> If Google login or a CAPTCHA/human-only gate blocks you, stop immediately and report BLOCKED.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-176 · 2026-12-17 11:36 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 4f98ed47) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> BLOCKED: Could not connect to Google Chrome via chrome_devtools MCP.
+>
+> Error:
+> `Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort` (`ENOENT`).
+>
+> Troubleshooting / Action needed from user:
+> 1. Ensure Google Chrome is running with remote debugging enabled (navigate to `chrome://inspect/#remote-debugging` in Chrome and enable remote debugging, or start Chrome with `--remote-debugging-port`).
+> 2. Check that `/home/tasin/.config/google-chrome/DevToolsActivePort` exists and the debugging port is open.
+> 3. Verify there are no conflicting/multiple Chrome processes holding the port.
+>
+> Once Chrome remote debugging is enabled, please re-invoke the browser agent. (Note: any session recording is saved in the conversation artifacts.)
+
+**Dispatch Status:** `dispatched`
