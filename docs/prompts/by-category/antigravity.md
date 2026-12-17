@@ -6,31 +6,31 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 292
+- **Entries in this file:** 293
 - **Human prompts (`P-NNN`):** 96
-- **Delegated prompts (`SA-NNN`):** 196
-- **Entry IDs:** P-001 – P-095 (human) · SA-001 – SA-215 (delegated)
-- **Share of all prompts:** 292 / 312
-- **Generated:** 2026-12-17 15:19 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 197
+- **Entry IDs:** P-001 – P-095 (human) · SA-001 – SA-216 (delegated)
+- **Share of all prompts:** 293 / 313
+- **Generated:** 2026-12-17 15:37 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 292** — 96 human (`P-NNN`) + 196 delegated (`SA-NNN`)
+**Total entries: 293** — 96 human (`P-NNN`) + 197 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 96 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 196 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 197 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 66 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 67 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 46 |
 | `gemini-4-neon-xhigh` | 26 |
@@ -46,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 292 |
+| `Antigravity` | 293 |
 
 ### Counts by role (delegated prompts)
 
@@ -140,6 +140,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product Photographer - Sundarbans Honey | 1 |
 | Product Photographer - Sylhet Tea | 1 |
 | RLS and API Security Fixer | 1 |
+| Smooth Scroll Builder | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | 1 |
 
 ### Counts by harness
@@ -148,14 +149,14 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 |---|---:|
 | `Antigravity (send_message)` | 111 |
 | `Antigravity` | 94 |
-| `Antigravity (invoke_subagent)` | 85 |
+| `Antigravity (invoke_subagent)` | 86 |
 | `antigravity` | 2 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 144 |
+| `High` | 145 |
 | `Medium` | 72 |
 | `XHigh` | 72 |
 | `Default` | 2 |
@@ -165,7 +166,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 188 |
+| `dispatched` | 189 |
 | `logged (human prompt)` | 96 |
 | `completed` | 8 |
 
@@ -263,6 +264,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product Photographer - Sundarbans Honey | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Sylhet Tea | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | RLS and API Security Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| Smooth Scroll Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | subagent reply | `gemini-3.5-flash-lite` | 1 |
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
@@ -1428,7 +1430,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Answered routing status (DeepSeek running first per P-091; Colab Qwen on standby for fallback)
 
-## Delegated Prompts (`SA-NNN`) — 196
+## Delegated Prompts (`SA-NNN`) — 197
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -5893,5 +5895,35 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - `POST /api/checkout` returned **HTTP 400** `{"error":"Validation failed","details":{...}}`
 >
 > No code was modified.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-216`)
+
+### SA-216 · 2026-12-17 15:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Smooth Scroll Builder · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Create app/src/components/SmoothScroll.tsx (client component) and mount <SmoothScroll /> in app/src/app/[locale]/layout.tsx inside <BagProvider>.
+>
+> Requirements:
+> 1. Respect `window.matchMedia("(prefers-reduced-motion: reduce)")` — if reduced motion is enabled (or changes to enabled), do not intercept wheel events and cancel any active rAF loop.
+> 2. Smooth, slow, frame-rate independent damped wheel scrolling:
+>    - Intercept non-ctrl, non-meta vertical wheel events (`Math.abs(e.deltaY) >= Math.abs(e.deltaX)` and `e.deltaY !== 0`).
+>    - Normalize `deltaY` by `e.deltaMode` (0 = px, 1 = line * 16, 2 = page * window.innerHeight).
+>    - Apply a gentle speed multiplier (~0.70) so fast mouse/trackpad flicks glide smoothly and slowly instead of jumping.
+>    - Use time-delta normalized exponential damping in `requestAnimationFrame` (e.g. `1 - Math.exp(-6.0 * dt)`, clamping `dt` to `0.05s`) so 60Hz and 120Hz displays feel equally smooth and slow.
+>    - Stop the `requestAnimationFrame` loop as soon as `Math.abs(targetY - currentY) < 0.5` (set `window.scrollTo(0, targetY)`).
+> 3. Never hijack scrollable inner containers or modals:
+>    - Walk ancestors from `e.target` up to `document.documentElement`.
+>    - If an ancestor has `[role="dialog"]`, `[aria-modal="true"]`, `[data-native-scroll]`, or is an `<input>`, `<textarea>`, `<select>`, OR has `overflow-y: auto` / `overflow-y: scroll` with `scrollHeight > clientHeight + 1` and room to scroll in the `deltaY` direction, do NOT call `e.preventDefault()`.
+> 4. Sync with external `window.scrollY` changes (scrollbar drag, keyboard PageDown/Space/Home/End, anchor `#hash` or `scrollIntoView`):
+>    - Track `lastAppliedY`; when a `scroll` event fires and `Math.abs(window.scrollY - lastAppliedY) > 2`, sync `currentY = targetY = window.scrollY` and cancel any stale momentum if not actively animating, or update cleanly so we never fight the user.
+>    - On `usePathname()` change, cancel any active rAF and reset `currentY` and `targetY` to `window.scrollY`.
+> 5. Keep `html { scroll-behavior: smooth; }` in `globals.css` working for anchor links by temporarily bypassing smooth-scroll interference when `window.scrollY` moves externally.
+> 6. Strict TypeScript, zero `any`, zero raw hex colors.
+> 7. After editing, run `cd app && pnpm lint && pnpm typecheck` and fix any issues. Return a concise summary of files changed and check results.
 
 **Dispatch Status:** `dispatched`
