@@ -4359,3 +4359,59 @@
 >    - **Recommended minimal fix:** Query all shipments for `orderRow.id` (without `.limit(1)`), expose `shipments: ShipmentRow[]` on `OrderData` (keeping `shipment: shipments[0]` if backward compatibility is needed), and render all shipments in `TrackView`.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-215 · 2026-12-17 15:15 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 1ec678de) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ## Round 3 QA Report — `feat/p1-5-complete-assets` (`cb803fd`)
+>
+> **Overall Verdict: FAIL** (Steps 1–3 PASS; Step 4 FAIL — live Docker CSRF/origin validation rejects `Origin: http://localhost:3005` on all POST endpoints).
+>
+> ---
+>
+> ### 1. Static Checks & Unit Tests — **PASS**
+> Executed at commit `cb803fd` (`cd app`):
+> - `pnpm lint`: **PASS** (exit 0)
+> - `pnpm typecheck`: **PASS** (`tsc --noEmit`, exit 0)
+> - `pnpm check:no-hex`: **PASS** (`0 raw hex colors found across app/src/**/*.{ts,tsx}`)
+> - `pnpm check:assets`: **PASS** (`All 254 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 504 source asset references verified`)
+> - `pnpm test:run`: **PASS** — **7 test files passed, 1 skipped (8 total); 107 tests passed, 7 skipped (114 total)**
+>   - Skipped: `src/db/__tests__/rls.integration.test.ts` (7 tests; executed separately in Step 2)
+>   - Passed: `rbac.test.ts` (14), `bd-geo.test.ts` (3), `demo-guard.test.ts` (7), `format.test.ts` (27), `bd-delivery.test.ts` (43), `seller-product-schema.test.ts` (10), `demo-catalog.test.ts` (3).
+>
+> ---
+>
+> ### 2. Live PostgreSQL 16 RLS Integration Tests — **PASS**
+> `DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls`:
+> - **1 test file passed (1); 7/7 tests passed** (`SEC-05 PostgreSQL 16 Full Peer-Tenant RLS Matrix`).
+>
+> ---
+>
+> ### 3. Live Docker HTTP GET Checks (`http://localhost:3005`) — **PASS (16/16)**
+> Container `ecommerceproject-app-1` (`127.0.0.1:3005->3000/tcp`, healthy):
+> - `/api/health`: `200` — `{"status":"ok","service":"haat-web","mode":"isolated_demo","timestamp":"2026-12-17T09:12:58.527Z","timezone":"Asia/Dhaka","checks":{"database":"ok","latencyMs":1}}`
+> - `200`: `/en`, `/bn`, `/en/shop`, `/en/shop?maker=karim-handloom-tangail`, `/en/makers`, `/en/account`, `/en/checkout`, `/en/track`, `/en/seller`, `/en/seller/products/new`, `/en/vendor-staff`, `/en/manager`, `/en/support`, `/en/admin`, `/en/products/tangail-kora-indigo-jamdani-saree`
+>
+> ---
+>
+> ### 4. Live Docker Unauthenticated POST Checks (`Origin: http://localhost:3005`) — **FAIL (5/5 failed expectation)**
+> All 5 endpoints rejected `Origin: http://localhost:3005` at the CSRF/origin guard before reaching auth or Zod validation:
+> - `POST /api/seller/products` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/rbac/staff-stock` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/rbac/moderate-product` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/admin/users/role` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/checkout` (body `{}`) → **HTTP 400** `{"error":"Invalid request origin"}` (expected `400` Zod validation error, not origin rejection)
+>
+> #### Root Cause Evidence
+> 1. `docker inspect ecommerceproject-app-1` shows `PORT=3000`, `NEXT_PUBLIC_APP_URL=http://localhost:3000` while Docker maps `127.0.0.1:3005->3000/tcp`.
+> 2. In `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/lib/rate-limit.ts` (lines 151–184), `allowedOrigins` only includes `request.nextUrl.origin` / `request.url` (`http://localhost:3000` inside container) and `process.env.NEXT_PUBLIC_APP_URL` (`http://localhost:3000`). Thus any browser request from `http://localhost:3005` fails line 178 (`"Invalid request origin"`), and `Origin: http://localhost:3000` fails line 183 (`"Origin host mismatch"` because `Host` is `localhost:3005`). Every POST mutation on `:3005` is currently broken for browsers.
+> 3. Secondary check with `-H "Sec-Fetch-Site: same-origin"` (no `Origin` header) confirmed downstream handlers work once origin check is passed:
+>    - The 4 auth-gated endpoints returned **HTTP 401** `{"title":"Unauthorized","status":401}`
+>    - `POST /api/checkout` returned **HTTP 400** `{"error":"Validation failed","details":{...}}`
+>
+> No code was modified.
+
+**Dispatch Status:** `dispatched`

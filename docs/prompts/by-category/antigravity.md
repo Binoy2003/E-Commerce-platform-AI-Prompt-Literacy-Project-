@@ -6,31 +6,31 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 289
+- **Entries in this file:** 290
 - **Human prompts (`P-NNN`):** 94
-- **Delegated prompts (`SA-NNN`):** 195
-- **Entry IDs:** P-001 – P-093 (human) · SA-001 – SA-214 (delegated)
-- **Share of all prompts:** 289 / 309
-- **Generated:** 2026-12-17 15:12 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 196
+- **Entry IDs:** P-001 – P-093 (human) · SA-001 – SA-215 (delegated)
+- **Share of all prompts:** 290 / 310
+- **Generated:** 2026-12-17 15:15 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 289** — 94 human (`P-NNN`) + 195 delegated (`SA-NNN`)
+**Total entries: 290** — 94 human (`P-NNN`) + 196 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 94 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 195 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 196 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 65 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 66 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 46 |
 | `gemini-4-neon-xhigh` | 26 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 289 |
+| `Antigravity` | 290 |
 
 ### Counts by role (delegated prompts)
 
@@ -53,7 +53,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 60 |
+| subagent message | 61 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -145,7 +145,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 110 |
+| `Antigravity (send_message)` | 111 |
 | `Antigravity` | 94 |
 | `Antigravity (invoke_subagent)` | 85 |
 
@@ -153,7 +153,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Effort | Entries |
 |---|---:|
-| `High` | 143 |
+| `High` | 144 |
 | `Medium` | 72 |
 | `XHigh` | 72 |
 | `Default` | 2 |
@@ -162,7 +162,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 187 |
+| `dispatched` | 188 |
 | `logged (human prompt)` | 94 |
 | `completed` | 8 |
 
@@ -170,7 +170,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 51 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 52 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-4-hydrogen-medium` | 6 |
@@ -1401,7 +1401,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Pushed `feat/p1-5-complete-assets` to `origin` and will add `[push]` on commits going forward so every commit auto-pushes immediately.
 
-## Delegated Prompts (`SA-NNN`) — 195
+## Delegated Prompts (`SA-NNN`) — 196
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -5808,5 +5808,63 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - **Root cause:** `api/checkout/route.ts` now creates one `shipments` row per distinct `sellerId` (each with its own `trackingNo`, `courier`, `status`, and `shippingPaisa`), but `trackOrder()` in `orders/queries.ts` still queries `.from(shipments).where(eq(shipments.orderId, orderRow.id)).limit(1)` and `OrderData` only models a single `shipment?: ShipmentRow`.
 >    - **Reproduction:** Add items from two different sellers (e.g., `Karim Handloom Collective` and `Padma Kantha Guild`) to the bag, complete checkout, and open the returned `/track?order=...&token=...` link. Postgres creates two shipment rows (`TRK-...-01-...` and `TRK-...-02-...`), but the tracking page displays only one shipment and hides the remaining seller's tracking number and status.
 >    - **Recommended minimal fix:** Query all shipments for `orderRow.id` (without `.limit(1)`), expose `shipments: ShipmentRow[]` on `OrderData` (keeping `shipment: shipments[0]` if backward compatibility is needed), and render all shipments in `TrackView`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-215`)
+
+### SA-215 · 2026-12-17 15:15 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 1ec678de) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ## Round 3 QA Report — `feat/p1-5-complete-assets` (`cb803fd`)
+>
+> **Overall Verdict: FAIL** (Steps 1–3 PASS; Step 4 FAIL — live Docker CSRF/origin validation rejects `Origin: http://localhost:3005` on all POST endpoints).
+>
+> ---
+>
+> ### 1. Static Checks & Unit Tests — **PASS**
+> Executed at commit `cb803fd` (`cd app`):
+> - `pnpm lint`: **PASS** (exit 0)
+> - `pnpm typecheck`: **PASS** (`tsc --noEmit`, exit 0)
+> - `pnpm check:no-hex`: **PASS** (`0 raw hex colors found across app/src/**/*.{ts,tsx}`)
+> - `pnpm check:assets`: **PASS** (`All 254 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 504 source asset references verified`)
+> - `pnpm test:run`: **PASS** — **7 test files passed, 1 skipped (8 total); 107 tests passed, 7 skipped (114 total)**
+>   - Skipped: `src/db/__tests__/rls.integration.test.ts` (7 tests; executed separately in Step 2)
+>   - Passed: `rbac.test.ts` (14), `bd-geo.test.ts` (3), `demo-guard.test.ts` (7), `format.test.ts` (27), `bd-delivery.test.ts` (43), `seller-product-schema.test.ts` (10), `demo-catalog.test.ts` (3).
+>
+> ---
+>
+> ### 2. Live PostgreSQL 16 RLS Integration Tests — **PASS**
+> `DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls`:
+> - **1 test file passed (1); 7/7 tests passed** (`SEC-05 PostgreSQL 16 Full Peer-Tenant RLS Matrix`).
+>
+> ---
+>
+> ### 3. Live Docker HTTP GET Checks (`http://localhost:3005`) — **PASS (16/16)**
+> Container `ecommerceproject-app-1` (`127.0.0.1:3005->3000/tcp`, healthy):
+> - `/api/health`: `200` — `{"status":"ok","service":"haat-web","mode":"isolated_demo","timestamp":"2026-12-17T09:12:58.527Z","timezone":"Asia/Dhaka","checks":{"database":"ok","latencyMs":1}}`
+> - `200`: `/en`, `/bn`, `/en/shop`, `/en/shop?maker=karim-handloom-tangail`, `/en/makers`, `/en/account`, `/en/checkout`, `/en/track`, `/en/seller`, `/en/seller/products/new`, `/en/vendor-staff`, `/en/manager`, `/en/support`, `/en/admin`, `/en/products/tangail-kora-indigo-jamdani-saree`
+>
+> ---
+>
+> ### 4. Live Docker Unauthenticated POST Checks (`Origin: http://localhost:3005`) — **FAIL (5/5 failed expectation)**
+> All 5 endpoints rejected `Origin: http://localhost:3005` at the CSRF/origin guard before reaching auth or Zod validation:
+> - `POST /api/seller/products` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/rbac/staff-stock` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/rbac/moderate-product` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/admin/users/role` → **HTTP 400** `{"title":"Invalid request origin","status":400}` (expected `401`/`403`)
+> - `POST /api/checkout` (body `{}`) → **HTTP 400** `{"error":"Invalid request origin"}` (expected `400` Zod validation error, not origin rejection)
+>
+> #### Root Cause Evidence
+> 1. `docker inspect ecommerceproject-app-1` shows `PORT=3000`, `NEXT_PUBLIC_APP_URL=http://localhost:3000` while Docker maps `127.0.0.1:3005->3000/tcp`.
+> 2. In `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/lib/rate-limit.ts` (lines 151–184), `allowedOrigins` only includes `request.nextUrl.origin` / `request.url` (`http://localhost:3000` inside container) and `process.env.NEXT_PUBLIC_APP_URL` (`http://localhost:3000`). Thus any browser request from `http://localhost:3005` fails line 178 (`"Invalid request origin"`), and `Origin: http://localhost:3000` fails line 183 (`"Origin host mismatch"` because `Host` is `localhost:3005`). Every POST mutation on `:3005` is currently broken for browsers.
+> 3. Secondary check with `-H "Sec-Fetch-Site: same-origin"` (no `Origin` header) confirmed downstream handlers work once origin check is passed:
+>    - The 4 auth-gated endpoints returned **HTTP 401** `{"title":"Unauthorized","status":401}`
+>    - `POST /api/checkout` returned **HTTP 400** `{"error":"Validation failed","details":{...}}`
+>
+> No code was modified.
 
 **Dispatch Status:** `dispatched`
