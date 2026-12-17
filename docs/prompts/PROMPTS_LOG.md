@@ -449,3 +449,13 @@
 > find colab mcp and you will fix it using mcp
 
 **Outcome:** Searched Agent Marketplace (`search_marketplace` for `colab`, `google colab`, `jupyter`, `notebook`, `gpu`, `python`: 0 Colab plugins) and searched the web, finding Google's official open-source Colab MCP server [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`uvx git+https://github.com/googlecolab/colab-mcp`). Verified `uvx`/`uv` is not installed in the sandbox PATH and no `.mcp.json` exists yet, so MCP cannot be live-loaded mid-session without installing `uv` + configuring/reloading Antigravity MCP + OAuth; provided the exact `colab-mcp` config and reminded of the 1-minute manual Colab paste option.
+
+---
+
+### P-044 · 2026-12-17 08:36 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> install the mcp
+
+**Outcome:** Installed standalone `uv`/`uvx` (`0.13.17`) into `/home/tasin/.local/bin/`, built and verified [`googlecolab/colab-mcp`](https://github.com/googlecolab/colab-mcp) (`colab-mcp --help` exited 0), and registered `"colab-mcp"` in `/home/tasin/.gemini/config/mcp_config.json`. Antigravity needs an MCP reload/restart to expose the new `colab-mcp` tools in-session.
