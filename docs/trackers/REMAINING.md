@@ -4,7 +4,7 @@
 > - Completed work is checked off in [`TODO.md`](./TODO.md) and **removed from this file** so any human, judge, or AI agent/model sees the exact remaining backlog at a glance with zero clutter.
 > - **Rule for every AI agent:** Whenever you finish a task, delete its bullet here, update the Burn-Down Summary counts below, and check it off `[x]` in [`TODO.md`](./TODO.md).
 
-**Last updated:** 2026-12-16 09:55 (+06:00) · **Current Phase:** Phase 1 Core Foundation (`main`) & Phase 1.5 Complete 45-Asset Visual Demo (`feat/p1-5-complete-assets` `ef00864`, `VERIFIER`/`TESTER`/`BUG_FINDER` PASS, live on `http://localhost:3005/en`) → **Awaiting Human Visual Sign-Off (`P1.5-03`)**, Branch Split/Merge Confirmation (`P-025` vs `P-029`–`P-031`), & `SHTasin` GitHub Push (`H-01`)
+**Last updated:** 2026-12-17 09:31 (+06:00) · **Current Phase:** Phase 1 Core Foundation (`main`, pushed to `origin/main`) & Phase 1.5 Complete 45-Asset Visual Demo (`feat/p1-5-complete-assets` `ef00864`, `VERIFIER`/`TESTER`/`BUG_FINDER` PASS) → **Awaiting Human Visual Sign-Off (`P1.5-03`)** & Branch Split/Merge Confirmation (`P-025` vs `P-029`–`P-031`)
 
 ---
 
@@ -12,7 +12,7 @@
 
 | Category | Remaining Items | Blocking? |
 |---|---|---|
-| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **6** | 🔴 Yes — blocks push & Phase 1 kickoff |
+| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
 | 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..02` DONE; live on `:3005`) | **1** | 🔴 **Hard visual gate — human approves Demo BEFORE Phase 2 full frontend** |
 | 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
@@ -20,13 +20,12 @@
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **63** | |
+| **TOTAL REMAINING** | **62** | |
 
 ---
 
-## 🔴 0. Immediate Human Actions Not Done Yet (6 items)
+## 🔴 0. Immediate Human Actions Not Done Yet (5 items)
 
-- [ ] **H-01 — Authenticate `SHTasin` GitHub & push `main`:** Run `gh auth login` → `gh auth switch --user SHTasin` (or add `hacksawn` as collaborator on `SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-`), then push local commits via `git push -u origin main`.
 - [ ] **H-02 — Confirm submission deadline (`D1`):** Give exact due date so `docs/14-roadmap.md` dates are locked.
 - [ ] **H-03 — Confirm project name (*Haat* / *হাট*) & solo vs team (`D3`, `D5`):** Confirm whether keeping *Haat* and solo mode.
 - [ ] **H-04 — Confirm Headline Feature (`D4`):** Confirm **Haat Concierge + Visual Search + Agent-Ready Storefront** (or ask for changes).

@@ -11,7 +11,7 @@
 - **Current Phase:** **Phase 1 Core Foundation & Phase 1.5 Pre-Frontend Visual Demo COMPLETE & MERGED TO `main`** → **Awaiting Human Visual Sign-Off (`P1.5-03`)** before starting Phase 2 Core Commerce
 - **Live Local Docker Stack Running:** `http://localhost:3005/en`, `http://localhost:3005/bn`, `http://localhost:3005/en/account`, `http://localhost:3005/api/health` (`PORT=3005`, Postgres 16 on `127.0.0.1:5433`, ~105 MiB total RAM)
 - **Git identity configured:** `ShahriarHasan <shahriarhasantasin85@gmail.com>`
-- **Remote `origin`:** `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` (push still awaits `gh auth switch --user SHTasin` — local `gh` is currently signed in as `hacksawn`)
+- **Remote `origin`:** `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` (`main` and `feat/p1-5-complete-assets` both pushed and tracking `origin`).
 
 ---
 
@@ -40,9 +40,8 @@
 ## 2. Waiting on Human Input (DO NOT GUESS)
 
 1. **`P1.5-03` — Human Visual Sign-Off on Phase 1.5 Demo:** Inspect `http://localhost:3005/en`, `http://localhost:3005/bn`, and `http://localhost:3005/en/account` (demo accounts: `ayesha@haat.demo`, `karim@haat.demo`, `admin@haat.demo` or 1-click Demo Persona Switcher) and approve visual direction (or request tweaks) BEFORE building Phase 2 full frontend routes.
-2. **`H-01` — Push `main` to GitHub:** Run `gh auth login -h github.com -p https -w && gh auth switch --user SHTasin` (or add `hacksawn` as collaborator), then `git push -u origin main`.
-3. **Optional Feature Scout #1 Selection:** Decide which of `XF-26` (Karigor Provenance Passport + QR), `XF-28` (COD-Smart Trust Shield), `XF-29` (30-Sec Bangla Voice-to-Listing), and `XF-27` (Eid Gift-Box Studio) from [`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md) to fold into Phase 2/3.
-4. **Remaining Open Decisions (`H-02`–`H-06`):** Submission deadline (`D1`), free-tier cloud accounts for `P1-09` (`H-05`), and clicking **Add** on the Superpowers Marketplace plugin card (`H-06`).
+2. **Optional Feature Scout #1 Selection:** Decide which of `XF-26` (Karigor Provenance Passport + QR), `XF-28` (COD-Smart Trust Shield), `XF-29` (30-Sec Bangla Voice-to-Listing), and `XF-27` (Eid Gift-Box Studio) from [`docs/proposals/2026-12-15-phase1-feature-scout.md`](../proposals/2026-12-15-phase1-feature-scout.md) to fold into Phase 2/3.
+3. **Remaining Open Decisions (`H-02`–`H-06`):** Submission deadline (`D1`), free-tier cloud accounts for `P1-09` (`H-05`), and clicking **Add** on the Superpowers Marketplace plugin card (`H-06`).
 
 ---
 
