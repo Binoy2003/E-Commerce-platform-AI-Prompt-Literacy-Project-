@@ -590,3 +590,13 @@
 > you go to my drive and check... i think it hasnt been done properly
 
 **Outcome:** Audited Google Drive on Colab via `colab-mcp`: all files are present locally on `/content/drive/MyDrive/haat-qwen/` (`models/Qwen3.5-35B-A3B-GPTQ-Int4` `23G`, `venv-py3.13.tar` `8.9G`, `cloudflared` `39M`, `qwen4_vllm_server.py` `14K`, `state.json`, `haat_qwen_colab.ipynb`), and `df -h /content/drive` shows `73G` used. Identified why Google Drive Web UI still shows `0 KB`: the Drive FUSE daemon (`/opt/google/drive/drive`, PID 1476, `8.7%` CPU) is still actively uploading the ~32 GB queue to Google's servers in the background, so the runtime must stay alive until FUSE finishes flushing.
+
+---
+
+### P-058 · 2026-12-17 09:29 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> so in the mean time can i use it with my coding agents?
+
+**Outcome:** Confirmed **yes**: while Google Drive FUSE uploads in the background on CPU, vLLM + the Cloudflare tunnel remain 100% live on the A100 GPU and can be used immediately via `./app/scripts/run-opencode-qwen-colab.sh` or any OpenAI-compatible client using `app/.env.qwen-colab` (which also keeps the 15-minute idle watchdog active).
