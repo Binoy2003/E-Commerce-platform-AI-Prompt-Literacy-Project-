@@ -2308,3 +2308,36 @@
 > - User action required: Open Chrome, navigate to `chrome://inspect/#remote-debugging` and enable remote debugging (or ensure Chrome is running with remote debugging enabled so `DevToolsActivePort` exists), then verify no conflicting processes are holding the port.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-098 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 93ffe9d2) · Target: `recipient:8052b8f8-abea-4240-b273-d62dc1ab8b8d`
+
+**Delegated Prompt (verbatim):**
+
+> The user has enabled remote debugging at chrome://inspect/#remote-debugging.
+> Please retry `list_pages` and open https://colab.research.google.com/.
+> 1. If `list_pages` still fails with DevToolsActivePort ENOENT, STOP immediately and report the exact error.
+> 2. If connected and logged in to Google Colab, create a new notebook, open Runtime -> Change runtime type, select A100 GPU and enable High-RAM (if available; report what options are shown if A100 is unavailable), and report back so I can send you the exact Python cell code to paste and run.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-099 · 2026-12-17 08:35 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 8052b8f8) · Target: `recipient:93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Delegated Prompt (verbatim):**
+
+> Retried `list_pages` after user enabled remote debugging, and it still fails with the exact same error. Stopped immediately per instructions.
+>
+> Exact error:
+> `Could not connect to Chrome. Check if Chrome is running and remote debugging is enabled by going to chrome://inspect/#remote-debugging.`
+> `Cause: Could not find DevToolsActivePort for chrome at /home/tasin/.config/google-chrome/DevToolsActivePort`
+> `Cause: ENOENT: no such file or directory, open '/home/tasin/.config/google-chrome/DevToolsActivePort'`
+>
+> Likely cause: Chrome may be running with a non-default `--user-data-dir` / profile (or Chromium / snap / flatpak Chrome instead of `/home/tasin/.config/google-chrome/`), or Chrome has not written `DevToolsActivePort` into `/home/tasin/.config/google-chrome/DevToolsActivePort`. Troubleshooting steps:
+> 1. Check if `/home/tasin/.config/google-chrome/DevToolsActivePort` exists (or where Chrome's profile dir actually is, e.g. `chrome://version` -> Profile Path).
+> 2. Check if the remote debugging port is open (`ss -tlnp` / `lsof`).
+> 3. Verify if multiple Chrome processes are running or if Chrome was launched with a different `--user-data-dir`.
+
+**Dispatch Status:** `dispatched`

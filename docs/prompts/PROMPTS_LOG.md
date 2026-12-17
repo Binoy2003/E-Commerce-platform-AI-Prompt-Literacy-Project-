@@ -429,3 +429,13 @@
 > fix this issue and do the job
 
 **Outcome:** Reported clearly that I am blocked from modifying host browser profiles (`~/.config/google-chrome/` / `~/.config/chromium/`) or enabling remote debugging on the user's behalf (outside workspace scope & requires explicit user action in `chrome://inspect/#remote-debugging`). Provided the exact user-side steps to either attach Chromium/Chrome or paste `app/scripts/colab/qwen4_vllm_server.py` into Colab directly.
+
+---
+
+### P-042 · 2026-12-17 08:34 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> i have allowed it chrome://inspect/#remote-debugging
+
+**Outcome:** Resumed `browser` subagent (`SA-097`) after user enabled `chrome://inspect/#remote-debugging`; `list_pages` still failed with `ENOENT: /home/tasin/.config/google-chrome/DevToolsActivePort` because Chromium stores `DevToolsActivePort` under `~/.config/chromium/` rather than `~/.config/google-chrome/`. Reported the exact cause and both quick options (symlink `~/.config/chromium` → `~/.config/google-chrome` or paste `qwen4_vllm_server.py` in Colab directly).
