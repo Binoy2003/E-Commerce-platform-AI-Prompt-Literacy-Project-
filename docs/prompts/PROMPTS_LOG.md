@@ -489,3 +489,23 @@
 > do make the qwen thing full working.. do a simple task from this project using that
 
 **Outcome:** Re-checked the connected Colab runtime via `colab-mcp` (`run_code_cell` on `lIYdn1woOS1n`): it is still a CPU-only 12 GiB RAM runtime (`nvidia-smi` empty). Since `colab-mcp` has no runtime-switcher tool and `Qwen4-35B-A3B-FP8` requires an A100 GPU, reported the exact blocker and asked the user to switch **Runtime → Change runtime type → A100 GPU + High-RAM** in Colab so we can deploy, test, and run a project task on it.
+
+---
+
+### P-048 · 2026-12-17 08:47 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> done
+
+**Outcome:** Attempted `run_code_cell` on `lIYdn1woOS1n` via `colab-mcp`, which was canceled while Colab was still provisioning/connecting the new A100 runtime.
+
+---
+
+### P-049 · 2026-12-17 08:49 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> it shows still connecting
+
+**Outcome:** Checked `get_cells` via `colab-mcp` (connection alive; cell `lIYdn1woOS1n` is empty after runtime switch). Explained that A100 provisioning in Colab normally takes ~15–60s ("Connecting..." until RAM/Disk bars appear) and asked the user to reply once the green connected indicator appears.
