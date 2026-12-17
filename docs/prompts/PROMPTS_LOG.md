@@ -982,3 +982,13 @@
 > qwen model working or using?
 
 **Outcome:** Answered routing status (DeepSeek running first per P-091; Colab Qwen on standby for fallback)
+
+---
+
+### P-096 · 2026-12-17 15:41 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Add the instruction to how to install it in Docker with one command and make it runnable. It will be on the GitHub README or in the front page.
+
+**Outcome:** Added a "Run in Docker (One Command)" Quick Start section to `README.md` with clone-and-run, in-repo run, custom port (`PORT=3005`), GHCR pull-and-run, and stop/reset commands, and pushed to GitHub.

@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 294
-- **Human prompts (`P-NNN`):** 96
+- **Entries in this file:** 295
+- **Human prompts (`P-NNN`):** 97
 - **Delegated prompts (`SA-NNN`):** 198
-- **Entry IDs:** P-001 – P-095 (human) · SA-001 – SA-217 (delegated)
-- **Share of all prompts:** 294 / 314
-- **Generated:** 2026-12-17 15:38 (+06:00)
+- **Entry IDs:** P-001 – P-096 (human) · SA-001 – SA-217 (delegated)
+- **Share of all prompts:** 295 / 315
+- **Generated:** 2026-12-17 15:41 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 294** — 96 human (`P-NNN`) + 198 delegated (`SA-NNN`)
+**Total entries: 295** — 97 human (`P-NNN`) + 198 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 96 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 97 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 198 |
 
 ### Counts by model
@@ -36,8 +36,8 @@
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
 | `claude-opus-5-5-high` | 7 |
+| `gemini-neon` | 3 |
 | `gemini-3.5-flash-lite` | 2 |
-| `gemini-neon` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
 | `gemini-4-neon-medium` | 1 |
@@ -46,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 294 |
+| `Antigravity` | 295 |
 
 ### Counts by role (delegated prompts)
 
@@ -150,7 +150,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 112 |
 | `Antigravity` | 94 |
 | `Antigravity (invoke_subagent)` | 86 |
-| `antigravity` | 2 |
+| `antigravity` | 3 |
 
 ### Counts by effort
 
@@ -159,15 +159,15 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 146 |
 | `Medium` | 72 |
 | `XHigh` | 72 |
+| `medium` | 3 |
 | `Default` | 2 |
-| `medium` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
 | `dispatched` | 190 |
-| `logged (human prompt)` | 96 |
+| `logged (human prompt)` | 97 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -269,7 +269,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 96
+## Human Prompts (`P-NNN`) — 97
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1416,7 +1416,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > make the scroll of the pages from fast to smooth slow
 
-**Outcome:** PENDING: updating page scroll to smooth slow
+**Outcome:** Created `app/src/components/SmoothScroll.tsx` (frame-rate independent damped wheel scroll, `prefers-reduced-motion` safe, dialog/inner-scroll aware) and mounted `<SmoothScroll />` in `app/src/app/[locale]/layout.tsx`; verified lint, typecheck, design-token, asset, unit tests, and Docker build.
 
 ---
 
@@ -1429,6 +1429,18 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > qwen model working or using?
 
 **Outcome:** Answered routing status (DeepSeek running first per P-091; Colab Qwen on standby for fallback)
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-096`)
+
+### P-096 · 2026-12-17 15:41 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Add the instruction to how to install it in Docker with one command and make it runnable. It will be on the GitHub README or in the front page.
+
+**Outcome:** PENDING: adding one-command Docker install & run instructions to README.md
 
 ## Delegated Prompts (`SA-NNN`) — 198
 
