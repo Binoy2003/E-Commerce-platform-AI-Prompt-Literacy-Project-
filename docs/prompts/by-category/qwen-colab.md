@@ -6,54 +6,54 @@
 
 - **Category:** Qwen Colab (Tier-0)
 - **Harness tag:** `Qwen`
-- **Entries in this file:** 7
+- **Entries in this file:** 8
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 7
-- **Entry IDs:** — (human) · SA-100 – SA-200 (delegated)
-- **Share of all prompts:** 7 / 296
-- **Generated:** 2026-12-17 14:00 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 8
+- **Entry IDs:** — (human) · SA-100 – SA-203 (delegated)
+- **Share of all prompts:** 8 / 309
+- **Generated:** 2026-12-17 15:12 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 7** — 0 human (`P-NNN`) + 7 delegated (`SA-NNN`)
+**Total entries: 8** — 0 human (`P-NNN`) + 8 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 7 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 8 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 7 |
+| `colab/qwen3.5-35b-a3b-int4` | 8 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Qwen` | 7 |
+| `Qwen` | 8 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 7 |
+| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 8 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 7 |
+| `Default` | 8 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 5 |
+| `completed (exit 0)` | 6 |
 | `completed (exit 1)` | 1 |
 | `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)` | 1 |
 
@@ -63,7 +63,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 7
+## Delegated Prompts (`SA-NNN`) — 8
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -182,5 +182,40 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - In app/src/modules/rbac/queries.ts & AdminPanel.tsx: when role==='admin', let getSellerDashboard & getVendorStaffDashboard show all workshops/inventory; prepend newly created AdminAuditRow in AdminPanel immediately after role update.
 >    - In VisualDemoStorefront.tsx & page.tsx: ensure mobile bottom nav doesn't overlap Footer (pb-20 md:pb-0 on outer wrapper).
 > 4) VERIFY: Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-203`)
+
+### SA-203 · 2026-12-17 14:25 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-fix-ts-checkout) · Target: `worktree:p1-5-fix-ts-checkout`
+
+**Delegated Prompt (verbatim):**
+
+> Execute these exact 9 TypeScript/lint fixes so 'cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run' all exit 0:
+> 1) app/src/app/api/checkout/route.ts:
+>    - Replace uuid with crypto.randomUUID() + crypto.createHash('sha256').update(guestToken).digest('hex') for guestTokenHash.
+>    - Replace db with rawDb from '@/db/raw' (only for guest/checkout order tx, or asUser when signed in) and remove orderItems import/insert (no orderItems table in schema.ts).
+>    - Use ONLY real orders columns: id, number, userId, guestEmail, guestTokenHash, status ('pending_payment' or 'placed'), currency ('BDT'), subtotalPaisa, shippingPaisa, discountPaisa, totalPaisa, addressSnapshot (include recipientName, phone, division, district, upazila, addressLine, items snapshot), source.
+>    - Fix inventory reserved increment: sql`${inventory.reserved} + ${item.quantity}`.
+>    - Insert into shipments using real columns (id, orderId, sellerId, status, courier, trackingNo, shippingPaisa, eta) and payments using real columns (id, orderId, provider, providerRef, amountPaisa, status, raw).
+> 2) app/src/modules/orders/queries.ts:
+>    - Import and, products/orders/shipments/payments from schema.ts; use real columns (orders.guestTokenHash hashed via sha256 when token provided, shipments.trackingNo/courier/eta, payments.provider/status/amountPaisa) and read items from orders.addressSnapshot.items if present (or []).
+> 3) app/src/app/[locale]/checkout/client.tsx:
+>    - Import DEMO_BD_DISTRICTS only from '@/lib/bd-delivery' and getUpazilasByDistrict from '@/lib/bd-geo' (fix upazila map & implicit any). Fix token: guestToken ?? ''.
+> 4) app/src/app/[locale]/checkout/page.tsx:
+>    - Coalesce session.user.email ?? '' when passing sessionUser.
+> 5) app/src/app/[locale]/track/client.tsx & page.tsx:
+>    - Import type { OrderData } from '@/modules/orders/queries' in client.tsx and remove duplicate local interfaces so types match track/page.tsx.
+> 6) app/src/components/BagDrawer.tsx:
+>    - Import type { BagItem } from './BagContext'.
+> 7) app/src/components/panels/SellerPanel.tsx:
+>    - Null-check data.seller?.slug at line 165.
+> 8) app/src/modules/catalog/queries.ts:
+>    - Select compareAtPaisa: productVariants.compareAtPaisa in variants query (line 106).
+> 9) app/src/components/ManualProductPanel.tsx:
+>    - Rename unused user prop to _user (or remove unused destructure) to clear the lint warning.
+> Verify: cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
 
 **Dispatch Status:** `completed (exit 0)`

@@ -6,33 +6,33 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 278
+- **Entries in this file:** 289
 - **Human prompts (`P-NNN`):** 94
-- **Delegated prompts (`SA-NNN`):** 184
-- **Entry IDs:** P-001 – P-093 (human) · SA-001 – SA-198 (delegated)
-- **Share of all prompts:** 278 / 296
-- **Generated:** 2026-12-17 14:00 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 195
+- **Entry IDs:** P-001 – P-093 (human) · SA-001 – SA-214 (delegated)
+- **Share of all prompts:** 289 / 309
+- **Generated:** 2026-12-17 15:12 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 278** — 94 human (`P-NNN`) + 184 delegated (`SA-NNN`)
+**Total entries: 289** — 94 human (`P-NNN`) + 195 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 94 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 184 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 195 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 65 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 58 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 42 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 46 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
 | `claude-opus-5-5-high` | 7 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 278 |
+| `Antigravity` | 289 |
 
 ### Counts by role (delegated prompts)
 
@@ -53,7 +53,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 55 |
+| subagent message | 60 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -64,9 +64,12 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Category Photographer - Living | 1 |
 | Category Photographer - Metal & Clay | 1 |
 | Category Photographer - Regional Pantry | 1 |
+| Checkout Bag Catalog Fixer | 1 |
 | Chrome Visual Design Reviewer | 1 |
 | Clean-Session Bug & Security Hunter | 1 |
 | Clean-Session Bug Finder | 1 |
+| Clean-Session Bug Finder R2 | 1 |
+| Clean-Session Bug Finder R3 | 1 |
 | Clean-Session Higher-Model Verifier | 1 |
 | Clean-Session QA Tester | 1 |
 | Clean-Session QA Tester #2 | 1 |
@@ -78,6 +81,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Security Hunter #4 | 1 |
 | Clean-Session Security Hunter (P-025 Assets) | 1 |
 | Clean-Session Tester QA | 1 |
+| Clean-Session Tester QA R2 | 1 |
+| Clean-Session Tester QA R3 | 1 |
 | Clean-Session Verifier #2 | 1 |
 | Clean-Session Verifier #2 (P-025 Final) | 1 |
 | Clean-Session Verifier #3 | 1 |
@@ -133,30 +138,31 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product Photographer - Panjabi | 1 |
 | Product Photographer - Sundarbans Honey | 1 |
 | Product Photographer - Sylhet Tea | 1 |
+| RLS and API Security Fixer | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | 1 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 105 |
+| `Antigravity (send_message)` | 110 |
 | `Antigravity` | 94 |
-| `Antigravity (invoke_subagent)` | 79 |
+| `Antigravity (invoke_subagent)` | 85 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 136 |
+| `High` | 143 |
 | `Medium` | 72 |
-| `XHigh` | 68 |
+| `XHigh` | 72 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 176 |
+| `dispatched` | 187 |
 | `logged (human prompt)` | 94 |
 | `completed` | 8 |
 
@@ -164,11 +170,12 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 48 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 51 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-4-hydrogen-medium` | 6 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
+| subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 3 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Security Critic | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -178,8 +185,11 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Category Photographer - Living | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Category Photographer - Metal & Clay | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Category Photographer - Regional Pantry | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Checkout Bag Catalog Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Chrome Visual Design Reviewer | `gemini-4-neon-xhigh` | 1 |
 | Clean-Session Bug & Security Hunter | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Bug Finder R2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Bug Finder R3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Higher-Model Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session QA Tester #2 (P-025 Final) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
@@ -191,6 +201,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Security Hunter #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Security Hunter #4 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Security Hunter (P-025 Assets) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Tester QA R2 | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| Clean-Session Tester QA R3 | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Clean-Session Tester QA | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Clean-Session Verifier #2 (P-025 Final) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Verifier #2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
@@ -247,7 +259,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product Photographer - Panjabi | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Sundarbans Honey | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Sylhet Tea | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
-| subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| RLS and API Security Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | subagent reply | `gemini-3.5-flash-lite` | 1 |
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
@@ -1327,7 +1339,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Till this part, you have built many things. You have to go for the testing, finding for features, finding for unfinished features, fix them, or if in any feature you can think that it can be modified or the real-world program doesn't work like that, you can also modify them and leave them on the plan and to-do. After you're done by doing all of these things, then start building. After building, you test them and run on the loop.
 
-**Outcome:** _pending_P088_
+**Outcome:** **Outcome:** Ran 3-agent clean-session audit (`TESTER`, `BUG_FINDER`, `FEATURE_FINDER`), updated plans/trackers (`06-data-model.md`, `TODO.md`, `REMAINING.md`), and ran 3 build+verify loops: Colab Qwen (`SA-199`, `SA-200`, `SA-203`) + `builder-lite` (`0fe00edb`, `b0bf5911`) + final 2-P1 surgical fixes (`rate-limit.ts` bodyless `DELETE`, multi-seller `shipments` in `orders/queries.ts` & `track/client.tsx`). Resolved all 8 P0s and all 9 P1s (0 P0 / 0 P1 remaining): `0008_rls_security_hardening.sql` applied, `/checkout` + `/track` + `/api/checkout` live, `lint`, `typecheck`, `check:no-hex`, `check:assets`, 107 unit tests, and 7/7 live RLS tests PASS.
 
 ---
 
@@ -1389,7 +1401,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Pushed `feat/p1-5-complete-assets` to `origin` and will add `[push]` on commits going forward so every commit auto-pushes immediately.
 
-## Delegated Prompts (`SA-NNN`) — 184
+## Delegated Prompts (`SA-NNN`) — 195
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -5366,5 +5378,435 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >     - **Location:** `app/src/components/VisualDemoStorefront.tsx:100, 118-122, 162-182, 990-1006`
 >     - **Root cause:** `videoPlaying` and `makersPlaying` default to `true` before checking whether `play()` actually succeeded (e.g., browser power-saving or autoplay restriction) and omit `onPlay`/`onPause` listeners or `.play().catch(...)` handling.
 >     - **Minimal fix:** Sync `videoPlaying`/`makersPlaying` via `onPlay`/`onPause` handlers and handle rejected `play()` promises cleanly.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-204`)
+
+### SA-204 · 2026-12-17 14:38 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Clean-Session Tester QA R2 · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session QA Tester (07-tester-qa). Do NOT modify any code. Run a full verification sweep on feat/p1-5-complete-assets and live Docker (:3005):
+> 1. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run`.
+> 2. Run `cd app && DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls` (BypassSandbox: true).
+> 3. Test live HTTP status codes on http://localhost:3005 for: /api/health, /en, /bn, /en/shop, /en/makers, /en/account, /en/checkout, /en/track, /en/seller, /en/seller/products/new, /en/vendor-staff, /en/manager, /en/support, /en/admin, /en/products/tangail-kora-indigo-jamdani-saree.
+> 4. Test unauthenticated POST /api/seller/products, /api/rbac/staff-stock, /api/rbac/moderate-product, /api/admin/users/role (expect 401), and POST /api/checkout with `{}` (expect 400).
+> Return a concise structured QA report with exact counts and PASS/FAIL.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-205`)
+
+### SA-205 · 2026-12-17 14:38 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Bug Finder R2 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Bug & Security Finder (08-bug-finder-security). Do NOT modify any code. Re-audit the fixes we just landed on feat/p1-5-complete-assets:
+> 1. Check `0008_rls_security_hardening.sql` (seller write role checks, audit_manager_insert actor_id check, manager products trigger) and `admin/users/role/route.ts` + `seller/products/route.ts` + `rbac/staff-stock/route.ts` + `rbac/moderate-product/route.ts` + `rate-limit.ts`.
+> 2. Check the new `POST /api/checkout` (`app/src/app/api/checkout/route.ts`), `app/src/modules/orders/queries.ts`, `/checkout`, `/track`, `BagContext.tsx`, `BagDrawer.tsx`, `ShopCatalog.tsx`, `ManualProductPanel.tsx`, and `catalog/queries.ts`.
+> Report whether all prior P0s are resolved and list ONLY any remaining P0 or P1 bugs with exact file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-206`)
+
+### SA-206 · 2026-12-17 14:42 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from 0292e443) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: 8 P0, 9 P1, 0 P2, 0 P3
+>
+> ## Prior P0 Status Verdict: NOT ALL RESOLVED
+> - **Resolved:**
+>   - `audit_manager_insert` (`app/src/db/migrations/0008_rls_security_hardening.sql:137-146`) now enforces `haat_role() = 'admin' OR (haat_role() = 'manager' AND actor_id = haat_uid())`.
+>   - `seller/products/route.ts:93-101,117`, `rbac/staff-stock/route.ts:68-76,96-112`, `rbac/moderate-product/route.ts:68-76`, and `rbac/queries.ts:398` now verify live `profiles.role` inside the transaction / gate `devEmailInbox` with `assertSafeRuntimeMode()`.
+> - **Still Broken / Regressed:**
+>   - `0008_rls_security_hardening.sql` broke `INSERT`/`DELETE` and `admin` access across seller catalog policies AND broke non-manager `products` updates via an unconditional trigger.
+>   - `admin/users/role/route.ts` seller demotion fails `42501` because `haat_app` lacks `UPDATE (status)` grant on `public.sellers`.
+>   - `rate-limit.ts` `assertSameOriginJson()` still allows CSRF when both `Origin` and `Sec-Fetch-Site` are omitted.
+>   - The new `/checkout` + `/api/checkout` + `/track` flow has multiple critical P0/P1 blockers.
+>
+> ---
+>
+> ## P0 Findings (Critical Security / Data-Loss / Complete Feature Break)
+>
+> 1. **[P0] `0008` drops `INSERT`/`DELETE` policies on `products`, `product_variants`, `inventory` and locks out `admin` across 5 policies**
+>    - Location: `app/src/db/migrations/0008_rls_security_hardening.sql:15-134`
+>    - Root cause: `products_write_seller` (`:16`), `variants_write_seller` (`:39`), and `inventory_write_seller` (`:64`) were changed from `FOR ALL` (`0001_rls.sql:279,309,341`) to `FOR UPDATE`, leaving zero `INSERT` or `DELETE` RLS policies on those tables. Additionally, all 5 policies (`:18-33, 41-58, 66-85, 93-110, 118-133`) use `haat_role() IN ('seller', 'admin') AND EXISTS (... s.owner_id = public.haat_uid() ...)` instead of `OR`, blocking admins who do not own the seller row.
+>    - Repro: Any seller or admin calling `POST /api/seller/products` fails with Postgres `42501` RLS violation on `INSERT INTO products` / `product_variants` / `inventory`.
+>    - Fix: Restore `FOR ALL TO haat_app` on the 4 catalog write policies and use `public.haat_role() = 'admin' OR (public.haat_role() = 'seller' AND EXISTS (... s.owner_id = public.haat_uid() AND s.status = 'approved'))` (same `OR` pattern for `shipments_update_seller`).
+>
+> 2. **[P0] `check_product_manager_update()` blocks ALL seller & admin product edits + misses `category_id`**
+>    - Location: `app/src/db/migrations/0008_rls_security_hardening.sql:149-195` (`:155-172` specifically)
+>    - Root cause: Trigger `trg_check_product_manager_update` checks `IF (NEW.title_en IS DISTINCT FROM OLD.title_en OR ...)` unconditionally without checking `public.haat_role() = 'manager'` (despite the comment on `:155`). Furthermore, `category_id` (`GRANT UPDATE` in `0001_rls.sql:159`), `seller_id`, `slug`, `id`, and `created_at` are omitted from lines `157-170`, and the exception lacks `USING ERRCODE = '42501'`.
+>    - Repro: Any approved seller or admin updating `title_en` or `base_price_paisa` on `public.products` raises `Manager role may only update product status, not other fields`. A manager updating `category_id` via SQL bypasses the trigger.
+>    - Fix: Gate lines `157-172` behind `IF current_user IN ('haat_app', 'haat_anon') AND public.haat_role() = 'manager' THEN ...`, include `category_id`, `seller_id`, `slug`, `id`, `created_at`, and raise with `USING ERRCODE = '42501'`.
+>
+> 3. **[P0] `POST /api/admin/users/role` cannot demote any seller (missing `GRANT UPDATE (status)` on `public.sellers`)**
+>    - Location: `app/src/app/api/admin/users/role/route.ts:94-99` + `app/src/db/migrations/0001_rls.sql:143`
+>    - Root cause: `0001_rls.sql:143` grants `UPDATE (name, name_bn, region_en, region_bn, logo_url, bio_en, bio_bn) ON public.sellers TO haat_app` — `status` is excluded, and no migration grants `UPDATE (status)` to `haat_app`.
+>    - Repro: Admin demotes a `seller` to `customer`. `tx.update(sellers).set({ status: "suspended" })` executes under `SET LOCAL ROLE haat_app`, triggers Postgres `42501: permission denied for table sellers`, and the route returns HTTP 403 (`route.ts:150`).
+>    - Fix: Add `GRANT UPDATE (status) ON public.sellers TO haat_app;` in `0008` (protected by existing `trg_sellers_no_self_approval` in `0001_rls.sql:57-71`).
+>
+> 4. **[P0] `assertSameOriginJson()` allows CSRF bypass when `Origin` and `Sec-Fetch-Site` are omitted**
+>    - Location: `app/src/lib/rate-limit.ts:125-145`
+>    - Root cause: Both checks are guarded by `if (origin)` (`:128`) and `if (secFetchSite && ...)` (`:143`). A mutating request omitting both headers skips every origin check and returns `null`. (Also `:129` hardcodes fallback `http://localhost:3000`, breaking valid `:3005` / non-default origin requests if `NEXT_PUBLIC_APP_URL` is unset/mismatched).
+>    - Exploit: Send `POST /api/admin/users/role` (or any mutating endpoint) with `Content-Type: application/json` and neither `Origin` nor `Sec-Fetch-Site` header (e.g., stripped by proxy/non-CORS fetch/form or older browser) — passes CSRF validation.
+>    - Fix: Reject mutating requests when `!origin && secFetchSite !== "same-origin"`, and compare `origin` against the configured origin (`NEXT_PUBLIC_APP_URL` / trusted `Host`).
+>
+> 5. **[P0] `POST /api/checkout` returns a different `guestToken` than the one hashed into `orders.guestTokenHash`**
+>    - Location: `app/src/app/api/checkout/route.ts:101-105, 199-205`
+>    - Root cause: Line `101` creates `guestToken`, hashes it into `orders.guestTokenHash` (`:102-105, 114`), returns only `{ order }` (`:199`), and then line `204` returns a brand new `crypto.randomUUID()` as `guestToken` to the client.
+>    - Repro: Complete checkout -> click Track Order -> `/track?order=...&token=...` always shows "Order Not Found" because `sha256(returnedToken) !== guestTokenHash`.
+>    - Fix: Return `{ order, guestToken }` from the transaction (`:199`) and return that exact `guestToken` at `:204`.
+>
+> 6. **[P0] `POST /api/checkout` & `trackOrder()` pass non-UUID strings to `asUser()` and lack RLS/GRANT permissions**
+>    - Location: `app/src/app/api/checkout/route.ts:86, 108-198` + `app/src/modules/orders/queries.ts:67-93` + `app/src/db/migrations/0001_rls.sql:23-26, 144-166, 438-472` + `0006:195-200`
+>    - Root cause:
+>      1) `asUser({ userId: "checkout-guest", ... })` (`checkout/route.ts:86`) and `asUser({ userId: "track", ... })` (`orders/queries.ts:67`) set `app.current_user_id` to non-UUIDs; `public.haat_uid()` (`0001_rls.sql:25`) casts `::uuid` and immediately throws Postgres `22P02: invalid input syntax for type uuid`.
+>      2) `haat_app` has zero `INSERT` grants or RLS policies on `orders`, `shipments`, `payments` (`0001_rls.sql:144-166, 438-472`), and customers have zero `UPDATE` policy on `inventory` (`0008:63`, `0006:150`).
+>      3) `orders_read` (`0006:195-200`) only allows `user_id = haat_uid()` or `admin/manager/support`, so guest tracking (`user_id IS NULL`) gets 0 rows.
+>    - Repro: Every `POST /api/checkout` and every `/track` lookup crashes against PostgreSQL.
+>    - Fix: Handle checkout & token-verified tracking via a narrowly scoped server-only DB helper or `SECURITY DEFINER` Postgres functions / dedicated `rawDb` transaction with strict Zod + token-hash validation, and attach `auth()` session `userId` when signed in.
+>
+> 7. **[P0] `POST /api/checkout` inserts hardcoded invalid UUID `"seller-placeholder"` into `shipments.sellerId`**
+>    - Location: `app/src/app/api/checkout/route.ts:166-185` (`:170` specifically) + `app/src/db/schema.ts:242-244`
+>    - Root cause: `shipments.sellerId` is `UUID NOT NULL REFERENCES public.sellers(id)` (`0000_init.sql:196`). Line `170` adds `"seller-placeholder"` to `sellerIds`, triggering `22P02` invalid UUID / FK violation on `tx.insert(shipments)`. It also reuses the same `trackingNo` and charges the entire `shippingPaisa` per shipment.
+>    - Repro: Any `bagItem` with `sellerSlug` causes `POST /api/checkout` to fail on `shipments` insert.
+>    - Fix: Resolve real `sellerId` directly from `products.sellerId` joined via `productVariants.sku` on the server, group items per `sellerId`, and create one shipment per seller with its seller-specific `shippingPaisa` and unique tracking ref.
+>
+> 8. **[P0] `POST /api/checkout` trusts client `unitPricePaisa` (arbitrary price manipulation) and lacks stock availability/row locking**
+>    - Location: `app/src/app/api/checkout/route.ts:36, 88-98, 141-162, 209`
+>    - Root cause:
+>      1) Subtotal (`:88-91`) sums client-supplied `item.unitPricePaisa` without looking up `productVariants.pricePaisa` or verifying `products.status = 'active'` and `sellers.status = 'approved'`.
+>      2) Inventory reservation (`:141-162`) does not lock rows (`FOR UPDATE`), does not aggregate duplicate SKUs in `bagItems`, and does not verify `on_hand - reserved >= qty` (relying on DB `CHECK (reserved <= on_hand)` which triggers raw 500 + leaks `details: String(error)` at `:209`).
+>      3) Also ignores `estimateBdShippingPaisa()` (`:94-95` hardcodes `15000` instead of ৳60/৳90/৳120), skips `bd-geo` / `normalizeBdPhone` validation, lacks `assertSameOriginJson()` and `consumeRateLimit()`, and never binds `auth()` `userId`.
+>    - Exploit: POST `{ ..., bagItems: [{ ..., unitPricePaisa: 1, quantity: 1 }] }` to buy any ৳4,200 Jamdani saree for ৳0.01 (`totalPaisa: 15001`), or send negative/over-stock race requests.
+>    - Fix: Fetch `productVariants.pricePaisa`, `products.status`, `sellers.status`, and `inventory` `FOR UPDATE` on server; reject inactive/unapproved/insufficient stock with HTTP 409; compute subtotal and per-seller `estimateBdShippingPaisa()` on server; add `assertSameOriginJson`, `consumeRateLimit`, and strip `details` from 500 responses.
+>
+> ---
+>
+> ## P1 Findings (Functional Breaks / Wrong Status / Broken Flows)
+>
+> 1. **[P1] `0008_rls_security_hardening.sql` fails on `_haat_migrations` insert (non-existent `version`/`checksum` columns)**
+>    - Location: `app/src/db/migrations/0008_rls_security_hardening.sql:198-203` vs `0000_init.sql:15-18` & `app/scripts/db-bootstrap.mjs:66,82`
+>    - Root cause: `public._haat_migrations` only has `(name, applied_at)`. Running `0008` via `psql -v ON_ERROR_STOP=1` / `db-bootstrap.mjs` errors with `column "version" of relation "_haat_migrations" does not exist`.
+>    - Fix: Remove lines `198-203` (or `INSERT INTO public._haat_migrations (name) VALUES ('0008_rls_security_hardening.sql') ON CONFLICT DO NOTHING;`).
+>
+> 2. **[P1] `rbac/staff-stock/route.ts` rejects `reserved === 0` or `onHand === 0` as HTTP 500 & returns 500 for 403/409 errors**
+>    - Location: `app/src/app/api/rbac/staff-stock/route.ts:75, 92, 110, 121-127, 159-171`
+>    - Root cause: Line `121` checks `if (!currentInventory || !currentInventory.onHand || !currentInventory.reserved)` — JavaScript treats `0` as falsy, so any variant with `reserved === 0` or `onHand === 0` throws `Error("Variant not found")` -> HTTP 500! Additionally, throwing plain `Error` for role/scope (`:75,92,110`) and `desiredOnHand < reserved` (`:127`) misses `code === "42501"` and returns HTTP 500 instead of 403 / 409 (`VendorStaffPanel.tsx:66` expects 409/400).
+>    - Fix: Use `currentInventory == null` (`if (!currentInventory)`) and return structured `{ kind: "forbidden" | "not_found" | "below_reserved", ... }` results mapped to 403/404/409.
+>
+> 3. **[P1] `rbac/moderate-product/route.ts` returns HTTP 200 `{ product: {} }` instead of HTTP 409 for unapproved sellers**
+>    - Location: `app/src/app/api/rbac/moderate-product/route.ts:100-108, 144` (plus `:75, 90`)
+>    - Root cause: Line `101` does `return NextResponse.json(..., { status: 409 })` inside the `asUser()` callback, so `updated` becomes a `NextResponse` instance and `:144` serializes it as HTTP 200 `{ "product": {} }`. Also `:75, 90` throw plain `Error` -> HTTP 500 instead of 403/404.
+>    - Fix: Return discriminated result objects from `asUser()` (`{ kind: "unapproved_seller" }`, `{ kind: "forbidden" }`, `{ kind: "not_found" }`) and build `NextResponse` outside `asUser()`.
+>
+> 4. **[P1] `BagDrawer.tsx` "Continue to Checkout" link double-prefixes locale (`/en/en/checkout` -> 404)**
+>    - Location: `app/src/components/BagDrawer.tsx:7, 300`
+>    - Root cause: Uses `next-intl`'s `Link` (`@/i18n/routing`, `localePrefix: "always"`), which auto-prepends `/${locale}`, while passing `href={`/${locale}/checkout`}` -> navigates to `/en/en/checkout` or `/bn/bn/checkout` (404).
+>    - Fix: Change line `300` to `href="/checkout"`.
+>
+> 5. **[P1] `ManualProductPanel.tsx` client Zod `.url()` rejects all `/assets/products/...` image paths**
+>    - Location: `app/src/components/ManualProductPanel.tsx:34-35, 148-174`
+>    - Root cause: `CreateSellerProductSchema` specifies `heroImage: z.string().url()` and `macroImage: z.string().url()`, while every verified option in `VERIFIED_HERO_ASSET_OPTIONS` / `VERIFIED_MACRO_ASSET_OPTIONS` is a relative path (`/assets/products/...`). `safeParse` always fails client-side validation.
+>    - Fix: Import and reuse `createSellerProductSchema` (or `z.enum(VERIFIED_HERO_IMAGE_PATHS)` / `VERIFIED_MACRO_IMAGE_PATHS`) from `@/lib/seller-product-schema`.
+>
+> 6. **[P1] `ShopCatalog.tsx` `?maker=<slug>` filter always yields 0 results**
+>    - Location: `app/src/components/ShopCatalog.tsx:69-74, 231-235` + `app/src/modules/catalog/queries.ts` + `app/src/modules/catalog/demo-catalog.ts:26-49`
+>    - Root cause: `MakersDirectory.tsx:108` and `SellerPanel.tsx:70,165` link to `/shop?maker=karim-handloom-tangail`, whereas `ShopCatalog.tsx:70-73` checks `maker.toLowerCase().includes(makerSlug.toLowerCase())` against `p.makerEn` (`"Karim Handloom Collective"`) or `p.makerBn` (`"করিম হ্যান্ডলুম কালেক্টিভ"`), which never matches hyphenated slugs or Bangla text. Clear filters (`:231-234`) also omits `setMakerSlug("all")`.
+>    - Fix: Select `sellerSlug: sellers.slug` in `catalog/queries.ts` (and add `sellerSlug` to `DemoProduct` / fallback data), filter by `p.sellerSlug === makerSlug`, and reset `makerSlug` in `clearFilters`.
+>
+> 7. **[P1] `BagContext.tsx` derives bogus `sellerSlug` from product slug, breaking per-seller shipping & free delivery; bag never cleared**
+>    - Location: `app/src/components/BagContext.tsx:143` + `app/src/components/BagDrawer.tsx:43-69, 136-163` + `app/src/app/[locale]/checkout/client.tsx:148-150`
+>    - Root cause: `BagContext.tsx:143` sets `sellerSlug: product.slug.includes("-") ? product.slug.split("-")[0] : undefined`, splitting one maker's items across bogus keys (`"tangail"`, `"bengal"`, `"sundarbans"`, `"muslin"`) and charging multiple shipping fees for the same seller. Also `BagContext` has no `clearBag()` so `checkout/client.tsx` leaves purchased items in localStorage.
+>    - Fix: Populate `sellerSlug` from `product.sellerSlug` / `product.makerEn` and add `clearBag()` invoked after checkout success.
+>
+> 8. **[P1] `/checkout` page has broken division/district/upazila cascade, `shippingMethod` mismatch, and shipping total discrepancy**
+>    - Location: `app/src/app/[locale]/checkout/client.tsx:43, 58-103, 341-411, 450`
+>    - Root cause:
+>      1) `shippingMethod` initializes to `"cod"` (`:43`) while the only radio option has `value="standard"` (`:450`), leaving no shipping option selected.
+>      2) Changing `division` (`:344`) does not clear `district`/`upazila`; picking `district` first leaves `formData.division === ""`, making `formData.district && formData.division` (`:401`) falsy so the Upazila select is empty and blocks submission; `validateForm()` (`:58-85`) skips `division` even though `/api/checkout` requires it; and `:350-380` uses 6-city `DEMO_BD_DISTRICTS` instead of `getDivisions()`/`getDistrictsByDivision()` from `bd-geo.ts`.
+>      3) Shipping total in `checkout/client.tsx:88-103` (flat `estimateBdShippingPaisa`), `BagDrawer.tsx:55-76` (per-seller `estimateBdShippingPaisa`), and `api/checkout/route.ts:94-95` (flat ৳150) all disagree.
+>    - Fix: Initialize `shippingMethod` to `"standard"`, use `bd-geo.ts` 8-division/64-district cascade resetting child fields on parent change, validate `division`, and align per-seller shipping calculation across `BagDrawer`, `/checkout`, and `/api/checkout`.
+>
+> 9. **[P1] `/track` timeline status keys mismatch DB enum, item titles are undefined, and shipping/payment methods are blank**
+>    - Location: `app/src/app/[locale]/track/client.tsx:8-15, 55-57, 96-98, 162, 218-230` + `app/src/modules/orders/queries.ts:101-109, 149-151` + `app/src/app/api/checkout/route.ts:28-39`
+>    - Root cause: `STATUS_STEPS` (`track/client.tsx:8-15`) uses keys `["pending", "confirmed", ...]` whereas DB `orders.status` uses `"pending_payment"`, `"paid"`, `"cod_confirmed"`, `"refunded"`, so `currentStepIndex` is `-1` and the status badge renders blank. `checkout/route.ts:28-39` `bagItems` omits `productTitleEn`/`Bn`, so `track/client.tsx:162` renders empty item titles; and `orders/queries.ts:149-151` hardcodes `shippingMethod: ""` and `paymentMethod: ""`.
+>    - Fix: Map DB `orders.status` values in `STATUS_STEPS`, populate `productTitleEn`/`Bn` server-side from `products` into `itemsJson` (or `order_items`), and derive `paymentMethod` / `paymentStatus` from `payments` row and `shippingMethod` from `addressSnapshot`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-207`)
+
+### SA-207 · 2026-12-17 14:42 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from cc3f550b) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ## Clean-Session QA Report (`feat/p1-5-complete-assets` @ `27c824d`)
+>
+> **Overall Gate Verdict: FAIL** (Static checks, unit tests, and live RLS tests PASS; live Docker app on `:3005` is FAIL / crash-looping due to migration `0008` SQL bug).
+>
+> ---
+>
+> ### 1. Static Checks & Unit Tests (`cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run`)
+> - **`pnpm lint`** (`eslint .`): **PASS** (0 errors, 0 warnings)
+> - **`pnpm typecheck`** (`tsc --noEmit`): **PASS** (0 errors)
+> - **`pnpm check:no-hex`**: **PASS** — `0 raw hex colors found across app/src/**/*.{ts,tsx}`
+> - **`pnpm check:assets`**: **PASS** — `All 254 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 504 source asset references verified.`
+> - **`pnpm test:run`** (`vitest run`): **PASS** (unit suite)
+>   - Test Files: `7 passed | 1 skipped (8)` (`rls.integration.test.ts` skipped without `RUN_RLS_TESTS=1`)
+>   - Tests: `107 passed | 7 skipped (114)`
+>
+> ### 2. Live RLS Integration Tests (`DATABASE_URL=...localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls`)
+> - **PASS**: `1 passed (1)` test file (`src/db/__tests__/rls.integration.test.ts`), **`7 passed (7)`** tests in `1.24s`:
+>   - RLS enabled+forced on every `public` table
+>   - `haat_anon` read restrictions & `min_negotiable_price_paisa` hidden
+>   - `profiles` isolation & role escalation / GUC spoof blocked
+>   - `addresses`, `carts`, `wishlist` isolation & read-only admin
+>   - `sellers` & `products` isolation & `rating_avg` tamper blocked
+>   - `orders`, `shipments`, `payments_public` tenant/seller isolation
+>   - `admin_audit_logs` & `dev_email_inbox` admin-only enforcement
+>
+> ### 3 & 4. Live Docker HTTP Checks (`http://localhost:3005`)
+> - **FAIL — Connection Refused (`Errno 111`) on all 15 GET routes and all 5 POST endpoints** (`/api/health`, `/en`, `/bn`, `/en/shop`, `/en/makers`, `/en/account`, `/en/checkout`, `/en/track`, `/en/seller`, `/en/seller/products/new`, `/en/vendor-staff`, `/en/manager`, `/en/support`, `/en/admin`, `/en/products/tangail-kora-indigo-jamdani-saree`; POST `/api/seller/products`, `/api/rbac/staff-stock`, `/api/rbac/moderate-product`, `/api/admin/users/role`, `/api/checkout`).
+> - **Root Cause Found (`docker ps -a` & `docker logs ecommerceproject-app-1`):**
+>   - `ecommerceproject-postgres-1` is `Up 36 hours (healthy)` on `127.0.0.1:5433->5432/tcp`.
+>   - `ecommerceproject-app-1` is stuck in `Restarting (1)`.
+>   - `app/scripts/db-bootstrap.mjs` applies `0008_rls_security_hardening.sql`, which fails at line 198–203:
+>     ```
+>     psql:/app/src/db/migrations/0008_rls_security_hardening.sql:203: ERROR: column "version" of relation "_haat_migrations" does not exist
+>     LINE 1: INSERT INTO public._haat_migrations (version, name, applied_...
+>     ```
+>   - `app/scripts/db-bootstrap.mjs` (lines 66, 82) already records applied migrations automatically using `public._haat_migrations (name)`; `0008_rls_security_hardening.sql` (lines 197–203) should not manually insert `(version, name, applied_at, checksum)` into `public._haat_migrations`.
+>   - Note: Once `0008` is fixed, the Docker image for `ecommerceproject-app-1` will also need a rebuild/restart since `0008` is baked into `/app/src/db/migrations/` inside the container.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-208`)
+
+### SA-208 · 2026-12-17 14:48 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: RLS and API Security Fixer · Target: `type:builder-lite workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL P0 #1-4 and P1 #1-3 security/RLS/API bugs found in Round 2 Bug Finder (ONLY edit these exact files):
+> 1) app/src/db/migrations/0008_rls_security_hardening.sql:
+>    - Restore FOR ALL TO haat_app on products_write_seller, variants_write_seller, inventory_write_seller, and images_write_seller, using: public.haat_role() = 'admin' OR (public.haat_role() = 'seller' AND EXISTS (... s.owner_id = public.haat_uid() AND s.status = 'approved')). Use the same OR pattern for shipments_update_seller.
+>    - Fix check_product_manager_update() trigger function: gate field checks behind IF current_user IN ('haat_app', 'haat_anon') AND public.haat_role() = 'manager' THEN ..., include category_id, seller_id, slug, id, created_at in the immutable-fields check, and raise exception with USING ERRCODE = '42501'.
+>    - Add GRANT UPDATE (status) ON public.sellers TO haat_app;
+>    - Fix the _haat_migrations insert at the bottom to: INSERT INTO public._haat_migrations (name) VALUES ('0008_rls_security_hardening.sql') ON CONFLICT DO NOTHING; (do NOT reference non-existent version/checksum columns).
+>    - Apply the fixed 0008_rls_security_hardening.sql to ecommerceproject-postgres-1 using psql -v ON_ERROR_STOP=1 (BypassSandbox: true).
+> 2) app/src/lib/rate-limit.ts assertSameOriginJson():
+>    - On mutating requests (POST/PUT/PATCH/DELETE), reject when !origin && secFetchSite !== 'same-origin'; compare origin against request.nextUrl.origin (or configured NEXT_PUBLIC_APP_URL) and Host.
+> 3) app/src/app/api/rbac/staff-stock/route.ts:
+>    - Fix falsy 0 bug: check if (!currentInventory) instead of !currentInventory.onHand || !currentInventory.reserved; return discriminated { kind: 'forbidden' | 'not_found' | 'below_reserved' } from asUser() mapped to 403/404/409.
+> 4) app/src/app/api/rbac/moderate-product/route.ts:
+>    - Return discriminated { kind: 'unapproved_seller' | 'forbidden' | 'not_found' } from asUser() instead of returning NextResponse.json inside asUser(); map to 409/403/404 outside asUser().
+> 5) Verify: cd app && DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls. Do NOT edit docs/prompts/PROMPTS_LOG.md or any checkout/bag/catalog files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-209`)
+
+### SA-209 · 2026-12-17 14:48 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Checkout Bag Catalog Fixer · Target: `type:builder-lite workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL Checkout, Track, Bag, Catalog & Panel P0 #5-8 and P1 #4-9 bugs found in Round 2 Bug Finder (ONLY edit these exact files):
+> 1) app/src/app/api/checkout/route.ts:
+>    - Add assertSameOriginJson(), consumeRateLimit(), and auth() session binding (userId: session?.user?.id ?? null).
+>    - Use rawDb.transaction(...) (never non-UUID 'checkout-guest' in asUser()).
+>    - Fetch real productVariants.pricePaisa, products.titleEn/Bn, products.sellerId, products.status, sellers.status, and inventory (FOR UPDATE), aggregate duplicate SKUs, reject inactive/unapproved/insufficient stock with 409, compute server subtotal + per-seller estimateBdShippingPaisa() (using bd-geo + normalizeBdPhone), create one shipments row per real sellerId with unique trackingNo + seller shippingPaisa, store productTitleEn/Bn in addressSnapshot.itemsJson, and return the EXACT guestToken that was hashed into orders.guestTokenHash. Never leak String(error) in 500.
+> 2) app/src/modules/orders/queries.ts & app/src/app/[locale]/track/client.tsx:
+>    - Use rawDb with strict orders.number + sha256(guestToken) (or orders.userId === session.user.id) instead of non-UUID asUser({ userId: 'track' }).
+>    - Map real DB orders.status ('pending_payment', 'paid', 'cod_confirmed', 'shipped', 'delivered', 'cancelled', 'refunded') in STATUS_STEPS, populate paymentMethod/paymentStatus from payments, shippingMethod from addressSnapshot, and item titles from itemsJson.
+> 3) app/src/app/[locale]/checkout/client.tsx:
+>    - Initialize shippingMethod: 'standard', use bd-geo.ts (getDivisions(), getDistrictsByDivision(), getUpazilasByDistrict()) resetting child fields on parent change, validate division, align per-seller shipping total, and call clearBag() on success.
+> 4) app/src/components/BagContext.tsx & app/src/components/BagDrawer.tsx:
+>    - Fix BagDrawer.tsx href='/checkout' (remove double locale prefix!).
+>    - Add sellerSlug on DemoProduct (app/src/modules/catalog/demo-catalog.ts) & select sellers.slug in app/src/modules/catalog/queries.ts; populate BagItem.sellerSlug from product.sellerSlug ?? product.makerEn; add clearBag() to BagContext.
+> 5) app/src/components/ShopCatalog.tsx & app/src/components/ManualProductPanel.tsx:
+>    - Filter ShopCatalog by p.sellerSlug === makerSlug and reset makerSlug in clearFilters.
+>    - Fix ManualProductPanel.tsx client validation to reuse createSellerProductSchema from '@/lib/seller-product-schema' (instead of .url()).
+> 6) Verify: cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md or 0008/rbac API files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-210`)
+
+### SA-210 · 2026-12-17 14:52 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 0fe00edb) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Completed all P0 #1-4 and P1 #1-3 security/RLS/API fixes in the 4 specified files:
+>
+> 1. `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/db/migrations/0008_rls_security_hardening.sql`:
+>    - Restored `FOR ALL TO haat_app` on `products_write_seller`, `variants_write_seller`, `inventory_write_seller`, and `images_write_seller`, and kept `FOR UPDATE TO haat_app` on `shipments_update_seller`, all using `public.haat_role() = 'admin' OR (public.haat_role() = 'seller' AND EXISTS (... s.owner_id = public.haat_uid() AND s.status = 'approved'))`.
+>    - Updated `check_product_manager_update()` to gate immutable-field checks behind `IF current_user IN ('haat_app', 'haat_anon') AND public.haat_role() = 'manager' THEN ...`, added `id`, `seller_id`, `category_id`, `slug`, and `created_at` to the immutable-fields check, and raised exceptions with `USING ERRCODE = '42501'` (including when activating a product whose parent seller is not approved under `haat_app`/`haat_anon`).
+>    - Added `GRANT UPDATE (status) ON public.sellers TO haat_app;`.
+>    - Fixed the `_haat_migrations` insert to `INSERT INTO public._haat_migrations (name) VALUES ('0008_rls_security_hardening.sql') ON CONFLICT DO NOTHING;`.
+>    - Applied `0008_rls_security_hardening.sql` to `ecommerceproject-postgres-1` via `docker exec -i ecommerceproject-postgres-1 psql -U haat -d haat -v ON_ERROR_STOP=1` (`INSERT 0 1`, exit 0).
+>
+> 2. `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/lib/rate-limit.ts` (`assertSameOriginJson()`):
+>    - On mutating requests (`POST`/`PUT`/`PATCH`/`DELETE`), rejects when `!origin && secFetchSite !== "same-origin"` and rejects when `secFetchSite` is present and `!== "same-origin"`.
+>    - Validates `origin` protocol (`http:`/`https:`), compares `incoming.origin` against `request.nextUrl.origin` (or `request.url` origin) and configured `NEXT_PUBLIC_APP_URL` origin, and verifies `incoming.host.toLowerCase() === host` when `Host` header is present.
+>
+> 3. `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/app/api/rbac/staff-stock/route.ts`:
+>    - Fixed the falsy `0` bug by checking `if (!currentInventory)` instead of `!currentInventory.onHand || !currentInventory.reserved`.
+>    - Returned discriminated `StaffStockTxResult` (`updated` | `forbidden` | `not_found` | `below_reserved`) from `asUser()` and mapped `forbidden` -> 403, `not_found` -> 404, `below_reserved` -> 409 outside `asUser()`.
+>
+> 4. `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/app/api/rbac/moderate-product/route.ts`:
+>    - Returned discriminated `ModerateProductTxResult` (`updated` | `unapproved_seller` | `forbidden` | `not_found`) from `asUser()` instead of returning `NextResponse.json` inside `asUser()`.
+>    - Mapped `unapproved_seller` -> 409, `forbidden` -> 403, `not_found` -> 404 outside `asUser()`.
+>
+> Verification outputs:
+> - `DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls`: PASS — 1 test file, 7/7 tests passed.
+> - `pnpm lint`: PASS (exit 0, 0 warnings/errors).
+> - `pnpm typecheck`: Failed ONLY on pre-existing `src/modules/catalog/demo-catalog.ts:432:7` (`TS2345` in `withSellerSlug`, untouched per instructions); 0 TS errors in any modified files.
+> - `pnpm check:no-hex`: PASS (`0 raw hex colors found across app/src/**/*.{ts,tsx}`).
+> - `pnpm check:assets`: PASS (`All 254 assets in public/assets/ within BRAND_ASSETS.md budgets, SVGs clean, video trios paired; 504 source asset references verified`).
+> - `pnpm test:run`: PASS — 7 test files passed (107 tests passed), 1 skipped (`rls.integration.test.ts` 7 skipped when `RUN_RLS_TESTS` unset).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-211`)
+
+### SA-211 · 2026-12-17 14:53 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from b0bf5911) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Completed all requested fixes across the 10 allowed files only (did not touch `docs/prompts/PROMPTS_LOG.md`, `0008_rls_security_hardening.sql`, or `rbac` API files):
+>
+> 1. **`app/src/app/api/checkout/route.ts`**:
+>    - Added `assertSameOriginJson(req)`, `consumeRateLimit(\`checkout:ip:\${ip}\`, 20, 300)`, and `auth()` session binding (`userId: session?.user?.id ?? null`).
+>    - Switched to `rawDb.transaction(...)` (with `eslint-disable-next-line no-restricted-imports` so `eslint` passes without touching `eslint.config.mjs`).
+>    - Validated phone via `normalizeBdPhone()` and canonical division/district/upazila via `getDivisions()` from `@/lib/bd-geo`.
+>    - Aggregated duplicate SKUs and locked `productVariants` + `products` + `sellers` + `inventory` via `.for("update")` in deterministic SKU order; rejected missing/inactive/unapproved/insufficient-stock items with HTTP `409` (`CheckoutConflictError`).
+>    - Computed server-side `subtotalPaisa` from `productVariants.pricePaisa`, per-seller shipping via `estimateBdShippingPaisa()` + `BD_FREE_SHIPPING_THRESHOLD_PAISA`, inserted one `shipments` row per real `sellerId` with unique `trackingNo` and seller `shippingPaisa`, stored `productTitleEn`/`productTitleBn` inside `addressSnapshot.itemsJson`, returned the exact `guestToken` whose SHA-256 hash was stored in `orders.guestTokenHash`, and removed `String(error)` from HTTP `500` responses.
+>
+> 2. **`app/src/modules/orders/queries.ts` & `app/src/app/[locale]/track/client.tsx`**:
+>    - Replaced `asUser({ userId: "track", ... })` with `rawDb` + strict `orders.number` + `(sha256(guestToken) OR orders.userId === session.user.id)` binding via `auth()`.
+>    - Populated `paymentMethod`/`paymentStatus` from `payments`, `shippingMethod` from `addressSnapshot`, and `items` titles (`productTitleEn`/`productTitleBn`) from `addressSnapshot.itemsJson`.
+>    - Updated `STATUS_STEPS` and timeline/badge rendering in `track/client.tsx` to map all real DB `orders.status` values (`pending_payment`, `paid`, `cod_confirmed`, `processing`, `shipped`, `delivered`, `cancelled`, `refunded`) without marking `delivered` complete on terminal `cancelled`/`refunded` orders.
+>
+> 3. **`app/src/app/[locale]/checkout/client.tsx`**:
+>    - Initialized `shippingMethod` to `"standard"`.
+>    - Switched division/district/upazila selectors to `getDivisions()`, `getDistrictsByDivision()`, and `getUpazilasByDistrict()`, resetting child fields on parent change, validating `division` and `isValidBdPhone()`, aligning per-seller shipping totals with `BagDrawer` and `/api/checkout`, and calling `clearBag()` on order success.
+>
+> 4. **`app/src/components/BagContext.tsx`, `app/src/components/BagDrawer.tsx`, `app/src/modules/catalog/demo-catalog.ts`, `app/src/modules/catalog/queries.ts`**:
+>    - Fixed `BagDrawer.tsx` link `href="/checkout"` (removing double locale prefix).
+>    - Added `sellerSlug?: string` on `DemoProduct` in `demo-catalog.ts` (populated across `FLAGSHIP_DEMO_PRODUCTS` and `ALL_DEMO_PRODUCTS`) and selected `sellers.slug` into `sellerSlug` in `catalog/queries.ts`.
+>    - Updated `BagContext.tsx` to populate `BagItem.sellerSlug` from `product.sellerSlug ?? product.makerEn` and added `clearBag()`.
+>
+> 5. **`app/src/components/ShopCatalog.tsx` & `app/src/components/ManualProductPanel.tsx`**:
+>    - Filtered `ShopCatalog` by `p.sellerSlug === makerSlug` and reset `makerSlug` to `"all"` in the empty-state `clearFilters` handler.
+>    - Updated `ManualProductPanel.tsx` client validation to reuse `createSellerProductSchema` from `@/lib/seller-product-schema` (removing `.url()` on relative asset paths).
+>
+> ### Verification (`cd app && ...`)
+> - `pnpm lint`: PASS (0 errors, 0 warnings)
+> - `pnpm typecheck`: PASS (`tsc --noEmit`, 0 errors)
+> - `pnpm check:no-hex`: PASS (0 raw hex colors across `app/src/**/*.{ts,tsx}`)
+> - `pnpm check:assets`: PASS (254 assets, 504 source references verified)
+> - `pnpm test:run`: PASS — 7 test files passed (107 tests passed); 1 integration test file (`src/db/__tests__/rls.integration.test.ts`, 7 tests) skipped in unit run.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-212`)
+
+### SA-212 · 2026-12-17 14:55 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Clean-Session Tester QA R3 · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session QA Tester (07-tester-qa). Do NOT modify any code. Run Round 3 verification on feat/p1-5-complete-assets (@ cb803fd) and live Docker (:3005):
+> 1. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run`.
+> 2. Run `cd app && DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls` (BypassSandbox: true).
+> 3. Test live HTTP status codes on http://localhost:3005 for: /api/health, /en, /bn, /en/shop, /en/shop?maker=karim-handloom-tangail, /en/makers, /en/account, /en/checkout, /en/track, /en/seller, /en/seller/products/new, /en/vendor-staff, /en/manager, /en/support, /en/admin, /en/products/tangail-kora-indigo-jamdani-saree.
+> 4. Test unauthenticated POST /api/seller/products, /api/rbac/staff-stock, /api/rbac/moderate-product, /api/admin/users/role (expect 401/403 with Origin: http://localhost:3005), and POST /api/checkout with `{}` and `Origin: http://localhost:3005` (expect 400).
+> Return a concise structured QA report with exact counts and PASS/FAIL.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-213`)
+
+### SA-213 · 2026-12-17 14:55 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Bug Finder R3 · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Bug & Security Finder (08-bug-finder-security). Do NOT modify any code. Perform Round 3 verification of all 17 fixes from Round 2:
+> 1. Verify `0008_rls_security_hardening.sql` (FOR ALL + OR admin/seller, manager trigger gated on haat_role()='manager' + category_id + ERRCODE 42501, GRANT UPDATE (status) on sellers, _haat_migrations insert).
+> 2. Verify `rate-limit.ts` (`assertSameOriginJson` rejects missing Origin+Sec-Fetch-Site), `staff-stock/route.ts` (0 falsy fix + discriminated results), `moderate-product/route.ts` (discriminated results).
+> 3. Verify `api/checkout/route.ts` (server-side pricing, FOR UPDATE stock lock, real sellerId shipments, exact guestToken hash match, assertSameOriginJson + consumeRateLimit), `orders/queries.ts` + `track/client.tsx` (status mapping + itemsJson), `checkout/client.tsx` (bd-geo cascade), `BagDrawer.tsx` (`href="/checkout"`), `ShopCatalog.tsx` (`sellerSlug`), `ManualProductPanel.tsx` (schema reuse).
+> Return `BUG_FINDER: <N> P0, <M> P1` and list ONLY any remaining P0/P1 issues.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-214`)
+
+### SA-214 · 2026-12-17 14:58 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from 2e3c4121) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: 0 P0, 2 P1
+>
+> ### Round 3 Verification Summary (All 17 Round 2 Fixes)
+> - **Group 1 — `app/src/db/migrations/0008_rls_security_hardening.sql` (VERIFIED PASS):**
+>   - `products_write_seller`, `variants_write_seller`, `inventory_write_seller`, `images_write_seller` (`lines 16–137`): `FOR ALL TO haat_app` requiring `public.haat_role() = 'admin' OR (public.haat_role() = 'seller' AND EXISTS (... s.owner_id = public.haat_uid() AND s.status = 'approved'))` in both `USING` and `WITH CHECK`.
+>   - `shipments_update_seller` (`lines 140–166`): `FOR UPDATE TO haat_app` with `admin OR (seller AND approved owner)`.
+>   - `audit_manager_insert` (`lines 169–178`): `FOR INSERT TO haat_app` with `admin OR (manager AND actor_id = public.haat_uid())`.
+>   - `GRANT UPDATE (status) ON public.sellers TO haat_app;` (`line 181`), guarded by `trg_sellers_no_self_approval` (`0001_rls.sql:57–71`).
+>   - `check_product_manager_update` + `trg_check_product_manager_update` (`lines 184–238`): gated on `current_user IN ('haat_app', 'haat_anon') AND public.haat_role() = 'manager'`, checks all 17 non-status columns including `category_id`, enforces `sellers.status = 'approved'` before changing `status` to `'active'`, both raising `ERRCODE = '42501'`.
+>   - `_haat_migrations` insert (`lines 241–243`): `INSERT INTO public._haat_migrations (name) VALUES ('0008_rls_security_hardening.sql') ON CONFLICT DO NOTHING;`.
+> - **Group 2 — CSRF, Staff Stock, Product Moderation (PARTIAL — 1 P1 regression on `DELETE`):**
+>   - `app/src/lib/rate-limit.ts:114–187` (`assertSameOriginJson`): properly rejects missing `Origin` + `Sec-Fetch-Site`, non-`same-origin` `Sec-Fetch-Site`, malformed/non-HTTP(S) `Origin`, and origin/host mismatch. (See P1 #1 below for `DELETE` regression.)
+>   - `app/src/app/api/rbac/staff-stock/route.ts:16–212`: `onHand = 0` falsy bug resolved (`desiredOnHand = parsed.data.onHand`, discriminated union `StaffStockTxResult`).
+>   - `app/src/app/api/rbac/moderate-product/route.ts:16–183`: discriminated union `ModerateProductTxResult` handles `updated` (200), `unapproved_seller` (409), `forbidden` (403), `not_found` (404), live `profiles.role` check, and `adminAuditLogs` insert.
+> - **Group 3 — Checkout, Tracking, Catalog & Seller Panel (PARTIAL — 1 P1 multi-seller tracking gap):**
+>   - `app/src/app/api/checkout/route.ts:75–358`: `assertSameOriginJson`, `consumeRateLimit`, server-side pricing from `productVariants.pricePaisa`, SKU-sorted `FOR UPDATE` stock lock checking `productStatus === "active"` & `sellerStatus === "approved"` & `onHand - reserved >= qty`, real `sellerId` shipments, `sha256(guestToken)` hash, `itemsJson` in `addressSnapshot`.
+>   - `app/src/app/[locale]/checkout/client.tsx:98–137, 372–463`: `bd-geo` division/district/upazila cascade and per-seller shipping alignment verified.
+>   - `app/src/app/[locale]/track/client.tsx:76–91` & `app/src/modules/orders/queries.ts:79–156`: status step mapping (COD vs online vs terminal), `itemsJson` parsing, and exact `sha256(guestToken)` / `sessionUserId` binding verified. (See P1 #2 below for multi-seller shipment truncation.)
+>   - `app/src/components/BagDrawer.tsx:299–305`: `href="/checkout"` via `@/i18n/routing` verified.
+>   - `app/src/components/ShopCatalog.tsx:44, 69–71` & `app/src/modules/catalog/demo-catalog.ts:52–62`: `sellerSlug` filtering aligned across static fallback and Postgres queries.
+>   - `app/src/components/ManualProductPanel.tsx:13, 135`: reuses `createSellerProductSchema` from `@/lib/seller-product-schema`.
+>   - TypeScript check (`tsc --noEmit --incremental false`) exited `0`.
+>
+> ---
+>
+> ### Remaining P0/P1 Issues
+>
+> 1. **P1 — Deleting a saved address always fails with HTTP 400 due to `Content-Type: application/json` check on bodyless `DELETE`**
+>    - **Location:** `app/src/lib/rate-limit.ts:118–123`, `app/src/app/api/account/addresses/route.ts:186–190`, `app/src/components/AccountPortal.tsx:221–223`
+>    - **Root cause:** Round 2 keeps `"DELETE"` inside `isMutating` in `assertSameOriginJson`, which rejects every `DELETE` request lacking `Content-Type: application/json`. However, `AccountPortal.tsx:221–223` sends `fetch(\`/api/account/addresses?id=${encodeURIComponent(id)}\`, { method: "DELETE" })` with no request body and no `Content-Type` header.
+>    - **Reproduction:** Sign in, visit `/account`, and click the delete icon on any saved address. `DELETE /api/account/addresses?id=...` returns HTTP `400` (`"Content-Type must be application/json"`), and the UI shows `"Could not delete address."`.
+>    - **Recommended minimal fix:** In `app/src/lib/rate-limit.ts`, exempt bodyless `DELETE` requests from the `Content-Type: application/json` requirement (HTML forms cannot issue `DELETE`, and `Origin` / `Sec-Fetch-Site: same-origin` already enforce CSRF protection), and/or pass `headers: { "Content-Type": "application/json" }` in `AccountPortal.tsx:221–223`.
+>
+> 2. **P1 — Multi-seller checkout creates N shipments, but order tracking drops shipments 2..N**
+>    - **Location:** `app/src/modules/orders/queries.ts:158–168, 201–211` and `app/src/app/[locale]/track/client.tsx:274–308` (vs `app/src/app/api/checkout/route.ts:314–328`)
+>    - **Root cause:** `api/checkout/route.ts` now creates one `shipments` row per distinct `sellerId` (each with its own `trackingNo`, `courier`, `status`, and `shippingPaisa`), but `trackOrder()` in `orders/queries.ts` still queries `.from(shipments).where(eq(shipments.orderId, orderRow.id)).limit(1)` and `OrderData` only models a single `shipment?: ShipmentRow`.
+>    - **Reproduction:** Add items from two different sellers (e.g., `Karim Handloom Collective` and `Padma Kantha Guild`) to the bag, complete checkout, and open the returned `/track?order=...&token=...` link. Postgres creates two shipment rows (`TRK-...-01-...` and `TRK-...-02-...`), but the tracking page displays only one shipment and hides the remaining seller's tracking number and status.
+>    - **Recommended minimal fix:** Query all shipments for `orderRow.id` (without `.limit(1)`), expose `shipments: ShipmentRow[]` on `OrderData` (keeping `shipment: shipments[0]` if backward compatibility is needed), and render all shipments in `TrackView`.
 
 **Dispatch Status:** `dispatched`

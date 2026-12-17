@@ -117,9 +117,11 @@ export function assertSameOriginJson(request: Request): string | null {
   // Require Origin or Sec-Fetch-Site: same-origin on mutating verbs
   const isMutating = method === "POST" || method === "PUT" || method === "PATCH" || method === "DELETE";
   if (isMutating) {
-    const contentType = request.headers.get("content-type") ?? "";
-    if (!contentType.toLowerCase().includes("application/json")) {
-      return "Content-Type must be application/json";
+    if (method !== "DELETE") {
+      const contentType = request.headers.get("content-type") ?? "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        return "Content-Type must be application/json";
+      }
     }
 
     const origin = request.headers.get("origin");

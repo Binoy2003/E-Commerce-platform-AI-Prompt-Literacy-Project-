@@ -270,39 +270,44 @@ export function TrackView({
           </section>
         </div>
 
-        {/* Shipment Tracking */}
-        {orderData.shipment && (
+        {/* Shipment Tracking (all per-seller shipments) */}
+        {orderData.shipments.length > 0 && (
           <section className="haat-glass mt-6 rounded-2xl border p-6">
             <h3 className="font-display text-lg font-medium text-ink">
               {tTrack("shipmentTracking")}
             </h3>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div>
-                <p className="text-ink-muted">{tTrack("carrier")}</p>
-                <p className="font-medium text-ink">{orderData.shipment.carrier}</p>
-              </div>
-              <div>
-                <p className="text-ink-muted">{tTrack("trackingNumber")}</p>
-                <p className="font-medium text-ink font-mono">
-                  {orderData.shipment.trackingNumber}
-                </p>
-              </div>
-              <div>
-                <p className="text-ink-muted">{tTrack("currentLocation")}</p>
-                <p className="font-medium text-ink">
-                  {orderData.shipment.currentLocation}
-                </p>
-              </div>
-              <div>
-                <p className="text-ink-muted">{tTrack("estimatedDelivery")}</p>
-                <p className="font-medium text-ink">
-                  {orderData.shipment.estimatedDelivery
-                    ? new Date(orderData.shipment.estimatedDelivery).toLocaleDateString(
-                        locale === "bn" ? "bn-BD" : "en-GB"
-                      )
-                    : "TBD"}
-                </p>
-              </div>
+            <div className="mt-4 space-y-4">
+              {orderData.shipments.map((sh) => (
+                <div
+                  key={sh.id}
+                  className="grid gap-4 rounded-xl border border-border/60 bg-surface/60 p-4 sm:grid-cols-2"
+                >
+                  <div>
+                    <p className="text-ink-muted">{tTrack("carrier")}</p>
+                    <p className="font-medium text-ink">{sh.carrier}</p>
+                  </div>
+                  <div>
+                    <p className="text-ink-muted">{tTrack("trackingNumber")}</p>
+                    <p className="font-medium text-ink font-mono">
+                      {sh.trackingNumber}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-ink-muted">{tTrack("currentLocation")}</p>
+                    <p className="font-medium text-ink">{sh.currentLocation}</p>
+                  </div>
+                  <div>
+                    <p className="text-ink-muted">{tTrack("estimatedDelivery")}</p>
+                    <p className="font-medium text-ink">
+                      {sh.estimatedDelivery
+                        ? new Date(sh.estimatedDelivery).toLocaleDateString(
+                            locale === "bn" ? "bn-BD" : "en-GB"
+                          )
+                        : "TBD"}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
         )}

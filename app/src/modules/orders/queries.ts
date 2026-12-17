@@ -56,6 +56,7 @@ export interface OrderData {
   status: string;
   createdAt: string;
   shipment?: ShipmentRow;
+  shipments: ShipmentRow[];
   payment?: PaymentRow;
 }
 
@@ -155,7 +156,7 @@ export async function trackOrder(
     }
   }
 
-  const [shipmentRow] = await rawDb
+  const shipmentRows = await rawDb
     .select({
       id: shipments.id,
       carrier: shipments.courier,
@@ -164,8 +165,17 @@ export async function trackOrder(
       estimatedDelivery: shipments.eta,
     })
     .from(shipments)
-    .where(eq(shipments.orderId, orderRow.id))
-    .limit(1);
+    .where(eq(shipments.orderId, orderRow.id));
+
+  const shipmentList: ShipmentRow[] = shipmentRows.map((s, idx) => ({
+    id: s.id,
+    number: `SHIP-${orderRow.number}-${String(idx + 1).padStart(2, "0")}`,
+    carrier: s.carrier ?? "",
+    trackingNumber: s.trackingNumber ?? "",
+    status: s.status,
+    estimatedDelivery: s.estimatedDelivery,
+    currentLocation: "Dhaka Warehouse",
+  }));
 
   const [paymentRow] = await rawDb
     .select({
@@ -198,17 +208,8 @@ export async function trackOrder(
     paymentStatus: paymentRow?.status ?? "",
     status: orderRow.status,
     createdAt: orderRow.createdAt.toISOString(),
-    shipment: shipmentRow
-      ? {
-          id: shipmentRow.id,
-          number: `SHIP-${orderRow.number}`,
-          carrier: shipmentRow.carrier ?? "",
-          trackingNumber: shipmentRow.trackingNumber ?? "",
-          status: shipmentRow.status,
-          estimatedDelivery: shipmentRow.estimatedDelivery,
-          currentLocation: "Dhaka Warehouse",
-        }
-      : undefined,
+    shipment: shipmentList[0],
+    shipments: shipmentList,
     payment: paymentRow
       ? {
           id: paymentRow.id,
