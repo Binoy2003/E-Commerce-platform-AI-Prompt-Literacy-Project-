@@ -125,23 +125,61 @@ export function assertSameOriginJson(request: Request): string | null {
     const origin = request.headers.get("origin");
     const secFetchSite = request.headers.get("sec-fetch-site");
 
+    if (!origin && secFetchSite !== "same-origin") {
+      return "Missing Origin or same-origin Sec-Fetch-Site header";
+    }
+
+    // Require Sec-Fetch-Site: same-origin whenever provided on mutating requests
+    if (secFetchSite && secFetchSite !== "same-origin") {
+      return "Sec-Fetch-Site must be same-origin for mutating requests";
+    }
+
     if (origin) {
-      const allowedOrigin = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+      let incoming: URL;
       try {
-        const incoming = new URL(origin);
-        const expected = new URL(allowedOrigin);
-        // Validate Origin against request.nextUrl.origin (or configured NEXT_PUBLIC_APP_URL)
-        if (incoming.origin !== expected.origin) {
-          return "Invalid request origin";
-        }
+        incoming = new URL(origin);
       } catch {
         return "Malformed Origin header";
       }
-    }
 
-    // Require Sec-Fetch-Site: same-origin for mutating requests
-    if (secFetchSite && secFetchSite !== "same-origin") {
-      return "Sec-Fetch-Site must be same-origin for mutating requests";
+      if (incoming.protocol !== "http:" && incoming.protocol !== "https:") {
+        return "Invalid Origin protocol";
+      }
+
+      const nextUrlOrigin = (request as { nextUrl?: { origin?: string } }).nextUrl?.origin;
+      let requestOrigin = nextUrlOrigin && nextUrlOrigin !== "null" ? nextUrlOrigin : null;
+      if (!requestOrigin && request.url) {
+        try {
+          const parsedUrl = new URL(request.url);
+          if (parsedUrl.origin !== "null") {
+            requestOrigin = parsedUrl.origin;
+          }
+        } catch {
+          requestOrigin = null;
+        }
+      }
+
+      let configuredOrigin: string | null = null;
+      if (process.env.NEXT_PUBLIC_APP_URL) {
+        try {
+          configuredOrigin = new URL(process.env.NEXT_PUBLIC_APP_URL).origin;
+        } catch {
+          configuredOrigin = null;
+        }
+      }
+
+      const allowedOrigins = new Set<string>();
+      if (requestOrigin) allowedOrigins.add(requestOrigin);
+      if (configuredOrigin) allowedOrigins.add(configuredOrigin);
+
+      if (allowedOrigins.size === 0 || !allowedOrigins.has(incoming.origin)) {
+        return "Invalid request origin";
+      }
+
+      const host = request.headers.get("host")?.trim().toLowerCase();
+      if (host && incoming.host.toLowerCase() !== host) {
+        return "Origin host mismatch";
+      }
     }
   }
 

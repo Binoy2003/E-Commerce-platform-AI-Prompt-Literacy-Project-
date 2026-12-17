@@ -10,30 +10,13 @@ import {
   PackagePlus,
 } from "lucide-react";
 import {
+  createSellerProductSchema,
   SELLER_PRODUCT_CATEGORIES,
   VERIFIED_HERO_ASSET_OPTIONS,
   VERIFIED_MACRO_ASSET_OPTIONS,
-  SELLER_PRODUCT_CATEGORY_SLUGS,
   type VerifiedHeroImage,
   type VerifiedMacroImage,
 } from "@/lib/seller-product-schema";
-import { z } from "zod";
-
-const CreateSellerProductSchema = z.object({
-  categorySlug: z.enum(SELLER_PRODUCT_CATEGORY_SLUGS),
-  titleEn: z.string().min(1).max(160),
-  titleBn: z.string().min(1).max(160),
-  descriptionEn: z.string().min(1).max(3000),
-  descriptionBn: z.string().min(1).max(3000),
-  craftOriginEn: z.string().min(1).max(120),
-  craftOriginBn: z.string().min(1).max(120),
-  priceBdt: z.string().min(1).transform((val) => Number(val)),
-  stockQty: z.string().min(1).transform((val) => Number(val)),
-  variantLabelEn: z.string().min(1).max(120),
-  variantLabelBn: z.string().min(1).max(120),
-  heroImage: z.string().url(),
-  macroImage: z.string().url(),
-});
 import { formatPaisaToBdt } from "@/lib/format";
 import { SiteHeader } from "./SiteHeader";
 import { Footer } from "./Footer";
@@ -144,8 +127,12 @@ export function ManualProductPanel({
 
     setBusy(true);
     try {
-      // Client-side schema validation
-      const result = CreateSellerProductSchema.safeParse({
+      // Client-side schema validation (shared with /api/seller/products)
+      const parsedPriceBdt =
+        priceBdt.trim() === "" ? Number.NaN : Number(priceBdt.trim());
+      const parsedStockQty =
+        stockQty.trim() === "" ? Number.NaN : Number(stockQty.trim());
+      const result = createSellerProductSchema.safeParse({
         categorySlug,
         titleEn: titleEn.trim(),
         titleBn: titleBn.trim(),
@@ -153,8 +140,8 @@ export function ManualProductPanel({
         descriptionBn: descriptionBn.trim(),
         craftOriginEn: craftOriginEn.trim(),
         craftOriginBn: craftOriginBn.trim(),
-        priceBdt: priceBdt.trim(),
-        stockQty: stockQty.trim(),
+        priceBdt: parsedPriceBdt,
+        stockQty: parsedStockQty,
         variantLabelEn: variantLabelEn.trim(),
         variantLabelBn: variantLabelBn.trim(),
         heroImage,
@@ -162,11 +149,11 @@ export function ManualProductPanel({
       });
 
       if (!result.success) {
+        const flat = result.error.flatten().fieldErrors;
         const errors: Record<string, string[]> = {};
-        result.error.errors.forEach((err) => {
-          const field = err.path.join(".");
-          errors[field] = [err.message];
-        });
+        for (const [field, msgs] of Object.entries(flat)) {
+          if (msgs && msgs.length > 0) errors[field] = msgs;
+        }
         setFieldErrors(errors);
         setErrorMsg(t("errorValidation"));
         setBusy(false);

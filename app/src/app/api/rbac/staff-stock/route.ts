@@ -13,6 +13,21 @@ const staffStockSchema = z.object({
   onHand: z.number().int().min(0).max(1_000_000),
 });
 
+type StaffStockTxResult =
+  | {
+      kind: "updated";
+      inventory: {
+        variantId: string;
+        onHand: number;
+        reserved: number;
+        lowStockThreshold: number;
+        updatedAt: Date;
+      };
+    }
+  | { kind: "forbidden"; reason: string }
+  | { kind: "not_found" }
+  | { kind: "below_reserved"; desiredOnHand: number; reserved: number };
+
 export async function POST(request: Request) {
   const originErr = assertSameOriginJson(request);
   if (originErr) {
@@ -61,7 +76,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const updated = await asUser(
+    const result = await asUser<StaffStockTxResult>(
       { userId: session.user.id, role },
       async (tx) => {
         // Verify live profile.role inside transaction so demoted JWTs cannot mutate
@@ -72,7 +87,7 @@ export async function POST(request: Request) {
           .limit(1);
 
         if (!profile || (profile.role !== "vendor_staff" && profile.role !== "admin")) {
-          throw new Error("Forbidden: role mismatch");
+          return { kind: "forbidden", reason: "Forbidden: role mismatch" };
         }
 
         // Check that the variant belongs to an approved seller the user is assigned to
@@ -88,8 +103,15 @@ export async function POST(request: Request) {
           .where(eq(productVariants.id, parsed.data.variantId))
           .limit(1);
 
-        if (!variantCheck || !variantCheck[0] || variantCheck[0].sellerStatus !== "approved") {
-          throw new Error("Forbidden: variant outside assigned seller scope");
+        if (!variantCheck[0]) {
+          return { kind: "not_found" };
+        }
+
+        if (variantCheck[0].sellerStatus !== "approved") {
+          return {
+            kind: "forbidden",
+            reason: "Forbidden: variant outside assigned seller scope",
+          };
         }
 
         // Verify vendor_staff is assigned to this seller
@@ -107,7 +129,10 @@ export async function POST(request: Request) {
             .limit(1);
 
           if (!assignment) {
-            throw new Error("Forbidden: vendor_staff not assigned to this seller");
+            return {
+              kind: "forbidden",
+              reason: "Forbidden: vendor_staff not assigned to this seller",
+            };
           }
         }
 
@@ -118,13 +143,17 @@ export async function POST(request: Request) {
           .where(eq(inventory.variantId, parsed.data.variantId))
           .limit(1);
 
-        if (!currentInventory || !currentInventory.onHand || !currentInventory.reserved) {
-          throw new Error("Variant not found");
+        if (!currentInventory) {
+          return { kind: "not_found" };
         }
 
         const desiredOnHand = parsed.data.onHand;
         if (desiredOnHand < currentInventory.reserved) {
-          throw new Error(`Cannot set onHand (${desiredOnHand}) below reserved (${currentInventory.reserved})`);
+          return {
+            kind: "below_reserved",
+            desiredOnHand,
+            reserved: currentInventory.reserved,
+          };
         }
 
         const row = await tx
@@ -139,23 +168,33 @@ export async function POST(request: Request) {
             updatedAt: inventory.updatedAt,
           });
 
-        return row[0];
+        if (!row[0]) {
+          return {
+            kind: "forbidden",
+            reason: "Forbidden: variant is outside your assigned seller inventory",
+          };
+        }
+
+        return { kind: "updated", inventory: row[0] };
       }
     );
 
-    const row = updated;
-    if (!row) {
-      return NextResponse.json(
-        {
-          title:
-            "Forbidden: variant is outside your assigned seller inventory (or does not exist)",
-          status: 403,
-        },
-        { status: 403 }
-      );
+    switch (result.kind) {
+      case "forbidden":
+        return NextResponse.json({ title: result.reason, status: 403 }, { status: 403 });
+      case "not_found":
+        return NextResponse.json({ title: "Variant not found", status: 404 }, { status: 404 });
+      case "below_reserved":
+        return NextResponse.json(
+          {
+            title: `Cannot set onHand (${result.desiredOnHand}) below reserved (${result.reserved})`,
+            status: 409,
+          },
+          { status: 409 }
+        );
+      case "updated":
+        return NextResponse.json({ inventory: result.inventory });
     }
-
-    return NextResponse.json({ inventory: row });
   } catch (err: unknown) {
     const code = (err as { code?: string } | null)?.code;
     if (code === "42501") {

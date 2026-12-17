@@ -55,6 +55,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
           categorySlug: categories.slug,
           makerEn: sellers.name,
           makerBn: sellers.nameBn,
+          sellerSlug: sellers.slug,
         })
         .from(products)
         .innerJoin(sellers, eq(sellers.id, products.sellerId))
@@ -133,6 +134,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
           craftOriginBn: p.craftOriginBn,
           makerEn: p.makerEn,
           makerBn: p.makerBn,
+          sellerSlug: p.sellerSlug,
           pricePaisa: p.basePricePaisa,
           compareAtPaisa: p.compareAtPaisa ?? undefined,
           rating: Number(p.ratingAvg),
@@ -196,6 +198,7 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
           categorySlug: categories.slug,
           makerEn: sellers.name,
           makerBn: sellers.nameBn,
+          sellerSlug: sellers.slug,
         })
         .from(products)
         .innerJoin(sellers, eq(sellers.id, products.sellerId))
@@ -274,6 +277,7 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
         craftOriginBn: row.craftOriginBn,
         makerEn: row.makerEn,
         makerBn: row.makerBn,
+        sellerSlug: row.sellerSlug,
         pricePaisa: row.basePricePaisa,
         compareAtPaisa: row.compareAtPaisa ?? undefined,
         rating: Number(row.ratingAvg),

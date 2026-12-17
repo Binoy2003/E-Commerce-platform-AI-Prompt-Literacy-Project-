@@ -5,10 +5,17 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Check, ShieldCheck, Truck } from "lucide-react";
-import { DEMO_BD_DISTRICTS } from "@/lib/bd-delivery";
-import { getUpazilasByDistrict } from "@/lib/bd-geo";
-import { estimateBdShippingPaisa } from "@/lib/format";
-import { formatPaisaToBdt, BD_FREE_SHIPPING_THRESHOLD_PAISA } from "@/lib/format";
+import {
+  getDivisions,
+  getDistrictsByDivision,
+  getUpazilasByDistrict,
+} from "@/lib/bd-geo";
+import {
+  BD_FREE_SHIPPING_THRESHOLD_PAISA,
+  estimateBdShippingPaisa,
+  formatPaisaToBdt,
+  isValidBdPhone,
+} from "@/lib/format";
 import { useBag } from "@/components/BagContext";
 
 export interface SessionUser {
@@ -28,7 +35,7 @@ export function CheckoutView({
   const tCheckout = useTranslations("checkout");
   const tBag = useTranslations("bag");
   const router = useRouter();
-  const { bag, bagSubtotal } = useBag();
+  const { bag, bagSubtotal, clearBag } = useBag();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -40,7 +47,7 @@ export function CheckoutView({
     address: "",
     postcode: "",
   });
-  const [shippingMethod, setShippingMethod] = useState("cod");
+  const [shippingMethod, setShippingMethod] = useState("standard");
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -61,11 +68,15 @@ export function CheckoutView({
     if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = tCheckout("emailRequired");
     }
-    if (!formData.phone || !/^\+?8801[3-9]\d{8}$/.test(formData.phone)) {
+    if (!formData.phone || !isValidBdPhone(formData.phone)) {
       newErrors.phone = tCheckout("phoneRequired");
     }
     if (!formData.recipientName || formData.recipientName.trim().length < 2) {
       newErrors.recipientName = tCheckout("nameRequired");
+    }
+    if (!formData.division) {
+      newErrors.division =
+        locale === "bn" ? "দয়া করে বিভাগ নির্বাচন করুন" : "Please select a division";
     }
     if (!formData.district) {
       newErrors.district = tCheckout("districtRequired");
@@ -84,23 +95,46 @@ export function CheckoutView({
     return Object.keys(newErrors).length === 0;
   }
 
-  // Calculate shipping
+  const divisions = useMemo(() => getDivisions(), []);
+  const districts = useMemo(
+    () => (formData.division ? getDistrictsByDivision(formData.division) : []),
+    [formData.division]
+  );
+  const upazilas = useMemo(
+    () =>
+      formData.division && formData.district
+        ? getUpazilasByDistrict(formData.division, formData.district)
+        : [],
+    [formData.division, formData.district]
+  );
+
+  // Align per-seller shipping calculation with BagDrawer & /api/checkout
   const shippingCost = useMemo(() => {
-    if (!formData.district || bagSubtotal >= BD_FREE_SHIPPING_THRESHOLD_PAISA) {
+    if (!formData.division || !formData.district || bag.length === 0) {
       return 0;
     }
-    const districtObj = DEMO_BD_DISTRICTS.find(
-      (d) => d.district === formData.district
-    );
-    if (!districtObj) return 0;
-    // Note: getUpazilasByDistrict(formData.district) is available for validation
     const est = estimateBdShippingPaisa(
-      districtObj.division,
-      districtObj.district,
+      formData.division,
+      formData.district,
       formData.upazila
     );
-    return est.feePaisa;
-  }, [formData.district, formData.upazila, bagSubtotal]);
+    const subtotalsBySeller = new Map<string, number>();
+    for (const item of bag) {
+      const sellerKey =
+        item.sellerSlug ?? item.product.sellerSlug ?? item.product.makerEn ?? "unknown";
+      subtotalsBySeller.set(
+        sellerKey,
+        (subtotalsBySeller.get(sellerKey) ?? 0) + item.unitPricePaisa * item.qty
+      );
+    }
+    let totalShipping = 0;
+    for (const sellerSubtotal of subtotalsBySeller.values()) {
+      if (sellerSubtotal < BD_FREE_SHIPPING_THRESHOLD_PAISA) {
+        totalShipping += est.feePaisa;
+      }
+    }
+    return totalShipping;
+  }, [bag, formData.division, formData.district, formData.upazila]);
 
   const totalWithShipping = bagSubtotal + shippingCost;
 
@@ -147,6 +181,7 @@ export function CheckoutView({
 
       setOrderNumber(data.orderNumber);
       setGuestToken(data.guestToken);
+      clearBag();
     } catch {
       setErrors({ general: tCheckout("orderError") });
     } finally {
@@ -342,19 +377,29 @@ export function CheckoutView({
                     id="division"
                     value={formData.division}
                     onChange={(e) =>
-                      setFormData((prev) => ({ ...prev, division: e.target.value }))
+                      setFormData((prev) => ({
+                        ...prev,
+                        division: e.target.value,
+                        district: "",
+                        upazila: "",
+                      }))
                     }
-                    className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+                    className={`haat-field mt-1 min-h-[44px] w-full rounded-md border ${
+                      errors.division ? "border-danger" : "border-border"
+                    } bg-bg px-3 text-sm text-ink`}
                   >
-                    <option value="">Select division</option>
-                    {Array.from(
-                      new Set(DEMO_BD_DISTRICTS.map((d) => d.division))
-                    ).map((div) => (
-                      <option key={div} value={div}>
-                        {locale === "bn" ? div : div}
+                    <option value="">
+                      {locale === "bn" ? "বিভাগ নির্বাচন করুন" : "Select division"}
+                    </option>
+                    {divisions.map((div) => (
+                      <option key={div.name_en} value={div.name_en}>
+                        {locale === "bn" ? div.name_bn : div.name_en}
                       </option>
                     ))}
                   </select>
+                  {errors.division && (
+                    <p className="mt-1 text-xs text-danger">{errors.division}</p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="district" className="block text-xs font-medium text-ink">
@@ -363,19 +408,24 @@ export function CheckoutView({
                   <select
                     id="district"
                     value={formData.district}
+                    disabled={!formData.division}
                     onChange={(e) =>
-                      setFormData((prev) => ({ ...prev, district: e.target.value }))
+                      setFormData((prev) => ({
+                        ...prev,
+                        district: e.target.value,
+                        upazila: "",
+                      }))
                     }
                     className={`haat-field mt-1 min-h-[44px] w-full rounded-md border ${
                       errors.district ? "border-danger" : "border-border"
-                    } bg-bg px-3 text-sm text-ink`}
+                    } bg-bg px-3 text-sm text-ink disabled:opacity-50`}
                   >
-                    <option value="">Select district</option>
-                    {DEMO_BD_DISTRICTS.filter(
-                      (d) => !formData.division || d.division === formData.division
-                    ).map((d) => (
-                      <option key={d.district} value={d.district}>
-                        {locale === "bn" ? d.labelBn : d.labelEn}
+                    <option value="">
+                      {locale === "bn" ? "জেলা নির্বাচন করুন" : "Select district"}
+                    </option>
+                    {districts.map((d) => (
+                      <option key={d.name_en} value={d.name_en}>
+                        {locale === "bn" ? d.name_bn : d.name_en}
                       </option>
                     ))}
                   </select>
@@ -390,20 +440,22 @@ export function CheckoutView({
                   <select
                     id="upazila"
                     value={formData.upazila}
+                    disabled={!formData.district}
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, upazila: e.target.value }))
                     }
                     className={`haat-field mt-1 min-h-[44px] w-full rounded-md border ${
                       errors.upazila ? "border-danger" : "border-border"
-                    } bg-bg px-3 text-sm text-ink`}
+                    } bg-bg px-3 text-sm text-ink disabled:opacity-50`}
                   >
-                    <option value="">Select upazila</option>
-                    {formData.district && formData.division &&
-                      getUpazilasByDistrict(formData.division, formData.district).map((u) => (
-                        <option key={u} value={u}>
-                          {u}
-                        </option>
-                      ))}
+                    <option value="">
+                      {locale === "bn" ? "উপজেলা নির্বাচন করুন" : "Select upazila"}
+                    </option>
+                    {upazilas.map((u) => (
+                      <option key={u} value={u}>
+                        {u}
+                      </option>
+                    ))}
                   </select>
                   {errors.upazila && (
                     <p className="mt-1 text-xs text-danger">{errors.upazila}</p>

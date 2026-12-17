@@ -297,7 +297,7 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
               {tBag("noSurpriseFees")}
             </p>
             <Link
-              href={`/${locale}/checkout`}
+              href="/checkout"
               onClick={() => setBagOpen(false)}
               className="haat-press mt-4 inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-fg hover:bg-primary-hover"
             >

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { asUser } from "@/db";
@@ -12,6 +12,19 @@ const moderateSchema = z.object({
   productId: z.string().uuid(),
   status: z.enum(["draft", "active", "archived"]),
 });
+
+type ModerateProductTxResult =
+  | {
+      kind: "updated";
+      product: {
+        id: string;
+        slug: string;
+        status: string;
+      };
+    }
+  | { kind: "unapproved_seller" }
+  | { kind: "forbidden" }
+  | { kind: "not_found" };
 
 export async function POST(request: Request) {
   const originErr = assertSameOriginJson(request);
@@ -61,7 +74,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const updated = await asUser(
+    const result = await asUser<ModerateProductTxResult>(
       { userId: session.user.id, role },
       async (tx) => {
         // Verify live profile.role inside transaction so demoted JWTs cannot mutate
@@ -72,7 +85,7 @@ export async function POST(request: Request) {
           .limit(1);
 
         if (!profile || (profile.role !== "manager" && profile.role !== "admin")) {
-          throw new Error("Forbidden: role mismatch");
+          return { kind: "forbidden" };
         }
 
         // Get current product to check previous status
@@ -87,7 +100,7 @@ export async function POST(request: Request) {
           .limit(1);
 
         if (!currentProduct) {
-          throw new Error("Product not found");
+          return { kind: "not_found" };
         }
 
         // Verify parent seller status === 'approved' before allowing status = 'active'
@@ -95,16 +108,11 @@ export async function POST(request: Request) {
           const [seller] = await tx
             .select({ status: sellers.status })
             .from(sellers)
-            .where(and(eq(sellers.id, currentProduct.sellerId)));
+            .where(eq(sellers.id, currentProduct.sellerId))
+            .limit(1);
 
           if (!seller || seller.status !== "approved") {
-            return NextResponse.json(
-              {
-                title: "Cannot activate product: seller workshop is not approved",
-                status: 409,
-              },
-              { status: 409 }
-            );
+            return { kind: "unapproved_seller" };
           }
         }
 
@@ -120,7 +128,9 @@ export async function POST(request: Request) {
             status: products.status,
           });
 
-        if (!product) return null;
+        if (!product) {
+          return { kind: "not_found" };
+        }
 
         await tx.insert(adminAuditLogs).values({
           actorId: session.user.id,
@@ -130,18 +140,32 @@ export async function POST(request: Request) {
           diff: { previousStatus, status: parsed.data.status },
         });
 
-        return product;
+        return { kind: "updated", product };
       }
     );
 
-    if (!updated) {
-      return NextResponse.json(
-        { title: "Product not found or not moderatable", status: 404 },
-        { status: 404 }
-      );
+    switch (result.kind) {
+      case "unapproved_seller":
+        return NextResponse.json(
+          {
+            title: "Cannot activate product: seller workshop is not approved",
+            status: 409,
+          },
+          { status: 409 }
+        );
+      case "forbidden":
+        return NextResponse.json(
+          { title: "Forbidden: manager or admin role required", status: 403 },
+          { status: 403 }
+        );
+      case "not_found":
+        return NextResponse.json(
+          { title: "Product not found or not moderatable", status: 404 },
+          { status: 404 }
+        );
+      case "updated":
+        return NextResponse.json({ product: result.product });
     }
-
-    return NextResponse.json({ product: updated });
   } catch (err: unknown) {
     const code = (err as { code?: string } | null)?.code;
     if (code === "42501") {

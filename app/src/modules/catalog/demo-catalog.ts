@@ -36,6 +36,7 @@ export interface DemoProduct {
   craftOriginBn: string;
   makerEn: string;
   makerBn: string;
+  sellerSlug?: string;
   pricePaisa: number;
   compareAtPaisa?: number;
   rating: number;
@@ -48,7 +49,19 @@ export interface DemoProduct {
   variants: DemoVariant[];
 }
 
-export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
+const SELLER_SLUG_BY_MAKER: Record<string, string> = {
+  "Karim Handloom Collective": "karim-handloom-tangail",
+  "Padma Kantha Guild": "padma-kantha-jessore",
+  "Banik Brass Workshop": "banik-brass-dhamrai",
+};
+
+function withSellerSlug(product: DemoProduct): DemoProduct {
+  return product.sellerSlug
+    ? product
+    : { ...product, sellerSlug: SELLER_SLUG_BY_MAKER[product.makerEn] };
+}
+
+const RAW_FLAGSHIP_PRODUCTS: DemoProduct[] = [
   {
     id: "91111111-1111-4111-8111-111111111111",
     slug: "tangail-kora-indigo-jamdani-saree",
@@ -418,9 +431,12 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
   },
 ];
 
+export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] =
+  RAW_FLAGSHIP_PRODUCTS.map(withSellerSlug);
+
 export const ALL_DEMO_PRODUCTS: DemoProduct[] = [
   ...FLAGSHIP_DEMO_PRODUCTS,
-  ...EXPANDED_DEMO_PRODUCTS,
+  ...EXPANDED_DEMO_PRODUCTS.map(withSellerSlug),
 ];
 
 export const DEMO_CATEGORIES: DemoCategory[] = [

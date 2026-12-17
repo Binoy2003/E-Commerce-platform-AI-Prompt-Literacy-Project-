@@ -1,8 +1,10 @@
 import "server-only";
-import { eq, and } from "drizzle-orm";
-import { asUser } from "@/db";
-import { orders, shipments, payments } from "@/db/schema";
+import { and, eq, or } from "drizzle-orm";
 import crypto from "node:crypto";
+import { auth } from "@/lib/auth";
+// eslint-disable-next-line no-restricted-imports -- Guest order tracking requires rawDb with strict orderNumber + sha256(guestToken) / session userId binding
+import { rawDb } from "@/db/raw";
+import { orders, shipments, payments } from "@/db/schema";
 
 export interface OrderItemRow {
   id: string;
@@ -44,7 +46,7 @@ export interface OrderData {
   upazila: string;
   address: string;
   postcode: string;
-  items: OrderItemRow[]; // From addressSnapshot.items if present (or [])
+  items: OrderItemRow[];
   subtotalPaisa: number;
   shippingPaisa: number;
   totalPaisa: number;
@@ -57,115 +59,163 @@ export interface OrderData {
   payment?: PaymentRow;
 }
 
+interface RawSnapshotItem {
+  id?: string;
+  productId?: string;
+  productSlug?: string;
+  productTitleEn?: string;
+  productTitleBn?: string;
+  titleEn?: string;
+  titleBn?: string;
+  sku?: string;
+  quantity?: number;
+  unitPricePaisa?: number;
+}
+
 /**
- * Track an order by order number and guest token
+ * Track an order by order number and guest token (or authenticated order owner).
+ * Uses rawDb with strict orderNumber + sha256(guestToken) / session userId binding.
  */
 export async function trackOrder(
   orderNumber: string,
   guestToken: string
 ): Promise<OrderData | null> {
-  return asUser({ userId: "track", role: "customer" }, async (tx) => {
-    // Use sha256 hash for guestToken matching (stored as guestTokenHash)
+  const cleanOrderNumber = orderNumber.trim();
+  const cleanToken = guestToken.trim();
+  if (!cleanOrderNumber) return null;
+
+  const session = await auth();
+  const sessionUserId = session?.user?.id ?? null;
+
+  if (!cleanToken && !sessionUserId) {
+    return null;
+  }
+
+  const accessPredicates = [];
+  if (cleanToken) {
     const guestTokenHash = crypto
       .createHash("sha256")
-      .update(guestToken)
+      .update(cleanToken)
       .digest("hex");
+    accessPredicates.push(eq(orders.guestTokenHash, guestTokenHash));
+  }
+  if (sessionUserId) {
+    accessPredicates.push(eq(orders.userId, sessionUserId));
+  }
 
-    const [orderRow] = await tx
-      .select({
-        id: orders.id,
-        number: orders.number,
-        guestEmail: orders.guestEmail,
-        addressSnapshot: orders.addressSnapshot,
-        subtotalPaisa: orders.subtotalPaisa,
-        shippingPaisa: orders.shippingPaisa,
-        totalPaisa: orders.totalPaisa,
-        status: orders.status,
-        createdAt: orders.createdAt,
-      })
-      .from(orders)
-      .where(
-        and(
-          eq(orders.number, orderNumber),
-          eq(orders.guestTokenHash, guestTokenHash)
-        )
-      )
-      .limit(1);
+  const accessFilter =
+    accessPredicates.length === 1
+      ? accessPredicates[0]!
+      : or(...accessPredicates);
 
-    if (!orderRow) return null;
+  const [orderRow] = await rawDb
+    .select({
+      id: orders.id,
+      number: orders.number,
+      guestEmail: orders.guestEmail,
+      addressSnapshot: orders.addressSnapshot,
+      subtotalPaisa: orders.subtotalPaisa,
+      shippingPaisa: orders.shippingPaisa,
+      totalPaisa: orders.totalPaisa,
+      status: orders.status,
+      createdAt: orders.createdAt,
+    })
+    .from(orders)
+    .where(and(eq(orders.number, cleanOrderNumber), accessFilter))
+    .limit(1);
 
-    const addressSnapshot = orderRow.addressSnapshot as Record<string, string> | null;
-    const buyerEmail = orderRow.guestEmail;
+  if (!orderRow) return null;
 
-    // Read items from addressSnapshot.itemsJson if present (or [])
-    let itemsFromSnapshot: OrderItemRow[] = [];
-    if (addressSnapshot?.itemsJson) {
-      try {
-        itemsFromSnapshot = JSON.parse(addressSnapshot.itemsJson) as OrderItemRow[];
-      } catch {
-        itemsFromSnapshot = [];
+  const addressSnapshot = orderRow.addressSnapshot as Record<string, string> | null;
+
+  let items: OrderItemRow[] = [];
+  if (addressSnapshot?.itemsJson) {
+    try {
+      const parsed = JSON.parse(addressSnapshot.itemsJson) as unknown;
+      if (Array.isArray(parsed)) {
+        items = (parsed as RawSnapshotItem[]).map((item) => {
+          const sku = item.sku ?? "";
+          const slugFallback = item.productSlug ?? sku;
+          const titleEn = item.productTitleEn ?? item.titleEn ?? slugFallback;
+          const titleBn = item.productTitleBn ?? item.titleBn ?? titleEn;
+          return {
+            id: item.id ?? sku,
+            productId: item.productId ?? "",
+            productSlug: item.productSlug ?? "",
+            productTitleEn: titleEn,
+            productTitleBn: titleBn,
+            sku,
+            quantity: Number(item.quantity ?? 1),
+            unitPricePaisa: Number(item.unitPricePaisa ?? 0),
+          };
+        });
       }
+    } catch {
+      items = [];
     }
-    const items: OrderItemRow[] = itemsFromSnapshot;
+  }
 
-    const [shipmentRow] = await tx
-      .select({
-        id: shipments.id,
-        carrier: shipments.courier,
-        trackingNumber: shipments.trackingNo,
-        status: shipments.status,
-        estimatedDelivery: shipments.eta,
-      })
-      .from(shipments)
-      .where(eq(shipments.orderId, orderRow.id))
-      .limit(1);
+  const [shipmentRow] = await rawDb
+    .select({
+      id: shipments.id,
+      carrier: shipments.courier,
+      trackingNumber: shipments.trackingNo,
+      status: shipments.status,
+      estimatedDelivery: shipments.eta,
+    })
+    .from(shipments)
+    .where(eq(shipments.orderId, orderRow.id))
+    .limit(1);
 
-    const [paymentRow] = await tx
-      .select({
-        id: payments.id,
-        method: payments.provider,
-        status: payments.status,
-        amountPaisa: payments.amountPaisa,
-      })
-      .from(payments)
-      .where(eq(payments.orderId, orderRow.id))
-      .limit(1);
+  const [paymentRow] = await rawDb
+    .select({
+      id: payments.id,
+      method: payments.provider,
+      status: payments.status,
+      amountPaisa: payments.amountPaisa,
+    })
+    .from(payments)
+    .where(eq(payments.orderId, orderRow.id))
+    .limit(1);
 
-    return {
-      id: orderRow.id,
-      number: orderRow.number,
-      buyerEmail: buyerEmail ?? "guest@haat.demo",
-      recipientName: (addressSnapshot?.recipientName as string) ?? "Guest",
-      phone: (addressSnapshot?.phone as string) ?? "",
-      division: (addressSnapshot?.division as string) ?? "",
-      district: (addressSnapshot?.district as string) ?? "",
-      upazila: (addressSnapshot?.upazila as string) ?? "",
-      address: (addressSnapshot?.address as string) ?? "",
-      postcode: (addressSnapshot?.postcode as string) ?? "",
-      items,
-      subtotalPaisa: orderRow.subtotalPaisa,
-      shippingPaisa: orderRow.shippingPaisa,
-      totalPaisa: orderRow.totalPaisa,
-      shippingMethod: "", // Not stored in orders table
-      paymentMethod: "", // Not stored in orders table
-      paymentStatus: "", // Not stored in orders table
-      status: orderRow.status,
-      createdAt: orderRow.createdAt.toISOString(),
-      shipment: shipmentRow ? {
-        id: shipmentRow.id,
-        number: `SHIP-${orderRow.number}`,
-        carrier: shipmentRow.carrier ?? "",
-        trackingNumber: shipmentRow.trackingNumber ?? "",
-        status: shipmentRow.status,
-        estimatedDelivery: shipmentRow.estimatedDelivery,
-        currentLocation: "Dhaka Warehouse",
-      } : undefined,
-      payment: paymentRow ? {
-        id: paymentRow.id,
-        method: paymentRow.method,
-        status: paymentRow.status,
-        amountPaisa: paymentRow.amountPaisa,
-      } : undefined,
-    } as OrderData;
-  });
+  return {
+    id: orderRow.id,
+    number: orderRow.number,
+    buyerEmail: orderRow.guestEmail ?? session?.user?.email ?? "",
+    recipientName: addressSnapshot?.recipientName ?? "Guest",
+    phone: addressSnapshot?.phone ?? "",
+    division: addressSnapshot?.division ?? "",
+    district: addressSnapshot?.district ?? "",
+    upazila: addressSnapshot?.upazila ?? "",
+    address: addressSnapshot?.address ?? "",
+    postcode: addressSnapshot?.postcode ?? "",
+    items,
+    subtotalPaisa: orderRow.subtotalPaisa,
+    shippingPaisa: orderRow.shippingPaisa,
+    totalPaisa: orderRow.totalPaisa,
+    shippingMethod: addressSnapshot?.shippingMethod ?? "standard",
+    paymentMethod: paymentRow?.method ?? "",
+    paymentStatus: paymentRow?.status ?? "",
+    status: orderRow.status,
+    createdAt: orderRow.createdAt.toISOString(),
+    shipment: shipmentRow
+      ? {
+          id: shipmentRow.id,
+          number: `SHIP-${orderRow.number}`,
+          carrier: shipmentRow.carrier ?? "",
+          trackingNumber: shipmentRow.trackingNumber ?? "",
+          status: shipmentRow.status,
+          estimatedDelivery: shipmentRow.estimatedDelivery,
+          currentLocation: "Dhaka Warehouse",
+        }
+      : undefined,
+    payment: paymentRow
+      ? {
+          id: paymentRow.id,
+          method: paymentRow.method,
+          status: paymentRow.status,
+          amountPaisa: paymentRow.amountPaisa,
+        }
+      : undefined,
+  };
 }

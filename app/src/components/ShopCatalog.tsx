@@ -67,10 +67,7 @@ export function ShopCatalog({
     
     // Filter by maker if specified
     if (makerSlug && makerSlug !== "all") {
-      result = result.filter((p) => {
-        const maker = locale === "bn" ? p.makerBn : p.makerEn;
-        return maker.toLowerCase().includes(makerSlug.toLowerCase());
-      });
+      result = result.filter((p) => p.sellerSlug === makerSlug);
     }
     
     // Sort results
@@ -89,7 +86,7 @@ export function ShopCatalog({
     });
     
     return result;
-  }, [products, categorySlug, makerSlug, sortBy, query, locale]);
+  }, [products, categorySlug, makerSlug, sortBy, query]);
   
   const visible = filtered.slice(0, visibleCount);
 
@@ -230,6 +227,7 @@ export function ShopCatalog({
               type="button"
               onClick={() => {
                 setCategorySlug("all");
+                setMakerSlug("all");
                 setQuery("");
                 setVisibleCount(PAGE_SIZE);
               }}

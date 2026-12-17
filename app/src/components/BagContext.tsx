@@ -21,6 +21,7 @@ const BagItemSchema = z.object({
     titleBn: z.string(),
     altEn: z.string(),
     altBn: z.string(),
+    sellerSlug: z.string().optional(),
     variants: z.array(
       z.object({
         sku: z.string(),
@@ -63,6 +64,7 @@ interface BagContextValue {
   addToBag: (product: DemoProduct, variantIdx?: number) => boolean;
   updateBagQty: (sku: string, delta: number) => void;
   removeFromBag: (sku: string) => void;
+  clearBag: () => void;
 }
 
 const STORAGE_KEY = "haat-bag-v1";
@@ -140,7 +142,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
           maxStock: variant.stockCount,
           qty: 1,
           sellerName: product.makerEn,
-          sellerSlug: product.slug.includes("-") ? product.slug.split("-")[0] : undefined,
+          sellerSlug: product.sellerSlug ?? product.makerEn,
         },
       ];
     });
@@ -164,6 +166,10 @@ export function BagProvider({ children }: { children: ReactNode }) {
     setBag((prev) => prev.filter((item) => item.sku !== sku));
   }, []);
 
+  const clearBag = useCallback(() => {
+    setBag([]);
+  }, []);
+
   const bagCount = useMemo(
     () => bag.reduce((sum, item) => sum + item.qty, 0),
     [bag]
@@ -185,8 +191,9 @@ export function BagProvider({ children }: { children: ReactNode }) {
       addToBag,
       updateBagQty,
       removeFromBag,
+      clearBag,
     }),
-    [bag, bagCount, bagSubtotal, bagOpen, deliveryIdx, addToBag, updateBagQty, removeFromBag]
+    [bag, bagCount, bagSubtotal, bagOpen, deliveryIdx, addToBag, updateBagQty, removeFromBag, clearBag]
   );
 
   return <BagContext.Provider value={value}>{children}</BagContext.Provider>;

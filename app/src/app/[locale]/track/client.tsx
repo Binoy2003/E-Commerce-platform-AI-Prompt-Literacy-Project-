@@ -1,18 +1,39 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Clock, Package, Truck, XCircle } from "lucide-react";
+import { CheckCircle2, Clock, Package, RotateCcw, Truck, XCircle } from "lucide-react";
 import { formatPaisaToBdt } from "@/lib/format";
 import type { OrderData } from "@/modules/orders/queries";
 
 const STATUS_STEPS = [
-  { key: "pending", labelEn: "Order Placed", labelBn: "অর্ডার করা হয়েছে", icon: Clock },
-  { key: "confirmed", labelEn: "Confirmed", labelBn: "নিশ্চিত হয়েছে", icon: CheckCircle2 },
+  { key: "pending_payment", labelEn: "Pending Payment", labelBn: "পেমেন্ট অপেক্ষমাণ", icon: Clock },
+  { key: "paid", labelEn: "Paid", labelBn: "পেমেন্ট সম্পন্ন", icon: CheckCircle2 },
+  { key: "cod_confirmed", labelEn: "COD Confirmed", labelBn: "COD নিশ্চিত", icon: CheckCircle2 },
   { key: "processing", labelEn: "Processing", labelBn: "প্রক্রিয়াজাত হচ্ছে", icon: Package },
   { key: "shipped", labelEn: "Shipped", labelBn: "পরিবহনে", icon: Truck },
   { key: "delivered", labelEn: "Delivered", labelBn: "পৌঁছে গেছে", icon: CheckCircle2 },
   { key: "cancelled", labelEn: "Cancelled", labelBn: "বাতিল হয়েছে", icon: XCircle },
+  { key: "refunded", labelEn: "Refunded", labelBn: "রিফান্ড হয়েছে", icon: RotateCcw },
 ] as const;
+
+function formatShippingMethodLabel(method: string, locale: "en" | "bn"): string {
+  if (method === "standard" || !method) {
+    return locale === "bn" ? "স্ট্যান্ডার্ড ডেলিভারি" : "Standard Delivery";
+  }
+  return method;
+}
+
+function formatPaymentLabel(method: string, status: string, locale: "en" | "bn"): string {
+  const methodLabel =
+    method === "cod"
+      ? locale === "bn"
+        ? "ওপেন-বক্স ক্যাশ অন ডেলিভারি"
+        : "Open-Box Cash on Delivery"
+      : method === "sslcommerz"
+        ? "SSLCommerz"
+        : method || (locale === "bn" ? "অজানা" : "N/A");
+  return status ? `${methodLabel} (${status})` : methodLabel;
+}
 
 export function TrackView({
   locale,
@@ -52,9 +73,22 @@ export function TrackView({
     );
   }
 
-  const currentStepIndex = STATUS_STEPS.findIndex(
+  const isTerminal =
+    orderData.status === "cancelled" || orderData.status === "refunded";
+  const isCodOrder =
+    orderData.status === "cod_confirmed" || orderData.paymentMethod === "cod";
+  const timelineSteps = isTerminal
+    ? STATUS_STEPS.filter((s) => s.key === orderData.status)
+    : STATUS_STEPS.filter(
+        (s) =>
+          s.key !== "cancelled" &&
+          s.key !== "refunded" &&
+          (isCodOrder ? s.key !== "paid" : s.key !== "cod_confirmed")
+      );
+  const currentStepIndex = timelineSteps.findIndex(
     (s) => s.key === orderData.status
   );
+  const activeStatusMeta = STATUS_STEPS.find((s) => s.key === orderData.status);
 
   return (
     <div className="min-h-screen bg-bg text-ink pb-16">
@@ -86,16 +120,21 @@ export function TrackView({
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
                   orderData.status === "delivered"
                     ? "bg-success/10 text-success"
-                    : orderData.status === "cancelled"
-                    ? "bg-danger/10 text-danger"
-                    : orderData.status === "shipped" || orderData.status === "processing"
-                    ? "bg-primary/10 text-primary"
-                    : "bg-warning/10 text-warning"
+                    : orderData.status === "cancelled" || orderData.status === "refunded"
+                      ? "bg-danger/10 text-danger"
+                      : orderData.status === "shipped" ||
+                          orderData.status === "processing" ||
+                          orderData.status === "paid" ||
+                          orderData.status === "cod_confirmed"
+                        ? "bg-primary/10 text-primary"
+                        : "bg-warning/10 text-warning"
                 }`}
               >
-                {locale === "bn"
-                  ? STATUS_STEPS.find((s) => s.key === orderData.status)?.labelBn
-                  : STATUS_STEPS.find((s) => s.key === orderData.status)?.labelEn}
+                {activeStatusMeta
+                  ? locale === "bn"
+                    ? activeStatusMeta.labelBn
+                    : activeStatusMeta.labelEn
+                  : orderData.status}
               </span>
             </div>
           </div>
@@ -103,8 +142,8 @@ export function TrackView({
           {/* Timeline */}
           <div className="mt-8">
             <div className="flex items-center justify-between">
-              {STATUS_STEPS.map((step, idx) => {
-                const isCompleted = idx <= currentStepIndex;
+              {timelineSteps.map((step, idx) => {
+                const isCompleted = !isTerminal && idx <= currentStepIndex;
                 const Icon = step.icon;
 
                 return (
@@ -114,9 +153,11 @@ export function TrackView({
                   >
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-full border-2 ${
-                        isCompleted
-                          ? "border-primary bg-primary text-primary-fg"
-                          : "border-border bg-bg text-ink-muted"
+                        isTerminal
+                          ? "border-danger bg-danger text-primary-fg"
+                          : isCompleted
+                            ? "border-primary bg-primary text-primary-fg"
+                            : "border-border bg-bg text-ink-muted"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
@@ -124,12 +165,12 @@ export function TrackView({
                     <div className="text-center">
                       <p
                         className={`text-xs font-medium ${
-                          isCompleted ? "text-ink" : "text-ink-muted"
+                          isTerminal || isCompleted ? "text-ink" : "text-ink-muted"
                         }`}
                       >
                         {locale === "bn" ? step.labelBn : step.labelEn}
                       </p>
-                      {idx < STATUS_STEPS.length - 1 && (
+                      {idx < timelineSteps.length - 1 && (
                         <div
                           className={`mt-1 h-0.5 w-full ${
                             isCompleted ? "bg-primary" : "bg-border"
@@ -216,17 +257,13 @@ export function TrackView({
               <div className="border-t border-border pt-3">
                 <p className="text-ink-muted">{tTrack("shippingMethod")}</p>
                 <p className="font-medium text-ink">
-                  {locale === "bn"
-                    ? orderData.shippingMethod
-                    : orderData.shippingMethod}
+                  {formatShippingMethodLabel(orderData.shippingMethod, locale)}
                 </p>
               </div>
               <div className="border-t border-border pt-3">
                 <p className="text-ink-muted">{tTrack("paymentMethod")}</p>
                 <p className="font-medium text-ink">
-                  {locale === "bn"
-                    ? orderData.paymentMethod
-                    : orderData.paymentMethod}
+                  {formatPaymentLabel(orderData.paymentMethod, orderData.paymentStatus, locale)}
                 </p>
               </div>
             </div>
