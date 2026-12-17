@@ -379,3 +379,13 @@
 > done
 
 **Outcome:** Device login (`task-26`) completed and switched active `gh` account to `SHTasin` (alongside `hacksawn`); post-commit auto-push succeeded, pushing `feat/p1-5-complete-assets` (40 commits, `05f2c08`) to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`.
+
+---
+
+### P-037 · 2026-12-17 08:24 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Neon (Medium)` · Session `8631d7a0-d8d4-402c-90c8-0d3647fef6ef`
+
+**Prompt (verbatim):**
+
+> im running out of tokens very fast... you make sure that i should spend less token without losing the quality of the work... can you do that for me? and also reminder that i have told you to use opencode deepseek model and cline free best models to do your task as sub agents. did you remember that? 
+
+**Outcome:** Confirmed **Token-Saver Mode (`P-033`)** and the verified host external-worker chain (`app/scripts/run-opencode-qwen-colab.sh` → `app/scripts/run-opencode-deepseek.sh` → `app/scripts/run-cline-free.sh`, run outside sandbox per `L-015`) are active in `AGENTS.md` and `HANDOFF.md`. Outlined the exact zero-quality-loss token-saving rules I will enforce (offload coding/scaffolding/tests/docs to free external workers, bounded file reads, terse replies, single clean-session merge-gate per feature/PR) plus quick user-side tips (`/compact` and fresh chats per feature).
