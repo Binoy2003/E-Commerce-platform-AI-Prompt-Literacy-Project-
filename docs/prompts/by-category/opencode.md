@@ -6,55 +6,55 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 9
+- **Entries in this file:** 10
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 9
-- **Entry IDs:** — (human) · SA-128 – SA-180 (delegated)
-- **Share of all prompts:** 9 / 293
-- **Generated:** 2026-12-17 13:47 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 10
+- **Entry IDs:** — (human) · SA-128 – SA-201 (delegated)
+- **Share of all prompts:** 10 / 296
+- **Generated:** 2026-12-17 14:00 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 9** — 0 human (`P-NNN`) + 9 delegated (`SA-NNN`)
+**Total entries: 10** — 0 human (`P-NNN`) + 10 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 9 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 10 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 9 |
+| `opencode/deepseek-v4.1-flash-free` | 10 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 9 |
+| `OpenCode` | 10 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1)` | 9 |
+| `OpenCode CLI (opencode v2.5.1)` | 10 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 9 |
+| `Default` | 10 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 8 |
-| `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 1 |
+| `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 2 |
 
 ## Human Prompts (`P-NNN`) — 0
 
@@ -62,7 +62,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 9
+## Delegated Prompts (`SA-NNN`) — 10
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -220,5 +220,28 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 2) FALLBACK & QUERIES: Update app/src/modules/catalog/demo-catalog.ts & demo-catalog-expanded.ts so static fallback products also include 3–4 matching variants per product (matching DB). Verify queries.ts returns all variants ordered cleanly with stock.
 > 3) UI (MODAL + PDP + BAG): Inspect VisualDemoStorefront.tsx, ShopCatalog.tsx, and ProductDetailView.tsx. Ensure every product quick-view modal AND the dedicated PDP (/products/[slug]) renders interactive variant chips (showing color swatch / size / weight / finish), updates the displayed BDT price & stock count dynamically when clicked, and adds the selected variantId + variant label to the Bag drawer! Also allow adding multiple variants in ManualProductPanel.tsx if simple/clean.
 > 4) VERIFY: Add/update unit tests, run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `quota_exhausted (exit 42 -> failover to Cline CLI free)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-201`)
+
+### SA-201 · 2026-12-17 13:57 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-fix-ts-checkout) · Target: `worktree:p1-5-fix-ts-checkout`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL 30 TypeScript errors (and 1 lint warning in ManualProductPanel.tsx) reported by 'cd app && pnpm typecheck' after the /checkout + /track + Bag + Catalog update:
+> 1) Inspect app/src/db/schema.ts, app/src/db/index.ts (asAnon, asUser, etc.), app/src/lib/bd-geo.ts (for districts/upazilas), and app/src/components/BagContext.tsx (BagItem type).
+> 2) Fix all TypeScript errors in:
+>    - app/src/app/api/checkout/route.ts (use real schema.ts tables/columns: orders, shipments, payments, crypto.randomUUID(), asUser/asAnon, sql`${inventory.reserved} + ...` or real columns; store line items in orders.items or shipments/orders columns that actually exist in schema.ts)
+>    - app/src/modules/orders/queries.ts (use real schema.ts columns for orders, shipments, payments, products)
+>    - app/src/app/[locale]/checkout/client.tsx & page.tsx (use bd-geo.ts or bd-delivery.ts real exports, fix guestToken null check and SessionUser email type)
+>    - app/src/app/[locale]/track/page.tsx & client.tsx (align OrderData types)
+>    - app/src/components/BagDrawer.tsx (import BagItem from BagContext)
+>    - app/src/components/panels/SellerPanel.tsx (null-check data.seller)
+>    - app/src/modules/catalog/queries.ts (fix line 106 type error)
+>    - app/src/components/ManualProductPanel.tsx (remove unused 'user' warning)
+> 3) Verify: cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run MUST ALL EXIT 0. Do NOT edit docs/prompts/PROMPTS_LOG.md.
 
 **Dispatch Status:** `quota_exhausted (exit 42 -> failover to Cline CLI free)`

@@ -3850,3 +3850,50 @@
 > 4) VERIFY: Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls. Do NOT edit docs/prompts/PROMPTS_LOG.md.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-200 · 2026-12-17 13:55 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-qwen-ux-fixes) · Target: `worktree:p1-5-qwen-ux-fixes`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL remaining P1 and P2 real-world e-commerce UX, Bag, Catalog, Checkout/Order, and Panel bugs found by Bug Finder & Feature Finder:
+> 1) CATALOG & FALLBACK (queries.ts):
+>    - In getFeaturedStorefrontProducts() and getStorefrontProductBySlug(): NEVER fall back to static ALL_DEMO_PRODUCTS when Postgres succeeds with 0 rows (drafted/archived products must stay hidden!). Only fall back inside catch or when SKIP_ENV_VALIDATION==='1'.
+>    - Order products by desc(products.isFeatured), desc(products.createdAt) so newly created products via ManualProductPanel appear immediately on page 1.
+>    - Select productVariants.compareAtPaisa on DemoVariant and fix compareAtPaisa comparison in ProductDetailView.tsx & ProductQuickViewModal.tsx.
+> 2) BAG & CHECKOUT REAL-WORLD FLOW (BagContext.tsx, BagDrawer.tsx, messages/{en,bn}.json, new /[locale]/checkout):
+>    - In BagContext.tsx: validate localStorage hydration with Zod (finite non-negative unitPricePaisa, integer qty >= 1 clamped to maxStock, valid heroImage); return false from addToBag() when qty >= maxStock so callers don't show fake 'Added' feedback; track sellerName & sellerSlug on BagItem.
+>    - In BagDrawer.tsx: add a working BD District selector inside the drawer, compute per-seller shipping + ৳2,500 per-seller free-shipping progress, fix hardcoded 'Estimated Dhaka delivery' copy in en.json/bn.json to 'Estimated delivery', and point the Checkout CTA to /[locale]/checkout.
+>    - Build a clean, real-world /[locale]/checkout page (app/src/app/[locale]/checkout/page.tsx + client CheckoutView.tsx + POST /api/checkout route) that supports Guest & Signed-in checkout with BD district/upazila/address/phone validation, payment selector (Open-Box COD, bKash/SSLCommerz Sandbox, Stripe Test), server-side re-pricing from Postgres, transactional stock decrement + order/shipment/payment creation, and redirects to /[locale]/track?order=<orderNumber>&token=<guestToken>.
+>    - Build /[locale]/track (app/src/app/[locale]/track/page.tsx) showing order status timeline & items!
+> 3) STOREFRONT, SHOP, MAKERS & PANELS:
+>    - In ShopCatalog.tsx: support ?category= and ?maker= URL query params, add Sort selector (featured, price_asc, price_desc, rating), reset visibleCount on clearSearch, show 'Out of stock' when !hasStock, and lazy-mount macro images on hover/focus.
+>    - In MakersDirectory.tsx & SellerPanel.tsx: link 'View Shop' to /shop?maker=<slug>.
+>    - In app/src/app/[locale]/seller/products/new/page.tsx & ManualProductPanel.tsx: render shared <SiteHeader active='panel' /> for both states, remove bespoke header + dead !isPublisher branch, run createSellerProductSchema.safeParse client-side before fetch, and fall back to titleEn || titleBn in preview.
+>    - In app/src/modules/rbac/queries.ts & AdminPanel.tsx: when role==='admin', let getSellerDashboard & getVendorStaffDashboard show all workshops/inventory; prepend newly created AdminAuditRow in AdminPanel immediately after role update.
+>    - In VisualDemoStorefront.tsx & page.tsx: ensure mobile bottom nav doesn't overlap Footer (pb-20 md:pb-0 on outer wrapper).
+> 4) VERIFY: Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-201 · 2026-12-17 13:57 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-fix-ts-checkout) · Target: `worktree:p1-5-fix-ts-checkout`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL 30 TypeScript errors (and 1 lint warning in ManualProductPanel.tsx) reported by 'cd app && pnpm typecheck' after the /checkout + /track + Bag + Catalog update:
+> 1) Inspect app/src/db/schema.ts, app/src/db/index.ts (asAnon, asUser, etc.), app/src/lib/bd-geo.ts (for districts/upazilas), and app/src/components/BagContext.tsx (BagItem type).
+> 2) Fix all TypeScript errors in:
+>    - app/src/app/api/checkout/route.ts (use real schema.ts tables/columns: orders, shipments, payments, crypto.randomUUID(), asUser/asAnon, sql`${inventory.reserved} + ...` or real columns; store line items in orders.items or shipments/orders columns that actually exist in schema.ts)
+>    - app/src/modules/orders/queries.ts (use real schema.ts columns for orders, shipments, payments, products)
+>    - app/src/app/[locale]/checkout/client.tsx & page.tsx (use bd-geo.ts or bd-delivery.ts real exports, fix guestToken null check and SessionUser email type)
+>    - app/src/app/[locale]/track/page.tsx & client.tsx (align OrderData types)
+>    - app/src/components/BagDrawer.tsx (import BagItem from BagContext)
+>    - app/src/components/panels/SellerPanel.tsx (null-check data.seller)
+>    - app/src/modules/catalog/queries.ts (fix line 106 type error)
+>    - app/src/components/ManualProductPanel.tsx (remove unused 'user' warning)
+> 3) Verify: cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run MUST ALL EXIT 0. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `quota_exhausted (exit 42 -> failover to Cline CLI free)`

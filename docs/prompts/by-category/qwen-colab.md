@@ -6,54 +6,54 @@
 
 - **Category:** Qwen Colab (Tier-0)
 - **Harness tag:** `Qwen`
-- **Entries in this file:** 6
+- **Entries in this file:** 7
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 6
-- **Entry IDs:** — (human) · SA-100 – SA-199 (delegated)
-- **Share of all prompts:** 6 / 293
-- **Generated:** 2026-12-17 13:47 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 7
+- **Entry IDs:** — (human) · SA-100 – SA-200 (delegated)
+- **Share of all prompts:** 7 / 296
+- **Generated:** 2026-12-17 14:00 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 6** — 0 human (`P-NNN`) + 6 delegated (`SA-NNN`)
+**Total entries: 7** — 0 human (`P-NNN`) + 7 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 6 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 7 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 6 |
+| `colab/qwen3.5-35b-a3b-int4` | 7 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Qwen` | 6 |
+| `Qwen` | 7 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 6 |
+| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 7 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 6 |
+| `Default` | 7 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 4 |
+| `completed (exit 0)` | 5 |
 | `completed (exit 1)` | 1 |
 | `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)` | 1 |
 
@@ -63,7 +63,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 6
+## Delegated Prompts (`SA-NNN`) — 7
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -154,5 +154,33 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - In app/src/modules/rbac/queries.ts: gate devEmailInbox query in getSupportDashboard() behind assertSafeRuntimeMode().
 > 3) PLAN & TRACKERS: Update docs/plan/06-data-model.md, 07-api-and-rls.md, 08-sitemap-and-ia.md, docs/trackers/TODO.md, and docs/trackers/REMAINING.md to accurately mark implemented vs planned tables/APIs/pages and add multi-variant ManualProductPanel, /checkout, DB cart sync, and /admin staff assignment to the backlog.
 > 4) VERIFY: Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-200`)
+
+### SA-200 · 2026-12-17 13:55 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-qwen-ux-fixes) · Target: `worktree:p1-5-qwen-ux-fixes`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL remaining P1 and P2 real-world e-commerce UX, Bag, Catalog, Checkout/Order, and Panel bugs found by Bug Finder & Feature Finder:
+> 1) CATALOG & FALLBACK (queries.ts):
+>    - In getFeaturedStorefrontProducts() and getStorefrontProductBySlug(): NEVER fall back to static ALL_DEMO_PRODUCTS when Postgres succeeds with 0 rows (drafted/archived products must stay hidden!). Only fall back inside catch or when SKIP_ENV_VALIDATION==='1'.
+>    - Order products by desc(products.isFeatured), desc(products.createdAt) so newly created products via ManualProductPanel appear immediately on page 1.
+>    - Select productVariants.compareAtPaisa on DemoVariant and fix compareAtPaisa comparison in ProductDetailView.tsx & ProductQuickViewModal.tsx.
+> 2) BAG & CHECKOUT REAL-WORLD FLOW (BagContext.tsx, BagDrawer.tsx, messages/{en,bn}.json, new /[locale]/checkout):
+>    - In BagContext.tsx: validate localStorage hydration with Zod (finite non-negative unitPricePaisa, integer qty >= 1 clamped to maxStock, valid heroImage); return false from addToBag() when qty >= maxStock so callers don't show fake 'Added' feedback; track sellerName & sellerSlug on BagItem.
+>    - In BagDrawer.tsx: add a working BD District selector inside the drawer, compute per-seller shipping + ৳2,500 per-seller free-shipping progress, fix hardcoded 'Estimated Dhaka delivery' copy in en.json/bn.json to 'Estimated delivery', and point the Checkout CTA to /[locale]/checkout.
+>    - Build a clean, real-world /[locale]/checkout page (app/src/app/[locale]/checkout/page.tsx + client CheckoutView.tsx + POST /api/checkout route) that supports Guest & Signed-in checkout with BD district/upazila/address/phone validation, payment selector (Open-Box COD, bKash/SSLCommerz Sandbox, Stripe Test), server-side re-pricing from Postgres, transactional stock decrement + order/shipment/payment creation, and redirects to /[locale]/track?order=<orderNumber>&token=<guestToken>.
+>    - Build /[locale]/track (app/src/app/[locale]/track/page.tsx) showing order status timeline & items!
+> 3) STOREFRONT, SHOP, MAKERS & PANELS:
+>    - In ShopCatalog.tsx: support ?category= and ?maker= URL query params, add Sort selector (featured, price_asc, price_desc, rating), reset visibleCount on clearSearch, show 'Out of stock' when !hasStock, and lazy-mount macro images on hover/focus.
+>    - In MakersDirectory.tsx & SellerPanel.tsx: link 'View Shop' to /shop?maker=<slug>.
+>    - In app/src/app/[locale]/seller/products/new/page.tsx & ManualProductPanel.tsx: render shared <SiteHeader active='panel' /> for both states, remove bespoke header + dead !isPublisher branch, run createSellerProductSchema.safeParse client-side before fetch, and fall back to titleEn || titleBn in preview.
+>    - In app/src/modules/rbac/queries.ts & AdminPanel.tsx: when role==='admin', let getSellerDashboard & getVendorStaffDashboard show all workshops/inventory; prepend newly created AdminAuditRow in AdminPanel immediately after role update.
+>    - In VisualDemoStorefront.tsx & page.tsx: ensure mobile bottom nav doesn't overlap Footer (pb-20 md:pb-0 on outer wrapper).
+> 4) VERIFY: Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
 
 **Dispatch Status:** `completed (exit 0)`
