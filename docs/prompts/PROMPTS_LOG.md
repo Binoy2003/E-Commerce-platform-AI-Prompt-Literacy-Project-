@@ -882,3 +882,23 @@
 > i think the model is up
 
 **Outcome:** **Outcome:** Confirmed Colab Qwen (`qwen3.5-35b-a3b-int4`, `ctx=262144`) is live at `https://crest-linear-template-after.trycloudflare.com/v1`, synced `app/.env.qwen-colab`, and verified `/v1/models` returns `200 OK`.
+
+---
+
+### P-086 · 2026-12-17 12:58 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> make sure after you run it successfully you should keep the code.. so that it dont have to modify each time
+
+**Outcome:** Confirmed [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) fixes are permanently committed and pushed (`b58a9e4`) so zero repeated edits are needed.
+
+---
+
+### P-087 · 2026-12-17 12:58 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> and use the qwen model
+
+**Outcome:** **Outcome:** Executed on **Colab Qwen (`qwen3.5-35b-a3b-int4`, `SA-192`, `407f670`)**: created [bd-delivery.test.ts](app/src/lib/__tests__/bd-delivery.test.ts) (43 unit tests for BD zones, free-shipping threshold, second-seller discount, and edge cases). Verified: `pnpm lint`, `pnpm typecheck`, and `pnpm test:run` (107 passed, 7 skipped) PASS.

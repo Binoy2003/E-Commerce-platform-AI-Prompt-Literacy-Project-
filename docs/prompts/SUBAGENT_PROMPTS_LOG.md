@@ -3460,3 +3460,13 @@
 > Committed our image audit & replacement changes on branch `feat/p1-5-complete-assets` in commit `af8458f` (`fix(assets): audit and replace 37 mismatched Openverse product images`, 77 files: `app/scripts/fetch_unique_product_images.py`, `app/public/assets/products/.openverse-credits.json`, 74 replaced `-hero.webp`/`-macro.webp` files, and `docs/benchmarks/image-audit-mismatches.md`), leaving `docs/prompts/*` and `app/scripts/wake-qwen-colab.mjs` untouched.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-192 · 2026-12-17 13:03 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-qwen-bd-delivery-test) · Target: `worktree:p1-5-qwen-bd-delivery-test`
+
+**Delegated Prompt (verbatim):**
+
+> Inspect app/src/lib/bd-delivery.ts and write comprehensive Vitest unit tests in app/src/lib/__tests__/bd-delivery.test.ts covering all BD delivery zones, free-shipping thresholds, second-seller discount, and edge cases. Run cd app && pnpm test:run -- src/lib/__tests__/bd-delivery.test.ts && pnpm lint && pnpm typecheck to verify. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`

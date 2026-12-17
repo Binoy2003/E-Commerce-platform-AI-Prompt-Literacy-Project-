@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 264
-- **Human prompts (`P-NNN`):** 86
+- **Entries in this file:** 266
+- **Human prompts (`P-NNN`):** 88
 - **Delegated prompts (`SA-NNN`):** 178
-- **Entry IDs:** P-001 – P-085 (human) · SA-001 – SA-191 (delegated)
-- **Share of all prompts:** 264 / 278
-- **Generated:** 2026-12-17 12:57 (+06:00)
+- **Entry IDs:** P-001 – P-087 (human) · SA-001 – SA-191 (delegated)
+- **Share of all prompts:** 266 / 281
+- **Generated:** 2026-12-17 13:05 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 264** — 86 human (`P-NNN`) + 178 delegated (`SA-NNN`)
+**Total entries: 266** — 88 human (`P-NNN`) + 178 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 86 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 88 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 178 |
 
 ### Counts by model
@@ -31,7 +31,7 @@
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 54 |
-| `Gemini 4 Hydrogen (Medium)` | 52 |
+| `Gemini 4 Hydrogen (Medium)` | 54 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 264 |
+| `Antigravity` | 266 |
 
 ### Counts by role (delegated prompts)
 
@@ -137,7 +137,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Harness | Entries |
 |---|---:|
 | `Antigravity (send_message)` | 102 |
-| `Antigravity` | 86 |
+| `Antigravity` | 88 |
 | `Antigravity (invoke_subagent)` | 76 |
 
 ### Counts by effort
@@ -145,8 +145,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Effort | Entries |
 |---|---:|
 | `High` | 132 |
+| `Medium` | 66 |
 | `XHigh` | 66 |
-| `Medium` | 64 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -154,7 +154,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 170 |
-| `logged (human prompt)` | 86 |
+| `logged (human prompt)` | 88 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -245,7 +245,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 86
+## Human Prompts (`P-NNN`) — 88
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1285,6 +1285,30 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > i think the model is up
 
 **Outcome:** **Outcome:** Confirmed Colab Qwen (`qwen3.5-35b-a3b-int4`, `ctx=262144`) is live at `https://crest-linear-template-after.trycloudflare.com/v1`, synced `app/.env.qwen-colab`, and verified `/v1/models` returns `200 OK`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-086`)
+
+### P-086 · 2026-12-17 12:58 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> make sure after you run it successfully you should keep the code.. so that it dont have to modify each time
+
+**Outcome:** Confirmed [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) fixes are permanently committed and pushed (`b58a9e4`) so zero repeated edits are needed.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-087`)
+
+### P-087 · 2026-12-17 12:58 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> and use the qwen model
+
+**Outcome:** **Outcome:** Executed on **Colab Qwen (`qwen3.5-35b-a3b-int4`, `SA-192`, `407f670`)**: created [bd-delivery.test.ts](app/src/lib/__tests__/bd-delivery.test.ts) (43 unit tests for BD zones, free-shipping threshold, second-seller discount, and edge cases). Verified: `pnpm lint`, `pnpm typecheck`, and `pnpm test:run` (107 passed, 7 skipped) PASS.
 
 ## Delegated Prompts (`SA-NNN`) — 178
 

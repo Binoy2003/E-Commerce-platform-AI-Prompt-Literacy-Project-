@@ -6,54 +6,54 @@
 
 - **Category:** Qwen Colab (Tier-0)
 - **Harness tag:** `Qwen`
-- **Entries in this file:** 4
+- **Entries in this file:** 5
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 4
-- **Entry IDs:** — (human) · SA-100 – SA-189 (delegated)
-- **Share of all prompts:** 4 / 278
-- **Generated:** 2026-12-17 12:57 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 5
+- **Entry IDs:** — (human) · SA-100 – SA-192 (delegated)
+- **Share of all prompts:** 5 / 281
+- **Generated:** 2026-12-17 13:05 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 4** — 0 human (`P-NNN`) + 4 delegated (`SA-NNN`)
+**Total entries: 5** — 0 human (`P-NNN`) + 5 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 4 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 5 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 4 |
+| `colab/qwen3.5-35b-a3b-int4` | 5 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Qwen` | 4 |
+| `Qwen` | 5 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 4 |
+| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 5 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 4 |
+| `Default` | 5 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 2 |
+| `completed (exit 0)` | 3 |
 | `completed (exit 1)` | 1 |
 | `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)` | 1 |
 
@@ -63,7 +63,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 4
+## Delegated Prompts (`SA-NNN`) — 5
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -118,3 +118,15 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 4) Verify: cd app && pnpm check:assets && pnpm lint && pnpm typecheck && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
 
 **Dispatch Status:** `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-192`)
+
+### SA-192 · 2026-12-17 13:03 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-qwen-bd-delivery-test) · Target: `worktree:p1-5-qwen-bd-delivery-test`
+
+**Delegated Prompt (verbatim):**
+
+> Inspect app/src/lib/bd-delivery.ts and write comprehensive Vitest unit tests in app/src/lib/__tests__/bd-delivery.test.ts covering all BD delivery zones, free-shipping thresholds, second-seller discount, and edge cases. Run cd app && pnpm test:run -- src/lib/__tests__/bd-delivery.test.ts && pnpm lint && pnpm typecheck to verify. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
