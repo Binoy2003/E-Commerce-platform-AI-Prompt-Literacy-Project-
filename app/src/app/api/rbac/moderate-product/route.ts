@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { asUser } from "@/db";
-import { adminAuditLogs, products } from "@/db/schema";
-import { assertSameOriginJson } from "@/lib/rate-limit";
+import { adminAuditLogs, profiles, products, sellers } from "@/db/schema";
+import { assertSameOriginJson, consumeRateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -51,10 +51,65 @@ export async function POST(request: Request) {
     );
   }
 
+  // Add rate limiting
+  const rl = await consumeRateLimit(`rbac:moderate-product:update:${session.user.id}`, 20, 60);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { title: "Too many moderation actions. Please wait a moment.", status: 429 },
+      { status: 429 }
+    );
+  }
+
   try {
     const updated = await asUser(
       { userId: session.user.id, role },
       async (tx) => {
+        // Verify live profile.role inside transaction so demoted JWTs cannot mutate
+        const [profile] = await tx
+          .select({ role: profiles.role })
+          .from(profiles)
+          .where(eq(profiles.id, session.user.id))
+          .limit(1);
+
+        if (!profile || (profile.role !== "manager" && profile.role !== "admin")) {
+          throw new Error("Forbidden: role mismatch");
+        }
+
+        // Get current product to check previous status
+        const [currentProduct] = await tx
+          .select({
+            id: products.id,
+            sellerId: products.sellerId,
+            status: products.status,
+          })
+          .from(products)
+          .where(eq(products.id, parsed.data.productId))
+          .limit(1);
+
+        if (!currentProduct) {
+          throw new Error("Product not found");
+        }
+
+        // Verify parent seller status === 'approved' before allowing status = 'active'
+        if (parsed.data.status === "active") {
+          const [seller] = await tx
+            .select({ status: sellers.status })
+            .from(sellers)
+            .where(and(eq(sellers.id, currentProduct.sellerId)));
+
+          if (!seller || seller.status !== "approved") {
+            return NextResponse.json(
+              {
+                title: "Cannot activate product: seller workshop is not approved",
+                status: 409,
+              },
+              { status: 409 }
+            );
+          }
+        }
+
+        const previousStatus = currentProduct.status;
+
         const [product] = await tx
           .update(products)
           .set({ status: parsed.data.status })
@@ -72,7 +127,7 @@ export async function POST(request: Request) {
           action: `product.status.${parsed.data.status}`,
           targetType: "product",
           targetId: product.id,
-          diff: { status: parsed.data.status },
+          diff: { previousStatus, status: parsed.data.status },
         });
 
         return product;

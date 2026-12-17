@@ -15,6 +15,7 @@ import {
   vendorStaffMembers,
 } from "@/db/schema";
 import type { HaatRole } from "@/lib/rbac";
+import { assertSafeRuntimeMode } from "@/lib/demo-guard";
 
 /* -------------------------------------------------------------------------- */
 /* Seller Studio                                                              */
@@ -393,6 +394,9 @@ export async function getSupportDashboard(
   userId: string,
   role: HaatRole
 ): Promise<SupportDashboardData> {
+  // Gate devEmailInbox query in getSupportDashboard() behind assertSafeRuntimeMode()
+  assertSafeRuntimeMode();
+
   return asUser({ userId, role }, async (tx) => {
     const orderRows = await tx
       .select({

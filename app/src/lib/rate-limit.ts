@@ -113,25 +113,35 @@ export function extractClientIp(request?: Request | null): string {
 
 export function assertSameOriginJson(request: Request): string | null {
   const method = request.method.toUpperCase();
-  if (method === "POST" || method === "PUT" || method === "PATCH") {
+
+  // Require Origin or Sec-Fetch-Site: same-origin on mutating verbs
+  const isMutating = method === "POST" || method === "PUT" || method === "PATCH" || method === "DELETE";
+  if (isMutating) {
     const contentType = request.headers.get("content-type") ?? "";
     if (!contentType.toLowerCase().includes("application/json")) {
       return "Content-Type must be application/json";
     }
-  }
 
-  const origin = request.headers.get("origin");
-  if (origin) {
-    const allowedOrigin = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-    try {
-      const incoming = new URL(origin);
-      const expected = new URL(allowedOrigin);
-      const host = request.headers.get("host");
-      if (incoming.origin !== expected.origin && incoming.host !== host) {
-        return "Invalid request origin";
+    const origin = request.headers.get("origin");
+    const secFetchSite = request.headers.get("sec-fetch-site");
+
+    if (origin) {
+      const allowedOrigin = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+      try {
+        const incoming = new URL(origin);
+        const expected = new URL(allowedOrigin);
+        // Validate Origin against request.nextUrl.origin (or configured NEXT_PUBLIC_APP_URL)
+        if (incoming.origin !== expected.origin) {
+          return "Invalid request origin";
+        }
+      } catch {
+        return "Malformed Origin header";
       }
-    } catch {
-      return "Malformed Origin header";
+    }
+
+    // Require Sec-Fetch-Site: same-origin for mutating requests
+    if (secFetchSite && secFetchSite !== "same-origin") {
+      return "Sec-Fetch-Site must be same-origin for mutating requests";
     }
   }
 

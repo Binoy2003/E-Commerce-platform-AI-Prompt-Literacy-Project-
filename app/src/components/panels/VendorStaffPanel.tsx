@@ -62,8 +62,16 @@ export function VendorStaffPanel({
         title?: string;
         inventory?: { variantId: string; onHand: number };
       };
-      if (!res.ok || !data.inventory) {
-        setErrorMsg(data.title ?? t("vendorError"));
+      if (!res.ok) {
+        if (res.status === 409 || res.status === 400) {
+          setErrorMsg(data.title ?? `Cannot set stock below reserved amount. Reserved: ${item.reserved}`);
+        } else {
+          setErrorMsg(data.title ?? t("vendorError"));
+        }
+        return;
+      }
+      if (!data.inventory) {
+        setErrorMsg(t("vendorError"));
         return;
       }
       const updatedOnHand = data.inventory.onHand;
@@ -183,6 +191,11 @@ export function VendorStaffPanel({
                     <span className="font-mono">{item.sku}</span> ·{" "}
                     {formatPaisaToBdt(item.pricePaisa, locale)}
                   </p>
+                  <p className="mt-1 text-xs text-ink-muted">
+                    On hand: <span className="font-semibold text-ink">{item.onHand}</span> ·{" "}
+                    Reserved: <span className="font-semibold text-accent">{item.reserved}</span> ·{" "}
+                    Available: <span className="font-semibold text-success">{Math.max(0, item.onHand - item.reserved)}</span>
+                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-end gap-2">
@@ -196,7 +209,7 @@ export function VendorStaffPanel({
                     <input
                       id={`stock-${item.variantId}`}
                       type="number"
-                      min={0}
+                      min={item.reserved}
                       step={1}
                       value={drafts[item.variantId] ?? String(item.onHand)}
                       onChange={(e) =>

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { asUser } from "@/db";
-import { inventory } from "@/db/schema";
-import { assertSameOriginJson } from "@/lib/rate-limit";
+import { inventory, profiles, productVariants, products, sellers, vendorStaffMembers } from "@/db/schema";
+import { assertSameOriginJson, consumeRateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -51,13 +51,85 @@ export async function POST(request: Request) {
     );
   }
 
+  // Add rate limiting
+  const rl = await consumeRateLimit(`rbac:staff-stock:update:${session.user.id}`, 30, 60);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { title: "Too many stock updates. Please wait a moment.", status: 429 },
+      { status: 429 }
+    );
+  }
+
   try {
     const updated = await asUser(
       { userId: session.user.id, role },
-      async (tx) =>
-        tx
+      async (tx) => {
+        // Verify live profile.role inside transaction so demoted JWTs cannot mutate
+        const [profile] = await tx
+          .select({ role: profiles.role })
+          .from(profiles)
+          .where(eq(profiles.id, session.user.id))
+          .limit(1);
+
+        if (!profile || (profile.role !== "vendor_staff" && profile.role !== "admin")) {
+          throw new Error("Forbidden: role mismatch");
+        }
+
+        // Check that the variant belongs to an approved seller the user is assigned to
+        const variantCheck = await tx
+          .select({
+            productId: productVariants.productId,
+            sellerId: products.sellerId,
+            sellerStatus: sellers.status,
+          })
+          .from(productVariants)
+          .innerJoin(products, eq(products.id, productVariants.productId))
+          .innerJoin(sellers, eq(sellers.id, products.sellerId))
+          .where(eq(productVariants.id, parsed.data.variantId))
+          .limit(1);
+
+        if (!variantCheck || !variantCheck[0] || variantCheck[0].sellerStatus !== "approved") {
+          throw new Error("Forbidden: variant outside assigned seller scope");
+        }
+
+        // Verify vendor_staff is assigned to this seller
+        if (profile.role === "vendor_staff") {
+          const [assignment] = await tx
+            .select({ id: vendorStaffMembers.id })
+            .from(vendorStaffMembers)
+            .where(
+              and(
+                eq(vendorStaffMembers.userId, session.user.id),
+                eq(vendorStaffMembers.sellerId, variantCheck[0].sellerId),
+                eq(vendorStaffMembers.status, "active")
+              )
+            )
+            .limit(1);
+
+          if (!assignment) {
+            throw new Error("Forbidden: vendor_staff not assigned to this seller");
+          }
+        }
+
+        // Get current inventory to check onHand >= reserved
+        const [currentInventory] = await tx
+          .select({ onHand: inventory.onHand, reserved: inventory.reserved })
+          .from(inventory)
+          .where(eq(inventory.variantId, parsed.data.variantId))
+          .limit(1);
+
+        if (!currentInventory || !currentInventory.onHand || !currentInventory.reserved) {
+          throw new Error("Variant not found");
+        }
+
+        const desiredOnHand = parsed.data.onHand;
+        if (desiredOnHand < currentInventory.reserved) {
+          throw new Error(`Cannot set onHand (${desiredOnHand}) below reserved (${currentInventory.reserved})`);
+        }
+
+        const row = await tx
           .update(inventory)
-          .set({ onHand: parsed.data.onHand, updatedAt: new Date() })
+          .set({ onHand: desiredOnHand, updatedAt: new Date() })
           .where(eq(inventory.variantId, parsed.data.variantId))
           .returning({
             variantId: inventory.variantId,
@@ -65,10 +137,13 @@ export async function POST(request: Request) {
             reserved: inventory.reserved,
             lowStockThreshold: inventory.lowStockThreshold,
             updatedAt: inventory.updatedAt,
-          })
+          });
+
+        return row[0];
+      }
     );
 
-    const row = updated[0];
+    const row = updated;
     if (!row) {
       return NextResponse.json(
         {

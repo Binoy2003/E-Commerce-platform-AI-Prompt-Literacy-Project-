@@ -9,6 +9,7 @@ import {
   productImages,
   products,
   productVariants,
+  profiles,
   sellers,
 } from "@/db/schema";
 import {
@@ -88,9 +89,20 @@ export async function POST(request: Request) {
     const result = await asUser(
       { userId: authz.userId, role: authz.role },
       async (tx): Promise<CreateProductTxResult> => {
+        // Verify live profile.role inside the DB transaction so demoted JWTs cannot mutate
+        const [profile] = await tx
+          .select({ role: profiles.role })
+          .from(profiles)
+          .where(eq(profiles.id, authz.userId))
+          .limit(1);
+
+        if (profile?.role !== authz.role) {
+          return { kind: "no_seller" };
+        }
+
         let sellerId: string | undefined;
 
-        if (authz.role === "seller") {
+        if (profile.role === "seller") {
           const [ownSeller] = await tx
             .select({ id: sellers.id })
             .from(sellers)
@@ -102,7 +114,7 @@ export async function POST(request: Request) {
             )
             .limit(1);
           sellerId = ownSeller?.id;
-        } else {
+        } else if (profile.role === "admin") {
           // Admins publish on behalf of a verified workshop; default to the earliest approved seller.
           const [verifiedSeller] = await tx
             .select({ id: sellers.id })
