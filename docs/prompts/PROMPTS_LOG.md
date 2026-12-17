@@ -378,4 +378,4 @@
 
 > done
 
-**Outcome:** Checked `gh auth status` and `task-26`; `gh` still only shows `hacksawn` and `task-26` is still waiting on device code `8078-D667`. Asked user what Chromium displayed (or to use a GitHub PAT with `gh auth login --with-token` for instant non-browser login).
+**Outcome:** Device login (`task-26`) completed and switched active `gh` account to `SHTasin` (alongside `hacksawn`); post-commit auto-push succeeded, pushing `feat/p1-5-complete-assets` (40 commits, `05f2c08`) to `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git`.
