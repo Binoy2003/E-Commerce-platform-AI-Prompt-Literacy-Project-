@@ -5,37 +5,37 @@
 > Prompts delegated to the free OpenCode CLI worker (`opencode/deepseek-v4.1-flash-free`, Tier-0A).
 
 - **Category:** OpenCode CLI / DeepSeek
-- **Entries in this file:** 4
-- **Entry IDs:** SA-128 – SA-131
-- **Share of all delegated prompts:** 4 / 131
+- **Entries in this file:** 5
+- **Entry IDs:** SA-128 – SA-132
+- **Share of all delegated prompts:** 5 / 132
 - **Generated:** 2026-12-17 10:29 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source log:** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 4** (SA-128 – SA-131)
+**Total entries: 5** (SA-128 – SA-132)
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 4 |
+| `opencode/deepseek-v4.1-flash-free` | 5 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1)` | 4 |
+| `OpenCode CLI (opencode v2.5.1)` | 5 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 4 |
+| `Default` | 5 |
 
 ### Counts by dispatch status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 4 |
+| `completed (exit 0)` | 5 |
 
 ## Entries
 
@@ -92,5 +92,24 @@ _Each entry below reproduces the original `SA-NNN` header (ID, timestamp, harnes
 > 2) Create POST /api/seller/products (app/src/app/api/seller/products/route.ts) with Zod validation, strict auth() check requiring role 'seller' or 'admin' (401 if unauthenticated, 403 if customer/pending), and a transaction inside asUser() inserting into products, product_variants, inventory, and product_images (hero + macro), plus revalidatePath('/[locale]', 'layout').
 > 3) Build a clean, glassmorphic bilingual UI panel at /[locale]/seller/products/new (app/src/app/[locale]/seller/products/new/page.tsx + client component app/src/components/ManualProductPanel.tsx) AND link to it from the header/AccountPortal for seller & admin personas (and show a helpful 1-click prompt to switch to Seller/Admin demo persona if signed in as customer or guest). Include category selector (all 8 categories), EN/BN title & description, origin, BDT price (converted to *_paisa), stock qty, variant label, and hero/macro image picker from verified /assets/products/*.webp assets.
 > 4) Add EN/BN keys in messages/en.json & messages/bn.json, write unit tests for Zod validation + auth guard, and verify: cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-132 · 2026-12-17 10:29 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-categorize-prompts) · Target: `worktree:p1-5-categorize-prompts`
+
+**Delegated Prompt (verbatim):**
+
+> Organize all delegated AI prompts (OpenCode, Cline, Qwen, and Antigravity subagents) into categorized Markdown files under docs/prompts/by-category/:
+> 1) Write a clean Python script app/scripts/categorize_prompts.py that parses docs/prompts/SUBAGENT_PROMPTS_LOG.md and writes categorized Markdown files (preserving each entry's SA-NNN ID, timestamp, model, effort, role, status, and verbatim prompt) into:
+>    - docs/prompts/by-category/opencode.md (OpenCode CLI / DeepSeek prompts)
+>    - docs/prompts/by-category/qwen-colab.md (Qwen Colab prompts)
+>    - docs/prompts/by-category/cline.md (Cline CLI prompts)
+>    - docs/prompts/by-category/antigravity-subagents.md (Antigravity invoke_subagent / send_message prompts, with summary counts by role/model)
+>    - docs/prompts/by-category/README.md (index with live counts per category)
+> 2) Run python3 app/scripts/categorize_prompts.py to generate all files, and update docs/prompts/README.md to link docs/prompts/by-category/.
+> 3) Wire app/scripts/log-delegated-prompt.py (and/or .agents/hooks/log-subagent-prompt.py if safe) to automatically refresh docs/prompts/by-category/ whenever a new SA-NNN entry is logged.
+> 4) Do NOT edit docs/prompts/PROMPTS_LOG.md or delete anything from docs/prompts/SUBAGENT_PROMPTS_LOG.md.
 
 **Dispatch Status:** `completed (exit 0)`

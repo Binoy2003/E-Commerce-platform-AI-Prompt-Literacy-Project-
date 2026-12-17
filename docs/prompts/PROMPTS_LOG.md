@@ -691,3 +691,13 @@
 
 **Outcome:** Offloaded to OpenCode DeepSeek (`SA-131`, `8344222`, after Colab Qwen `exit 42`): built RLS-protected `POST /api/seller/products` ([route.ts](app/src/app/api/seller/products/route.ts), [seller-product-schema.ts](app/src/lib/seller-product-schema.ts) with Zod, `auth()`, `asUser()`, rate limit, and same-origin guard) and bilingual glassmorphic [ManualProductPanel.tsx](app/src/components/ManualProductPanel.tsx) at `/[locale]/seller/products/new` (plus header & [AccountPortal.tsx](app/src/components/AccountPortal.tsx) links and 1-click Seller/Admin demo persona switcher). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (499 refs), 50 unit tests, live Postgres RLS inserts, and `/en/seller/products/new` -> 200; rebuilt Docker stack on `:3005`.
 
+---
+
+### P-068 · 2026-12-17 10:27 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> opencode, cline, qwen all things prompts should be in the md file based on there catagories. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-132`, `2c6748b`, after Colab Qwen `exit 42`): created [categorize_prompts.py](app/scripts/categorize_prompts.py) and generated categorized prompt logs under [docs/prompts/by-category/](docs/prompts/by-category/README.md) (`opencode.md` = 5, `qwen-colab.md` = 2, `cline.md` = 0, `antigravity-subagents.md` = 125; 132/132 entries verified byte-for-byte), updated [docs/prompts/README.md](docs/prompts/README.md), and wired [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py) to auto-refresh `by-category/` on every new `SA-NNN`.
+

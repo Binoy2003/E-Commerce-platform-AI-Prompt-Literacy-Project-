@@ -4,7 +4,7 @@
 
 This folder splits every delegated prompt (`SA-NNN`) recorded in the source log into one Markdown file per agent category. Every entry keeps its original ID, timestamp, harness, model, effort, role, target, dispatch status, and verbatim prompt text.
 
-- **Total delegated prompts:** 131 (SA-001 – SA-131)
+- **Total delegated prompts:** 132 (SA-001 – SA-132)
 - **Generated:** 2026-12-17 10:29 (+06:00)
 - **Source log (never modified here):** [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
@@ -12,21 +12,21 @@ This folder splits every delegated prompt (`SA-NNN`) recorded in the source log 
 
 | Category | File | Entries | Entry IDs | Models |
 |---|---|---:|---|---|
-| OpenCode CLI / DeepSeek | [`opencode.md`](./opencode.md) | 4 | SA-128, SA-129, SA-130, SA-131 | `opencode/deepseek-v4.1-flash-free` |
+| OpenCode CLI / DeepSeek | [`opencode.md`](./opencode.md) | 5 | SA-128, SA-129, SA-130, SA-131, SA-132 | `opencode/deepseek-v4.1-flash-free` |
 | Qwen Colab (Tier-0) | [`qwen-colab.md`](./qwen-colab.md) | 2 | SA-100, SA-101 | `colab/qwen3.5-35b-a3b-int4` |
 | Cline CLI (Tier-0B) | [`cline.md`](./cline.md) | 0 | — | — |
 | Antigravity sub-agents | [`antigravity-subagents.md`](./antigravity-subagents.md) | 125 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+117 more) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `Gemini 4 Flash / Hydrogen Tiered High`, `gemini-4-hydrogen-medium`, `gemini-3.5-flash-lite`, `gemini-4-neon-xhigh` |
-| **Total** | — | **131** | SA-001 – SA-131 | — |
+| **Total** | — | **132** | SA-001 – SA-132 | — |
 
 ## Category breakdown
 
-### OpenCode CLI / DeepSeek — `opencode.md` (4)
+### OpenCode CLI / DeepSeek — `opencode.md` (5)
 
 Prompts delegated to the free OpenCode CLI worker (`opencode/deepseek-v4.1-flash-free`, Tier-0A). See [`opencode.md`](./opencode.md).
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 4 |
+| `opencode/deepseek-v4.1-flash-free` | 5 |
 
 ### Qwen Colab (Tier-0) — `qwen-colab.md` (2)
 
