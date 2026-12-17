@@ -962,3 +962,23 @@
 > Do git push frequently.
 
 **Outcome:** Pushed `feat/p1-5-complete-assets` to `origin` and will add `[push]` on commits going forward so every commit auto-pushes immediately.
+
+---
+
+### P-094 · 2026-12-17 15:18 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> make the scroll of the pages from fast to smooth slow
+
+**Outcome:** PENDING: updating page scroll to smooth slow
+
+---
+
+### P-095 · 2026-12-17 15:19 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> qwen model working or using?
+
+**Outcome:** Answered routing status (DeepSeek running first per P-091; Colab Qwen on standby for fallback)

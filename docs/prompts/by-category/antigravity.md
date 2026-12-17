@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 290
-- **Human prompts (`P-NNN`):** 94
+- **Entries in this file:** 292
+- **Human prompts (`P-NNN`):** 96
 - **Delegated prompts (`SA-NNN`):** 196
-- **Entry IDs:** P-001 – P-093 (human) · SA-001 – SA-215 (delegated)
-- **Share of all prompts:** 290 / 310
-- **Generated:** 2026-12-17 15:15 (+06:00)
+- **Entry IDs:** P-001 – P-095 (human) · SA-001 – SA-215 (delegated)
+- **Share of all prompts:** 292 / 312
+- **Generated:** 2026-12-17 15:19 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 290** — 94 human (`P-NNN`) + 196 delegated (`SA-NNN`)
+**Total entries: 292** — 96 human (`P-NNN`) + 196 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 94 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 96 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 196 |
 
 ### Counts by model
@@ -37,6 +37,7 @@
 | `gemini-4-hydrogen-medium` | 10 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
+| `gemini-neon` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
 | `gemini-4-neon-medium` | 1 |
@@ -45,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 290 |
+| `Antigravity` | 292 |
 
 ### Counts by role (delegated prompts)
 
@@ -148,6 +149,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 111 |
 | `Antigravity` | 94 |
 | `Antigravity (invoke_subagent)` | 85 |
+| `antigravity` | 2 |
 
 ### Counts by effort
 
@@ -157,13 +159,14 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Medium` | 72 |
 | `XHigh` | 72 |
 | `Default` | 2 |
+| `medium` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
 | `dispatched` | 188 |
-| `logged (human prompt)` | 94 |
+| `logged (human prompt)` | 96 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -264,7 +267,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 94
+## Human Prompts (`P-NNN`) — 96
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1400,6 +1403,30 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > Do git push frequently.
 
 **Outcome:** Pushed `feat/p1-5-complete-assets` to `origin` and will add `[push]` on commits going forward so every commit auto-pushes immediately.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-094`)
+
+### P-094 · 2026-12-17 15:18 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> make the scroll of the pages from fast to smooth slow
+
+**Outcome:** PENDING: updating page scroll to smooth slow
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-095`)
+
+### P-095 · 2026-12-17 15:19 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> qwen model working or using?
+
+**Outcome:** Answered routing status (DeepSeek running first per P-091; Colab Qwen on standby for fallback)
 
 ## Delegated Prompts (`SA-NNN`) — 196
 
