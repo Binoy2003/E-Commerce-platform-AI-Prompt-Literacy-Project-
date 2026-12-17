@@ -220,46 +220,185 @@ BAD_PHRASES = (
     "buddha statue", "terracotta army", "balance scale", "iphone", "brooch",
     "food storage products", "plastic container", "jayadeba", "kendubilwa",
     "idol of", "for a bull", "grain scoop",
+    "exotic india", "tasmanian", "shortbread", "gourlay", "anzac",
+    "dragon boat", "spot uv", "sideview", "aboriginal", "wellcome",
+    "festival of friends", "noel", "christmas", "kali shea", "tula pink",
+    "laminated", "blogspot", "1973 diary", "biro", "gi pro", "vegan yogurt",
+    "minh phat", "bobby goldsboro", "united artists", "grand mosque",
+    "agrigento", "enthroned goddess", "520-500 bc", "cuevas de la villa",
+    "canari frigo", "pot cooler", "thirteenkcanddle", "cts waist chains",
+    "lacma", "boudoir slippers", "roshogolla", "mutton kosha",
+    "singing bowls", "singing bowl", "tibetan", "monastery", "monks",
+    "starter image", "mii challenge", "matson photo", "glass negative",
+    "thumb print", "felt pendant", "travellightly", "zongzi",
+    "shutterstock", "dreamstime", "istock", "watermark", "alamy", "getty",
+    "bee on", "baubles bangles", "chopsticks",
+    "pasta", "gnocchi", "spaghetti", "fusili", "opium", "canopic", "imsety",
+    "funerary", "ancient greek", "cyprian", "etruscan", "ceramic art",
+    "smoker", "barbecue", "bbq", "martin link", "shackle", "restraint",
+    "embassy", "great wall",
 )
 
-# Extra title guardrails for products whose generic keywords pull in noisy
-# results.  A candidate title must contain at least one of these terms.
+# Extra title/text guardrails for products whose generic keywords pull in noisy
+# results.  A candidate must contain at least one term from each required group
+# (or at least one term in the tuple) and zero excluded terms.
 SLUG_TITLE_TERMS: dict[str, tuple[str, ...]] = {
-    "bijoy-dibosh-red-white-gift-set": ("bangle", "bangles", "shakha", "pola"),
-    "leather-prayer-mat-carry-case": ("prayer mat", "janamaz", "mat"),
-    "dhamrai-kansa-bowl-set-6": ("bowl", "bowls"),
+    "narayanganj-fine-cotton-summer-panjabi": ("kurta", "panjabi", "punjabi"),
+    "ivory-handwoven-jamdani-cotton-stole": ("shawl", "stole", "scarf"),
+    "kora-cotton-kantha-baby-blanket": ("quilt", "blanket", "kantha"),
+    "indigo-kantha-table-runner": ("table runner", "runner"),
+    "upcycled-kantha-cotton-tote-bag": ("tote", "bag"),
+    "nakshi-kantha-story-wall-hanging": ("tapestry", "wall hanging", "embroidery", "kantha"),
+    "sylhet-shitalpati-table-runner": ("mat", "runner", "bamboo", "cane", "reed", "straw"),
+    "indigo-madder-kantha-sofa-throw": ("throw", "quilt", "blanket"),
+    "dhamrai-brass-water-jug": ("pitcher", "ewer", "jug", "pot", "lotah"),
+    "kansa-pooja-thali-with-bell": ("thali", "puja", "pooja", "aarti"),
+    "brass-rose-water-sprinkler": ("sprinkler", "rose water", "rosewater", "gulab", "perfume bottle"),
+    "hand-painted-dhamrai-clay-owl-bank": ("owl",),
+    "natore-date-palm-jaggery": ("jaggery", "gur", "palm sugar"),
+    "bogura-doi-starter-culture": ("yogurt", "curd", "doi", "dahi"),
+    "khulna-mustard-flower-honey": ("honey",),
+    "dinajpur-kataribhog-aromatic-rice": ("rice",),
+    "eid-blessing-artisan-gift-hamper": ("hamper", "gift basket", "gift box"),
+    "bridal-nakshi-kantha-trousseau-set": ("saree", "sari", "shawl", "bridal", "embroidered"),
+    "newborn-blessing-muslin-honey-hamper": ("muslin", "baby blanket", "gift basket", "hamper"),
+    "teacher-appreciation-tea-craft-box": ("tea",),
+    "corporate-bangladesh-heritage-gift-box": ("gift box", "wooden box", "hamper"),
+    "bijoy-dibosh-red-white-gift-set": ("bangle", "bangles", "shakha", "saree", "pottery"),
+    "mothers-day-kantha-tea-gift-box": ("tea",),
+    "ramadan-iftar-brass-honey-tray": ("tray", "platter"),
+    "unglazed-terracotta-rice-bowl-set": ("bowl", "bowls"),
+    "terracotta-tea-light-holder-set": ("diya", "oil lamp", "tealight", "tea light", "candle holder"),
+    "traditional-terracotta-cooking-handi": ("pot", "handi", "vessel", "cookware"),
+    "terracotta-spice-storage-box": ("jar", "pot", "box", "canister"),
+    "terracotta-hand-molded-incense-holder": ("incense",),
+    "pital-hand-engraved-bangle-set": ("bangle", "bangles", "bracelet"),
+    "nakshi-kantha-enamel-pendant-necklace": ("pendant", "necklace"),
     "traditional-kansa-nath-nose-pin": ("nose pin", "nose ring", "nath"),
-    "kansa-pooja-thali-with-bell": ("thali",),
-    "terracotta-spice-storage-box": ("jar", "pot", "box"),
+    "hand-painted-terracotta-clay-necklace": ("necklace", "beads"),
+    "heritage-kansa-waist-chain-kamarbandh": ("kamarbandh", "oddiyanam", "vaddanam", "waist chain", "gold belt"),
+    "hand-tooled-leather-journal-cover": ("journal", "notebook", "sketchbook"),
+    "artisanal-leather-day-backpack": ("backpack", "rucksack"),
+    "leather-prayer-mat-carry-case": ("case", "bag", "pouch", "roll", "tube"),
+    "dhamrai-kansa-bowl-set-6": ("bowl", "bowls"),
     "pitha-utshob-winter-harvest-hamper": ("pitha",),
+}
+
+# Per-slug required secondary terms (e.g. material/context) and excluded terms.
+SLUG_REQUIRED_CONTEXT: dict[str, tuple[str, ...]] = {
+    "narayanganj-fine-cotton-summer-panjabi": ("men", "cotton", "khadi", "punjabi", "kurta"),
+    "khulna-mustard-flower-honey": ("jar", "bottle", "comb", "spoon", "glass"),
+    "dinajpur-kataribhog-aromatic-rice": ("grain", "grains", "uncooked", "raw", "basmati", "sack", "harvest", "paddy"),
+    "teacher-appreciation-tea-craft-box": ("box", "chest", "caddy", "wooden", "tin"),
+    "mothers-day-kantha-tea-gift-box": ("box", "set", "basket", "cup", "wooden"),
+    "ramadan-iftar-brass-honey-tray": ("brass", "copper", "metal"),
+    "unglazed-terracotta-rice-bowl-set": ("terracotta", "clay", "earthenware"),
+    "terracotta-tea-light-holder-set": ("terracotta", "clay", "earthenware"),
+    "traditional-terracotta-cooking-handi": ("terracotta", "clay", "earthenware"),
+    "terracotta-spice-storage-box": ("terracotta", "clay", "earthenware"),
+    "terracotta-hand-molded-incense-holder": ("terracotta", "clay", "ceramic", "pottery"),
+    "hand-painted-dhamrai-clay-owl-bank": ("terracotta", "clay", "pottery", "earthenware"),
+    "pital-hand-engraved-bangle-set": ("brass", "metal", "gold", "copper", "bronze", "indian"),
+    "nakshi-kantha-enamel-pendant-necklace": ("enamel", "brass", "copper", "cloisonne", "painted"),
+    "hand-painted-terracotta-clay-necklace": ("clay", "terracotta", "beads"),
+    "heritage-kansa-waist-chain-kamarbandh": ("jewelry", "gold", "brass", "silver", "indian", "bridal", "belly"),
+    "hand-tooled-leather-journal-cover": ("leather",),
+    "artisanal-leather-day-backpack": ("leather",),
+    "leather-prayer-mat-carry-case": ("leather",),
+    "bijoy-dibosh-red-white-gift-set": ("red",),
+}
+
+SLUG_EXCLUDE_TERMS: dict[str, tuple[str, ...]] = {
+    "narayanganj-fine-cotton-summer-panjabi": ("dupatta", "salwar", "woman", "women", "girl", "ladies"),
+    "ivory-handwoven-jamdani-cotton-stole": ("cushion", "plastic", "exotic india"),
+    "kora-cotton-kantha-baby-blanket": ("roses", "personalized", "kali shea"),
+    "indigo-kantha-table-runner": ("carol", "christmas", "numbers", "typography"),
+    "upcycled-kantha-cotton-tote-bag": ("laminated", "vinyl", "prince charming", "frog"),
+    "nakshi-kantha-story-wall-hanging": ("fingerprint", "thumb print", "blogspot"),
+    "sylhet-shitalpati-table-runner": ("christmas", "noel", "holiday", "poinsettia", "reed mat"),
+    "indigo-madder-kantha-sofa-throw": ("guatemalan", "plastic"),
+    "dhamrai-brass-water-jug": ("dragon", "monk", "monks", "monastery", "tibetan"),
+    "kansa-pooja-thali-with-bell": ("mutton", "rice", "kosha", "bhaja", "lunch", "dinner", "meal", "curry"),
+    "brass-rose-water-sprinkler": ("cork", "starter image", "mii challenge"),
+    "hand-painted-dhamrai-clay-owl-bank": ("tree", "bark", "grass", "be wise"),
+    "natore-date-palm-jaggery": ("roshogolla", "rasgulla", "sponge", "syrup"),
+    "bogura-doi-starter-culture": ("gi pro", "vegan", "bottle", "supplement", "prostart"),
+    "khulna-mustard-flower-honey": ("bee on", "pollination", "pasta", "gnocchi", "spaghetti", "fusili"),
+    "dinajpur-kataribhog-aromatic-rice": ("cooked", "supermarket", "minh phat", "takeout", "fried"),
+    "eid-blessing-artisan-gift-hamper": ("shortbread", "tasmanian", "chocolate", "gourlay", "hawthorn", "wine", "biscuit", "fruit", "banana", "pineapple"),
+    "bridal-nakshi-kantha-trousseau-set": ("slippers", "boudoir", "lacma", "shoe"),
+    "newborn-blessing-muslin-honey-hamper": ("bobby", "goldsboro", "album", "vinyl", "stereo", "united artists"),
+    "teacher-appreciation-tea-craft-box": ("spot uv", "sideview", "dragon boat", "zongzi", "varnished"),
+    "corporate-bangladesh-heritage-gift-box": ("shortbread", "tasmanian", "anzac", "hawthorn", "biscuit", "embassy", "china", "great wall"),
+    "bijoy-dibosh-red-white-gift-set": ("baubles", "market", "shopkeeper"),
+    "mothers-day-kantha-tea-gift-box": ("spot uv", "sideview", "dragon boat", "zongzi", "varnished", "sushi"),
+    "ramadan-iftar-brass-honey-tray": ("matson", "negative", "archival"),
+    "unglazed-terracotta-rice-bowl-set": ("chopsticks", "beef", "cooked", "noodle", "opium", "pipe", "ivory"),
+    "terracotta-tea-light-holder-set": ("metal", "iron", "ganesh", "thirteenkcanddle"),
+    "traditional-terracotta-cooking-handi": ("cooler", "frigo", "vegetable", "tomato", "fridge", "smoker", "bbq", "lawn"),
+    "terracotta-spice-storage-box": ("cave", "cuevas", "requena", "amphora", "wine", "canopic", "imsety", "funerary", "egyptian"),
+    "terracotta-hand-molded-incense-holder": ("marble", "stone", "temple", "garden", "trees", "ancient greek", "cyprian", "etruscan", "ceramic art"),
+    "pital-hand-engraved-bangle-set": ("festival of friends", "band", "drum", "concert", "stage", "guitar", "pink", "wood", "lacquered", "pebble"),
+    "nakshi-kantha-enamel-pendant-necklace": ("felt", "plum"),
+    "traditional-kansa-nath-nose-pin": ("aboriginal", "australia", "wellcome"),
+    "hand-painted-terracotta-clay-necklace": ("goddess", "statue", "agrigento", "520", "figurine"),
+    "heritage-kansa-waist-chain-kamarbandh": ("cts", "prison", "handcuff", "jumpsuit", "martin link", "shackle", "restraint"),
+    "hand-tooled-leather-journal-cover": ("1973", "diary", "biro", "appointments"),
+    "artisanal-leather-day-backpack": ("nylon", "solo", "california", "travellightly"),
+    "leather-prayer-mat-carry-case": ("mosque", "carpet", "architecture"),
 }
 
 # Hand-picked search terms for products where the generic keyword ladder
 # lands on homonyms or loosely-related stock photos.
 QUERY_OVERRIDES: dict[str, tuple[str, ...]] = {
-    "eid-blessing-artisan-gift-hamper": ("gift hamper", "gift box", "festive gift"),
+    "narayanganj-fine-cotton-summer-panjabi": ("men cotton kurta", "khadi kurta men", "white cotton kurta"),
+    "ivory-handwoven-jamdani-cotton-stole": ("white cotton shawl", "handloom cotton shawl", "handwoven cotton scarf"),
+    "kora-cotton-kantha-baby-blanket": ("kantha quilt", "hand stitched cotton quilt", "quilted baby blanket"),
+    "indigo-kantha-table-runner": ("indigo woven table runner", "blue embroidered table runner", "indigo handwoven textile"),
+    "upcycled-kantha-cotton-tote-bag": ("embroidered cotton tote bag", "handwoven tote bag", "patchwork cotton tote bag"),
+    "nakshi-kantha-story-wall-hanging": ("embroidered textile wall hanging", "indian embroidered tapestry", "kantha embroidery"),
+    "sylhet-shitalpati-table-runner": ("bamboo place mat", "woven bamboo mat", "cane table mat"),
+    "indigo-madder-kantha-sofa-throw": ("indigo cotton throw blanket", "handwoven cotton throw", "kantha throw blanket"),
+    "dhamrai-brass-water-jug": ("antique brass pitcher", "brass water pitcher", "indian brass ewer", "brass lota"),
+    "kansa-pooja-thali-with-bell": ("brass puja thali", "brass pooja plate", "brass aarti thali"),
+    "brass-rose-water-sprinkler": ("gulab pash", "rose water sprinkler", "brass perfume bottle"),
+    "hand-painted-dhamrai-clay-owl-bank": ("terracotta owl figurine", "clay owl pottery", "painted terracotta owl"),
+    "natore-date-palm-jaggery": ("palm jaggery", "jaggery blocks", "raw jaggery", "cane jaggery"),
+    "bogura-doi-starter-culture": ("mishti doi", "curd clay pot", "yogurt earthenware pot"),
+    "khulna-mustard-flower-honey": ("honey jar", "jar of honey", "wildflower honey", "honeycomb"),
+    "dinajpur-kataribhog-aromatic-rice": ("uncooked basmati rice", "raw white rice grains", "rice grains wooden bowl"),
+    "eid-blessing-artisan-gift-hamper": ("craft gift hamper", "tea gift basket", "handmade gift hamper"),
     "pohela-boishakh-terracotta-gift-box": ("terracotta gift box", "terracotta box", "terracotta pottery"),
-    "teacher-appreciation-tea-craft-box": ("tea gift box", "tea box", "tea set"),
-    "bijoy-dibosh-red-white-gift-set": ("red white bangles", "red white gift", "gift set"),
+    "bridal-nakshi-kantha-trousseau-set": ("silk embroidered bridal saree", "embroidered bridal shawl", "red silk saree"),
+    "newborn-blessing-muslin-honey-hamper": ("muslin baby blanket", "cotton baby gift basket", "woven baby hamper"),
+    "teacher-appreciation-tea-craft-box": ("wooden tea box", "wooden tea chest", "loose leaf tea gift box"),
+    "corporate-bangladesh-heritage-gift-box": ("handmade wooden gift box", "artisan craft box", "artisan gift box"),
+    "bijoy-dibosh-red-white-gift-set": ("red white bangles", "red ceramic vase", "red white handloom"),
+    "mothers-day-kantha-tea-gift-box": ("tea gift set", "herbal tea box", "wooden tea box"),
+    "pitha-utshob-winter-harvest-hamper": ("pitha", "rice cake", "sweets hamper"),
     "artisan-wedding-favor-box-set-6": ("wedding favor box", "favor box", "gift box"),
-    "leather-prayer-mat-carry-case": ("leather case", "leather bag", "prayer mat"),
-    "heritage-kansa-waist-chain-kamarbandh": ("waist chain", "belly chain", "brass jewelry"),
-    "brass-conch-shell-shankha-pendant": ("conch shell pendant", "conch shell", "shankha", "brass pendant"),
-    "dhamrai-kansa-bowl-set-6": ("brass bowl set", "brass bowl", "kansa bowl"),
-    "hand-beaten-brass-fruit-bowl": ("brass fruit bowl", "brass bowl", "fruit bowl"),
+    "ramadan-iftar-brass-honey-tray": ("engraved brass tray", "round brass serving tray", "brass platter"),
+    "unglazed-terracotta-rice-bowl-set": ("earthenware clay bowl", "terracotta bowl pottery", "handmade clay bowl"),
+    "terracotta-tea-light-holder-set": ("terracotta clay diya", "clay oil lamp diya", "terracotta candle holder"),
+    "traditional-terracotta-cooking-handi": ("indian clay cooking pot", "earthenware cooking pot", "clay handi pot"),
+    "terracotta-spice-storage-box": ("earthenware jar", "clay spice jar", "terracotta pot lid"),
+    "terracotta-hand-molded-incense-holder": ("terracotta incense holder", "pottery incense holder", "clay incense burner"),
     "terracotta-hand-thrown-dinner-set": ("terracotta dinnerware", "terracotta plate set", "terracotta plates"),
     "dhamrai-terracotta-water-tumbler-set": ("terracotta cups", "clay cup set", "terracotta tumbler"),
+    "dhamrai-kansa-bowl-set-6": ("brass bowl set", "brass bowl", "kansa bowl"),
+    "hand-beaten-brass-fruit-bowl": ("brass fruit bowl", "brass bowl", "fruit bowl"),
     "rajshahi-sun-dried-mango-leather": ("dried mango", "mango leather", "mango bar"),
     "comilla-handmade-rosomalai-mix": ("rasmalai", "rosomalai", "sweets"),
-    "bogura-doi-starter-culture": ("yogurt starter", "yogurt", "curd"),
-    "traditional-kansa-nath-nose-pin": ("nose pin", "nose ring", "indian nose jewelry"),
-    "kansa-pooja-thali-with-bell": ("brass thali", "pooja thali", "brass plate"),
+    "pital-hand-engraved-bangle-set": ("indian brass bangles", "antique brass bangle", "engraved brass bracelet"),
+    "nakshi-kantha-enamel-pendant-necklace": ("enamel pendant necklace", "cloisonne pendant necklace", "painted brass pendant"),
+    "traditional-kansa-nath-nose-pin": ("indian nose ring", "gold nose pin", "nath nose ring"),
+    "hand-painted-terracotta-clay-necklace": ("terracotta bead necklace", "handmade clay bead necklace", "painted clay beads"),
+    "brass-conch-shell-shankha-pendant": ("conch shell pendant", "conch shell", "shankha", "brass pendant"),
+    "heritage-kansa-waist-chain-kamarbandh": ("oddiyanam", "kamarbandh", "vaddanam", "gold chain belt"),
     "dhamrai-hammered-brass-jhumka-earrings": ("jhumka earrings", "brass earrings", "earrings"),
-    "terracotta-tea-light-holder-set": ("terracotta tea light holder", "tea light holder", "terracotta diya"),
-    "terracotta-spice-storage-box": ("terracotta storage box", "clay storage jar", "terracotta jar"),
-    "ramadan-iftar-brass-honey-tray": ("brass tray", "honey tray", "iftar platter"),
-    "mothers-day-kantha-tea-gift-box": ("tea gift box", "tea box", "kantha gift"),
-    "pitha-utshob-winter-harvest-hamper": ("pitha", "rice cake", "sweets hamper"),
+    "hand-tooled-leather-journal-cover": ("handmade leather journal", "tooled leather notebook", "brown leather notebook cover"),
+    "artisanal-leather-day-backpack": ("brown leather backpack", "vintage leather rucksack", "tan leather backpack"),
+    "leather-prayer-mat-carry-case": ("leather cylindrical bag", "leather roll bag", "brown leather pouch case"),
 }
 
 # Product words whose title spelling varies in Openverse metadata.
@@ -556,9 +695,9 @@ def build_queries(product: Product) -> list[str]:
         for synonym in QUERY_SYNONYMS.get(token, ()):
             add(synonym)
     # Individual title words, nouns first.  Ambiguous words get a category
-    # context word so they stay on-topic.
+    # context word so they stay on-topic (never emit bare 1-word generic terms).
     for token in reversed(sig):
-        if token in STRONG_SINGLE_TOKENS:
+        if token in STRONG_SINGLE_TOKENS and token not in {"brass", "honey", "rice", "bangle", "dupatta", "kurta", "box", "set", "plate"}:
             add([token])
         elif len(token) >= 4:
             add([token, context])
@@ -567,14 +706,12 @@ def build_queries(product: Product) -> list[str]:
         if len(slug_tokens) >= size:
             add(slug_tokens[-size:])
     for token in reversed(slug_tokens):
-        if token in STRONG_SINGLE_TOKENS:
+        if token in STRONG_SINGLE_TOKENS and token not in {"brass", "honey", "rice", "bangle", "dupatta", "kurta", "box", "set", "plate"}:
             add([token])
         elif len(token) >= 4:
             add([token, context])
     for fallback in CATEGORY_QUERIES.get(product.category_slug, []):
         add(fallback)
-    add("handicraft")
-    add("craft")
     return queries
 
 
@@ -623,6 +760,8 @@ def score_candidate(
     product_tokens: list[str],
     level: int,
     required_title_terms: tuple[str, ...] = (),
+    required_context_terms: tuple[str, ...] = (),
+    excluded_terms: tuple[str, ...] = (),
 ) -> float | None:
     url = item.get("url") or ""
     width = item.get("width") or 0
@@ -637,8 +776,14 @@ def score_candidate(
     text = candidate_text(item)
     if any(phrase in text for phrase in BAD_PHRASES):
         return None
+    if excluded_terms and any(text_contains(text, term) for term in excluded_terms):
+        return None
 
     title = re.sub(r"<[^>]+>", " ", str(item.get("title") or "")).lower()
+    tags = item.get("tags") or []
+    tag_text = " ".join(t.get("name", "") for t in tags if isinstance(t, dict)).lower()
+    title_and_tags = f"{title} {tag_text}".strip()
+
     requirement_met = False
     if required_title_terms:
         requirement_met = any(
@@ -646,9 +791,18 @@ def score_candidate(
         )
         if not requirement_met:
             return None
+    if required_context_terms:
+        if not any(text_contains(text, term) for term in required_context_terms):
+            return None
+
     title_product_matches = [
         token for token in product_tokens if token_in_title(title, token)
     ]
+    tag_product_matches = [
+        token for token in product_tokens if token_in_title(title_and_tags, token)
+    ]
+    if not tag_product_matches and not requirement_met:
+        return None
     if level <= 1 and not title_product_matches and not requirement_met:
         return None
 
@@ -675,10 +829,10 @@ def score_candidate(
             return None
 
     matches = sum(1 for token in query_tokens if contains_token(text, token))
-    if level == 2 and query_tokens and matches == 0:
+    if query_tokens and matches == 0:
         return None
 
-    score = matches * 8.0 + len(title_product_matches) * 14.0
+    score = matches * 8.0 + len(title_product_matches) * 14.0 + len(tag_product_matches) * 4.0
     if query and query in text:
         score += 24.0
     if item.get("category") == "photograph":
@@ -709,6 +863,9 @@ def score_candidate(
     for word, penalty in SOFT_PENALTIES.items():
         if re.search(rf"\b{re.escape(word)}\b", title):
             score -= penalty
+
+    if score < 16.0:
+        return None
 
     return score
 
@@ -785,8 +942,10 @@ class Openverse:
         queries = build_queries(product)
         product_tokens = significant(tokenize(product.title))
         required_terms = SLUG_TITLE_TERMS.get(product.slug, ())
-        # Level 0 = title + material match, 1 = title match, 2 = relaxed.
-        for level in (0, 1, 2):
+        required_context = SLUG_REQUIRED_CONTEXT.get(product.slug, ())
+        excluded_terms = SLUG_EXCLUDE_TERMS.get(product.slug, ())
+        # Level 0 = title + material/noun match, 1 = title/tag + context match.
+        for level in (0, 1):
             for query in queries:
                 query_tokens = significant(tokenize(query))
                 for page in range(1, max_pages + 1):
@@ -806,6 +965,8 @@ class Openverse:
                             product_tokens,
                             level,
                             required_terms,
+                            required_context,
+                            excluded_terms,
                         )
                         if score is None:
                             continue
@@ -969,8 +1130,9 @@ def process_product(
     state: dict[str, Any],
     blocked_urls: set[str],
     blocked_hashes: set[str],
+    force: bool = False,
 ) -> bool:
-    if existing_outputs_valid(product.slug):
+    if not force and existing_outputs_valid(product.slug):
         return True
 
     temp_dir = Path("/tmp/opencode")
@@ -1108,15 +1270,11 @@ def main() -> int:
     state.setdefault("failed_urls", [])
     if args.force:
         for product in selected:
-            entry = state.get("products", {}).pop(product.slug, None)
+            entry = state.get("products", {}).get(product.slug)
             if entry and entry.get("source_url"):
                 failed = state.setdefault("failed_urls", [])
                 if entry["source_url"] not in failed:
                     failed.append(entry["source_url"])
-            for kind in ("hero", "macro"):
-                path = ASSETS_DIR / f"{product.slug}-{kind}.webp"
-                if path.exists():
-                    path.unlink()
         save_state(state)
     blocked_urls = used_urls(state) | set(state["failed_urls"])
     blocked_hashes = used_hashes(state)
@@ -1137,10 +1295,10 @@ def main() -> int:
     failures: list[str] = []
     for index, product in enumerate(selected, start=1):
         print(f"[{index}/{len(selected)}] {product.slug} — {product.title}")
-        if existing_outputs_valid(product.slug):
+        if not args.force and existing_outputs_valid(product.slug):
             print("  = already present")
             continue
-        if process_product(product, api, state, blocked_urls, blocked_hashes):
+        if process_product(product, api, state, blocked_urls, blocked_hashes, force=args.force):
             save_state(state)
         else:
             failures.append(product.slug)
