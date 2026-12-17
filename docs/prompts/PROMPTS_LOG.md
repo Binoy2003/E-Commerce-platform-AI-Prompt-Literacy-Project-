@@ -469,3 +469,13 @@
 > is it fully setuped?
 
 **Outcome:** Verified `list_resources(ServerName="colab-mcp")` succeeded (`MCP server colab-mcp does not have any resources`), confirming `colab-mcp` is installed and running in Antigravity. Reported honestly that `colab-mcp` is ready (needs a fresh chat to expose its tools in the session's tool schema), while `qwen4_vllm_server.py` has not yet been deployed to Colab and `app/.env.qwen-colab` does not exist yet.
+
+---
+
+### P-046 · 2026-12-17 08:43 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> tell me what i have to give it to the mcp to full work
+
+**Outcome:** Called `open_colab_browser_connection` via `colab-mcp` — it connected (`true`) and unlocked 8 notebook tools (`get_cells`, `add_code_cell`, `add_text_cell`, `update_cell`, `delete_cell`, `move_cell`, `run_code_cell`). Ran a GPU/RAM check on the connected Colab runtime (`lIYdn1woOS1n`): currently attached to a **CPU-only 12 GiB RAM** runtime (no GPU). Informed the user of the exact steps needed in Colab (`Runtime -> Change runtime type -> A100 GPU + High-RAM`, and Drive/HF_TOKEN if needed) so we can deploy & test `qwen4_vllm_server.py` via `colab-mcp`.
