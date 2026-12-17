@@ -349,3 +349,13 @@
 > we have to save tokens. we be running out of tokens soon
 
 **Outcome:** Activated **Token-Saver Mode** in [`AGENTS.md`](../../AGENTS.md) and [`HANDOFF.md`](../trackers/HANDOFF.md): offload all builder/coding/test/seed/i18n/doc work first to free external workers (Colab Qwen4 → OpenCode DeepSeek Free → Cline CLI Free), restrict Antigravity strictly to lean orchestration and verification (short line-range reads, concise responses, no redundant full-file reads, batched verification on minor diffs), and recommended `/compact` or a fresh session via `HANDOFF.md` to drop accumulated context overhead.
+
+---
+
+### P-034 · 2026-12-17 08:13 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> help me to add github to this project... in git cli i have another id login.... the  repo is on another... help me with that
+
+**Outcome:** Inspected `.git/config` and `~/.gitconfig` (`origin` is already `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` with `user.name=ShahriarHasan`, and global Git uses `/home/tasin/.local/bin/gh auth git-credential`). Provided two clean multi-account solutions (`gh auth login` + `gh auth switch --user SHTasin`, or a repo-scoped SSH key via `core.sshCommand` / repo-scoped PAT store) so the other `gh` account stays intact.
