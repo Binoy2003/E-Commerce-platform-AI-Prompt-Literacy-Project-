@@ -359,3 +359,23 @@
 > help me to add github to this project... in git cli i have another id login.... the  repo is on another... help me with that
 
 **Outcome:** Inspected `.git/config` and `~/.gitconfig` (`origin` is already `https://github.com/SHTasin/E-Commerce-platform-AI-Prompt-Literacy-Project-.git` with `user.name=ShahriarHasan`, and global Git uses `/home/tasin/.local/bin/gh auth git-credential`). Provided two clean multi-account solutions (`gh auth login` + `gh auth switch --user SHTasin`, or a repo-scoped SSH key via `core.sshCommand` / repo-scoped PAT store) so the other `gh` account stays intact.
+
+---
+
+### P-035 · 2026-12-17 08:17 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> i cant get login with the brower when using gh auth login... use the chromium. i have gh logged in there. you do the login thing with the gh cli
+
+**Outcome:** Checked host `gh auth status` (`hacksawn` active), started `gh auth login --hostname github.com --git-protocol https --web` (`task-26`, device code `8078-D667`), and invoked the `browser` subagent; `chrome_devtools` MCP could not attach to Chromium (looks for Chrome's `DevToolsActivePort`), so gave the user `https://github.com/login/device` + `8078-D667` to authorize in Chromium.
+
+---
+
+### P-036 · 2026-12-17 08:20 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Session `3d5678c4-9930-4a76-8098-dfbb6c526e1f`
+
+**Prompt (verbatim):**
+
+> done
+
+**Outcome:** Checked `gh auth status` and `task-26`; `gh` still only shows `hacksawn` and `task-26` is still waiting on device code `8078-D667`. Asked user what Chromium displayed (or to use a GitHub PAT with `gh auth login --with-token` for instant non-browser login).
