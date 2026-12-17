@@ -6,54 +6,54 @@
 
 - **Category:** Qwen Colab (Tier-0)
 - **Harness tag:** `Qwen`
-- **Entries in this file:** 5
+- **Entries in this file:** 6
 - **Human prompts (`P-NNN`):** 0
-- **Delegated prompts (`SA-NNN`):** 5
-- **Entry IDs:** — (human) · SA-100 – SA-192 (delegated)
-- **Share of all prompts:** 5 / 281
-- **Generated:** 2026-12-17 13:05 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 6
+- **Entry IDs:** — (human) · SA-100 – SA-199 (delegated)
+- **Share of all prompts:** 6 / 293
+- **Generated:** 2026-12-17 13:47 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 5** — 0 human (`P-NNN`) + 5 delegated (`SA-NNN`)
+**Total entries: 6** — 0 human (`P-NNN`) + 6 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 5 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 6 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 5 |
+| `colab/qwen3.5-35b-a3b-int4` | 6 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Qwen` | 5 |
+| `Qwen` | 6 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 5 |
+| `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` | 6 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 5 |
+| `Default` | 6 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 3 |
+| `completed (exit 0)` | 4 |
 | `completed (exit 1)` | 1 |
 | `worker_unavailable (exit 42 -> failover to OpenCode DeepSeek free)` | 1 |
 
@@ -63,7 +63,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 _No human prompts recorded for this harness yet._
 
-## Delegated Prompts (`SA-NNN`) — 5
+## Delegated Prompts (`SA-NNN`) — 6
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -128,5 +128,31 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 **Delegated Prompt (verbatim):**
 
 > Inspect app/src/lib/bd-delivery.ts and write comprehensive Vitest unit tests in app/src/lib/__tests__/bd-delivery.test.ts covering all BD delivery zones, free-shipping thresholds, second-seller discount, and edge cases. Run cd app && pnpm test:run -- src/lib/__tests__/bd-delivery.test.ts && pnpm lint && pnpm typecheck to verify. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `Qwen` · **Source:** Delegated prompt (`SA-199`)
+
+### SA-199 · 2026-12-17 13:23 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1 · Colab A100 vLLM)` · Model: `colab/qwen3.5-35b-a3b-int4 (Colab A100 vLLM)` · Effort: `Default` · Role: Tier-0 Colab Qwen Builder (p1-5-qwen-p0-p1-fixes) · Target: `worktree:p1-5-qwen-p0-p1-fixes`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL P0 and P1 security/RLS/API bugs found by the Clean-Session Bug Finder and sync the plan/trackers:
+> 1) MIGRATION 0008: Create idempotent app/src/db/migrations/0008_rls_security_hardening.sql:
+>    - Update products_write_seller, variants_write_seller, inventory_write_seller, images_write_seller, and shipments_update_seller RLS policies to require public.haat_role() IN ('seller', 'admin') in addition to s.owner_id = public.haat_uid() AND s.status = 'approved'.
+>    - Update audit_manager_insert policy to enforce: public.haat_role() = 'admin' OR (public.haat_role() = 'manager' AND actor_id = public.haat_uid()).
+>    - Add a BEFORE UPDATE trigger on public.products restricting role='manager' updates to the status column only (raising exception if any other column changes) and blocking status='active' unless the parent seller has status='approved'.
+>    Apply 0008_rls_security_hardening.sql to ecommerceproject-postgres-1 and record in _haat_migrations.
+> 2) API & AUTH HARDENING:
+>    - In app/src/app/api/admin/users/role/route.ts: when demoting a user away from 'seller', suspend their sellers row; when demoting away from 'vendor_staff', remove/deactivate their vendor_staff_members row; return the inserted AdminAuditRow in the JSON response.
+>    - In app/src/app/api/seller/products/route.ts, rbac/staff-stock/route.ts, and rbac/moderate-product/route.ts: verify live profiles.role inside the DB transaction (or before mutating) so demoted JWTs cannot mutate; add consumeRateLimit to all 3 RBAC routes.
+>    - In app/src/lib/rate-limit.ts assertSameOriginJson(): validate Origin against request.nextUrl.origin (or configured NEXT_PUBLIC_APP_URL) and require Origin or Sec-Fetch-Site: same-origin on mutating verbs (POST/PUT/PATCH/DELETE).
+>    - In app/src/app/api/rbac/staff-stock/route.ts & app/src/components/panels/VendorStaffPanel.tsx: check onHand >= current.reserved before updating (return 409/400 instead of 500), display reserved count in VendorStaffPanel, and set min={item.reserved}.
+>    - In app/src/app/api/rbac/moderate-product/route.ts: verify parent seller status === 'approved' before allowing status = 'active' (return 409), and log { previousStatus, status } in admin_audit_logs.
+>    - In app/src/modules/rbac/queries.ts: gate devEmailInbox query in getSupportDashboard() behind assertSafeRuntimeMode().
+> 3) PLAN & TRACKERS: Update docs/plan/06-data-model.md, 07-api-and-rls.md, 08-sitemap-and-ia.md, docs/trackers/TODO.md, and docs/trackers/REMAINING.md to accurately mark implemented vs planned tables/APIs/pages and add multi-variant ManualProductPanel, /checkout, DB cart sync, and /admin staff assignment to the backlog.
+> 4) VERIFY: Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls. Do NOT edit docs/prompts/PROMPTS_LOG.md.
 
 **Dispatch Status:** `completed (exit 0)`

@@ -902,3 +902,53 @@
 > and use the qwen model
 
 **Outcome:** **Outcome:** Executed on **Colab Qwen (`qwen3.5-35b-a3b-int4`, `SA-192`, `407f670`)**: created [bd-delivery.test.ts](app/src/lib/__tests__/bd-delivery.test.ts) (43 unit tests for BD zones, free-shipping threshold, second-seller discount, and edge cases). Verified: `pnpm lint`, `pnpm typecheck`, and `pnpm test:run` (107 passed, 7 skipped) PASS.
+
+---
+
+### P-088 · 2026-12-17 13:05 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Till this part, you have built many things. You have to go for the testing, finding for features, finding for unfinished features, fix them, or if in any feature you can think that it can be modified or the real-world program doesn't work like that, you can also modify them and leave them on the plan and to-do. After you're done by doing all of these things, then start building. After building, you test them and run on the loop.
+
+**Outcome:** _pending_P088_
+
+---
+
+### P-089 · 2026-12-17 13:06 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> use qwen where possilbe
+
+**Outcome:** Confirmed Colab Qwen () will execute all upcoming plan updates, bug fixes, and feature builds once the 3 parallel audit subagents report back.
+
+---
+
+### P-090 · 2026-12-17 13:44 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use DeepSeek at first, and then qwen if DeepSeek is out of token, then you can use Cline.
+
+**Outcome:** **Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-090`) to route free external workers in order: **1st → OpenCode DeepSeek** (`run-opencode-deepseek.sh`) → **2nd → Colab Qwen** (`run-opencode-qwen-colab.sh`, auto-waking via `wake-qwen-colab.mjs`) → **3rd → Cline CLI** (`run-cline-free.sh`) → **4th → Antigravity lower models**.
+
+---
+
+### P-091 · 2026-12-17 13:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> do opencode first, then cline then qwen
+
+**Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-091`): **1st -> OpenCode DeepSeek**, **2nd -> Cline CLI**, **3rd -> Colab Qwen**, **4th -> Antigravity lower models**.
+
+---
+
+### P-092 · 2026-12-17 13:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> push it to the github
+
+**Outcome:** **Outcome:** Committed and pushed `feat/p1-5-complete-assets` (including `0008_rls_security_hardening.sql`, `AGENTS.md`, `HANDOFF.md` routing `P-091`, and all prompt logs `P-088`–`P-092`) to `origin`. Colab Qwen Job 2 (`task-621`) is finishing in its isolated worktree and will be pushed next.

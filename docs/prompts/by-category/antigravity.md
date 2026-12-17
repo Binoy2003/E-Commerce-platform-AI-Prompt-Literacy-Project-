@@ -6,33 +6,33 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 266
-- **Human prompts (`P-NNN`):** 88
-- **Delegated prompts (`SA-NNN`):** 178
-- **Entry IDs:** P-001 – P-087 (human) · SA-001 – SA-191 (delegated)
-- **Share of all prompts:** 266 / 281
-- **Generated:** 2026-12-17 13:05 (+06:00)
+- **Entries in this file:** 277
+- **Human prompts (`P-NNN`):** 93
+- **Delegated prompts (`SA-NNN`):** 184
+- **Entry IDs:** P-001 – P-092 (human) · SA-001 – SA-198 (delegated)
+- **Share of all prompts:** 277 / 293
+- **Generated:** 2026-12-17 13:47 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 266** — 88 human (`P-NNN`) + 178 delegated (`SA-NNN`)
+**Total entries: 277** — 93 human (`P-NNN`) + 184 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 88 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 178 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 93 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 184 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 54 |
-| `Gemini 4 Hydrogen (Medium)` | 54 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
+| `Gemini 4 Hydrogen (Medium)` | 59 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 58 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 42 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
 | `claude-opus-5-5-high` | 7 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 266 |
+| `Antigravity` | 277 |
 
 ### Counts by role (delegated prompts)
 
@@ -53,7 +53,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 52 |
+| subagent message | 55 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -66,6 +66,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Category Photographer - Regional Pantry | 1 |
 | Chrome Visual Design Reviewer | 1 |
 | Clean-Session Bug & Security Hunter | 1 |
+| Clean-Session Bug Finder | 1 |
 | Clean-Session Higher-Model Verifier | 1 |
 | Clean-Session QA Tester | 1 |
 | Clean-Session QA Tester #2 | 1 |
@@ -76,6 +77,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Security Hunter #3 | 1 |
 | Clean-Session Security Hunter #4 | 1 |
 | Clean-Session Security Hunter (P-025 Assets) | 1 |
+| Clean-Session Tester QA | 1 |
 | Clean-Session Verifier #2 | 1 |
 | Clean-Session Verifier #2 (P-025 Final) | 1 |
 | Clean-Session Verifier #3 | 1 |
@@ -84,6 +86,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Colab Qwen Auto-Waker | 1 |
 | Different-Model Feature Finder Scout #1 | 1 |
 | Drive & Colab Inspector | 1 |
+| Feature & Gap Finder | 1 |
 | GitHub Device Auth Browser Helper | 1 |
 | Hero Editorial Photographer | 1 |
 | Jewelry Category Generator | 1 |
@@ -136,32 +139,32 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 102 |
-| `Antigravity` | 88 |
-| `Antigravity (invoke_subagent)` | 76 |
+| `Antigravity (send_message)` | 105 |
+| `Antigravity` | 93 |
+| `Antigravity (invoke_subagent)` | 79 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 132 |
-| `Medium` | 66 |
-| `XHigh` | 66 |
+| `High` | 136 |
+| `Medium` | 71 |
+| `XHigh` | 68 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 170 |
-| `logged (human prompt)` | 88 |
+| `dispatched` | 176 |
+| `logged (human prompt)` | 93 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 46 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 48 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-4-hydrogen-medium` | 6 |
@@ -177,6 +180,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Category Photographer - Regional Pantry | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Chrome Visual Design Reviewer | `gemini-4-neon-xhigh` | 1 |
 | Clean-Session Bug & Security Hunter | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Higher-Model Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session QA Tester #2 (P-025 Final) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session QA Tester #2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
@@ -187,6 +191,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Clean-Session Security Hunter #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Security Hunter #4 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Security Hunter (P-025 Assets) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| Clean-Session Tester QA | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Clean-Session Verifier #2 (P-025 Final) | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Verifier #2 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Clean-Session Verifier #3 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
@@ -195,6 +200,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Colab Qwen Auto-Waker | `gemini-4-hydrogen-medium` | 1 |
 | Different-Model Feature Finder Scout #1 | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Drive & Colab Inspector | `gemini-4-hydrogen-medium` | 1 |
+| Feature & Gap Finder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | GitHub Device Auth Browser Helper | `gemini-4-hydrogen-medium` | 1 |
 | Hero Editorial Photographer | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Jewelry Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -241,11 +247,12 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product Photographer - Panjabi | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Sundarbans Honey | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product Photographer - Sylhet Tea | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | subagent reply | `gemini-3.5-flash-lite` | 1 |
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 88
+## Human Prompts (`P-NNN`) — 93
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1310,7 +1317,67 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** **Outcome:** Executed on **Colab Qwen (`qwen3.5-35b-a3b-int4`, `SA-192`, `407f670`)**: created [bd-delivery.test.ts](app/src/lib/__tests__/bd-delivery.test.ts) (43 unit tests for BD zones, free-shipping threshold, second-seller discount, and edge cases). Verified: `pnpm lint`, `pnpm typecheck`, and `pnpm test:run` (107 passed, 7 skipped) PASS.
 
-## Delegated Prompts (`SA-NNN`) — 178
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-088`)
+
+### P-088 · 2026-12-17 13:05 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Till this part, you have built many things. You have to go for the testing, finding for features, finding for unfinished features, fix them, or if in any feature you can think that it can be modified or the real-world program doesn't work like that, you can also modify them and leave them on the plan and to-do. After you're done by doing all of these things, then start building. After building, you test them and run on the loop.
+
+**Outcome:** _pending_P088_
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-089`)
+
+### P-089 · 2026-12-17 13:06 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> use qwen where possilbe
+
+**Outcome:** Confirmed Colab Qwen () will execute all upcoming plan updates, bug fixes, and feature builds once the 3 parallel audit subagents report back.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-090`)
+
+### P-090 · 2026-12-17 13:44 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use DeepSeek at first, and then qwen if DeepSeek is out of token, then you can use Cline.
+
+**Outcome:** **Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-090`) to route free external workers in order: **1st → OpenCode DeepSeek** (`run-opencode-deepseek.sh`) → **2nd → Colab Qwen** (`run-opencode-qwen-colab.sh`, auto-waking via `wake-qwen-colab.mjs`) → **3rd → Cline CLI** (`run-cline-free.sh`) → **4th → Antigravity lower models**.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-091`)
+
+### P-091 · 2026-12-17 13:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> do opencode first, then cline then qwen
+
+**Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-091`): **1st -> OpenCode DeepSeek**, **2nd -> Cline CLI**, **3rd -> Colab Qwen**, **4th -> Antigravity lower models**.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-092`)
+
+### P-092 · 2026-12-17 13:46 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> push it to the github
+
+**Outcome:** **Outcome:** Committed and pushed `feat/p1-5-complete-assets` (including `0008_rls_security_hardening.sql`, `AGENTS.md`, `HANDOFF.md` routing `P-091`, and all prompt logs `P-088`–`P-092`) to `origin`. Colab Qwen Job 2 (`task-621`) is finishing in its isolated worktree and will be pushed next.
+
+## Delegated Prompts (`SA-NNN`) — 184
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -4919,5 +4986,373 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 **Delegated Prompt (verbatim):**
 
 > Committed our image audit & replacement changes on branch `feat/p1-5-complete-assets` in commit `af8458f` (`fix(assets): audit and replace 37 mismatched Openverse product images`, 77 files: `app/scripts/fetch_unique_product_images.py`, `app/public/assets/products/.openverse-credits.json`, 74 replaced `-hero.webp`/`-macro.webp` files, and `docs/benchmarks/image-audit-mismatches.md`), leaving `docs/prompts/*` and `app/scripts/wake-qwen-colab.mjs` untouched.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-193`)
+
+### SA-193 · 2026-12-17 13:05 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Clean-Session Tester QA · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session QA Tester (07-tester-qa). Do NOT modify any code. Run a full verification sweep on branch feat/p1-5-complete-assets and live Docker (:3005):
+> 1. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run`.
+> 2. Run `cd app && DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls` (BypassSandbox: true).
+> 3. Test live HTTP status codes & basic responses on http://localhost:3005 for: /en, /bn, /en/shop, /en/makers, /en/account, /en/seller, /en/seller/products/new, /en/vendor-staff, /en/manager, /en/support, /en/admin, /en/products/tangail-kora-indigo-jamdani-saree, and unauthenticated POST /api/seller/products, /api/rbac/staff-stock, /api/rbac/moderate-product, /api/admin/users/role (expect 401).
+> 4. Return a concise structured QA report with exact counts, pass/fail per check, and any failures or regressions found.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-194`)
+
+### SA-194 · 2026-12-17 13:05 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: Clean-Session Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Bug & Security Finder (08-bug-finder-security). Do NOT modify any code. Audit all recently added code on feat/p1-5-complete-assets for P0/P1/P2 bugs, unfinished features, security/RLS flaws, and real-world e-commerce defects:
+> Inspect:
+> - app/src/components/{SiteHeader.tsx,VisualDemoStorefront.tsx,ShopCatalog.tsx,ProductDetailView.tsx,ProductQuickViewModal.tsx,BagContext.tsx,BagDrawer.tsx,ManualProductPanel.tsx}
+> - app/src/components/panels/{SellerPanel.tsx,VendorStaffPanel.tsx,ManagerPanel.tsx,SupportPanel.tsx,AdminPanel.tsx}
+> - app/src/app/api/{seller/products/route.ts,rbac/staff-stock/route.ts,rbac/moderate-product/route.ts,admin/users/role/route.ts}
+> - app/src/lib/{rbac.ts,seller-product-schema.ts} and app/src/db/migrations/{0006_rbac_multi_roles_and_staff.sql,0007_multi_variants_catalog.sql}
+> Report every concrete P0/P1/P2 bug, unfinished button/flow, or real-world logic flaw with exact file paths, line numbers, and concrete fix recommendations.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-195`)
+
+### SA-195 · 2026-12-17 13:05 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Feature & Gap Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> You are the Clean-Session Feature & Real-World Gap Finder (09-feature-finder). Do NOT modify any code. Compare what is currently built in app/src/ against real-world e-commerce expectations and docs/plan/ + docs/trackers/TODO.md:
+> 1. Check every user-facing flow: Storefront Home, /shop filtering/sorting/URL persistence, /products/[slug], Quick-View Modal, Bag Drawer (add/remove/quantity/checkout handoff), /account, /seller + /seller/products/new (can sellers add multiple variants?), /vendor-staff, /manager, /support, /admin.
+> 2. Identify: (a) unfinished/stubbed UI elements or dead controls, (b) features that don't work like a real-world e-commerce site (e.g. cart persistence, checkout flow, search/sort, seller variant/order actions), and (c) what should be updated in docs/plan/ + docs/trackers/TODO.md + REMAINING.md.
+> Return a prioritized list (Critical / High / Medium) with exact file paths and concrete buildable fixes.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-196`)
+
+### SA-196 · 2026-12-17 13:07 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 35dd9c25) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> QA VERIFICATION REPORT — `07-tester-qa` (Clean-Session)
+> Branch: `feat/p1-5-complete-assets` (no files modified)
+> Overall Verdict: **TESTER: PASS**
+>
+> ### 1. Static Checks & Unit Tests (`app/`)
+> - `pnpm lint` (`eslint .`): **PASS** (exit 0, 0 errors/warnings)
+> - `pnpm typecheck` (`tsc --noEmit`): **PASS** (exit 0)
+> - `pnpm check:no-hex`: **PASS** — `0` raw hex colors across `app/src/**/*.{ts,tsx}`
+> - `pnpm check:assets`: **PASS** — `254` assets in `public/assets/` within budgets, SVGs clean, video trios paired, `504` source asset references verified
+> - `pnpm test:run` (`vitest run`): **PASS** — **7 passed | 1 skipped (8 test files)**, **107 passed | 7 skipped (114 tests)**
+>   - `src/lib/__tests__/rbac.test.ts`: 14 passed
+>   - `src/lib/__tests__/bd-geo.test.ts`: 3 passed
+>   - `src/lib/__tests__/demo-guard.test.ts`: 7 passed
+>   - `src/lib/__tests__/format.test.ts`: 27 passed
+>   - `src/lib/__tests__/seller-product-schema.test.ts`: 10 passed
+>   - `src/lib/__tests__/bd-delivery.test.ts`: 43 passed
+>   - `src/modules/catalog/__tests__/demo-catalog.test.ts`: 3 passed
+>   - `src/db/__tests__/rls.integration.test.ts`: 7 skipped (expected when `RUN_RLS_TESTS` unset)
+>
+> ### 2. Live PostgreSQL 16 RLS Integration Tests (`localhost:5433/haat`)
+> - `DATABASE_URL=postgresql://haat:haat_local_dev@localhost:5433/haat RUN_RLS_TESTS=1 pnpm test:rls`: **PASS** — **1 passed (1 file)**, **7 passed (7 tests)** in `2.97s` (total `3.54s`):
+>   - Enforces RLS enabled+forced on every table in `public` schema
+>   - `haat_anon` read restrictions & `min_negotiable_price_paisa` isolation
+>   - `profiles` & role escalation + GUC spoofing block
+>   - `addresses`, `carts`, `wishlist` isolation & admin read-only guard
+>   - `sellers` & `products` isolation & `rating_avg` tamper block
+>   - `orders`, `shipments`, `payments_public` cross-tenant isolation
+>   - `admin_audit_logs` & `dev_email_inbox` admin-only enforcement
+>
+> ### 3. Live Docker HTTP & Auth Guard Checks (`http://localhost:3005`)
+> **Page Routes (all `GET` returned `200`, `0` `__next_error__` / `Application error` markers):**
+> - `/en` -> `200` (400,706 B, `h1`: "Woven by hand, delivered to your doorstep.")
+> - `/bn` -> `200` (427,418 B, `h1`: "কারিগরের হাতের বুনন, সরাসরি আপনার দরজায়।")
+> - `/en/shop` -> `200` (387,348 B, `h1`: "Shop every handcrafted piece")
+> - `/en/makers` -> `200` (70,537 B, `h1`: "Verified workshops of Bangladesh")
+> - `/en/account` -> `200` (61,793 B, `h1`: "Account & Bangladesh Address Book")
+> - `/en/seller` -> `200` (55,708 B, `h1`: "This panel needs a different role")
+> - `/en/seller/products/new` -> `200` (57,072 B, `h1`: "This panel needs a different role")
+> - `/en/vendor-staff` -> `200` (55,751 B, `h1`: "This panel needs a different role")
+> - `/en/manager` -> `200` (55,736 B, `h1`: "This panel needs a different role")
+> - `/en/support` -> `200` (55,733 B, `h1`: "This panel needs a different role")
+> - `/en/admin` -> `200` (55,040 B, `h1`: "This panel needs a different role")
+> - `/en/products/tangail-kora-indigo-jamdani-saree` -> `200` (71,129 B, `h1`: "Tangail Kora & Indigo Jamdani Saree")
+>
+> **Unauthenticated RBAC API Routes (`POST` with `{}`):**
+> - `POST /api/seller/products` -> `401` (`{"title":"Unauthorized","status":401}`)
+> - `POST /api/rbac/staff-stock` -> `401` (`{"title":"Unauthorized","status":401}`)
+> - `POST /api/rbac/moderate-product` -> `401` (`{"title":"Unauthorized","status":401}`)
+> - `POST /api/admin/users/role` -> `401` (`{"title":"Unauthorized","status":401}`)
+>
+> ### Regressions / Failures
+> - **None found** across static checks, 107 unit tests, 7 live Postgres RLS tests, 12 live SSR routes, and 4 unauthenticated API guard checks.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-197`)
+
+### SA-197 · 2026-12-17 13:07 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 061e6792) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> # Clean-Session Feature & Real-World Gap Finder Report (`09-feature-finder`)
+>
+> Audited all user-facing routes, components, API routes, DB schema, and `docs/plan/` + `docs/trackers/{TODO,REMAINING}.md` (read-only). Below is the prioritized gap list with exact file paths and buildable fixes.
+>
+> ---
+>
+> ## 🔴 CRITICAL (Broken / Dead-End Core E-Commerce Flows)
+>
+> 1. **Checkout does not exist — Bag Drawer "Checkout" routes to `/account`**
+>    - **Where:** `app/src/components/BagDrawer.tsx:242-248`, `app/src/components/BagContext.tsx:37-135`
+>    - **Gap:** Clicking `checkoutBtn` in `BagDrawer` navigates to `/account` (Auth + Address Book). There is no `/checkout` page, no payment method selector (COD / SSLCommerz / Stripe), no server order creation, and no `/track` or order confirmation flow.
+>    - **Fix:** Build `/[locale]/checkout` (≤3-step single-page + guest checkout), server-side `placeOrder` action/route using `SELECT ... FOR UPDATE` + `orders` / `shipments` / `payments` (`schema.ts:214-269`), and `/[locale]/track` for order timeline + guest token lookup.
+>
+> 2. **Cart is `localStorage`-only — no DB sync, no login merge, stale stock, wrong shipping split**
+>    - **Where:** `app/src/components/BagContext.tsx:37-135`, `app/src/components/BagDrawer.tsx:41-55`
+>    - **Gap:**
+>      - `carts` and `cart_items` exist in `app/src/db/schema.ts:192-212`, but `BagContext` only reads/writes `localStorage` (`haat-bag-v1`). Guest carts never merge on login, and `maxStock` is frozen at add-time (never re-validated against live Postgres inventory).
+>      - `BagDrawer` lacks a delivery zone `<select>` (`deliveryIdx` is display-only inside the drawer) and calculates a single global shipping fee/threshold instead of `DEC-001` per-seller shipment split + 50% second-seller shipping discount.
+>    - **Fix:** Add `/api/cart` (or server actions) backed by `carts`/`cart_items` + `haat_cart_token` cookie, merge on Auth.js login with live stock clamping, add zone selector in `BagDrawer`, and group line items by seller for per-seller shipping calculation.
+>
+> 3. **Sellers CANNOT add multiple variants or edit/manage products**
+>    - **Where:** `app/src/components/ManualProductPanel.tsx:72-73, 607-648`, `app/src/lib/seller-product-schema.ts:209-236`, `app/src/app/api/seller/products/route.ts:151-171`, `app/src/components/panels/SellerPanel.tsx:116-174`
+>    - **Gap:**
+>      - `createSellerProductSchema` and `ManualProductPanel` only accept a **single** `variantLabelEn`/`variantLabelBn`/`priceBdt`/`stockQty` and insert exactly 1 `product_variants` row (whereas seeded products have 3–4 variants via migration `0007`).
+>      - `ManualProductPanel` restricts images to 12 hardcoded hero + 12 macro static assets (`VERIFIED_HERO_ASSET_OPTIONS` / `VERIFIED_MACRO_ASSET_OPTIONS`) — no custom upload.
+>      - `SellerPanel` is completely read-only (no edit product, no add/remove variant, no inline price/stock edit, no archive toggle, no order/shipment queue, no `/sell` onboarding page).
+>    - **Fix:** Refactor `createSellerProductSchema` to accept `variants: z.array(...).min(1).max(20)` (each with `labelEn`, `labelBn`, `sku?`, `priceBdt`, `stockQty`, `options`), add dynamic variant rows in `ManualProductPanel`, add `PATCH /api/seller/products/[id]` + variant/stock management in `SellerPanel`, and wire `StorageProvider` image upload.
+>
+> 4. **Haat Concierge on Home is a hardcoded `if/else` mock**
+>    - **Where:** `app/src/components/VisualDemoStorefront.tsx:239-317, 510-536`
+>    - **Gap:** `handleConciergeAsk` matches 4 hardcoded keyword buckets (`panjabi`, `kantha`, `brass`, `jamdani`, fallback `tea`) entirely in client memory. `/api/concierge` does not exist; Concierge is also unreachable from `/shop`, `/products/[slug]`, and `/makers` because it lives inside `VisualDemoStorefront.tsx` instead of `layout.tsx`.
+>    - **Fix:** Extract Concierge drawer to global layout/provider and wire it to `/api/concierge` (Phase 4) or, as an interim Phase 2 bridge, to a server `/api/search/suggest` / Postgres FTS endpoint so all 108+ DB products are searchable.
+>
+> ---
+>
+> ## 🟠 HIGH (Broken UX Expectations, Missing Filters/Sorting, Dead/Misleading Links)
+>
+> 5. **`/shop` lacks URL persistence, sorting, multi-facet filters, and server search**
+>    - **Where:** `app/src/components/ShopCatalog.tsx:39-63`, `app/src/modules/catalog/demo-catalog.ts:517-546`, `app/src/modules/catalog/queries.ts:64`
+>    - **Gap:**
+>      - Zero URL query param sync (`?category=...&q=...&sort=...&minPrice=...&maxPrice=...&maker=...&inStock=...`). Refreshing or sharing `/shop` resets everything.
+>      - No sort control (price asc/desc, rating, newest).
+>      - No price range, maker/workshop, rating, or in-stock-only filters.
+>      - `getFeaturedStorefrontProducts()` hard-caps `.limit(250)` and passes everything to the client; `matchesDemoProductQuery` is naive `.includes()` (no typo tolerance/`pg_trgm`, no Banglish, no `/api/search/suggest` typeahead).
+>      - Card shows `product.pricePaisa` (`basePricePaisa`) and combined `stockCount`, while "Add to Bag" adds the first in-stock variant which may have a different `variant.pricePaisa`.
+>    - **Fix:** Move filtering/sorting/pagination to URL `searchParams` + server-side Postgres FTS/`pg_trgm` query in `app/src/app/[locale]/shop/page.tsx` with true cursor/offset pagination; show "From ৳..." when variant prices differ or open variant picker.
+>
+> 6. **Misleading / Dead-End Cross-Links across Storefront, PDP, Makers, and Seller Panel**
+>    - `app/src/components/MakersDirectory.tsx:107-113`: `"View Catalog"` links to `/shop` with **no maker filter** (`?maker=${maker.slug}`), so users land on all 108+ products.
+>    - `app/src/components/MakersDirectory.tsx:114-119`: `"View Workshop / Ask"` links to `/account` instead of a maker detail page (`/makers/${maker.slug}`) or messaging/Concierge.
+>    - `app/src/components/ProductDetailView.tsx:305-310`: `"Ask the Maker"` button links to `/makers` directory instead of opening buyer↔seller chat or Concierge with product context.
+>    - `app/src/components/VisualDemoStorefront.tsx:742-745, 801-807`: Home product cards only open `ProductQuickViewModal` — no direct link to `/products/[slug]`.
+>    - `app/src/components/panels/SellerPanel.tsx:69-75`: `"View Shop"` on the seller workshop card links to `/makers`, not `/shop?maker=...`.
+>    - `app/src/components/ManualProductPanel.tsx:375-380`: Post-publish `"View Storefront"` links to `/${locale}#collections` instead of `/products/${createdProduct.slug}` or `/seller`.
+>
+> 7. **PDP (`/products/[slug]`) missing Reviews, Wishlist, SEO/JSON-LD, Full BD Geo, and Variant Compare Price**
+>    - **Where:** `app/src/app/[locale]/products/[slug]/page.tsx`, `app/src/components/ProductDetailView.tsx:204-268`, `app/src/modules/catalog/queries.ts:76-90, 222-235`
+>    - **Gap:**
+>      - `rating` & `reviewCount` are displayed, but there is **no `reviews` table** in `schema.ts`, no reviews list, and no verified-buyer review submission form.
+>      - `wishlistItems` exists in `schema.ts:271-283`, but there is **no Wishlist toggle** anywhere in UI or API.
+>      - No `generateMetadata` (dynamic title/description/OG image) and no JSON-LD `Product` / `Offer` / `AggregateRating` script on PDP.
+>      - Shipping estimator uses 6 hardcoded `DEMO_BD_DISTRICTS` (`bd-delivery.ts`) instead of the 64-district/486-upazila `bd-geo.json` already used on `/account`.
+>      - `queries.ts` omits `productVariants.compareAtPaisa`, so variant-level sale pricing is dropped.
+>
+> 8. **`/account` missing Order History, Wishlist, Profile Edit, Password Reset, and Address Edit/Default**
+>    - **Where:** `app/src/components/AccountPortal.tsx:238-653`, `app/src/app/api/account/addresses/route.ts`
+>    - **Gap:**
+>      - No Order History / Tracking section, no Wishlist tab, no Profile edit (name/phone/locale), no "Forgot password" flow (`FR-AUTH-06`), and no Google OAuth sign-in button in the UI.
+>      - Address Book only supports Add + Delete — users cannot edit an address or change which saved address is `isDefault`.
+>
+> 9. **Role Panels (`/vendor-staff`, `/manager`, `/support`, `/admin`) are thin read/single-action views lacking real ops workflows**
+>    - **`/vendor-staff`** (`VendorStaffPanel.tsx:167-241`, `staff-stock/route.ts:55-69`): Updates `inventory.onHand` without writing `stock_movements` audit rows; omits `reserved` count & low-stock badges in UI even though queried (`rbac/queries.ts:254`); no search/filter over 240-row cap; `savedId` toast renders at bottom of page (off-screen).
+>    - **`/manager`** (`ManagerPanel.tsx:114-266`): No search, status filter tabs (`draft`/`active`/`archived`), or pagination (hard-capped `.limit(160)` / `.limit(40)`); orders table is read-only; cannot moderate sellers or toggle `isFeatured`.
+>    - **`/support`** (`SupportPanel.tsx:49-150`): Read-only tables with no search/filter, no order detail view, no full email modal (only `line-clamp-3` preview), no ticket/refund/cancel action, no buyer↔support messaging.
+>    - **`/admin`** (`AdminPanel.tsx:113-282`): Only changes roles and shows read-only matrix/audit log. Missing seller approval queue, `vendor_staff_members` assignment UI (admin cannot assign staff to a seller!), coupon CRUD, order refunds, and search/pagination.
+>
+> ---
+>
+> ## 🟡 MEDIUM (Header/Layout Consistency, Accessibility & Polish)
+>
+> 10. **Header inconsistency across routes**
+>     - `VisualDemoStorefront.tsx:360-425` (Home) renders a custom header + bottom mobile bar, while all other routes use `SiteHeader.tsx`.
+>     - `app/src/app/[locale]/seller/products/new/page.tsx:40-57` omits `SiteHeader` when authorized (no Bag drawer button or Role Panel badge) while rendering `SiteHeader` when unauthorized (`line 29`).
+>     - **Fix:** Unify on `SiteHeader` everywhere (passing optional `onOpenConcierge` once Concierge is global).
+>
+> 11. **Missing accessibility / minor UI details**
+>     - `ProductQuickViewModal.tsx` and `BagDrawer.tsx` handle `Escape` + backdrop click, but do not trap Tab focus or restore focus to the trigger element on close.
+>     - `SellerPanel.tsx` queries `variantCount` (`rbac/queries.ts:43`) but never displays it on seller product cards.
+>     - `Footer.tsx:33-59` omits planned links (`/how-we-built-it`, `/developers`, `/terms`, `/privacy`, `/returns`, `/help`) because those pages don't exist yet.
+>
+> ---
+>
+> ## 📄 Docs Updates Needed (`docs/plan/`, `docs/trackers/TODO.md`, `docs/trackers/REMAINING.md`)
+>
+> 1. **`docs/trackers/REMAINING.md` & `docs/trackers/TODO.md`:**
+>    - Update header/branch status in `REMAINING.md:7` (references `p1-5-multipage-rbac` and migration `0006`, while `feat/p1-5-complete-assets` already includes migration `0007_multi_variants_catalog.sql` with 3–4 variants across all 108 seeded products).
+>    - Clarify `TODO.md:76` & `REMAINING.md:10`: `/shop` is delivered as a basic client-filtered catalog, NOT full Phase 2 multi-facet/URL-persisted/FTS search; note `P2-01` already has 8 categories + 108 multi-variant products seeded (`0005`+`0007`) so remaining seed work is subcategories + remaining ~192 products/12 sellers if keeping the 300-product target.
+>    - Add explicit sub-bullets under `P3-02` / `P3-07` for **multi-variant creation/editing in `/seller/products/new` & `/seller`** and **`vendor_staff_members` assignment UI in `/admin`**.
+> 2. **`docs/plan/06-data-model.md`:**
+>    - Mark which tables are **already in `app/src/db/schema.ts`** (18 tables: `users`, `profiles`, `addresses`, `sellers`, `vendor_staff_members`, `categories`, `products`, `product_variants`, `inventory`, `product_images`, `carts`, `cart_items`, `orders`, `shipments`, `payments`, `wishlist_items`, `admin_audit_logs`, `dev_email_inbox`) vs **not yet migrated** (`stock_reservations`, `stock_movements`, `order_items`, `order_events`, `reviews`, `coupons`, `conversations`, `conversation_participants`, `messages`, `concierge_*`, `agent_*`, `bargain_sessions`, `tryon_jobs`, `api_*`, `webhook_*`).
+> 3. **`docs/plan/08-sitemap-and-ia.md`:**
+>    - Fix Section 1 (`lines 24-36`): mark `/login`, `/register`, `/reset-password`, `/about`, `/developers`, `/how-we-built-it`, `/terms`, `/privacy`, `/returns`, `/help` as **Planned** (not "existing" — only `/account` currently handles login/register).
+>    - Update Section 2 (`lines 72-75`) to reflect that `/` still uses a standalone header and `SiteHeader` does not yet render the global Concierge button.
+> 4. **`docs/plan/07-api-design.md`:**
+>    - Note that Section 1 server actions (`cart`, `checkout`, `wishlist`, `reviews`, `messaging`, `seller update/archive/ship`, `admin approve/refund`, `concierge`) are still **Planned** (only `/api/account/addresses`, `/api/auth/register`, `/api/seller/products`, `/api/rbac/*`, `/api/admin/*`, `/api/health` exist today).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-198`)
+
+### SA-198 · 2026-12-17 13:09 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: subagent message (from 6f429bad) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> BUG_FINDER: 2 P0, 10 P1, 7 P2, 1 P3
+>
+> ---
+> ### P0 — Critical Security & RLS / Authorization Flaws
+>
+> 1. **[P0] Demoted Sellers Retain Write Privileges via 5-Min JWT Cache & Unchecked `haat_role()` in Seller RLS Policies**
+>    - **Location:** `app/src/db/migrations/0001_rls.sql:278-293, 308-325, 340-359, 373-390, 462-472`, `app/src/lib/auth.ts:39, 210-229`, `app/src/app/api/admin/users/role/route.ts:70-97`, `app/src/app/api/seller/products/route.ts:46`
+>    - **Root cause:** `products_write_seller`, `variants_write_seller`, `inventory_write_seller`, `images_write_seller`, and `shipments_update_seller` RLS policies only check `s.owner_id = public.haat_uid() AND s.status = 'approved'` without checking `public.haat_role() IN ('seller', 'admin')`. Meanwhile, `auth.ts` caches `token.role` in the JWT for `ROLE_REFRESH_INTERVAL_MS = 5 * 60 * 1000`, and `POST /api/admin/users/role` updates `profiles.role` without updating `sellers.status` or invalidating active sessions.
+>    - **Exploit:** Admin demotes a compromised seller to `customer`. For up to 5 minutes, the user's JWT still passes `authorizeSellerOrAdmin(session)` on `POST /api/seller/products`, and their `sellers` row (`status = 'approved'`) still passes `products_write_seller` RLS, allowing them to publish `active` products live and mutate variants/inventory/shipments indefinitely at the DB layer.
+>    - **Minimal fix:** Require `public.haat_role() IN ('seller', 'admin')` in all seller RLS write policies via a new migration; in `POST /api/admin/users/role`, suspend `sellers` / `vendor_staff_members` when demoting away from those roles; check live `profiles.role` in privileged write endpoints.
+>
+> 2. **[P0] `audit_manager_insert` Allows Audit Actor Forgery & `products_moderate_manager` Permits Arbitrary Product Column Edits**
+>    - **Location:** `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql:106-110, 226-229` (with `0001_rls.sql:158-162`)
+>    - **Root cause:** `audit_manager_insert` (`FOR INSERT TO haat_app WITH CHECK (public.haat_role() IN ('manager', 'admin'))`) lacks `AND actor_id = public.haat_uid()`. Additionally, `products_moderate_manager` (`FOR UPDATE` on `products`) combined with `haat_app` column grants in `0001_rls.sql:158-162` grants `manager` DB-level `UPDATE` on `base_price_paisa`, `min_negotiable_price_paisa`, `title_en`, `category_id`, etc., and allows setting `status = 'active'` on products of `pending`/`suspended` sellers.
+>    - **Exploit:** Any `manager` DB transaction can insert `admin_audit_logs` forged with an `admin` `actor_id`, or tamper with product prices/negotiation floors at the RLS layer.
+>    - **Minimal fix:** Update `audit_manager_insert` to enforce `public.haat_role() = 'admin' OR (public.haat_role() = 'manager' AND actor_id = public.haat_uid())`. Add a `BEFORE UPDATE` trigger (or `SECURITY DEFINER` RPC) restricting `manager` updates on `products` to `status` only, and disallowing `status = 'active'` unless the parent seller is `'approved'`.
+>
+> ---
+> ### P1 — Functional Breaks, Auth/CSRF Gaps & E-Commerce Defects
+>
+> 3. **[P1] Drafted or Archived Seeded Products Remain Publicly Buyable via `static_fallback`**
+>    - **Location:** `app/src/modules/catalog/queries.ts:147-150, 285-291`
+>    - **Root cause:** `getStorefrontProductBySlug()` falls back to `ALL_DEMO_PRODUCTS.find(...)` whenever Postgres returns `null` (even when Postgres succeeded cleanly under `haat_anon` RLS). Likewise, `getFeaturedStorefrontProducts()` falls back to all 108 `ALL_DEMO_PRODUCTS` if `rows.length === 0`.
+>    - **Reproduction:** In `/manager`, move any seeded product (e.g. `tangail-kora-indigo-jamdani-saree`) to `draft` or `archived`. Visiting `/products/tangail-kora-indigo-jamdani-saree` still renders it live and add-to-baggable using static fallback prices/stock.
+>    - **Minimal fix:** Only return `ALL_DEMO_PRODUCTS` when `SKIP_ENV_VALIDATION === "1"` or inside the `catch` block (DB unreachable); return `{ product: null, source: "postgres_rls" }` when the DB query succeeds with no match.
+>
+> 4. **[P1] `assertSameOriginJson()` Origin/CSRF Bypass & Missing Rate Limits on RBAC Mutation Routes**
+>    - **Location:** `app/src/lib/rate-limit.ts:114-138`, `app/src/app/api/account/addresses/route.ts:186-190`, `app/src/app/api/rbac/staff-stock/route.ts`, `app/src/app/api/rbac/moderate-product/route.ts`, `app/src/app/api/admin/users/role/route.ts`
+>    - **Root cause:**
+>      1. `assertSameOriginJson` uses `NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"`. If `NEXT_PUBLIC_APP_URL` is unset in production, `Origin: http://localhost:3000` is accepted against any production `Host`, and `incoming.host !== host` ignores protocol (`http` vs `https`).
+>      2. `DELETE` skips the `Content-Type: application/json` check (`rate-limit.ts:116`), and missing `Origin` headers pass through (`if (origin)`).
+>      3. `/api/rbac/staff-stock`, `/api/rbac/moderate-product`, and `/api/admin/users/role` call neither `consumeRateLimit` nor IP throttling.
+>    - **Minimal fix:** Validate `Origin` against `request.nextUrl.origin` (or explicitly configured `NEXT_PUBLIC_APP_URL`), require `Origin` or `Sec-Fetch-Site: same-origin` on all mutating verbs (`POST/PUT/PATCH/DELETE`), and add `consumeRateLimit` to all three RBAC endpoints.
+>
+> 5. **[P1] Unfinished Checkout & Order Flow: Bag Checkout CTA Dead-Ends on `/account`**
+>    - **Location:** `app/src/components/BagDrawer.tsx:242-248`, `app/src/components/AccountPortal.tsx:1-653`
+>    - **Root cause:** `BagDrawer` links `"Continue to Account & Checkout"` (`tBag("checkoutBtn")`) to `/account`. `AccountPortal` only implements auth, demo persona switching, and address CRUD — there is no `/checkout` page, bag summary, payment selector (Open-Box COD / bKash / Nagad / SSLCommerz / Stripe), order placement API, or customer order history.
+>    - **Reproduction:** Add any item to bag, open `BagDrawer`, click `"Continue to Account & Checkout"`. You land on `/account` with no way to submit an order.
+>    - **Minimal fix:** Build `/checkout` (with server-side DB re-pricing, `stock_reservations`, per-seller `shipments`, and order creation) and point `BagDrawer` to `/checkout`, plus add an order history list to `AccountPortal`.
+>
+> 6. **[P1] Multi-Vendor Shipping Fee Miscalculation & Hardcoded "Dhaka" Shipping Label in `BagDrawer`**
+>    - **Location:** `app/src/components/BagDrawer.tsx:41-55, 219-231`, `app/src/lib/format.ts:75`, `app/messages/en.json:145`, `app/messages/bn.json:145`
+>    - **Root cause:** `BD_FREE_SHIPPING_THRESHOLD_PAISA` (৳2,500) is defined per seller (`format.ts:75`: `// ৳2,500 per seller`, `pdp.freeShippingUnlocked`: `"Free delivery unlocked for this maker (over ৳2,500)"`), and `shipments` splits orders by `seller_id`. However, `BagDrawer` sums `bagSubtotal` across all sellers and charges 0 or 1× delivery fee total. Additionally, `tBag("shipping")` is hardcoded as `"Estimated Dhaka delivery"` even when `Sylhet` or `Chattogram` is selected (`"Estimated Dhaka delivery (Sylhet)"`), and `BagDrawer` has no district selector inside the drawer itself.
+>    - **Minimal fix:** Track `sellerSlug`/`sellerName` on `BagItem`, compute shipping and free-delivery progress per seller group (or show explicit multi-maker breakdown), add a district selector to `BagDrawer`, and fix `bag.shipping` copy to `"Estimated delivery"`.
+>
+> 7. **[P1] Storefront "Add to Bag" Adds Cheapest Variant (Wrong SKU/Price) in Live Postgres Mode + `compareAtPaisa` Mismatch**
+>    - **Location:** `app/src/modules/catalog/queries.ts:90, 235`, `app/src/components/VisualDemoStorefront.tsx:812, 846`, `app/src/components/ShopCatalog.tsx:254, 292`, `app/src/components/BagContext.tsx:83-92`, `app/src/components/ProductDetailView.tsx:188`, `app/src/components/ProductQuickViewModal.tsx:165`
+>    - **Root cause:**
+>      1. `queries.ts` sorts `variants` by `asc(pricePaisa), asc(sku)`, placing the cheapest variant (e.g. `250g` at ৳670) at index `0`, whereas cards display `basePricePaisa` (e.g. `500g` at ৳1,150). Clicking `"Add to Bag"` on a card calls `addToBag(product)` with `variantIdx = undefined`, adding `variants[0]` (`৳670`) despite the card showing `500g` / `৳1,150`.
+>      2. `productVariants.compareAtPaisa` (`0000_init.sql:120`) is never selected in `queries.ts` or stored on `DemoVariant`, so `ProductDetailView` and `ProductQuickViewModal` compare `product.compareAtPaisa` (base variant's compare-at price) against non-base variant prices (showing fake discounts on smaller sizes like `Single` vs `Throw`).
+>    - **Minimal fix:** Select `productVariants.compareAtPaisa`, order variants with the base/default variant first (or match `variant.pricePaisa === product.pricePaisa` on card quick-add / show `"From ৳..."` when prices vary), and compare `activeVariant.compareAtPaisa ?? (activePrice === product.pricePaisa ? product.compareAtPaisa : undefined)`.
+>
+> 8. **[P1] `BagContext` Unsafe `localStorage` Hydration, Stale Prices/Stock & Silent `maxStock` Lie**
+>    - **Location:** `app/src/components/BagContext.tsx:47-117`
+>    - **Root cause:**
+>      1. Hydration filter (`lines 53-63`) never checks `Number.isFinite(unitPricePaisa)`, `unitPricePaisa >= 0`, `Number.isInteger(qty)`, `maxStock > 0`, or `typeof item.product.heroImage === "string"`, nor clamps `qty <= maxStock`. Corrupt `localStorage` data can crash `BagDrawer` (`next/image` / `formatPaisaToBdt` `RangeError`).
+>      2. `addToBag()` checks cached `i.maxStock` instead of `variant.stockCount`, and returns `true` even when `existing.qty === existing.maxStock` (no item added), causing callers (`VisualDemoStorefront.tsx:233`, `ShopCatalog.tsx:53`, `ProductDetailView.tsx:291`, `ProductQuickViewModal.tsx:273`) to flash `"Added to Bag"` / open the drawer falsely.
+>      3. Cached `unitPricePaisa` and `maxStock` are never reconciled with current DB catalog data.
+>    - **Minimal fix:** Tighten hydration schema validation (via Zod), return `false` from `addToBag` when `existing.qty >= maxStock`, update `maxStock`/`unitPricePaisa` from incoming `product`/`variant`, and sync across tabs via `storage` events.
+>
+> 9. **[P1] Vendor Staff Stock Update Crashes With HTTP 500 When `onHand < reserved` + Lost-Update Race**
+>    - **Location:** `app/src/app/api/rbac/staff-stock/route.ts:55-97`, `app/src/components/panels/VendorStaffPanel.tsx:46-50, 196-209`, `app/src/db/migrations/0000_init.sql:126`
+>    - **Root cause:** `inventory` enforces `CHECK (reserved >= 0 AND reserved <= on_hand)`. `VendorStaffPanel` never renders `item.reserved` and sets `<input min={0} />`. `POST /api/rbac/staff-stock` runs an unconditional `SET on_hand = $1` without checking `onHand >= reserved` or catching PG `23514` (`check_violation`), returning HTTP 500. Overwriting `onHand` directly without `expectedOnHand` CAS also loses concurrent order/staff stock adjustments and omits `stock_movements` audit rows.
+>    - **Minimal fix:** Display `item.reserved` in `VendorStaffPanel`, enforce `min={item.reserved}`, validate `onHand >= current.reserved` inside the DB transaction (`409`/`400` with clear message, catch `23514`), use optimistic concurrency (`expectedOnHand` or delta adjustment), and insert into `stock_movements` (`reason = 'adjust'`).
+>
+> 10. **[P1] Super Admin Sees Empty/Broken `/seller` and `/vendor-staff` Panels + Missing Staff/Workshop Assignment Flows**
+>     - **Location:** `app/src/modules/rbac/queries.ts:53-74, 181-217`, `app/src/lib/rbac.ts:57-59, 90, 106`, `app/src/components/panels/SellerPanel.tsx:178-189`, `app/src/components/panels/VendorStaffPanel.tsx:111-165`
+>     - **Root cause:** `rbac.ts` grants `admin` access to `/seller` and `/vendor-staff`, and `/api/rbac/staff-stock` allows `admin`. Yet `getSellerDashboard()` filters strictly by `eq(sellers.ownerId, userId)` and `getVendorStaffDashboard()` filters strictly by `eq(vendorStaffMembers.userId, userId)`. Because `admin@haat.demo` has neither row, `/seller` shows `"No approved workshop"` and `/vendor-staff` shows 0 items. Additionally, despite permissions `"seller:staff:manage"` and `"staff:manage:all"` and table `vendor_staff_members`, there are **zero UI/API endpoints** to assign staff to workshops or create/approve seller workshops when promoting a user in `/admin`.
+>     - **Minimal fix:** When `role === "admin"`, have `getSellerDashboard` and `getVendorStaffDashboard` show all workshops/inventory (with workshop selector/filter), and implement seller/admin staff-assignment & seller-approval endpoints/UI.
+>
+> 11. **[P1] Newly Created Products Hidden Behind 108 Seeded Items (`asc(createdAt)`) & Dropped Past `limit(250)`**
+>     - **Location:** `app/src/modules/catalog/queries.ts:63-64`, `app/src/components/ManualProductPanel.tsx:375-380`
+>     - **Root cause:** `getFeaturedStorefrontProducts()` queries `.orderBy(asc(products.createdAt)).limit(250)`. Since 108 seeded products already exist, a newly published product via `ManualProductPanel` appears at index #109 (requiring 9 `"Load more"` clicks on `/` or `/shop`), and past 250 active products it is completely dropped from the storefront.
+>     - **Minimal fix:** Order by `desc(products.isFeatured), desc(products.createdAt)` (or newest-first on `/shop`) and add server-side pagination/search instead of a flat `limit(250)` slice.
+>
+> 12. **[P1] Unfinished / Misrouted Action Links & Hardcoded Concierge Keyword Stub**
+>     - **Location:** `app/src/components/MakersDirectory.tsx:107-120`, `app/src/components/ProductDetailView.tsx:305-310`, `app/src/components/panels/SellerPanel.tsx:69-75`, `app/src/components/VisualDemoStorefront.tsx:239-317`
+>     - **Root cause:**
+>       1. `MakersDirectory` `"Explore their pieces"` (`viewCatalog`) links to `/shop` with no `?maker=` parameter (`ShopCatalog` doesn't support query-param or maker filtering), and `"Message Maker"` (`viewWorkshop`) links to `/account` (user's own address book).
+>       2. `ProductDetailView` `"Message Maker"` (`askMaker`) links to `/makers` with no messaging modal or maker preselection.
+>       3. `SellerPanel` `"View in shop"` (`sellerViewShop`) links to `/makers` instead of `/shop`.
+>       4. `VisualDemoStorefront` Concierge (`handleConciergeAsk`) is a static 5-branch client `if/else` stub; unrelated queries (honey, leather, newly added products) default to `products[3]` (`Sylhet Tea Set`), and indexing `products[0..4]` can produce `"undefined"` if `<5` products exist.
+>     - **Minimal fix:** Add `?maker=` & `?category=` filtering in `ShopCatalog`; wire `"Message Maker"` buttons to open Concierge/messaging with maker context; fix `SellerPanel` link to `/shop`; back Concierge with `/api/concierge` querying live catalog (`queries.ts`) with safe fallbacks.
+>
+> ---
+> ### P2 — Edge Cases, Consistency & UX Defects
+>
+> 13. **[P2] Mobile Fixed Bottom Nav Overlaps Footer & Mobile Header Drops Concierge Trigger**
+>     - **Location:** `app/src/components/VisualDemoStorefront.tsx:327, 366, 406, 1207-1240`, `app/src/app/[locale]/page.tsx:31-39`
+>     - **Root cause:** `pb-20 md:pb-0` is inside `VisualDemoStorefront`, while `<Footer />` sits outside it in `page.tsx`, so the `fixed bottom-0 z-40` mobile bar overlaps the bottom of the footer on `<768px`. On `<640px`, both the desktop nav Concierge (`hidden md:flex`) and top-right `"Ask Haat"` (`hidden sm:inline-flex`) disappear while the bottom nav lacks Concierge.
+>     - **Minimal fix:** Move `pb-20 md:pb-0` onto a parent wrapper around both `<VisualDemoStorefront />` and `<Footer />` (or inside `Footer`), and add a Concierge trigger in the mobile header/bar.
+>
+> 14. **[P2] Duplicate/Inconsistent Header on `/seller/products/new`, Dead Restricted Fallback & Bilingual Preview Gap**
+>     - **Location:** `app/src/app/[locale]/seller/products/new/page.tsx:26-58`, `app/src/components/ManualProductPanel.tsx:108-117, 252-273, 310-359`
+>     - **Root cause:** `new/page.tsx` renders `<SiteHeader />` when `!allowed` but omits `<SiteHeader />` when `allowed`, leaving `ManualProductPanel` with a bespoke header missing `Shop`, `Makers`, `Role Panel`, and `Bag`. `ManualProductPanel` also contains unreachable `!isPublisher` JSX (`lines 310-359`), and `hasPreviewContent` uses only the current UI locale's title/description (`titleBn` in `bn`, `titleEn` in `en`), leaving the preview blank while filling the other language first.
+>     - **Minimal fix:** Render `<SiteHeader active="panel" />` in `new/page.tsx` for both states, drop the bespoke header and dead `!isPublisher` branch in `ManualProductPanel`, and fall back to `titleEn || titleBn` in live preview.
+>
+> 15. **[P2] `ManagerPanel` Allows Activating Products of Unapproved Sellers & Audit Diff Omits Prior Status**
+>     - **Location:** `app/src/components/panels/ManagerPanel.tsx:161-202`, `app/src/app/api/rbac/moderate-product/route.ts:58-77`
+>     - **Root cause:** `moderate-product` does not check `sellers.status === 'approved'` before publishing (`status = 'active'`). In `ManagerPanel`, activating a product from `Unapproved Workshop` displays `"View in shop"` (`/products/${slug}`), which 404s for buyers (hidden by `products_read` RLS). Audit logs also record `{ status }` without `previousStatus`, and `status === currentStatus` isn't skipped.
+>     - **Minimal fix:** Verify seller `status === 'approved'` before allowing `status = 'active'` (return `409`), select current product status first, skip no-op writes, and log `{ previousStatus, status }`.
+>
+> 16. **[P2] `AdminPanel` Audit Trail Stale After Role Change & Unpaginated Hard Limits Across All Panels**
+>     - **Location:** `app/src/components/panels/AdminPanel.tsx:65-71`, `app/src/modules/rbac/queries.ts:91, 241, 330, 344, 409, 421, 494, 509`
+>     - **Root cause:** Saving a user's role updates `users` state but never refreshes `audits`, leaving the `"Recent audit activity"` list stale until reload. Every RBAC dashboard query uses a fixed `.limit(...)` (`120` users, `240` variants, `160` products, `40`–`60` orders, `30` emails, `20` audits) with no pagination or search.
+>     - **Minimal fix:** Return the created `AdminAuditRow` from `POST /api/admin/users/role` and prepend to `audits` state (or `router.refresh()`); add cursor/offset pagination and search filters to panel queries.
+>
+> 17. **[P2] `/support` Queries `devEmailInbox` Outside Isolated Demo Mode**
+>     - **Location:** `app/src/modules/rbac/queries.ts:411-421` (contrast `app/src/app/api/admin/dev-inbox/route.ts:11-14`)
+>     - **Root cause:** `GET /api/admin/dev-inbox` fails closed with `404` when `assertSafeRuntimeMode()` is `false`, whereas `getSupportDashboard()` unconditionally reads `devEmailInbox` regardless of `HAAT_DEMO_MODE`.
+>     - **Minimal fix:** Gate `devEmailInbox` queries in `getSupportDashboard()` behind `assertSafeRuntimeMode()` (return `[]` when not isolated demo).
+>
+> 18. **[P2] `ShopCatalog` UX & Performance Gaps (`clearSearch`, Out-of-Stock CTA, Eager Macro Images)**
+>     - **Location:** `app/src/components/ShopCatalog.tsx:143-152, 210-218, 290-298`
+>     - **Root cause:** Clicking the `X` (`clearSearch`) button resets `query` without resetting `visibleCount` to `PAGE_SIZE`; disabled buttons when `!hasStock` still read `"Add to Bag"` instead of `"Out of stock"`; and all visible cards eagerly render hidden macro `<Image>` elements instead of `VisualDemoStorefront`'s lazy hover/focus mount (`loadedMacroIds`).
+>     - **Minimal fix:** Call `setVisibleCount(PAGE_SIZE)` in `clearSearch`, display out-of-stock copy when `!hasStock`, and lazy-mount macro images on hover/focus.
+>
+> 19. **[P2] `ManualProductPanel` Client Form Validation Skips Title/Description/Origin Lengths**
+>     - **Location:** `app/src/components/ManualProductPanel.tsx:165-183, 410`
+>     - **Root cause:** `<form noValidate>` disables native HTML validation, while `handleSubmit` only checks `categorySlug`, `priceBdt`, and `stockQty`. Submitting short/empty titles, <10-char descriptions, or empty craft origins fires a network `POST /api/seller/products`, consuming the `15 / 300s` rate-limit quota on typos.
+>     - **Minimal fix:** Run `createSellerProductSchema.safeParse(...)` client-side in `handleSubmit` before `fetch()`.
+>
+> ---
+> ### P3 — Minor
+>
+> 20. **[P3] Hero & Maker Video Play/Pause State Can Desync When Autoplay Is Blocked**
+>     - **Location:** `app/src/components/VisualDemoStorefront.tsx:100, 118-122, 162-182, 990-1006`
+>     - **Root cause:** `videoPlaying` and `makersPlaying` default to `true` before checking whether `play()` actually succeeded (e.g., browser power-saving or autoplay restriction) and omit `onPlay`/`onPause` listeners or `.play().catch(...)` handling.
+>     - **Minimal fix:** Sync `videoPlaying`/`makersPlaying` via `onPlay`/`onPause` handlers and handle rejected `play()` promises cleanly.
 
 **Dispatch Status:** `dispatched`

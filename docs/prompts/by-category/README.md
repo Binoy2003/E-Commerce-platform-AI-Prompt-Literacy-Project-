@@ -4,9 +4,9 @@
 
 This folder splits every recorded prompt — human main-harness prompts (`P-NNN`) and delegated sub-agent / CLI worker prompts (`SA-NNN`) — into one Markdown file per harness category, with clear Human and Delegated sections and counts. Every entry keeps its original header fields and verbatim prompt text.
 
-- **Total prompts:** 281 (88 human `P-NNN` + 193 delegated `SA-NNN`)
-- **Human prompt IDs:** P-001 – P-087 · **Delegated prompt IDs:** SA-001 – SA-192
-- **Generated:** 2026-12-17 13:05 (+06:00)
+- **Total prompts:** 293 (93 human `P-NNN` + 200 delegated `SA-NNN`)
+- **Human prompt IDs:** P-001 – P-092 · **Delegated prompt IDs:** SA-001 – SA-199
+- **Generated:** 2026-12-17 13:47 (+06:00)
 - **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
@@ -14,10 +14,10 @@ This folder splits every recorded prompt — human main-harness prompts (`P-NNN`
 | Category | Harness tag | File | Human | Delegated | Total | Entry IDs | Models |
 |---|---|---|---:|---:|---:|---|---|
 | OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 0 | 9 | 9 | — (P) · SA-128 – SA-180 (SA) | `opencode/deepseek-v4.1-flash-free` |
-| Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 5 | 5 | — (P) · SA-100 – SA-192 (SA) | `colab/qwen3.5-35b-a3b-int4` |
+| Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 6 | 6 | — (P) · SA-100 – SA-199 (SA) | `colab/qwen3.5-35b-a3b-int4` |
 | Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 1 | 1 | — (P) · SA-182 (SA) | `cline-default-free` |
-| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 88 | 178 | 266 | P-001 – P-087 (P) · SA-001 – SA-191 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
-| **Total** | — | — | **88** | **193** | **281** | P-001 – P-087 (P) · SA-001 – SA-192 (SA) | — |
+| Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 93 | 184 | 277 | P-001 – P-092 (P) · SA-001 – SA-198 (SA) | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Hydrogen (Medium)`, `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `gemini-4-neon-xhigh`, `gemini-4-hydrogen-medium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
+| **Total** | — | — | **93** | **200** | **293** | P-001 – P-092 (P) · SA-001 – SA-199 (SA) | — |
 
 ## Category breakdown
 
@@ -34,18 +34,18 @@ All prompts for the OpenCode harness — human main-harness prompts (`P-NNN`) an
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 9 |
 
-### Qwen Colab (Tier-0) — `qwen-colab.md` (5 total: 0 human + 5 delegated)
+### Qwen Colab (Tier-0) — `qwen-colab.md` (6 total: 0 human + 6 delegated)
 
 All prompts for the Qwen harness — Qwen3.5-35B-A3B served by vLLM on Colab A100 via the OpenCode CLI (human + delegated). See [`qwen-colab.md`](./qwen-colab.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
 | Human prompts (`P-NNN`) | 0 | — |
-| Delegated prompts (`SA-NNN`) | 5 | SA-100, SA-101, SA-181, SA-189, SA-192 |
+| Delegated prompts (`SA-NNN`) | 6 | SA-100, SA-101, SA-181, SA-189, SA-192, SA-199 |
 
 | Model | Entries |
 |---|---:|
-| `colab/qwen3.5-35b-a3b-int4` | 5 |
+| `colab/qwen3.5-35b-a3b-int4` | 6 |
 
 ### Cline (Tier-0B) — `cline.md` (1 total: 0 human + 1 delegated)
 
@@ -60,21 +60,21 @@ All prompts for the Cline harness — human main-harness prompts and delegated f
 |---|---:|
 | `cline-default-free` | 1 |
 
-### Antigravity (human + sub-agents) — `antigravity.md` (266 total: 88 human + 178 delegated)
+### Antigravity (human + sub-agents) — `antigravity.md` (277 total: 93 human + 184 delegated)
 
 All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`) plus sub-agent prompts sent via `invoke_subagent` and `send_message` (`SA-NNN`: Orchestrator, Council seats, Photographers, Verifiers, QA Testers, Security Hunters, Feature Finders, replies). See [`antigravity.md`](./antigravity.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
-| Human prompts (`P-NNN`) | 88 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+80 more) |
-| Delegated prompts (`SA-NNN`) | 178 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+170 more) |
+| Human prompts (`P-NNN`) | 93 | P-001, P-002, P-003, P-004, P-005, P-006, P-007, P-008, … (+85 more) |
+| Delegated prompts (`SA-NNN`) | 184 | SA-001, SA-002, SA-003, SA-004, SA-005, SA-006, SA-007, SA-008, … (+176 more) |
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 54 |
-| `Gemini 4 Hydrogen (Medium)` | 54 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
+| `Gemini 4 Hydrogen (Medium)` | 59 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 58 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 42 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
 | `claude-opus-5-5-high` | 7 |
@@ -85,7 +85,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 
 | Role (delegated) | Entries |
 |---|---:|
-| subagent message | 52 |
+| subagent message | 55 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -98,6 +98,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 | Category Photographer - Regional Pantry | 1 |
 | Chrome Visual Design Reviewer | 1 |
 | Clean-Session Bug & Security Hunter | 1 |
+| Clean-Session Bug Finder | 1 |
 | Clean-Session Higher-Model Verifier | 1 |
 | Clean-Session QA Tester | 1 |
 | Clean-Session QA Tester #2 | 1 |
@@ -108,6 +109,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 | Clean-Session Security Hunter #3 | 1 |
 | Clean-Session Security Hunter #4 | 1 |
 | Clean-Session Security Hunter (P-025 Assets) | 1 |
+| Clean-Session Tester QA | 1 |
 | Clean-Session Verifier #2 | 1 |
 | Clean-Session Verifier #2 (P-025 Final) | 1 |
 | Clean-Session Verifier #3 | 1 |
@@ -116,6 +118,7 @@ All prompts for the Antigravity harness — human main-harness prompts (`P-NNN`)
 | Colab Qwen Auto-Waker | 1 |
 | Different-Model Feature Finder Scout #1 | 1 |
 | Drive & Colab Inspector | 1 |
+| Feature & Gap Finder | 1 |
 | GitHub Device Auth Browser Helper | 1 |
 | Hero Editorial Photographer | 1 |
 | Jewelry Category Generator | 1 |
