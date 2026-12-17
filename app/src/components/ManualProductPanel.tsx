@@ -566,6 +566,7 @@ export function ManualProductPanel({
                               src={asset.path}
                               alt=""
                               fill
+                              loading="lazy"
                               sizes="(max-width: 640px) 30vw, 128px"
                               className="object-cover"
                             />
@@ -613,6 +614,7 @@ export function ManualProductPanel({
                               src={asset.path}
                               alt=""
                               fill
+                              loading="lazy"
                               sizes="(max-width: 640px) 30vw, 128px"
                               className="object-cover"
                             />
@@ -674,6 +676,7 @@ export function ManualProductPanel({
                         src={heroImage}
                         alt={t("previewHeroAlt")}
                         fill
+                        loading="lazy"
                         sizes="(max-width: 1024px) 100vw, 360px"
                         className="object-cover"
                       />
@@ -682,6 +685,7 @@ export function ManualProductPanel({
                           src={macroImage}
                           alt={t("previewMacroAlt")}
                           fill
+                          loading="lazy"
                           sizes="56px"
                           className="object-cover"
                         />

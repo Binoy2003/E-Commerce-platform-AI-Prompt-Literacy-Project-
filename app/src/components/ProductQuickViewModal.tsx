@@ -86,6 +86,7 @@ export function ProductQuickViewModal({
             src={product.heroImage}
             alt={locale === "bn" ? product.altBn : product.altEn}
             fill
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, 448px"
             className={`haat-media-fade object-cover ${
               showMacro && product.macroImage ? "opacity-0" : "opacity-100"
@@ -100,6 +101,7 @@ export function ProductQuickViewModal({
                   : `${product.altEn} — macro weave`
               }
               fill
+              loading="lazy"
               sizes="(max-width: 768px) 100vw, 448px"
               className={`haat-media-fade object-cover ${
                 showMacro ? "opacity-100" : "opacity-0"

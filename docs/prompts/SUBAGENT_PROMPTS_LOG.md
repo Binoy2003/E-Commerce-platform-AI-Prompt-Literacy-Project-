@@ -4467,3 +4467,74 @@
 > - `cd app && pnpm lint && pnpm typecheck`: passed (`eslint .` and `tsc --noEmit` exited 0).
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-218 · 2026-12-17 15:42 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Lazy Loading Builder · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Add lazy loading (code splitting + image/media lazy loading) across the Haat storefront without breaking SSR, SEO, or existing tests.
+>
+> Tasks:
+> 1. Dynamic code-splitting (`next/dynamic`):
+>    - `app/src/components/VisualDemoStorefront.tsx`: replace static `import { ProductQuickViewModal } from "./ProductQuickViewModal";` with `dynamic(() => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal), { ssr: false })` and only render `<ProductQuickViewModal ... />` when `quickViewProduct !== null` (keep the same props!).
+>    - `app/src/components/ShopCatalog.tsx`: replace static `import { ProductQuickViewModal } from "./ProductQuickViewModal";` with `dynamic(() => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal), { ssr: false })` and only render `<ProductQuickViewModal ... />` when `quickViewProduct !== null`.
+>    - `app/src/app/[locale]/layout.tsx`: replace static `import { BagDrawer } from "@/components/BagDrawer";` with `dynamic(() => import("@/components/BagDrawer").then((m) => m.BagDrawer))` (Server Component compatible, no `ssr: false`).
+>    - `app/src/app/[locale]/seller/products/new/page.tsx`: replace static `import { ManualProductPanel } from "@/components/ManualProductPanel";` with `dynamic(() => import("@/components/ManualProductPanel").then((m) => m.ManualProductPanel), { loading: () => <div className="min-h-[60vh] animate-pulse rounded-2xl bg-surface-muted" /> })`.
+>
+> 2. Explicit `loading="lazy"` on below-the-fold / non-priority images & `decoding="async"` on `<img>`:
+>    - In `VisualDemoStorefront.tsx`: add `loading="lazy"` (and `decoding="async"` for `<img>`) on non-priority `<Image>` / `<img>` tags (do NOT add `loading="lazy"` to items that have `priority`).
+>    - In `ShopCatalog.tsx`, `MakersDirectory.tsx`, `AccountPortal.tsx`, `ManualProductPanel.tsx`, `BagDrawer.tsx`, `ProductQuickViewModal.tsx`, `app/src/app/[locale]/checkout/client.tsx`, and secondary/related `<Image>` tags in `ProductDetailView.tsx` (keep `priority` on the main hero `<Image>` at line ~93): add `loading="lazy"` to `<Image>` tags that do not have `priority`.
+>    - Check for any `<video` tags in `app/src/` and ensure they use `preload="metadata"` or `preload="none"` (if not already set).
+>
+> 3. Strict rules:
+>    - Zero raw hex colors (use existing CSS tokens only).
+>    - Strict TypeScript, zero `any`.
+>    - Preserve all existing props, behavior, and accessibility attributes.
+>
+> 4. After editing, run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex` and fix any issues. Return a concise summary of files changed and check results.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-219 · 2026-12-17 15:43 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e1c59e35) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Completed lazy loading (dynamic code splitting + image/video lazy loading) across the Haat storefront.
+>
+> Files changed:
+> 1. `app/src/components/VisualDemoStorefront.tsx`
+>    - Replaced static `ProductQuickViewModal` import with `next/dynamic(..., { ssr: false })` and gated `<ProductQuickViewModal ... />` behind `selectedProduct !== null` (the component's product modal state variable).
+>    - Added `preload="metadata"` to the hero `<video>` element (maker `<video>` already had `preload="none"`).
+>    - Added `loading="lazy"` to all non-priority `<Image>` elements (category cards, product hero/macro images, maker portraits, concierge empty-state SVG, and concierge suggested-product thumbnail); left the priority hero `<img {...desktopHeroPosterProps} />` untouched.
+> 2. `app/src/components/ShopCatalog.tsx`
+>    - Replaced static `ProductQuickViewModal` import with `next/dynamic(..., { ssr: false })` and gated rendering behind `selectedProduct !== null`.
+>    - Added `loading="lazy"` to product hero and macro `<Image>` elements.
+> 3. `app/src/app/[locale]/layout.tsx`
+>    - Replaced static `BagDrawer` import with Server-Component-compatible `next/dynamic(() => import("@/components/BagDrawer").then((m) => m.BagDrawer))` (no `ssr: false`).
+> 4. `app/src/app/[locale]/seller/products/new/page.tsx`
+>    - Imported `nextDynamic` from `next/dynamic` (avoiding collision with `export const dynamic = "force-dynamic"`) to dynamically load `ManualProductPanel` with `{ loading: () => <div className="min-h-[60vh] animate-pulse rounded-2xl bg-surface-warm" /> }` (used existing CSS token `bg-surface-warm` since `surface-muted` is not defined in `app/src/app/globals.css`).
+> 5. `app/src/components/MakersDirectory.tsx`, `app/src/components/AccountPortal.tsx`, `app/src/components/ManualProductPanel.tsx`, `app/src/components/BagDrawer.tsx`, `app/src/components/ProductQuickViewModal.tsx`, `app/src/app/[locale]/checkout/client.tsx`
+>    - Added `loading="lazy"` to all `<Image>` elements.
+> 6. `app/src/components/ProductDetailView.tsx`
+>    - Kept `priority` on the main hero `<Image>` and added `loading="lazy"` to the two secondary thumbnail `<Image>` elements.
+>
+> Verification (`cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex`):
+> - `eslint .` — passed (exit 0)
+> - `tsc --noEmit` — passed (exit 0)
+> - `node scripts/security/check-design-tokens.mjs` — `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.` (exit 0)
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-220 · 2026-12-17 15:44 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 605e060c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Colab Qwen update from side thread: Cell 0 has cleared Google Drive OAuth (`drive.mount("/content/drive")` succeeded) and is actively running (`running: true`, booting vLLM). Because `task-812` timed out at 900s right as Cell 0 restarted, please re-run `./app/scripts/run-opencode-qwen-colab.sh smooth-scroll "..."` now — `wake-qwen-colab.mjs` will attach to the already-running Cell 0, sync `app/.env.qwen-colab`, and execute the SmoothScroll task on Colab Qwen.
+
+**Dispatch Status:** `dispatched`

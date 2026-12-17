@@ -1,11 +1,20 @@
+import nextDynamic from "next/dynamic";
 import { setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { assertSafeRuntimeMode } from "@/lib/demo-guard";
 import { canAccessPanel, isHaatRole, PANEL_ACCESS } from "@/lib/rbac";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ManualProductPanel } from "@/components/ManualProductPanel";
 import { Footer } from "@/components/Footer";
 import { RoleRestricted } from "@/components/panels/RoleRestricted";
+
+const ManualProductPanel = nextDynamic(
+  () => import("@/components/ManualProductPanel").then((m) => m.ManualProductPanel),
+  {
+    loading: () => (
+      <div className="min-h-[60vh] animate-pulse rounded-2xl bg-surface-warm" />
+    ),
+  }
+);
 
 export const dynamic = "force-dynamic";
 

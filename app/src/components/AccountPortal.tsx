@@ -483,6 +483,7 @@ export function AccountPortal({
                       alt=""
                       width={64}
                       height={64}
+                      loading="lazy"
                       unoptimized
                       className="mb-3"
                     />

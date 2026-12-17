@@ -6,37 +6,37 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 295
-- **Human prompts (`P-NNN`):** 97
-- **Delegated prompts (`SA-NNN`):** 198
-- **Entry IDs:** P-001 – P-096 (human) · SA-001 – SA-217 (delegated)
-- **Share of all prompts:** 295 / 315
-- **Generated:** 2026-12-17 15:41 (+06:00)
+- **Entries in this file:** 299
+- **Human prompts (`P-NNN`):** 98
+- **Delegated prompts (`SA-NNN`):** 201
+- **Entry IDs:** P-001 – P-097 (human) · SA-001 – SA-220 (delegated)
+- **Share of all prompts:** 299 / 319
+- **Generated:** 2026-12-17 15:44 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 295** — 97 human (`P-NNN`) + 198 delegated (`SA-NNN`)
+**Total entries: 299** — 98 human (`P-NNN`) + 201 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 97 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 198 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 98 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 201 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
+| `Gemini 4 Flash / Hydrogen Tiered High` | 70 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 68 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 46 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-4-hydrogen-medium` | 10 |
+| `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `gemini-neon` | 3 |
+| `gemini-neon` | 4 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -46,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 295 |
+| `Antigravity` | 299 |
 
 ### Counts by role (delegated prompts)
 
@@ -54,7 +54,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 62 |
+| subagent message | 64 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -96,6 +96,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | GitHub Device Auth Browser Helper | 1 |
 | Hero Editorial Photographer | 1 |
 | Jewelry Category Generator | 1 |
+| Lazy Loading Builder | 1 |
 | Leather Category Generator | 1 |
 | Logo Image Generator | 1 |
 | Macro Photographer - Dhamrai Brass | 1 |
@@ -147,37 +148,37 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 112 |
+| `Antigravity (send_message)` | 114 |
 | `Antigravity` | 94 |
-| `Antigravity (invoke_subagent)` | 86 |
-| `antigravity` | 3 |
+| `Antigravity (invoke_subagent)` | 87 |
+| `antigravity` | 4 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 146 |
-| `Medium` | 72 |
+| `High` | 148 |
+| `Medium` | 73 |
 | `XHigh` | 72 |
-| `medium` | 3 |
+| `medium` | 4 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 190 |
-| `logged (human prompt)` | 97 |
+| `dispatched` | 193 |
+| `logged (human prompt)` | 98 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 53 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 54 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
-| subagent message | `gemini-4-hydrogen-medium` | 6 |
+| subagent message | `gemini-4-hydrogen-medium` | 7 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
 | subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 3 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -220,6 +221,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | GitHub Device Auth Browser Helper | `gemini-4-hydrogen-medium` | 1 |
 | Hero Editorial Photographer | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Jewelry Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| Lazy Loading Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Leather Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Logo Image Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Macro Photographer - Dhamrai Brass | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -269,7 +271,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 97
+## Human Prompts (`P-NNN`) — 98
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1440,9 +1442,21 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Add the instruction to how to install it in Docker with one command and make it runnable. It will be on the GitHub README or in the front page.
 
-**Outcome:** PENDING: adding one-command Docker install & run instructions to README.md
+**Outcome:** Added a "Run in Docker (One Command)" Quick Start section to `README.md` with clone-and-run, in-repo run, custom port (`PORT=3005`), GHCR pull-and-run, and stop/reset commands, and pushed to GitHub.
 
-## Delegated Prompts (`SA-NNN`) — 198
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-097`)
+
+### P-097 · 2026-12-17 15:42 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> wAdd also lazy load.
+
+**Outcome:** PENDING: adding dynamic/lazy loading for heavy UI components and images
+
+## Delegated Prompts (`SA-NNN`) — 201
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -5963,5 +5977,82 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >
 > Checks:
 > - `cd app && pnpm lint && pnpm typecheck`: passed (`eslint .` and `tsc --noEmit` exited 0).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-218`)
+
+### SA-218 · 2026-12-17 15:42 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: Lazy Loading Builder · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Add lazy loading (code splitting + image/media lazy loading) across the Haat storefront without breaking SSR, SEO, or existing tests.
+>
+> Tasks:
+> 1. Dynamic code-splitting (`next/dynamic`):
+>    - `app/src/components/VisualDemoStorefront.tsx`: replace static `import { ProductQuickViewModal } from "./ProductQuickViewModal";` with `dynamic(() => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal), { ssr: false })` and only render `<ProductQuickViewModal ... />` when `quickViewProduct !== null` (keep the same props!).
+>    - `app/src/components/ShopCatalog.tsx`: replace static `import { ProductQuickViewModal } from "./ProductQuickViewModal";` with `dynamic(() => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal), { ssr: false })` and only render `<ProductQuickViewModal ... />` when `quickViewProduct !== null`.
+>    - `app/src/app/[locale]/layout.tsx`: replace static `import { BagDrawer } from "@/components/BagDrawer";` with `dynamic(() => import("@/components/BagDrawer").then((m) => m.BagDrawer))` (Server Component compatible, no `ssr: false`).
+>    - `app/src/app/[locale]/seller/products/new/page.tsx`: replace static `import { ManualProductPanel } from "@/components/ManualProductPanel";` with `dynamic(() => import("@/components/ManualProductPanel").then((m) => m.ManualProductPanel), { loading: () => <div className="min-h-[60vh] animate-pulse rounded-2xl bg-surface-muted" /> })`.
+>
+> 2. Explicit `loading="lazy"` on below-the-fold / non-priority images & `decoding="async"` on `<img>`:
+>    - In `VisualDemoStorefront.tsx`: add `loading="lazy"` (and `decoding="async"` for `<img>`) on non-priority `<Image>` / `<img>` tags (do NOT add `loading="lazy"` to items that have `priority`).
+>    - In `ShopCatalog.tsx`, `MakersDirectory.tsx`, `AccountPortal.tsx`, `ManualProductPanel.tsx`, `BagDrawer.tsx`, `ProductQuickViewModal.tsx`, `app/src/app/[locale]/checkout/client.tsx`, and secondary/related `<Image>` tags in `ProductDetailView.tsx` (keep `priority` on the main hero `<Image>` at line ~93): add `loading="lazy"` to `<Image>` tags that do not have `priority`.
+>    - Check for any `<video` tags in `app/src/` and ensure they use `preload="metadata"` or `preload="none"` (if not already set).
+>
+> 3. Strict rules:
+>    - Zero raw hex colors (use existing CSS tokens only).
+>    - Strict TypeScript, zero `any`.
+>    - Preserve all existing props, behavior, and accessibility attributes.
+>
+> 4. After editing, run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex` and fix any issues. Return a concise summary of files changed and check results.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-219`)
+
+### SA-219 · 2026-12-17 15:43 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e1c59e35) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Completed lazy loading (dynamic code splitting + image/video lazy loading) across the Haat storefront.
+>
+> Files changed:
+> 1. `app/src/components/VisualDemoStorefront.tsx`
+>    - Replaced static `ProductQuickViewModal` import with `next/dynamic(..., { ssr: false })` and gated `<ProductQuickViewModal ... />` behind `selectedProduct !== null` (the component's product modal state variable).
+>    - Added `preload="metadata"` to the hero `<video>` element (maker `<video>` already had `preload="none"`).
+>    - Added `loading="lazy"` to all non-priority `<Image>` elements (category cards, product hero/macro images, maker portraits, concierge empty-state SVG, and concierge suggested-product thumbnail); left the priority hero `<img {...desktopHeroPosterProps} />` untouched.
+> 2. `app/src/components/ShopCatalog.tsx`
+>    - Replaced static `ProductQuickViewModal` import with `next/dynamic(..., { ssr: false })` and gated rendering behind `selectedProduct !== null`.
+>    - Added `loading="lazy"` to product hero and macro `<Image>` elements.
+> 3. `app/src/app/[locale]/layout.tsx`
+>    - Replaced static `BagDrawer` import with Server-Component-compatible `next/dynamic(() => import("@/components/BagDrawer").then((m) => m.BagDrawer))` (no `ssr: false`).
+> 4. `app/src/app/[locale]/seller/products/new/page.tsx`
+>    - Imported `nextDynamic` from `next/dynamic` (avoiding collision with `export const dynamic = "force-dynamic"`) to dynamically load `ManualProductPanel` with `{ loading: () => <div className="min-h-[60vh] animate-pulse rounded-2xl bg-surface-warm" /> }` (used existing CSS token `bg-surface-warm` since `surface-muted` is not defined in `app/src/app/globals.css`).
+> 5. `app/src/components/MakersDirectory.tsx`, `app/src/components/AccountPortal.tsx`, `app/src/components/ManualProductPanel.tsx`, `app/src/components/BagDrawer.tsx`, `app/src/components/ProductQuickViewModal.tsx`, `app/src/app/[locale]/checkout/client.tsx`
+>    - Added `loading="lazy"` to all `<Image>` elements.
+> 6. `app/src/components/ProductDetailView.tsx`
+>    - Kept `priority` on the main hero `<Image>` and added `loading="lazy"` to the two secondary thumbnail `<Image>` elements.
+>
+> Verification (`cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex`):
+> - `eslint .` — passed (exit 0)
+> - `tsc --noEmit` — passed (exit 0)
+> - `node scripts/security/check-design-tokens.mjs` — `PASS: 0 raw hex colors found across app/src/**/*.{ts,tsx}.` (exit 0)
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-220`)
+
+### SA-220 · 2026-12-17 15:44 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Hydrogen (Medium) (gemini-4-hydrogen-medium)` · Effort: `Medium` · Role: subagent message (from 605e060c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Colab Qwen update from side thread: Cell 0 has cleared Google Drive OAuth (`drive.mount("/content/drive")` succeeded) and is actively running (`running: true`, booting vLLM). Because `task-812` timed out at 900s right as Cell 0 restarted, please re-run `./app/scripts/run-opencode-qwen-colab.sh smooth-scroll "..."` now — `wake-qwen-colab.mjs` will attach to the already-running Cell 0, sync `app/.env.qwen-colab`, and execute the SmoothScroll task on Colab Qwen.
 
 **Dispatch Status:** `dispatched`

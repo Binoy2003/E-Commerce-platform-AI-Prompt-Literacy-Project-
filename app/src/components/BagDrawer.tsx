@@ -172,6 +172,7 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
                 alt=""
                 width={96}
                 height={96}
+                loading="lazy"
                 unoptimized
               />
               <p className="mt-4 font-display text-lg font-medium text-ink">
@@ -198,6 +199,7 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
                           locale === "bn" ? item.product.altBn : item.product.altEn
                         }
                         fill
+                        loading="lazy"
                         sizes="64px"
                         className="object-cover"
                       />

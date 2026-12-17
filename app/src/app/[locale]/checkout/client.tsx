@@ -612,6 +612,7 @@ export function CheckoutView({
                         src={item.product.heroImage}
                         alt={item.product.titleEn}
                         fill
+                        loading="lazy"
                         sizes="40px"
                         className="object-cover"
                       />

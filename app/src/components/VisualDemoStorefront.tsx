@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image, { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import {
@@ -34,8 +35,12 @@ import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
 import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
-import { ProductQuickViewModal } from "./ProductQuickViewModal";
 import { ThemeToggle } from "./ThemeToggle";
+
+const ProductQuickViewModal = dynamic(
+  () => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal),
+  { ssr: false }
+);
 
 interface ConciergeMessage {
   id: string;
@@ -445,6 +450,7 @@ export function VisualDemoStorefront({
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   poster={
                     isMobileViewport
                       ? "/assets/videos/hero-eid-mobile-poster.webp"
@@ -601,6 +607,7 @@ export function VisualDemoStorefront({
                       src={cat.image}
                       alt={title}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       className="haat-img-zoom object-cover"
                     />
@@ -748,6 +755,7 @@ export function VisualDemoStorefront({
                       src={product.heroImage}
                       alt={alt}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className={`haat-media-fade object-cover ${
                         product.macroImage ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"
@@ -758,6 +766,7 @@ export function VisualDemoStorefront({
                         src={product.macroImage}
                         alt={locale === "bn" ? `${alt} — সূক্ষ্ম বুনন` : `${alt} — macro weave`}
                         fill
+                        loading="lazy"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="haat-media-fade object-cover opacity-0 group-hover:opacity-100"
                       />
@@ -983,6 +992,7 @@ export function VisualDemoStorefront({
                       src={maker.img}
                       alt={maker.alt}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="haat-img-zoom object-cover"
                     />
@@ -1043,11 +1053,13 @@ export function VisualDemoStorefront({
       </main>
 
       {/* PDP Quick-Inspect Modal */}
-      <ProductQuickViewModal
-        locale={locale}
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-      />
+      {selectedProduct !== null && (
+        <ProductQuickViewModal
+          locale={locale}
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+        />
+      )}
 
       {/* Calm Editorial Haat Concierge Side Drawer */}
       {conciergeOpen && (
@@ -1104,6 +1116,7 @@ export function VisualDemoStorefront({
                     alt=""
                     width={72}
                     height={72}
+                    loading="lazy"
                     unoptimized
                   />
                 </div>
@@ -1140,6 +1153,7 @@ export function VisualDemoStorefront({
                                 : msg.suggestedProduct.altEn
                             }
                             fill
+                            loading="lazy"
                             sizes="56px"
                             className="object-cover"
                           />

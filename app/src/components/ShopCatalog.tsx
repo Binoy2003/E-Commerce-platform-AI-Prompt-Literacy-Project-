@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
@@ -20,7 +21,11 @@ import {
   type DemoProduct,
 } from "@/modules/catalog/demo-catalog";
 import { useBag } from "./BagContext";
-import { ProductQuickViewModal } from "./ProductQuickViewModal";
+
+const ProductQuickViewModal = dynamic(
+  () => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal),
+  { ssr: false }
+);
 
 const PAGE_SIZE = 12;
 
@@ -259,6 +264,7 @@ export function ShopCatalog({
                       src={product.heroImage}
                       alt={alt}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className={`haat-media-fade object-cover ${
                         product.macroImage
@@ -271,6 +277,7 @@ export function ShopCatalog({
                         src={product.macroImage}
                         alt=""
                         fill
+                        loading="lazy"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="haat-media-fade object-cover opacity-0 group-hover:opacity-100"
                       />
@@ -383,11 +390,13 @@ export function ShopCatalog({
         )}
       </section>
 
-      <ProductQuickViewModal
-        locale={locale}
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-      />
+      {selectedProduct !== null && (
+        <ProductQuickViewModal
+          locale={locale}
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+        />
+      )}
     </main>
   );
 }

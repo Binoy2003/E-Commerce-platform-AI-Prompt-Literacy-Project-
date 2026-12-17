@@ -72,6 +72,7 @@ export function MakersDirectory({
                     src={image}
                     alt={name}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="haat-media-fade object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />

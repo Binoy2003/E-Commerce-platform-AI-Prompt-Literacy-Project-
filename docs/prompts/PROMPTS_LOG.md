@@ -992,3 +992,13 @@
 > Add the instruction to how to install it in Docker with one command and make it runnable. It will be on the GitHub README or in the front page.
 
 **Outcome:** Added a "Run in Docker (One Command)" Quick Start section to `README.md` with clone-and-run, in-repo run, custom port (`PORT=3005`), GHCR pull-and-run, and stop/reset commands, and pushed to GitHub.
+
+---
+
+### P-097 · 2026-12-17 15:42 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> wAdd also lazy load.
+
+**Outcome:** Added `next/dynamic` code splitting for `ProductQuickViewModal`, `BagDrawer`, and `ManualProductPanel`, `preload="metadata"` on hero `<video>`, and `loading="lazy"` on below-the-fold `<Image>` elements across storefront, catalog, makers, checkout, account, and product detail views; verified lint, typecheck, design tokens, assets, unit tests, and Docker build.

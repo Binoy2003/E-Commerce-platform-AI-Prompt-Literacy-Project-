@@ -4,12 +4,16 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
+import dynamic from "next/dynamic";
 import localFont from "next/font/local";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { BagProvider } from "@/components/BagContext";
-import { BagDrawer } from "@/components/BagDrawer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "../globals.css";
+
+const BagDrawer = dynamic(() =>
+  import("@/components/BagDrawer").then((m) => m.BagDrawer)
+);
 
 // Self-hosted OFL Google Fonts (zero build/runtime dependency on fonts.googleapis.com; L-014)
 const fraunces = localFont({

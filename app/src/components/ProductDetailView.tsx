@@ -125,6 +125,7 @@ export function ProductDetailView({
                   src={product.heroImage}
                   alt=""
                   fill
+                  loading="lazy"
                   sizes="30vw"
                   className="object-cover"
                 />
@@ -144,6 +145,7 @@ export function ProductDetailView({
                   src={product.macroImage}
                   alt=""
                   fill
+                  loading="lazy"
                   sizes="30vw"
                   className="object-cover"
                 />
