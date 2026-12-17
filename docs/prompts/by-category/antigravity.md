@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 247
-- **Human prompts (`P-NNN`):** 77
+- **Entries in this file:** 248
+- **Human prompts (`P-NNN`):** 78
 - **Delegated prompts (`SA-NNN`):** 170
-- **Entry IDs:** P-001 – P-076 (human) · SA-001 – SA-178 (delegated)
-- **Share of all prompts:** 247 / 257
-- **Generated:** 2026-12-17 12:01 (+06:00)
+- **Entry IDs:** P-001 – P-077 (human) · SA-001 – SA-178 (delegated)
+- **Share of all prompts:** 248 / 260
+- **Generated:** 2026-12-17 12:07 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 247** — 77 human (`P-NNN`) + 170 delegated (`SA-NNN`)
+**Total entries: 248** — 78 human (`P-NNN`) + 170 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 77 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 78 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 170 |
 
 ### Counts by model
@@ -31,7 +31,7 @@
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
-| `Gemini 4 Hydrogen (Medium)` | 43 |
+| `Gemini 4 Hydrogen (Medium)` | 44 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-4-hydrogen-medium` | 10 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 247 |
+| `Antigravity` | 248 |
 
 ### Counts by role (delegated prompts)
 
@@ -134,7 +134,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Harness | Entries |
 |---|---:|
 | `Antigravity (send_message)` | 97 |
-| `Antigravity` | 77 |
+| `Antigravity` | 78 |
 | `Antigravity (invoke_subagent)` | 73 |
 
 ### Counts by effort
@@ -143,7 +143,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 |---|---:|
 | `High` | 124 |
 | `XHigh` | 66 |
-| `Medium` | 55 |
+| `Medium` | 56 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -151,7 +151,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 162 |
-| `logged (human prompt)` | 77 |
+| `logged (human prompt)` | 78 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -239,7 +239,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 77
+## Human Prompts (`P-NNN`) — 78
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1170,7 +1170,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 >
 > The files for this model are saved on my drive and the settings also for it. You can use those when it gets turned on, so to set the time. If there is a better option than that, you can help me with that.
 
-**Outcome:** _pending_P076_
+**Outcome:** Located `haat_qwen_colab.ipynb` (`1HFI2ahhl1jJcA16AivqSuWFHKY02pcPy`) in the Drive folder via Chromium CDP (`~/.config/chromium/DevToolsActivePort`). Built [wake-qwen-colab.mjs](app/scripts/wake-qwen-colab.mjs) (zero-dep Node.js CDP auto-wake, `900s` timeout) and integrated it into [run-opencode-qwen-colab.sh](app/scripts/run-opencode-qwen-colab.sh). Verified end-to-end: auto-connected A100 High-RAM, restored from Drive, synced `app/.env.qwen-colab`, and passed `SA-181` smoke test (`QWEN_AUTOWAKE_OK`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-077`)
+
+### P-077 · 2026-12-17 12:01 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You can add multiple variants of a product in the modal Of each product, you can add colors or sizes or something like that which fits the most. .
+
+**Outcome:** _pending_P077_
 
 ## Delegated Prompts (`SA-NNN`) — 170
 

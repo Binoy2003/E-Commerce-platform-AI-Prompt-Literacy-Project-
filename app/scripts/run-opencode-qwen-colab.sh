@@ -43,13 +43,25 @@ fail_over() {
 }
 
 [ -x "$OPENCODE_BIN" ] || fail_over "OpenCode binary not found at '$OPENCODE_BIN'"
-[ -n "${QWEN_COLAB_BASE_URL:-}" ] && [ -n "${QWEN_COLAB_API_KEY:-}" ] \
-  || fail_over "QWEN_COLAB_BASE_URL / QWEN_COLAB_API_KEY missing (start the Colab cell, fill $ENV_FILE)"
 
-# Liveness probe: Colab sessions die silently; the tunnel URL changes on every restart.
-if ! curl -fsS -m 15 -H "Authorization: Bearer $QWEN_COLAB_API_KEY" \
-     "$QWEN_COLAB_BASE_URL/models" >/dev/null 2>&1; then
-  fail_over "Colab worker not reachable at $QWEN_COLAB_BASE_URL"
+# Liveness probe + zero-human auto-wake (P-075/P-076): if Colab shut down due to inactivity,
+# wake it automatically via Chromium CDP (app/scripts/wake-qwen-colab.mjs) before failing over.
+probe_qwen() {
+  [ -n "${QWEN_COLAB_BASE_URL:-}" ] && [ -n "${QWEN_COLAB_API_KEY:-}" ] && \
+    curl -fsS -m 10 -H "Authorization: Bearer $QWEN_COLAB_API_KEY" \
+      "$QWEN_COLAB_BASE_URL/models" >/dev/null 2>&1
+}
+
+if ! probe_qwen; then
+  if [ "${QWEN_AUTO_WAKE:-1}" = "1" ] && command -v node >/dev/null 2>&1 && [ -f "$REPO_ROOT/app/scripts/wake-qwen-colab.mjs" ]; then
+    echo "[qwen-colab] Worker unreachable — running zero-human auto-wake (app/scripts/wake-qwen-colab.mjs)..." >&2
+    if node "$REPO_ROOT/app/scripts/wake-qwen-colab.mjs"; then
+      [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
+    fi
+  fi
+  if ! probe_qwen; then
+    fail_over "Colab worker not reachable at ${QWEN_COLAB_BASE_URL:-unset} after auto-wake attempt"
+  fi
 fi
 
 # Ephemeral OpenCode config: custom OpenAI-compatible provider, key read from env (never on disk).
