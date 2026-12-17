@@ -733,6 +733,16 @@
 
 ---
 
+### P-072 · 2026-12-17 11:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> The prompt files are not properly updated when we use other harnesses or models rather than anti-gravities. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-174`, `40e12bd`): added `fcntl.flock` locking to [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py), created [log-human-prompt.py](app/scripts/log-human-prompt.py) for non-Antigravity harnesses, updated [categorize_prompts.py](app/scripts/categorize_prompts.py) to index BOTH human (`P-NNN`) + delegated (`SA-NNN`) prompts across `opencode.md`, `qwen-colab.md`, `cline.md`, and `antigravity.md` (`248` total entries), and added [.clinerules](.clinerules), [opencode.json](opencode.json), and [PROMPT_LOGGING_RULE.md](docs/prompts/PROMPT_LOGGING_RULE.md) so OpenCode, Cline, and Qwen always log and categorize prompts automatically.
+
+---
+
 ### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
 
 **Prompt (verbatim):**

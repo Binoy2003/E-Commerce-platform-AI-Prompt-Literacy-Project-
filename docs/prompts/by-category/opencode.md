@@ -7,30 +7,29 @@
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
 - **Entries in this file:** 7
-- **Human prompts (`P-NNN`):** 1
-- **Delegated prompts (`SA-NNN`):** 6
-- **Entry IDs:** P-072 (human) · SA-128 – SA-173 (delegated)
-- **Share of all prompts:** 7 / 247
-- **Generated:** 2026-12-17 11:33 (+06:00)
+- **Human prompts (`P-NNN`):** 0
+- **Delegated prompts (`SA-NNN`):** 7
+- **Entry IDs:** — (human) · SA-128 – SA-174 (delegated)
+- **Share of all prompts:** 7 / 248
+- **Generated:** 2026-12-17 11:35 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 7** — 1 human (`P-NNN`) + 6 delegated (`SA-NNN`)
+**Total entries: 7** — 0 human (`P-NNN`) + 7 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 1 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 6 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 7 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 6 |
-| `deepseek-v4.1-flash-free` | 1 |
+| `opencode/deepseek-v4.1-flash-free` | 7 |
 
 ### Counts by harness tag
 
@@ -42,8 +41,7 @@
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1)` | 6 |
-| `OpenCode` | 1 |
+| `OpenCode CLI (opencode v2.5.1)` | 7 |
 
 ### Counts by effort
 
@@ -55,31 +53,15 @@
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 6 |
-| `logged (human prompt)` | 1 |
+| `completed (exit 0)` | 7 |
 
-## Human Prompts (`P-NNN`) — 1
+## Human Prompts (`P-NNN`) — 0
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
----
+_No human prompts recorded for this harness yet._
 
-**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-072`)
-
-### P-072 · 2026-12-17 11:33 (+06:00) · Harness: `OpenCode` · Model: `DeepSeek V4.1 Flash 1214 Free (deepseek-v4.1-flash-free)` · Effort: `Default` · Session `ses_d7d8546f7ffeMJmRaWh0DwtrTQ`
-
-**Prompt (verbatim):**
-
-> Fix prompt logging and categorization so OpenCode, Cline, and Qwen harnesses ALWAYS update prompt files properly (both when used directly as the main harness AND when used as delegated workers):
-> 1) Add fcntl.flock file locking in app/scripts/log-delegated-prompt.py (and fix any duplicate SA-168 ID if safe, or ensure future SA-NNN IDs never collide under parallel calls).
-> 2) Create app/scripts/log-human-prompt.py (--harness, --model, --effort, --session, --prompt, --outcome) with fcntl.flock that appends a P-NNN entry to docs/prompts/PROMPTS_LOG.md and automatically refreshes docs/prompts/by-category/.
-> 3) Update app/scripts/categorize_prompts.py so it parses BOTH docs/prompts/SUBAGENT_PROMPTS_LOG.md AND docs/prompts/PROMPTS_LOG.md (tagging each entry's Harness: OpenCode, Cline, Qwen, Antigravity) so docs/prompts/by-category/{opencode,qwen-colab,cline,antigravity}.md include ALL prompts for that harness/model (human + delegated) with clear sections & counts, and regenerate docs/prompts/by-category/.
-> 4) Add .clinerules (for Cline CLI/extension) and opencode.json (pointing instructions to AGENTS.md + prompt logging rule using app/scripts/log-human-prompt.py) at repo root so OpenCode, Cline, and Qwen automatically follow AGENTS.md and log every prompt into PROMPTS_LOG.md + by-category/.
-> 5) Test app/scripts/categorize_prompts.py and app/scripts/log-human-prompt.py --help (without polluting real logs). Do NOT edit docs/prompts/PROMPTS_LOG.md directly with fake entries.
-
-**Outcome:** Added fcntl.flock locking to [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py) (future SA-NNN IDs safe under parallel calls; historical duplicate SA-168 left untouched per append-only rule), created [log-human-prompt.py](app/scripts/log-human-prompt.py) with flock + auto-refresh, upgraded [categorize_prompts.py](app/scripts/categorize_prompts.py) to merge PROMPTS_LOG.md + SUBAGENT_PROMPTS_LOG.md into by-category/{opencode,qwen-colab,cline,antigravity}.md with harness tags and Human/Delegated sections, added [.clinerules](.clinerules), [opencode.json](opencode.json), and [PROMPT_LOGGING_RULE.md](docs/prompts/PROMPT_LOGGING_RULE.md), wired Qwen runner instructions, and verified parallel writes + regeneration in temp tests.
-
-## Delegated Prompts (`SA-NNN`) — 6
+## Delegated Prompts (`SA-NNN`) — 7
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -179,5 +161,22 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 2) For the remaining 93 products in app/src/modules/catalog/demo-catalog-expanded.ts, write a Python script (save as app/scripts/fetch_unique_product_images.py) that queries https://api.openverse.org/v1/images/?q=<title_keywords>&page_size=15 (with progressive keyword fallback if needed, tracking used image URLs in a set so ZERO URLs are ever reused across products!). Download each unique image, verify it is a valid RGB image >= 300px, center-crop to 900x900 app/public/assets/products/<slug>-hero.webp and 55% center-crop to 900x900 <slug>-macro.webp (WebP quality tuned so EVERY file stays under the BRAND_ASSETS.md byte cap in app/scripts/security/check-assets-budget.mjs!).
 > 3) Update app/src/db/migrations/0005_demo_seed_100plus_products.sql and app/src/modules/catalog/demo-catalog-expanded.ts so every one of the 96 expanded products points to /assets/products/<slug>-hero.webp and /assets/products/<slug>-macro.webp (no shared/copied product images!).
 > 4) Update the product_images URLs in the live ecommerceproject-postgres-1 container DB to match, then verify: cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm check:assets && pnpm test:run. Do NOT edit docs/prompts/PROMPTS_LOG.md.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-174`)
+
+### SA-174 · 2026-12-17 11:33 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p1-5-harness-prompt-sync) · Target: `worktree:p1-5-harness-prompt-sync`
+
+**Delegated Prompt (verbatim):**
+
+> Fix prompt logging and categorization so OpenCode, Cline, and Qwen harnesses ALWAYS update prompt files properly (both when used directly as the main harness AND when used as delegated workers):
+> 1) Add fcntl.flock file locking in app/scripts/log-delegated-prompt.py (and fix any duplicate SA-168 ID if safe, or ensure future SA-NNN IDs never collide under parallel calls).
+> 2) Create app/scripts/log-human-prompt.py (--harness, --model, --effort, --session, --prompt, --outcome) with fcntl.flock that appends a P-NNN entry to docs/prompts/PROMPTS_LOG.md and automatically refreshes docs/prompts/by-category/.
+> 3) Update app/scripts/categorize_prompts.py so it parses BOTH docs/prompts/SUBAGENT_PROMPTS_LOG.md AND docs/prompts/PROMPTS_LOG.md (tagging each entry's Harness: OpenCode, Cline, Qwen, Antigravity) so docs/prompts/by-category/{opencode,qwen-colab,cline,antigravity}.md include ALL prompts for that harness/model (human + delegated) with clear sections & counts, and regenerate docs/prompts/by-category/.
+> 4) Add .clinerules (for Cline CLI/extension) and opencode.json (pointing instructions to AGENTS.md + prompt logging rule using app/scripts/log-human-prompt.py) at repo root so OpenCode, Cline, and Qwen automatically follow AGENTS.md and log every prompt into PROMPTS_LOG.md + by-category/.
+> 5) Test app/scripts/categorize_prompts.py and app/scripts/log-human-prompt.py --help (without polluting real logs). Do NOT edit docs/prompts/PROMPTS_LOG.md directly with fake entries.
 
 **Dispatch Status:** `completed (exit 0)`

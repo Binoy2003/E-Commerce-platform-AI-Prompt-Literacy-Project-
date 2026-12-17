@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 238
-- **Human prompts (`P-NNN`):** 72
+- **Entries in this file:** 239
+- **Human prompts (`P-NNN`):** 73
 - **Delegated prompts (`SA-NNN`):** 166
-- **Entry IDs:** P-001 – P-071 (human) · SA-001 – SA-172 (delegated)
-- **Share of all prompts:** 238 / 247
-- **Generated:** 2026-12-17 11:33 (+06:00)
+- **Entry IDs:** P-001 – P-072 (human) · SA-001 – SA-172 (delegated)
+- **Share of all prompts:** 239 / 248
+- **Generated:** 2026-12-17 11:35 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 238** — 72 human (`P-NNN`) + 166 delegated (`SA-NNN`)
+**Total entries: 239** — 73 human (`P-NNN`) + 166 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 72 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 73 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 166 |
 
 ### Counts by model
@@ -32,7 +32,7 @@
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 69 |
 | `Gemini 4 Flash / Hydrogen Tiered High` | 47 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 40 |
-| `Gemini 4 Hydrogen (Medium)` | 38 |
+| `Gemini 4 Hydrogen (Medium)` | 39 |
 | `gemini-4-neon-xhigh` | 26 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-4-hydrogen-medium` | 6 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 238 |
+| `Antigravity` | 239 |
 
 ### Counts by role (delegated prompts)
 
@@ -132,7 +132,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Harness | Entries |
 |---|---:|
 | `Antigravity (send_message)` | 95 |
-| `Antigravity` | 72 |
+| `Antigravity` | 73 |
 | `Antigravity (invoke_subagent)` | 71 |
 
 ### Counts by effort
@@ -141,7 +141,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 |---|---:|
 | `High` | 124 |
 | `XHigh` | 66 |
-| `Medium` | 46 |
+| `Medium` | 47 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -149,7 +149,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 158 |
-| `logged (human prompt)` | 72 |
+| `logged (human prompt)` | 73 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -235,7 +235,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 72
+## Human Prompts (`P-NNN`) — 73
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1105,6 +1105,18 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > On this website, you have created many products, but they don't have proper images for them. Make those images and replace the same copied images. Make sure the images should be matched with their titles. 
 
 **Outcome:** Generated 3 Jamdani WebPs via `image-generator` (`9c7de9e`) before Nano Banana hit its 4h quota (`HTTP 429`), then offloaded to OpenCode DeepSeek (`SA-173`, `47a350e`): created [fetch_unique_product_images.py](app/scripts/fetch_unique_product_images.py) to fetch 93 unique title-matched Creative Commons photos via Openverse, converted all 96 expanded products into **192 distinct 900×900 WebP files** (`-hero.webp` + `-macro.webp`, all `<= 79,992` bytes), updated `0005_demo_seed_100plus_products.sql`, [demo-catalog-expanded.ts](app/src/modules/catalog/demo-catalog-expanded.ts), and live Postgres `product_images` (`192|192` distinct URLs, 0 mismatches). Verified: `lint`, `typecheck`, `check:no-hex`, `check:assets` (254 assets, 499 refs), and 50 unit tests PASS; rebuilt Docker stack on `:3005`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-072`)
+
+### P-072 · 2026-12-17 11:30 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> The prompt files are not properly updated when we use other harnesses or models rather than anti-gravities. 
+
+**Outcome:** Offloaded to OpenCode DeepSeek (`SA-174`, `40e12bd`): added `fcntl.flock` locking to [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py), created [log-human-prompt.py](app/scripts/log-human-prompt.py) for non-Antigravity harnesses, updated [categorize_prompts.py](app/scripts/categorize_prompts.py) to index BOTH human (`P-NNN`) + delegated (`SA-NNN`) prompts across `opencode.md`, `qwen-colab.md`, `cline.md`, and `antigravity.md` (`248` total entries), and added [.clinerules](.clinerules), [opencode.json](opencode.json), and [PROMPT_LOGGING_RULE.md](docs/prompts/PROMPT_LOGGING_RULE.md) so OpenCode, Cline, and Qwen always log and categorize prompts automatically.
 
 ## Delegated Prompts (`SA-NNN`) — 166
 
