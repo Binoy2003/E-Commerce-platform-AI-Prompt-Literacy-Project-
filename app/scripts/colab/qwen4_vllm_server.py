@@ -1,21 +1,27 @@
 # Haat — Tier-0 Colab Worker: Qwen4-35B-A3B on vLLM (A100 80 GB) + MTP + Cloudflare tunnel
 #
+# ONE-TIME SETUP, THEN ZERO DOWNLOADS (P-031):
+#   Run #1  : installs vLLM (uv venv), downloads cloudflared + the model, finds the largest
+#             context that fits (tries the native 1M first), then BACKS EVERYTHING UP to
+#             Google Drive (MyDrive/haat-qwen/) in the background while already serving.
+#             -> Keep the runtime alive until the log prints "DRIVE SAVE DONE".
+#   Run #2+ : restores venv + weights + vLLM compile cache + cloudflared from Drive to the
+#             local SSD, reuses the remembered context/KV/parser settings and API key,
+#             and starts straight away. Nothing is downloaded from the internet.
+#
 # HOW TO USE (Google Colab):
 #   1. Runtime -> Change runtime type -> GPU: A100, enable "High-RAM".
-#   2. (Optional) Colab "Secrets" (key icon): add QWEN_API_KEY (any long random string)
-#      and HF_TOKEN. If QWEN_API_KEY is missing, a random key is generated and printed.
-#   3. Paste this WHOLE file into ONE cell and run it. Keep the tab open.
-#   4. Copy the two printed lines (QWEN_COLAB_BASE_URL / QWEN_COLAB_API_KEY) into
-#      app/.env.qwen-colab on your laptop (see docs/plan/27-colab-qwen4-worker.md).
+#   2. (Optional) Colab Secrets: HF_TOKEN, QWEN_API_KEY. Without QWEN_API_KEY a key is
+#      generated on run #1 and remembered in Drive, so it stays the same every session.
+#   3. Paste this WHOLE file into ONE cell, run it, keep the tab open.
+#   4. Put the printed lines in app/.env.qwen-colab on the laptop. Only the tunnel URL
+#      changes between sessions (quick tunnels are random).
 #
-# QUANT LADDER (user rule P-029: go as low as possible *until output quality degrades*):
-#   "fp8"  -> official Qwen/Qwen4-35B-A3B-FP8 (baseline, near-lossless)   [DEFAULT]
-#   "int4" -> community AWQ/GPTQ 4-bit repo (set QWEN_INT4_REPO). Adopt ONLY if
-#             app/scripts/qwen-colab-check.py shows no quality regression vs fp8.
-#
-# Every setting can be overridden with an environment variable / Colab secret of the same name.
+# QUANT LADDER (P-029): "fp8" official (default) -> "int4" (QWEN_INT4_REPO) only if
+#   app/scripts/qwen-colab-check.py says ADOPT. Each quant keeps its own Drive copy.
+# Maintenance: QWEN_REBUILD_ENV=1 reinstalls the latest vLLM; QWEN_RESET_STATE=1 re-probes context.
 
-import os, re, secrets, subprocess, sys, time, urllib.request
+import json, os, re, secrets, shutil, subprocess, sys, time, urllib.request
 
 def cfg(name, default):
     val = os.environ.get(name)
@@ -27,23 +33,25 @@ def cfg(name, default):
             val = None
     return val if val not in (None, "") else default
 
-QUANT = cfg("QWEN_QUANT", "fp8")                      # fp8 | int4
-MODEL_REPOS = {
-    "fp8": cfg("QWEN_FP8_REPO", "Qwen/Qwen4-35B-A3B-FP8"),
-    "int4": cfg("QWEN_INT4_REPO", ""),                 # e.g. an AWQ/GPTQ repo you trust
-}
+QUANT = cfg("QWEN_QUANT", "fp8")
+MODEL_REPOS = {"fp8": cfg("QWEN_FP8_REPO", "Qwen/Qwen4-35B-A3B-FP8"), "int4": cfg("QWEN_INT4_REPO", "")}
 SERVED_NAME = cfg("QWEN_SERVED_NAME", "qwen4-35b-a3b")
-MTP_TOKENS = int(cfg("QWEN_MTP_TOKENS", "2"))         # 0 disables MTP speculative decoding
-# Context ladder: try the native 1M first, fall back if KV cache does not fit on 80 GB.
-CTX_LADDER = [int(x) for x in cfg("QWEN_CTX_LADDER", "1048576,524288,262144,131072").split(",")]
-# A100 = Ampere (SM80): no NVFP4, so try fp8 KV first, then the model default.
-KV_LADDER = cfg("QWEN_KV_LADDER", "fp8,auto").split(",")
+MTP_TOKENS = int(cfg("QWEN_MTP_TOKENS", "2"))
+CTX_LADDER = [int(x) for x in cfg("QWEN_CTX_LADDER", "1048576,786432,524288,262144,131072").split(",")]
+KV_LADDER = cfg("QWEN_KV_LADDER", "fp8,auto").split(",")   # A100 = Ampere: no NVFP4 KV
 GPU_UTIL = cfg("QWEN_GPU_UTIL", "0.92")
 PORT = int(cfg("QWEN_PORT", "8000"))
-API_KEY = cfg("QWEN_API_KEY", "") or secrets.token_urlsafe(32)
-USE_DRIVE_CACHE = cfg("QWEN_DRIVE_CACHE", "1") == "1"  # cache weights in Drive -> fast restarts
 BOOT_TIMEOUT_S = int(cfg("QWEN_BOOT_TIMEOUT_S", "1800"))
+IDLE_TIMEOUT_S = int(cfg("QWEN_IDLE_TIMEOUT_S", "900"))  # auto-unassign Colab runtime after 15m idle (0 = off)
+REBUILD_ENV = cfg("QWEN_REBUILD_ENV", "0") == "1"
+RESET_STATE = cfg("QWEN_RESET_STATE", "0") == "1"
+
+PERSIST = "/content/drive/MyDrive/haat-qwen"     # everything durable lives here
+VENV = "/content/venv"                            # local SSD (fast imports)
+VLLM_CACHE = "/content/vllm-cache"                # torch.compile / CUDA-graph cache
 LOG = "/content/vllm.log"
+SAVE_LOG = "/content/drive_save.log"
+PYVER = f"{sys.version_info.major}.{sys.version_info.minor}"
 
 def sh(cmd, check=True, capture=False):
     print(f"$ {cmd}", flush=True)
@@ -52,72 +60,117 @@ def sh(cmd, check=True, capture=False):
         raise SystemExit(f"Command failed ({r.returncode}): {cmd}\n{(r.stderr or '')[-2000:]}")
     return r
 
-# 1. Hardware check -----------------------------------------------------------
-gpu = sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", capture=True).stdout.strip()
-print("GPU:", gpu)
-if "A100" not in gpu or "81920" not in gpu.replace(" ", "").replace("MiB", ""):
-    print("WARNING: expected A100 80 GB. Larger contexts may not fit; the ladder will fall back.")
+def step(msg):
+    print(f"\n=== {msg} ===", flush=True)
 
-model = MODEL_REPOS.get(QUANT)
-if not model:
+# 1. GPU + Drive ---------------------------------------------------------------
+step("GPU check")
+print(sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", capture=True).stdout.strip())
+
+repo = MODEL_REPOS.get(QUANT)
+if not repo:
     raise SystemExit(f"QWEN_QUANT={QUANT!r} has no repo. Set QWEN_INT4_REPO or use QWEN_QUANT=fp8.")
 
-# 2. Mount Google Drive (persistent model store) -----------------------------
+step("Mount Google Drive")
 drive_ok = False
-if USE_DRIVE_CACHE:
-    try:
-        from google.colab import drive  # type: ignore
-        drive.mount("/content/drive")
-        drive_ok = True
-    except Exception as e:
-        print("Drive unavailable, will download from Hugging Face every session:", e)
+try:
+    from google.colab import drive  # type: ignore
+    drive.mount("/content/drive")
+    os.makedirs(f"{PERSIST}/models", exist_ok=True)
+    drive_ok = True
+except Exception as e:
+    print("Drive unavailable -> this session is ephemeral (everything re-downloads):", e)
+
+STATE_FILE = f"{PERSIST}/state.json"
+state = {}
+if drive_ok and os.path.exists(STATE_FILE) and not RESET_STATE:
+    state = json.load(open(STATE_FILE))
+api_key = cfg("QWEN_API_KEY", "") or state.get("api_key") or secrets.token_urlsafe(32)
+state["api_key"] = api_key
 hf_token = cfg("HF_TOKEN", "")
 if hf_token:
     os.environ["HF_TOKEN"] = hf_token
 
-# 3. Install vLLM + cloudflared ----------------------------------------------
-sh(f"{sys.executable} -m pip install -q -U vllm")
-if not os.path.exists("/content/cloudflared"):
-    sh("wget -q -O /content/cloudflared "
-       "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"
-       " && chmod +x /content/cloudflared")
+to_save = []   # (description, shell command) executed in background after the server is ready
 
-# 3b. Get the weights: Drive copy if present, else download once and save to Drive.
-#     vLLM always loads from the fast local SSD (/content/models), never over the Drive mount.
-#     Plain --local-dir layout (no HF cache symlinks, which the Drive mount handles poorly).
-repo_name = model.rstrip("/").split("/")[-1]
-LOCAL_DIR = f"/content/models/{repo_name}"
-DRIVE_DIR = f"/content/drive/MyDrive/haat-models/{repo_name}"
-DRIVE_MARK = os.path.join(DRIVE_DIR, ".haat-complete")
-save_to_drive = False
-if os.path.exists(os.path.join(LOCAL_DIR, ".haat-complete")):
-    print("Weights already on local SSD.")
+# 2. Python env with vLLM (restored from Drive tarball when possible) -------------
+step("vLLM environment")
+VENV_TAR = f"{PERSIST}/venv-py{PYVER}.tar"
+VLLM_BIN, VPY = f"{VENV}/bin/vllm", f"{VENV}/bin/python"
+
+def venv_ok():
+    return os.path.exists(VPY) and subprocess.run([VPY, "-c", "import vllm"], capture_output=True).returncode == 0
+
+if not venv_ok() and drive_ok and os.path.exists(VENV_TAR) and not REBUILD_ENV:
+    t0 = time.time()
+    sh(f'tar -xf "{VENV_TAR}" -C /')
+    print(f"Restored venv from Drive in {time.time() - t0:.0f}s")
+if not venv_ok() or REBUILD_ENV:
+    shutil.rmtree(VENV, ignore_errors=True)
+    sh(f"{sys.executable} -m pip install -q -U uv")
+    sh(f"{sys.executable} -m uv venv {VENV} --python {sys.executable} --seed")
+    sh(f"{sys.executable} -m uv pip install --python {VPY} -U vllm huggingface_hub")
+    if drive_ok:
+        to_save.append(("venv", f'tar -cf "{VENV_TAR}.tmp" -C / content/venv && mv "{VENV_TAR}.tmp" "{VENV_TAR}"'))
+vllm_version = subprocess.run([VPY, "-c", "import vllm;print(vllm.__version__)"],
+                              capture_output=True, text=True).stdout.strip()
+print("vLLM", vllm_version)
+
+# 3. cloudflared ----------------------------------------------------------------
+step("cloudflared")
+CF, CF_DRIVE = "/content/cloudflared", f"{PERSIST}/cloudflared"
+if not os.path.exists(CF):
+    if drive_ok and os.path.exists(CF_DRIVE):
+        shutil.copy(CF_DRIVE, CF)
+    else:
+        sh(f"wget -q -O {CF} https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64")
+        if drive_ok:
+            shutil.copy(CF, CF_DRIVE)
+    os.chmod(CF, 0o755)
+
+# 4. Model weights: Drive -> local SSD, or download once ------------------------------
+step(f"Model weights ({repo})")
+repo_name = repo.rstrip("/").split("/")[-1]
+LOCAL_DIR, DRIVE_DIR = f"/content/models/{repo_name}", f"{PERSIST}/models/{repo_name}"
+# Markers live NEXT TO the folders (not inside), so a half-finished copy is never marked complete.
+DRIVE_MARK, LOCAL_MARK = f"{DRIVE_DIR}.complete", f"{LOCAL_DIR}.complete"
+if os.path.exists(LOCAL_MARK):
+    print("Already on local SSD.")
 elif drive_ok and os.path.exists(DRIVE_MARK):
     t0 = time.time()
-    sh(f'mkdir -p "{LOCAL_DIR}" && cp -r "{DRIVE_DIR}/." "{LOCAL_DIR}/"')
-    print(f"Copied weights from Drive in {time.time() - t0:.0f}s (no re-download).")
+    sh(f'mkdir -p "{LOCAL_DIR}" && cp -r "{DRIVE_DIR}/." "{LOCAL_DIR}/" && touch "{LOCAL_MARK}"')
+    print(f"Copied from Drive in {time.time() - t0:.0f}s (no internet download).")
 else:
-    from huggingface_hub import snapshot_download
     t0 = time.time()
-    snapshot_download(repo_id=model, local_dir=LOCAL_DIR)
-    open(os.path.join(LOCAL_DIR, ".haat-complete"), "w").close()
-    print(f"Downloaded {model} in {time.time() - t0:.0f}s.")
-    save_to_drive = drive_ok
-model = LOCAL_DIR
+    sh(f'{VPY} -c "from huggingface_hub import snapshot_download as s; s(repo_id=\'{repo}\', local_dir=\'{LOCAL_DIR}\')"')
+    open(LOCAL_MARK, "w").close()
+    print(f"Downloaded in {time.time() - t0:.0f}s.")
+    if drive_ok:
+        to_save.append(("weights", f'rm -rf "{DRIVE_DIR}" "{DRIVE_MARK}" && mkdir -p "{DRIVE_DIR}" && '
+                                   f'cp -r "{LOCAL_DIR}/." "{DRIVE_DIR}/" && sync && touch "{DRIVE_MARK}"'))
 
-help_text = sh("vllm serve --help=all 2>/dev/null || vllm serve --help", check=False, capture=True).stdout
+# 5. vLLM compile cache (shortens every startup after the first) -----------------------
+CACHE_TAR = f"{PERSIST}/vllm-cache-{vllm_version}-{repo_name}.tar"
+os.environ["VLLM_CACHE_ROOT"] = VLLM_CACHE
+if drive_ok and os.path.exists(CACHE_TAR) and not os.path.exists(VLLM_CACHE):
+    sh(f'tar -xf "{CACHE_TAR}" -C /')
+fresh_cache = not (drive_ok and os.path.exists(CACHE_TAR))
 
+# 6. Settings: remembered from a previous successful run, else probed ------------------
+help_text = sh(f"{VLLM_BIN} serve --help=all 2>/dev/null || {VLLM_BIN} serve --help", check=False, capture=True).stdout
 def pick(options, fallback):
-    for opt in options:
-        if re.search(rf"\b{re.escape(opt)}\b", help_text):
-            return opt
-    return fallback
+    return next((o for o in options if re.search(rf"\b{re.escape(o)}\b", help_text)), fallback)
 
-TOOL_PARSER = cfg("QWEN_TOOL_PARSER", "") or pick(["qwen4", "qwen3_coder", "hermes"], "hermes")
-REASONING_PARSER = cfg("QWEN_REASONING_PARSER", "") or pick(["qwen4", "qwen3"], "")
-print(f"tool-call-parser={TOOL_PARSER} reasoning-parser={REASONING_PARSER or '(none)'}")
+key = f"{repo_name}|{vllm_version}"
+known = state.get("configs", {}).get(key)
+TOOL_PARSER = cfg("QWEN_TOOL_PARSER", "") or (known or {}).get("tool_parser") or pick(["qwen4", "qwen3_coder", "hermes"], "hermes")
+REASONING_PARSER = cfg("QWEN_REASONING_PARSER", "") or (known or {}).get("reasoning_parser") or pick(["qwen4", "qwen3"], "")
+attempts = [(c, k) for c in CTX_LADDER for k in KV_LADDER]
+if known:
+    print(f"Remembered working config: ctx={known['ctx']:,} kv={known['kv']}")
+    attempts.insert(0, (known["ctx"], known["kv"]))
 
-# 4. Launch vLLM, walking the context / KV ladders ---------------------------
+# 7. Launch vLLM ------------------------------------------------------------------
 def healthy():
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=3) as r:
@@ -126,85 +179,106 @@ def healthy():
         return False
 
 def launch(ctx, kv):
-    args = [
-        "vllm", "serve", model,
-        "--served-model-name", SERVED_NAME,
-        "--host", "0.0.0.0", "--port", str(PORT),
-        "--api-key", API_KEY,
-        "--trust-remote-code",
-        "--max-model-len", str(ctx),
-        "--gpu-memory-utilization", GPU_UTIL,
-        "--enable-prefix-caching",
-        "--enable-auto-tool-choice", "--tool-call-parser", TOOL_PARSER,
-    ]
+    args = [VLLM_BIN, "serve", LOCAL_DIR, "--served-model-name", SERVED_NAME,
+            "--host", "0.0.0.0", "--port", str(PORT), "--api-key", api_key, "--trust-remote-code",
+            "--max-model-len", str(ctx), "--gpu-memory-utilization", GPU_UTIL, "--enable-prefix-caching",
+            "--enable-auto-tool-choice", "--tool-call-parser", TOOL_PARSER]
     if kv != "auto":
         args += ["--kv-cache-dtype", kv]
     if REASONING_PARSER:
         args += ["--reasoning-parser", REASONING_PARSER]
     if MTP_TOKENS > 0:
         args += ["--speculative-config", f'{{"method":"mtp","num_speculative_tokens":{MTP_TOKENS}}}']
-    print("\nLaunching:", " ".join(args), flush=True)
-    log = open(LOG, "w")
-    return subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT)
+    print("Launching:", " ".join(a if a != api_key else "***" for a in args), flush=True)
+    return subprocess.Popen(args, stdout=open(LOG, "w"), stderr=subprocess.STDOUT)
 
-proc, chosen = None, None
-for ctx in CTX_LADDER:
-    for kv in KV_LADDER:
-        proc = launch(ctx, kv)
-        t0 = time.time()
-        while time.time() - t0 < BOOT_TIMEOUT_S:
-            if healthy():
-                chosen = (ctx, kv)
-                break
-            if proc.poll() is not None:
-                break
-            time.sleep(10)
-        if chosen:
+step("Starting vLLM")
+proc = chosen = None
+for ctx, kv in attempts:
+    proc, t0 = launch(ctx, kv), time.time()
+    while time.time() - t0 < BOOT_TIMEOUT_S:
+        if healthy():
+            chosen = (ctx, kv); break
+        if proc.poll() is not None:
             break
-        proc.kill()
-        tail = open(LOG).read()[-1500:]
-        print(f"--- failed at ctx={ctx} kv={kv} ---\n{tail}\n", flush=True)
+        time.sleep(10)
     if chosen:
         break
-
+    proc.kill()
+    print(f"--- failed at ctx={ctx:,} kv={kv} ---\n{open(LOG).read()[-1500:]}\n", flush=True)
 if not chosen:
-    raise SystemExit("vLLM did not start with any ladder setting. See /content/vllm.log.")
-print(f"\nvLLM READY: model={model} ctx={chosen[0]:,} kv={chosen[1]} mtp={MTP_TOKENS}", flush=True)
+    raise SystemExit("vLLM did not start with any setting. See /content/vllm.log.")
+print(f"vLLM READY: ctx={chosen[0]:,} kv={chosen[1]} mtp={MTP_TOKENS} vllm={vllm_version}", flush=True)
+if chosen[0] < max(CTX_LADDER):
+    print(f"NOTE: native max context did not fit on this GPU; using the largest that does ({chosen[0]:,}).")
 
-# First session only: back up the weights to Drive in the background while serving.
-# The completion marker is written last, so an interrupted copy is never treated as valid.
-if save_to_drive:
-    print(f"Saving weights to Drive in background -> {DRIVE_DIR} (next sessions skip the download).")
-    subprocess.Popen(
-        f'rm -rf "{DRIVE_DIR}" && mkdir -p "{DRIVE_DIR}" && cp -r "{LOCAL_DIR}/." "{DRIVE_DIR}/" '
-        f'&& touch "{DRIVE_MARK}" && echo DRIVE_SAVE_DONE >> /content/drive_save.log',
-        shell=True)
+# 8. Remember everything + background Drive backup ---------------------------------
+if drive_ok:
+    state.setdefault("configs", {})[key] = {"ctx": chosen[0], "kv": chosen[1], "tool_parser": TOOL_PARSER,
+                                            "reasoning_parser": REASONING_PARSER, "quant": QUANT}
+    json.dump(state, open(STATE_FILE, "w"), indent=2)
+    if fresh_cache:
+        to_save.append(("compile-cache", f'tar -cf "{CACHE_TAR}.tmp" -C / content/vllm-cache && mv "{CACHE_TAR}.tmp" "{CACHE_TAR}"'))
+if to_save:
+    chain = " && ".join(f'echo "saving {d}..." && {c}' for d, c in to_save)
+    print("Backing up to Drive in background:", ", ".join(d for d, _ in to_save))
+    print("FIRST RUN: keep this runtime alive until you see 'DRIVE SAVE DONE'.")
+    subprocess.Popen(f'({chain} && echo "DRIVE SAVE DONE") >> {SAVE_LOG} 2>&1 || echo "DRIVE SAVE FAILED" >> {SAVE_LOG}',
+                     shell=True)
+else:
+    open(SAVE_LOG, "w").write("DRIVE SAVE DONE (nothing new to save)\n")
 
-# 5. Public HTTPS tunnel (protected by the vLLM --api-key) --------------------
-tunnel = subprocess.Popen(
-    ["/content/cloudflared", "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{PORT}"],
-    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-)
+# 9. Tunnel ----------------------------------------------------------------------
+step("Cloudflare tunnel")
+tunnel = subprocess.Popen([CF, "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{PORT}"],
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 url = None
 for line in tunnel.stdout:
     m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", line)
     if m:
-        url = m.group(0)
-        break
+        url = m.group(0); break
 
 print("\n" + "=" * 72)
-print("Paste these into app/.env.qwen-colab on your laptop (never commit it):")
+print("app/.env.qwen-colab  (only the URL changes between sessions; never commit this file)")
 print(f"QWEN_COLAB_BASE_URL={url}/v1")
-print(f"QWEN_COLAB_API_KEY={API_KEY}")
+print(f"QWEN_COLAB_API_KEY={api_key}")
 print(f"QWEN_COLAB_MODEL={SERVED_NAME}")
 print(f"QWEN_COLAB_CONTEXT={chosen[0]}")
 print("=" * 72, flush=True)
 
-# 6. Keep the cell alive; stop the cell (or the runtime) to stop burning compute units.
+# 10. Keep alive + idle auto-shutdown (unassigns Colab runtime to save compute units) ----
+def req_activity():
+    try:
+        txt = open(LOG, errors="ignore").read()
+        reqs = txt.count('"POST /v1/')
+        running = bool(re.search(r"Running:\s*[1-9]\d*\s*reqs", txt.splitlines()[-1] if txt.splitlines() else ""))
+        return reqs, running
+    except Exception:
+        return 0, False
+
+last_active = time.time()
+last_reqs, _ = req_activity()
 try:
     while proc.poll() is None:
         time.sleep(60)
-        print(time.strftime("%H:%M:%S"), "alive |", open(LOG).read().splitlines()[-1][:160], flush=True)
+        now = time.time()
+        cur_reqs, running = req_activity()
+        if running or cur_reqs != last_reqs:
+            last_reqs = cur_reqs
+            last_active = now
+        save = (open(SAVE_LOG).read().strip().splitlines() or ["-"])[-1] if os.path.exists(SAVE_LOG) else "-"
+        last = (open(LOG).read().splitlines() or ["-"])[-1][:120]
+        idle_s = int(now - last_active)
+        print(f"{time.strftime('%H:%M:%S')} | idle: {idle_s}s/{IDLE_TIMEOUT_S}s | drive: {save} | vllm: {last}", flush=True)
+        drive_done = "DRIVE SAVE DONE" in save or "DRIVE SAVE FAILED" in save
+        if IDLE_TIMEOUT_S > 0 and drive_done and not running and idle_s >= IDLE_TIMEOUT_S:
+            print(f"Idle for {idle_s}s (>= {IDLE_TIMEOUT_S}s) -> shutting down and unassigning Colab runtime.", flush=True)
+            break
 finally:
-    tunnel.kill()
-    proc.kill()
+    tunnel.kill(); proc.kill()
+    if IDLE_TIMEOUT_S > 0:
+        try:
+            from google.colab import runtime  # type: ignore
+            runtime.unassign()
+        except Exception:
+            pass

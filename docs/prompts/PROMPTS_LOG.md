@@ -509,3 +509,23 @@
 > it shows still connecting
 
 **Outcome:** Checked `get_cells` via `colab-mcp` (connection alive; cell `lIYdn1woOS1n` is empty after runtime switch). Explained that A100 provisioning in Colab normally takes ~15–60s ("Connecting..." until RAM/Disk bars appear) and asked the user to reply once the green connected indicator appears.
+
+---
+
+### P-050 · 2026-12-17 08:50 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> it is connected... its showing that i have 84gb ram and 40gb vram... can our model run on this?
+
+**Outcome:** Verified via `colab-mcp` that Colab provisioned **`NVIDIA A100-SXM4-40GB` (40,960 MiB VRAM, 83 GiB RAM)** and checked exact HuggingFace weights (`Qwen/Qwen4-35B-A3B-FP8` is **56.03 GiB**; user chose `Qwen/Qwen3.5-35B-A3B-GPTQ-Int4` at **22.74 GiB**). Deployed `qwen4_vllm_server.py` on Colab A100 (`vllm 0.35.0`, `ctx=262,144`, `mtp=2`, Cloudflare tunnel), saved `app/.env.qwen-colab`, ran `app/scripts/qwen-colab-check.py --label int4-40gb` (**240.8 tok/s** decode, **1.26s** TTFT, `tool_call_ok: True`, **116,887-token needle PASS**, **10/12** coding tasks), fixed `app/scripts/run-opencode-qwen-colab.sh` (`--standalone` flag), and ran a real Vitest edge-case task on Colab Qwen (`SA-101` in `SUBAGENT_PROMPTS_LOG.md`), adding 22 tests to `app/src/lib/__tests__/format.test.ts` (**37 passed**, 7 skipped).
+
+---
+
+### P-051 · 2026-12-17 08:53 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> make sure when i model is not used.. it auto turn off to save compute... 
+
+**Outcome:** Added idle auto-shutdown (`QWEN_IDLE_TIMEOUT_S`, default `900s` / 15 min, `0` = off) to [`app/scripts/colab/qwen4_vllm_server.py`](../../app/scripts/colab/qwen4_vllm_server.py) (`python3 -m py_compile` passed): monitors `"POST /v1/"` request count + `Running: N reqs` in `/content/vllm.log`, waits until Google Drive backup finishes (`DRIVE SAVE DONE`), then kills `tunnel`/`vllm` and calls `google.colab.runtime.unassign()` so compute billing stops automatically. Also started the same idle watchdog (`PID 10512`) on the live Colab runtime (`DRIVE SAVE DONE` confirmed).

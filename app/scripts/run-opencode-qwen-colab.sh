@@ -85,6 +85,7 @@ OPENCODE_VER="$("$OPENCODE_BIN" --version 2>/dev/null | head -n1 || echo "openco
 MODEL="colab/$QWEN_COLAB_MODEL"
 echo "[qwen-colab] Launching Tier-0 Colab worker ($MODEL, ctx=$QWEN_COLAB_CONTEXT) via $OPENCODE_VER in worktree '$WORKTREE_NAME'..."
 OPENCODE_CONFIG="$CFG_FILE" "$OPENCODE_BIN" run \
+  --standalone \
   --model "$MODEL" \
   --worktree="$WORKTREE_NAME" \
   --auto \
@@ -101,7 +102,7 @@ fi
 
 python3 "$REPO_ROOT/app/scripts/log-delegated-prompt.py" \
   --harness "OpenCode CLI ($OPENCODE_VER · Colab A100 vLLM)" \
-  --model "$MODEL (Qwen4-35B-A3B on Colab A100 80GB)" \
+  --model "$MODEL (Colab A100 vLLM)" \
   --effort "${EFFORT:-Default}" \
   --role "Tier-0 Colab Qwen Builder ($WORKTREE_NAME)" \
   --target "worktree:$WORKTREE_NAME" \

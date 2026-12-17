@@ -1,0 +1,29 @@
+{
+  "label": "int4-40gb",
+  "model": "qwen3.5-35b-a3b-int4",
+  "at": "2026-12-17T09:03:36+0600",
+  "short": {
+    "ttft_s": 1.26,
+    "decode_tok_s": 240.8,
+    "completion_tokens": 1024
+  },
+  "tool_call_ok": true,
+  "needle": {
+    "ok": true,
+    "prompt_tokens": 116887,
+    "ttft_s": 18.7,
+    "prefill_tok_s": 6237.7
+  },
+  "code": {
+    "passed": 10,
+    "total": 12,
+    "per_task": {
+      "longest_pal": 1,
+      "merge_intervals": 2,
+      "LRU": 1,
+      "topo": 2,
+      "bn_digits": 2,
+      "bdt_fmt": 2
+    }
+  }
+}
