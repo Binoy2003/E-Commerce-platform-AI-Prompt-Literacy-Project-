@@ -971,7 +971,7 @@
 
 > make the scroll of the pages from fast to smooth slow
 
-**Outcome:** PENDING: updating page scroll to smooth slow
+**Outcome:** Created `app/src/components/SmoothScroll.tsx` (frame-rate independent damped wheel scroll, `prefers-reduced-motion` safe, dialog/inner-scroll aware) and mounted `<SmoothScroll />` in `app/src/app/[locale]/layout.tsx`; verified lint, typecheck, design-token, asset, unit tests, and Docker build.
 
 ---
 

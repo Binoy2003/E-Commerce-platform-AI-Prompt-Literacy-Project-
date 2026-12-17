@@ -6,31 +6,31 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 293
+- **Entries in this file:** 294
 - **Human prompts (`P-NNN`):** 96
-- **Delegated prompts (`SA-NNN`):** 197
-- **Entry IDs:** P-001 – P-095 (human) · SA-001 – SA-216 (delegated)
-- **Share of all prompts:** 293 / 313
-- **Generated:** 2026-12-17 15:37 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 198
+- **Entry IDs:** P-001 – P-095 (human) · SA-001 – SA-217 (delegated)
+- **Share of all prompts:** 294 / 314
+- **Generated:** 2026-12-17 15:38 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 293** — 96 human (`P-NNN`) + 197 delegated (`SA-NNN`)
+**Total entries: 294** — 96 human (`P-NNN`) + 198 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 96 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 197 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 198 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
-| `Gemini 4 Flash / Hydrogen Tiered High` | 67 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 68 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 46 |
 | `gemini-4-neon-xhigh` | 26 |
@@ -46,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 293 |
+| `Antigravity` | 294 |
 
 ### Counts by role (delegated prompts)
 
@@ -54,7 +54,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 61 |
+| subagent message | 62 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -147,7 +147,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 111 |
+| `Antigravity (send_message)` | 112 |
 | `Antigravity` | 94 |
 | `Antigravity (invoke_subagent)` | 86 |
 | `antigravity` | 2 |
@@ -156,7 +156,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Effort | Entries |
 |---|---:|
-| `High` | 145 |
+| `High` | 146 |
 | `Medium` | 72 |
 | `XHigh` | 72 |
 | `Default` | 2 |
@@ -166,7 +166,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 189 |
+| `dispatched` | 190 |
 | `logged (human prompt)` | 96 |
 | `completed` | 8 |
 
@@ -174,7 +174,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 52 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 53 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-4-hydrogen-medium` | 6 |
@@ -1430,7 +1430,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Answered routing status (DeepSeek running first per P-091; Colab Qwen on standby for fallback)
 
-## Delegated Prompts (`SA-NNN`) — 197
+## Delegated Prompts (`SA-NNN`) — 198
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -5925,5 +5925,31 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 5. Keep `html { scroll-behavior: smooth; }` in `globals.css` working for anchor links by temporarily bypassing smooth-scroll interference when `window.scrollY` moves externally.
 > 6. Strict TypeScript, zero `any`, zero raw hex colors.
 > 7. After editing, run `cd app && pnpm lint && pnpm typecheck` and fix any issues. Return a concise summary of files changed and check results.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-217`)
+
+### SA-217 · 2026-12-17 15:38 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from e4eaf07c) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Implemented `SmoothScroll` and mounted it inside `<BagProvider>`.
+>
+> Files changed:
+> - Created `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/components/SmoothScroll.tsx`:
+>   - `"use client"` component returning `null`.
+>   - Respects `window.matchMedia("(prefers-reduced-motion: reduce)")` on mount and via `"change"` listener, skipping wheel interception and cancelling any active rAF loop when enabled.
+>   - Intercepts non-ctrl, non-meta vertical wheel events (`Math.abs(deltaY) >= Math.abs(deltaX)` and `deltaY !== 0`), normalizes `deltaMode` (`DOM_DELTA_PIXEL`, `DOM_DELTA_LINE * 16`, `DOM_DELTA_PAGE * window.innerHeight`), applies `0.7` speed multiplier, and eases via `1 - Math.exp(-6.0 * dt)` (`dt` clamped to `0.05s`) until `Math.abs(targetY - currentY) < 0.5`.
+>   - Defers to native scroll when `documentElement`/`body` has `overflow-y: hidden`/`clip`, or when an ancestor up to `documentElement` is `<input>`/`<textarea>`/`<select>`, has `[role="dialog"]`/`[aria-modal="true"]`/`[data-native-scroll]`, or has `overflow-y: auto|scroll|overlay` with `scrollHeight > clientHeight + 1` and room to scroll in the `deltaY` direction.
+>   - Uses `window.scrollTo({ top: clamped, behavior: "instant" })` (preserving `html { scroll-behavior: smooth; }` for anchor navigation), tracks `lastAppliedY` to sync `currentY = targetY = window.scrollY` on external `scroll` (`> 2px` delta) and `hashchange`, and cancels rAF + resets positions on `usePathname()` changes.
+>   - Strict TypeScript, zero `any`, zero raw hex colors.
+> - Updated `/home/tasin/Documents/Class/Fall 26/Ai Prompt Literacy/Ecommerce Project/app/src/app/[locale]/layout.tsx`:
+>   - Imported and mounted `<SmoothScroll />` inside `<BagProvider>`.
+>
+> Checks:
+> - `cd app && pnpm lint && pnpm typecheck`: passed (`eslint .` and `tsc --noEmit` exited 0).
 
 **Dispatch Status:** `dispatched`

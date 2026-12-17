@@ -8,6 +8,7 @@ import localFont from "next/font/local";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { BagProvider } from "@/components/BagContext";
 import { BagDrawer } from "@/components/BagDrawer";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "../globals.css";
 
 // Self-hosted OFL Google Fonts (zero build/runtime dependency on fonts.googleapis.com; L-014)
@@ -132,6 +133,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen bg-bg text-ink antialiased selection:bg-primary selection:text-primary-fg">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <BagProvider>
+            <SmoothScroll />
             {children}
             <BagDrawer locale={safeLocale} />
           </BagProvider>
