@@ -640,3 +640,13 @@
 > Spin it, I want to see it. 
 
 **Outcome:** Started the local Docker Compose stack (`PORT=3005 docker compose up -d`) and verified `http://localhost:3005/api/health` returns `200` (`database: ok`, `mode: isolated_demo`) for human visual inspection (`P1.5-03`).
+
+---
+
+### P-063 · 2026-12-17 09:35 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You update the MD file and make sure you do as much as job done by the Qwen model. You should less spend your token unless it's very necessary. 
+
+**Outcome:** Updated [AGENTS.md](AGENTS.md) and [HANDOFF.md](docs/trackers/HANDOFF.md) (`P-063`) to enforce Strict Qwen-First & Token-Saver Mode: offload as much work as possible to Colab Qwen (`app/scripts/run-opencode-qwen-colab.sh`) first and restrict Antigravity token spend strictly to lean orchestration and necessary final verification.
