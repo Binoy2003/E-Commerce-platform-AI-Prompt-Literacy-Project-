@@ -701,3 +701,13 @@
 
 **Outcome:** Offloaded to OpenCode DeepSeek (`SA-132`, `2c6748b`, after Colab Qwen `exit 42`): created [categorize_prompts.py](app/scripts/categorize_prompts.py) and generated categorized prompt logs under [docs/prompts/by-category/](docs/prompts/by-category/README.md) (`opencode.md` = 5, `qwen-colab.md` = 2, `cline.md` = 0, `antigravity-subagents.md` = 125; 132/132 entries verified byte-for-byte), updated [docs/prompts/README.md](docs/prompts/README.md), and wired [log-delegated-prompt.py](app/scripts/log-delegated-prompt.py) to auto-refresh `by-category/` on every new `SA-NNN`.
 
+---
+
+### P-069 · 2026-12-17 10:31 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> My Google Colab Qwen model is turned off because you don't use it properly, so make sure you use it properly so that we can do the proper utilization of it. 
+
+**Outcome:** Checked Colab via `colab-mcp` (`open_colab_browser_connection: true`, `get_cells` shows a blank/new notebook). Explained that `qwen4_vllm_server.py` auto-unassigns after `QWEN_IDLE_TIMEOUT_S=900` (15m idle) and `colab-mcp` cannot switch GPU runtime types or open Drive notebooks; gave the exact 2-step wake-up (`MyDrive/haat-qwen/haat_qwen_colab.ipynb` on A100 High-RAM) so we can read `QWEN_COLAB_*` via `colab-mcp` and keep Qwen as our primary worker.
+
