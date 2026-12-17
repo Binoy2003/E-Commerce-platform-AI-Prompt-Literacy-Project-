@@ -94,27 +94,19 @@ export async function trackOrder(
 
     if (!orderRow) return null;
 
-    const addressSnapshot = orderRow.addressSnapshot as Record<string, unknown> | null;
+    const addressSnapshot = orderRow.addressSnapshot as Record<string, string> | null;
     const buyerEmail = orderRow.guestEmail;
 
-    // Read items from addressSnapshot.items if present (or [])
-    const itemsFromSnapshot = (addressSnapshot?.items as OrderItemRow[] | undefined) ?? [];
-    const items: OrderItemRow[] = itemsFromSnapshot.length > 0 
-      ? itemsFromSnapshot
-      : (await tx
-          .select({
-            id: productVariants.id,
-            productId: productVariants.productId,
-            productSlug: products.slug,
-            productTitleEn: products.titleEn,
-            productTitleBn: products.titleBn,
-            sku: productVariants.sku,
-            quantity: 1 as unknown as number,
-            unitPricePaisa: productVariants.pricePaisa,
-          })
-          .from(productVariants)
-          .innerJoin(products, eq(products.id, productVariants.productId))
-          .where(eq(products.id, orderRow.id))) as unknown as OrderItemRow[];
+    // Read items from addressSnapshot.itemsJson if present (or [])
+    let itemsFromSnapshot: OrderItemRow[] = [];
+    if (addressSnapshot?.itemsJson) {
+      try {
+        itemsFromSnapshot = JSON.parse(addressSnapshot.itemsJson) as OrderItemRow[];
+      } catch {
+        itemsFromSnapshot = [];
+      }
+    }
+    const items: OrderItemRow[] = itemsFromSnapshot;
 
     const [shipmentRow] = await tx
       .select({

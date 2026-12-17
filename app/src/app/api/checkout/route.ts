@@ -127,7 +127,8 @@ export async function POST(req: NextRequest) {
             upazila,
             address,
             postcode,
-          } as Record<string, unknown>,
+            itemsJson: JSON.stringify(bagItems),
+          } satisfies Record<string, string>,
           source: "web",
         })
         .returning();
