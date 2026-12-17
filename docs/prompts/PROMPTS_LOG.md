@@ -580,3 +580,13 @@
 > i see that the model file in 0kb
 
 **Outcome:** Verified all 14 `.safetensors` shards (`00001-of-00014` through `00014-of-00014`, 1.4G–3.6G each, 23G total) inside `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4/`. Clarified that the `0 KB` file is `Qwen3.5-35B-A3B-GPTQ-Int4.complete`, which is intentionally an empty completion-marker file next to the model folder.
+
+---
+
+### P-057 · 2026-12-17 09:27 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> you go to my drive and check... i think it hasnt been done properly
+
+**Outcome:** Audited Google Drive on Colab via `colab-mcp`: all files are present locally on `/content/drive/MyDrive/haat-qwen/` (`models/Qwen3.5-35B-A3B-GPTQ-Int4` `23G`, `venv-py3.13.tar` `8.9G`, `cloudflared` `39M`, `qwen4_vllm_server.py` `14K`, `state.json`, `haat_qwen_colab.ipynb`), and `df -h /content/drive` shows `73G` used. Identified why Google Drive Web UI still shows `0 KB`: the Drive FUSE daemon (`/opt/google/drive/drive`, PID 1476, `8.7%` CPU) is still actively uploading the ~32 GB queue to Google's servers in the background, so the runtime must stay alive until FUSE finishes flushing.
