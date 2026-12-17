@@ -560,3 +560,13 @@
 > and i also see that the notebook has not been saved... so that it can be used in future... and can you now save all the things on the drive? so that i dont have to waste the compute
 
 **Outcome:** Saved the reusable Colab notebook [`haat_qwen_colab.ipynb`](../../app/scripts/colab/qwen4_vllm_server.py) directly to Google Drive (`/content/drive/MyDrive/Colab Notebooks/haat_qwen_colab.ipynb` and `/content/drive/MyDrive/haat-qwen/haat_qwen_colab.ipynb`) along with the latest `qwen4_vllm_server.py` (13,831 bytes, `6ca4967`), `state.json`, `cloudflared` (39M), `venv-py3.13.tar` (8.9G), and `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`. Confirmed `models/Qwen3.5-35B-A3B-GPTQ-Int4` (22.74 GiB) is actively copying to Drive while `idle_watchdog.py` (`PID 10512`) waits for `DRIVE SAVE DONE` before auto-unassigning the runtime.
+
+---
+
+### P-055 · 2026-12-17 09:24 (+06:00) · Harness: `Antigravity` · Model: `Gemini 4 Hydrogen (Medium)` · Effort: `Medium` · Session `93ffe9d2-c896-4fb1-bebf-9292a1f96be8`
+
+**Prompt (verbatim):**
+
+> the model isnt saved yet
+
+**Outcome:** Verified on Colab via `colab-mcp`: `drive_save.log` now reports **`DRIVE SAVE DONE`**, `/content/drive/MyDrive/haat-qwen/models/Qwen3.5-35B-A3B-GPTQ-Int4.complete` is **`True`**, and the Drive model folder is **23G** (alongside `venv-py3.13.tar`, `vllm-cache-0.35.0-Qwen3.5-35B-A3B-GPTQ-Int4.tar`, `cloudflared`, `state.json`, `qwen4_vllm_server.py`, and `haat_qwen_colab.ipynb`).
