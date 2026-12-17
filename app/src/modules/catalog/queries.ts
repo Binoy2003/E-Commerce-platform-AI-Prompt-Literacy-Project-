@@ -11,7 +11,7 @@ import {
 } from "@/db/schema";
 import {
   DEMO_CATEGORIES,
-  FLAGSHIP_DEMO_PRODUCTS,
+  ALL_DEMO_PRODUCTS,
   categoryFilterForSlug,
   type DemoCategory,
   type DemoProduct,
@@ -33,7 +33,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
   source: "postgres_rls" | "static_fallback";
 }> {
   if (process.env.SKIP_ENV_VALIDATION === "1") {
-    return { products: FLAGSHIP_DEMO_PRODUCTS, source: "static_fallback" };
+    return { products: ALL_DEMO_PRODUCTS, source: "static_fallback" };
   }
 
   try {
@@ -61,7 +61,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
         .innerJoin(categories, eq(categories.id, products.categoryId))
         .where(and(eq(products.status, "active"), eq(sellers.status, "approved")))
         .orderBy(asc(products.createdAt))
-        .limit(12);
+        .limit(250);
 
       if (activeProducts.length === 0) return [];
 
@@ -118,6 +118,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
           id: p.id,
           slug: p.slug,
           categoryKey: mapCategorySlugToKey(p.categorySlug),
+          categorySlug: p.categorySlug,
           titleEn: p.titleEn,
           titleBn: p.titleBn,
           descriptionEn: p.descriptionEn,
@@ -143,10 +144,10 @@ export async function getFeaturedStorefrontProducts(): Promise<{
     if (rows.length > 0) {
       return { products: rows, source: "postgres_rls" };
     }
-    return { products: FLAGSHIP_DEMO_PRODUCTS, source: "static_fallback" };
+    return { products: ALL_DEMO_PRODUCTS, source: "static_fallback" };
   } catch (err) {
     console.error("[catalog/queries] Failed to query active products:", err);
-    return { products: FLAGSHIP_DEMO_PRODUCTS, source: "static_fallback" };
+    return { products: ALL_DEMO_PRODUCTS, source: "static_fallback" };
   }
 }
 

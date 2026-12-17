@@ -62,7 +62,14 @@
     "quickView": "Inspect Piece",
     "inStock": "In stock",
     "lowStock": "Only {count} left",
-    "openBoxCod": "Open-Box COD eligible"
+    "openBoxCod": "Open-Box COD eligible",
+    "searchLabel": "Search the catalog",
+    "searchPlaceholder": "Search by craft, origin, or maker…",
+    "clearSearch": "Clear search",
+    "resultsCount": "Showing {shown} of {total} pieces",
+    "loadMore": "Load more pieces",
+    "noResults": "No pieces match your search.",
+    "clearFilters": "Clear filters"
   },
   "makers": {
     "eyebrow": "Meet the Makers",

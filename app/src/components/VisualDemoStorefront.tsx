@@ -13,6 +13,7 @@ import {
   Pause,
   Play,
   Plus,
+  Search,
   Send,
   ShieldCheck,
   ShoppingBag,
@@ -23,7 +24,12 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { DEMO_CATEGORIES, type DemoCategory, type DemoProduct } from "@/modules/catalog/demo-catalog";
+import {
+  DEMO_CATEGORIES,
+  filterDemoProducts,
+  type DemoCategory,
+  type DemoProduct,
+} from "@/modules/catalog/demo-catalog";
 import {
   BD_FREE_SHIPPING_THRESHOLD_PAISA,
   estimateBdShippingPaisa,
@@ -97,6 +103,8 @@ const DEMO_BD_DISTRICTS: Array<{
   },
 ];
 
+const PRODUCT_PAGE_SIZE = 12;
+
 function makeId(prefix: string): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return `${prefix}-${crypto.randomUUID()}`;
@@ -127,7 +135,9 @@ export function VisualDemoStorefront({
   const tCon = useTranslations("concierge");
   const tBag = useTranslations("bag");
 
-  const [categoryFilter, setCategoryFilter] = useState<"all" | "fashion" | "home" | "craft">("all");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PRODUCT_PAGE_SIZE);
   const [bag, setBag] = useState<BagItem[]>([]);
   const [bagOpen, setBagOpen] = useState(false);
   const [conciergeOpen, setConciergeOpen] = useState(false);
@@ -268,10 +278,18 @@ export function VisualDemoStorefront({
     },
   ]);
 
-  const filteredProducts = useMemo(() => {
-    if (categoryFilter === "all") return products;
-    return products.filter((p) => p.categoryKey === categoryFilter);
-  }, [categoryFilter, products]);
+  const filteredProducts = useMemo(
+    () => filterDemoProducts(products, categoryFilter, searchQuery),
+    [categoryFilter, products, searchQuery]
+  );
+  const visibleProducts = useMemo(
+    () => filteredProducts.slice(0, visibleCount),
+    [filteredProducts, visibleCount]
+  );
+
+  useEffect(() => {
+    setVisibleCount(PRODUCT_PAGE_SIZE);
+  }, [categoryFilter, searchQuery]);
 
   const activeDelivery = DEMO_BD_DISTRICTS[deliveryIdx] ?? DEMO_BD_DISTRICTS[0]!;
   const deliveryEstimate = estimateBdShippingPaisa(
@@ -672,10 +690,16 @@ export function VisualDemoStorefront({
                   key={cat.slug}
                   type="button"
                   onClick={() => {
-                    setCategoryFilter(cat.filter);
+                    setCategoryFilter(cat.slug);
+                    setSearchQuery("");
                     document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-left hover:border-primary/40"
+                  aria-pressed={categoryFilter === cat.slug}
+                  className={`haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border bg-surface text-left ${
+                    categoryFilter === cat.slug
+                      ? "border-primary/60 ring-1 ring-primary/30"
+                      : "border-border hover:border-primary/40"
+                  }`}
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-warm">
                     <Image
@@ -712,14 +736,13 @@ export function VisualDemoStorefront({
             </div>
 
             <div className="flex flex-wrap gap-2" role="tablist" aria-label={tCatalog("eyebrow")}>
-              {(
-                [
-                  { id: "all", label: tCatalog("filterAll") },
-                  { id: "fashion", label: tCatalog("filterFashion") },
-                  { id: "home", label: tCatalog("filterHome") },
-                  { id: "craft", label: tCatalog("filterCraft") },
-                ] as const
-              ).map((tab) => {
+              {[
+                { id: "all", label: tCatalog("filterAll") },
+                ...categories.map((cat) => ({
+                  id: cat.slug,
+                  label: locale === "bn" ? cat.nameBn : cat.nameEn,
+                })),
+              ].map((tab) => {
                 const active = categoryFilter === tab.id;
                 return (
                   <button
@@ -727,6 +750,7 @@ export function VisualDemoStorefront({
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls="catalog-grid"
                     onClick={() => setCategoryFilter(tab.id)}
                     className={`haat-press min-h-[44px] rounded-full px-4 text-xs font-medium ${
                       active
@@ -741,8 +765,63 @@ export function VisualDemoStorefront({
             </div>
           </div>
 
-          <div key={categoryFilter} className="haat-stagger mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProducts.map((product) => {
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:max-w-sm">
+              <label htmlFor="catalog-search" className="sr-only">
+                {tCatalog("searchLabel")}
+              </label>
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              />
+              <input
+                id="catalog-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={tCatalog("searchPlaceholder")}
+                className="min-h-[44px] w-full rounded-full border border-border bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label={tCatalog("clearSearch")}
+                  className="haat-press absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:text-ink"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <p className="text-xs font-medium text-ink-muted" aria-live="polite">
+              {tCatalog("resultsCount", {
+                shown: visibleProducts.length,
+                total: filteredProducts.length,
+              })}
+            </p>
+          </div>
+
+          {filteredProducts.length === 0 ? (
+            <div className="mt-8 rounded-2xl border border-border bg-surface-warm/60 px-6 py-12 text-center">
+              <p className="text-sm text-ink-muted">{tCatalog("noResults")}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategoryFilter("all");
+                  setSearchQuery("");
+                }}
+                className="haat-press mt-4 min-h-[44px] rounded-full border border-border bg-surface px-5 text-xs font-medium text-ink hover:bg-surface-warm"
+              >
+                {tCatalog("clearFilters")}
+              </button>
+            </div>
+          ) : (
+            <div
+              id="catalog-grid"
+              key={categoryFilter}
+              className="haat-stagger mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+            {visibleProducts.map((product) => {
               const title = locale === "bn" ? product.titleBn : product.titleEn;
               const origin = locale === "bn" ? product.craftOriginBn : product.craftOriginEn;
               const maker = locale === "bn" ? product.makerBn : product.makerEn;
@@ -896,7 +975,20 @@ export function VisualDemoStorefront({
                 </article>
               );
             })}
-          </div>
+            </div>
+          )}
+
+          {visibleProducts.length < filteredProducts.length && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((count) => count + PRODUCT_PAGE_SIZE)}
+                className="haat-press min-h-[48px] rounded-full border border-border bg-surface px-6 text-sm font-medium text-ink hover:bg-surface-warm"
+              >
+                {tCatalog("loadMore")}
+              </button>
+            </div>
+          )}
         </section>
 
         {/* Meet the Makers — 3 Human Documentary Reels with Lazy IntersectionObserver Video */}

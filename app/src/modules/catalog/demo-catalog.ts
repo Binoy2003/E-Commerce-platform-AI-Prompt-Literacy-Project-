@@ -1,3 +1,5 @@
+import { EXPANDED_DEMO_PRODUCTS } from "./demo-catalog-expanded";
+
 export interface DemoVariant {
   sku: string;
   labelEn: string;
@@ -7,6 +9,7 @@ export interface DemoVariant {
 }
 
 export type DemoCategoryFilter = "all" | "fashion" | "home" | "craft";
+
 
 export interface DemoCategory {
   id: string;
@@ -23,6 +26,7 @@ export interface DemoProduct {
   id: string;
   slug: string;
   categoryKey: "fashion" | "home" | "craft";
+  categorySlug: string;
   titleEn: string;
   titleBn: string;
   descriptionEn: string;
@@ -48,6 +52,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "91111111-1111-4111-8111-111111111111",
     slug: "tangail-kora-indigo-jamdani-saree",
     categoryKey: "fashion",
+    categorySlug: "handloom-jamdani",
     titleEn: "Tangail Kora & Indigo Jamdani Saree",
     titleBn: "টাঙ্গাইল কোরা ও নীল জামদানি শাড়ি",
     descriptionEn:
@@ -81,6 +86,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "92222222-2222-4222-8222-222222222222",
     slug: "bengal-indigo-kantha-eid-panjabi",
     categoryKey: "fashion",
+    categorySlug: "handloom-jamdani",
     titleEn: "Bengal Indigo Kantha-Stitch Eid Panjabi",
     titleBn: "বেঙ্গল ইন্ডিগো নকশী কাঁথা ঈদ পাঞ্জাবি",
     descriptionEn:
@@ -109,6 +115,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "93333333-3333-4333-8333-333333333333",
     slug: "jessore-nakshi-kantha-cotton-throw",
     categoryKey: "home",
+    categorySlug: "kantha-living",
     titleEn: "Jessore Hand-Stitched Nakshi Kantha Throw",
     titleBn: "যশোরের হাতে সেলাই নকশী কাঁথা থ্রো",
     descriptionEn:
@@ -142,6 +149,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "94444444-4444-4444-8444-444444444444",
     slug: "dhamrai-terracotta-sylhet-tea-set",
     categoryKey: "craft",
+    categorySlug: "dhamrai-craft",
     titleEn: "Dhamrai Terracotta Kettle & Sylhet Tea Pairing",
     titleBn: "ধামরাই পোড়ামাটির কেটলি ও সিলেটের চা সেট",
     descriptionEn:
@@ -174,6 +182,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "95555555-5555-4555-8555-555555555555",
     slug: "dhamrai-lost-wax-brass-lamp",
     categoryKey: "home",
+    categorySlug: "dhamrai-craft",
     titleEn: "Dhamrai Hand-Beaten Brass Table Lamp",
     titleBn: "ধামরাই হাতে পেটানো পিতলের প্রদীপ",
     descriptionEn:
@@ -206,6 +215,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "96666666-6666-4666-8666-666666666666",
     slug: "sundarbans-raw-kholisha-honey",
     categoryKey: "craft",
+    categorySlug: "regional-pantry",
     titleEn: "Sundarbans Raw Kholisha Wildflower Honey (500g)",
     titleBn: "সুন্দরবনের খাঁটি খলিশা ফুলের মধু (৫০০ গ্রাম)",
     descriptionEn:
@@ -238,6 +248,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "98888888-8888-4888-8888-888888888888",
     slug: "muslin-shawl",
     categoryKey: "fashion",
+    categorySlug: "handloom-jamdani",
     titleEn: "Dhaka Handspun Muslin Cotton Shawl",
     titleBn: "ঢাকাই হাতে কাটা মসলিন সুতির শাল",
     descriptionEn:
@@ -271,6 +282,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "99999999-9999-4999-8999-999999999999",
     slug: "terracotta-tea-set",
     categoryKey: "craft",
+    categorySlug: "terracotta-pottery",
     titleEn: "Terracotta Hand-Thrown Tea Set (Kettle & 4 Cups)",
     titleBn: "হাতে গড়া পোড়ামাটির চায়ের সেট (কেটলি ও ৪ কাপ)",
     descriptionEn:
@@ -304,6 +316,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
     slug: "nakshi-cushion-set",
     categoryKey: "home",
+    categorySlug: "kantha-living",
     titleEn: "Nakshi Kantha Embroidered Cushion Cover Set (2 Pieces)",
     titleBn: "নকশী কাঁথা সেলাইয়ের কুশন কভার সেট (২টি)",
     descriptionEn:
@@ -337,6 +350,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
     slug: "kansa-thali-set",
     categoryKey: "craft",
+    categorySlug: "dhamrai-craft",
     titleEn: "Hand-Beaten Kansa Thali & Bowl Set (5 Pieces)",
     titleBn: "হাতে পেটানো কাঁসার থালি ও বাটি সেট (৫ পিস)",
     descriptionEn:
@@ -370,6 +384,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
     slug: "shitalpati-mat",
     categoryKey: "home",
+    categorySlug: "kantha-living",
     titleEn: "Sylhet Hand-Braided Shitalpati Cooling Mat",
     titleBn: "সিলেটের হাতে বোনা শীতলপাটি মাদুর",
     descriptionEn:
@@ -402,6 +417,7 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
     id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
     slug: "leather-satchel",
     categoryKey: "fashion",
+    categorySlug: "artisanal-leather",
     titleEn: "Artisanal Full-Grain Leather Satchel",
     titleBn: "কারুশিল্পীদের তৈরি খাঁটি চামড়ার স্যাচেল",
     descriptionEn:
@@ -431,6 +447,11 @@ export const FLAGSHIP_DEMO_PRODUCTS: DemoProduct[] = [
       },
     ],
   },
+];
+
+export const ALL_DEMO_PRODUCTS: DemoProduct[] = [
+  ...FLAGSHIP_DEMO_PRODUCTS,
+  ...EXPANDED_DEMO_PRODUCTS,
 ];
 
 export const DEMO_CATEGORIES: DemoCategory[] = [
@@ -522,4 +543,35 @@ export function categoryFilterForSlug(slug: string): DemoCategoryFilter {
   }
   if (slug.includes("kantha") || slug.includes("living")) return "home";
   return "craft";
+}
+
+export function matchesDemoProductQuery(product: DemoProduct, query: string): boolean {
+  const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+  const haystack = [
+    product.titleEn,
+    product.titleBn,
+    product.descriptionEn,
+    product.descriptionBn,
+    product.craftOriginEn,
+    product.craftOriginBn,
+    product.makerEn,
+    product.makerBn,
+    product.categorySlug,
+    product.slug,
+  ]
+    .join(" ")
+    .toLowerCase();
+  return tokens.every((token) => haystack.includes(token));
+}
+
+export function filterDemoProducts(
+  products: DemoProduct[],
+  categorySlug: string,
+  query: string
+): DemoProduct[] {
+  return products.filter((product) => {
+    if (categorySlug !== "all" && product.categorySlug !== categorySlug) return false;
+    return matchesDemoProductQuery(product, query);
+  });
 }
