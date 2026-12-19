@@ -251,7 +251,7 @@ export const shipments = pgTable("shipments", {
   sellerId: uuid("seller_id")
     .notNull()
     .references(() => sellers.id, { onDelete: "restrict" }),
-  status: text("status", { enum: ["pending", "processing", "shipped", "delivered", "cancelled"] })
+  status: text("status", { enum: ["pending", "processing", "packed", "shipped", "delivered", "cancelled"] })
     .default("pending")
     .notNull(),
   courier: text("courier"),

@@ -6099,3 +6099,30 @@
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-reviews-wishlist`.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-269 · 2026-12-19 12:33 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-seller-orders) · Target: `worktree:p3-seller-orders`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P3-04 (Seller Order Queue — view seller shipments, pick BD courier, enter tracking number, advance shipment status) on branch feat/p3-seller-orders (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts` (`shipments`, `orders`), `app/src/db/migrations/0008_rls_security_hardening.sql` (`shipments_update_seller`), `app/src/modules/rbac/queries.ts` (`getSellerDashboard`), and `app/src/components/panels/SellerPanel.tsx`.
+>
+> 2. Pure Zod schema in `app/src/lib/seller-order-schema.ts`:
+>    - Export `BD_COURIERS = ["pathao", "steadfast", "redx", "sundarban", "ecourier", "haat_express"] as const`.
+>    - Export `updateShipmentStatusSchema` (`{ shipmentId: z.string().uuid(), status: z.enum(["pending", "packed", "shipped", "delivered", "cancelled"]), courier: z.enum(BD_COURIERS).optional(), trackingNumber: z.string().trim().min(3).max(64).optional() }.strict()`).
+>    - Export `isAllowedShipmentTransition(from: string, to: string): boolean` enforcing valid state machine transitions (`pending -> packed|cancelled`, `packed -> shipped|cancelled`, `shipped -> delivered`, `delivered -> none`, `cancelled -> none`).
+>    - Add unit tests in `app/src/lib/__tests__/seller-order-schema.test.ts` covering valid/invalid transitions, courier enum, tracking number bounds, and `.strict()`.
+>
+> 3. API route `app/src/app/api/seller/shipments/route.ts`:
+>    - `POST`: `assertSameOriginJson`, `auth()` required (`seller` or `admin` — verify live `profiles.role` inside `asUser()` tx), rate-limited via `consumeRateLimit`, Zod-validates `updateShipmentStatusSchema`.
+>    - Inside `asUser()` tx: select shipment locked with `.for("update")`; verify ownership (for `seller`, owning approved seller); verify `isAllowedShipmentTransition(current.status, parsed.status)` (return `409` if invalid); require `courier` & `trackingNumber` when advancing to `"shipped"` (return `400` if missing); update `shipments` row (status, courier, trackingNumber); return updated shipment with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code`.
+>
+> 4. UI wiring in `app/src/components/panels/SellerPanel.tsx` (+ `en.json` / `bn.json` keys):
+>    - Add a clean token-styled **Seller Order Queue** controls inside the existing shipments section so sellers/admins can select a BD courier, enter a tracking number, and click action buttons to advance valid states (`Pack`, `Ship`, `Mark Delivered`, `Cancel`), updating state immediately and calling `router.refresh()`. Show clear inline success/danger banners. Zero raw hex colors.
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-seller-orders`.
+
+**Dispatch Status:** `completed (exit 0)`

@@ -11,6 +11,7 @@ import {
   products,
   profiles,
   sellers,
+  shipments,
   stockMovements,
   users,
   vendorStaffMembers,
@@ -45,9 +46,21 @@ export interface SellerProductRow {
   variantCount: number;
 }
 
+export interface SellerShipmentRow {
+  id: string;
+  orderId: string;
+  sellerId: string;
+  status: string;
+  courier: string | null;
+  trackingNo: string | null;
+  shippingPaisa: number;
+  eta: string | null;
+}
+
 export interface SellerDashboardData {
   seller: SellerWorkshopSummary | null;
   products: SellerProductRow[];
+  shipments: SellerShipmentRow[];
   totalStock: number;
   activeCount: number;
 }
@@ -71,8 +84,48 @@ export async function getSellerDashboard(
       .where(eq(sellers.ownerId, userId))
       .limit(1);
 
+    const shipmentRows =
+      seller || role === "admin"
+        ? await tx
+            .select({
+              id: shipments.id,
+              orderId: shipments.orderId,
+              sellerId: shipments.sellerId,
+              status: shipments.status,
+              courier: shipments.courier,
+              trackingNo: shipments.trackingNo,
+              shippingPaisa: shipments.shippingPaisa,
+              eta: shipments.eta,
+            })
+            .from(shipments)
+            .where(
+              seller
+                ? eq(shipments.sellerId, seller.id)
+                : undefined
+            )
+            .orderBy(desc(shipments.eta))
+            .limit(100)
+        : [];
+
+    const shipmentList: SellerShipmentRow[] = shipmentRows.map((row) => ({
+      id: row.id,
+      orderId: row.orderId,
+      sellerId: row.sellerId,
+      status: row.status,
+      courier: row.courier ?? null,
+      trackingNo: row.trackingNo ?? null,
+      shippingPaisa: row.shippingPaisa,
+      eta: row.eta ? row.eta.toISOString() : null,
+    }));
+
     if (!seller) {
-      return { seller: null, products: [], totalStock: 0, activeCount: 0 };
+      return {
+        seller: null,
+        products: [],
+        shipments: role === "admin" ? shipmentList : [],
+        totalStock: 0,
+        activeCount: 0,
+      };
     }
 
     const rows = await tx
@@ -139,6 +192,7 @@ export async function getSellerDashboard(
     return {
       seller,
       products: mapped,
+      shipments: shipmentList,
       totalStock: mapped.reduce((sum, item) => sum + item.stockCount, 0),
       activeCount: mapped.filter((item) => item.status === "active").length,
     };
