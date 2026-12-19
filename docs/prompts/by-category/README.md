@@ -4,30 +4,30 @@
 
 This folder splits every recorded prompt — human main-harness prompts (`P-NNN`) and delegated sub-agent / CLI worker prompts (`SA-NNN`) — into one Markdown file per harness category, with clear Human and Delegated sections and counts. Every entry keeps its original header fields and verbatim prompt text.
 
-- **Total prompts:** 406 (134 human `P-NNN` + 272 delegated `SA-NNN`)
-- **Human prompt IDs:** P-001 – P-133 · **Delegated prompt IDs:** SA-001 – SA-271
-- **Generated:** 2026-12-19 12:45 (+06:00)
+- **Total prompts:** 407 (135 human `P-NNN` + 272 delegated `SA-NNN`)
+- **Human prompt IDs:** P-001 – P-134 · **Delegated prompt IDs:** SA-001 – SA-271
+- **Generated:** 2026-12-19 12:52 (+06:00)
 - **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
 
 | Category | Harness tag | File | Human | Delegated | Total | Entry IDs | Models |
 |---|---|---|---:|---:|---:|---|---|
-| OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 15 | 24 | 39 | P-109 – P-133 (P) · SA-128 – SA-271 (SA) | `opencode/deepseek-v4.1-flash-free`, `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `mimo-v2.6-flash-free`, `opencode/mimo-v2.6-flash-free`, `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `deepseek-v4.1-flash-free`, `DeepSeek V4.1 Flash 1214 Free`, `DeepSeek V4.1 Flash 1214 Free (Bifrost)`, `deepseek-v4.1-flash-1214-free`, `deepseek/deepseek-v4.1-flash-1214-free`, `opencode/hy4-flash-free` |
+| OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 16 | 24 | 40 | P-109 – P-134 (P) · SA-128 – SA-271 (SA) | `opencode/deepseek-v4.1-flash-free`, `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `mimo-v2.6-flash-free`, `opencode/mimo-v2.6-flash-free`, `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `deepseek-v4.1-flash-free`, `DeepSeek V4.1 Flash 1214 Free`, `DeepSeek V4.1 Flash 1214 Free (Bifrost)`, `deepseek-v4.1-flash-1214-free`, `deepseek/deepseek-v4.1-flash-1214-free`, `opencode/hy4-flash-free` |
 | Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 12 | 12 | — (P) · SA-100 – SA-229 (SA) | `colab/qwen3.5-35b-a3b-int4` |
 | Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 2 | 2 | — (P) · SA-182 – SA-202 (SA) | `cline-default-free` |
 | Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 119 | 234 | 353 | P-001 – P-129 (P) · SA-001 – SA-267 (SA) | `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `Gemini 4 Hydrogen (Medium)`, `gemini-4-neon-xhigh`, `gemini-neon`, `gemini-4-hydrogen-medium`, `gemini-helium-tiered-xhigh`, `gemini-helium`, `claude-opus-5-5-high`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
-| **Total** | — | — | **134** | **272** | **406** | P-001 – P-133 (P) · SA-001 – SA-271 (SA) | — |
+| **Total** | — | — | **135** | **272** | **407** | P-001 – P-134 (P) · SA-001 – SA-271 (SA) | — |
 
 ## Category breakdown
 
-### OpenCode — `opencode.md` (39 total: 15 human + 24 delegated)
+### OpenCode — `opencode.md` (40 total: 16 human + 24 delegated)
 
 All prompts for the OpenCode harness — human main-harness prompts (`P-NNN`) and delegated worker prompts (`SA-NNN`, `opencode/deepseek-v4.1-flash-free`, Tier-0A). See [`opencode.md`](./opencode.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
-| Human prompts (`P-NNN`) | 15 | P-109, P-110, P-111, P-114, P-117, P-120, P-121, P-123, … (+7 more) |
+| Human prompts (`P-NNN`) | 16 | P-109, P-110, P-111, P-114, P-117, P-120, P-121, P-123, … (+8 more) |
 | Delegated prompts (`SA-NNN`) | 24 | SA-128, SA-129, SA-130, SA-131, SA-132, SA-173, SA-174, SA-179, … (+16 more) |
 
 | Model | Entries |
@@ -36,7 +36,7 @@ All prompts for the OpenCode harness — human main-harness prompts (`P-NNN`) an
 | `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 8 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
-| `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 3 |
+| `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
 | `deepseek-v4.1-flash-free` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
 | `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 1 |
