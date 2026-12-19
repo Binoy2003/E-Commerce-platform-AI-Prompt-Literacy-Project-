@@ -6,31 +6,31 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 40
+- **Entries in this file:** 41
 - **Human prompts (`P-NNN`):** 16
-- **Delegated prompts (`SA-NNN`):** 24
-- **Entry IDs:** P-109 – P-134 (human) · SA-128 – SA-271 (delegated)
-- **Share of all prompts:** 40 / 407
-- **Generated:** 2026-12-19 12:52 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 25
+- **Entry IDs:** P-109 – P-134 (human) · SA-128 – SA-272 (delegated)
+- **Share of all prompts:** 41 / 408
+- **Generated:** 2026-12-19 12:53 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 40** — 16 human (`P-NNN`) + 24 delegated (`SA-NNN`)
+**Total entries: 41** — 16 human (`P-NNN`) + 25 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 16 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 24 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 25 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
-| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 8 |
+| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 9 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 40 |
+| `OpenCode` | 41 |
 
 ### Counts by harness
 
@@ -53,20 +53,20 @@
 |---|---:|
 | `OpenCode` | 16 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode CLI (opencode v2.6.4)` | 8 |
+| `OpenCode CLI (opencode v2.6.4)` | 9 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 39 |
+| `Default` | 40 |
 | `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 20 |
+| `completed (exit 0)` | 21 |
 | `logged (human prompt)` | 16 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
@@ -536,7 +536,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Implemented P4-11 South Asian Smart Fit: [smart-fit.ts](../../app/src/lib/smart-fit.ts) pure deterministic Zod-validated sizing engine with EN/BN reasons and Dhaka-summer fabric shrink tips, [smart-fit.test.ts](../../app/src/lib/__tests__/smart-fit.test.ts) (16 tests), token-styled collapsible [SmartFitWidget.tsx](../../app/src/components/SmartFitWidget.tsx) wired into `ProductDetailView.tsx` for `categoryKey === "fashion"`. Passed `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and `pnpm test:run` (222 passed, 8 skipped).
 
-## Delegated Prompts (`SA-NNN`) — 24
+## Delegated Prompts (`SA-NNN`) — 25
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -1127,5 +1127,30 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - `app/src/app/api/agent/v1/products/route.ts` (`GET ?q=&category=&limit=`, rate-limited, Zod-validated query, uses `getPublicSearchIndex()` + `createSearchQueryMatcher`, returns `{ items, total, normalizedQuery }` with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60`).
 >
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-agent-ready`.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-272`)
+
+### SA-272 · 2026-12-19 12:53 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p4-smart-fit) · Target: `worktree:p4-smart-fit`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P4-11 (South Asian Smart Fit & Size Predictor "My Exact Fit" — deterministic <1ms TS model + Dhaka-summer fabric shrink tip + UI widget + tests) on branch feat/p4-smart-fit (do NOT create tmp files):
+>
+> 1. Create pure module `app/src/lib/smart-fit.ts`:
+>    - Export `SMART_FIT_SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const`.
+>    - Export `smartFitInputSchema` (`{ heightCm: z.number().min(130).max(220), weightKg: z.number().min(30).max(160), chestCm: z.number().min(65).max(150).optional(), fitPreference: z.enum(["slim", "regular", "relaxed"]).default("regular"), fabric: z.enum(["cotton", "muslin", "jamdani", "silk", "linen", "jute"]).default("cotton") }.strict()`).
+>    - Export `predictSmartFit(input)` returning `{ recommendedSize, alternateSize, confidence, chestEstimateCm, shrinkTipEn, shrinkTipBn, reasonEn, reasonBn }` deterministically in <1ms (zero external API calls, zero `any`).
+>    - Add unit tests in `app/src/lib/__tests__/smart-fit.test.ts` covering XS–XXL ranges, fit preference shift, chest override, fabric shrink tips EN/BN, and Zod bounds.
+>
+> 2. Create clean token-styled client component `app/src/components/SmartFitWidget.tsx`:
+>    - Compact collapsible/expandable "My Exact Fit" card with height (cm), weight (kg), fit preference, and fabric selector.
+>    - Computes result instantly client-side using `predictSmartFit()`, shows recommended size, confidence badge, alternate size, and Dhaka-summer fabric care/shrink tip in EN or BN (`locale` prop). Zero raw hex colors (CSS tokens only).
+>    - Wire `<SmartFitWidget locale={locale} />` cleanly into `app/src/components/ProductDetailView.tsx` for apparel/fashion products (or all products with a clean toggle).
+>
+> 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-smart-fit`.
 
 **Dispatch Status:** `completed (exit 0)`

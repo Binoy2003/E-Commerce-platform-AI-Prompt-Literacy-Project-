@@ -6176,3 +6176,26 @@
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-agent-ready`.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-272 · 2026-12-19 12:53 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p4-smart-fit) · Target: `worktree:p4-smart-fit`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P4-11 (South Asian Smart Fit & Size Predictor "My Exact Fit" — deterministic <1ms TS model + Dhaka-summer fabric shrink tip + UI widget + tests) on branch feat/p4-smart-fit (do NOT create tmp files):
+>
+> 1. Create pure module `app/src/lib/smart-fit.ts`:
+>    - Export `SMART_FIT_SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const`.
+>    - Export `smartFitInputSchema` (`{ heightCm: z.number().min(130).max(220), weightKg: z.number().min(30).max(160), chestCm: z.number().min(65).max(150).optional(), fitPreference: z.enum(["slim", "regular", "relaxed"]).default("regular"), fabric: z.enum(["cotton", "muslin", "jamdani", "silk", "linen", "jute"]).default("cotton") }.strict()`).
+>    - Export `predictSmartFit(input)` returning `{ recommendedSize, alternateSize, confidence, chestEstimateCm, shrinkTipEn, shrinkTipBn, reasonEn, reasonBn }` deterministically in <1ms (zero external API calls, zero `any`).
+>    - Add unit tests in `app/src/lib/__tests__/smart-fit.test.ts` covering XS–XXL ranges, fit preference shift, chest override, fabric shrink tips EN/BN, and Zod bounds.
+>
+> 2. Create clean token-styled client component `app/src/components/SmartFitWidget.tsx`:
+>    - Compact collapsible/expandable "My Exact Fit" card with height (cm), weight (kg), fit preference, and fabric selector.
+>    - Computes result instantly client-side using `predictSmartFit()`, shows recommended size, confidence badge, alternate size, and Dhaka-summer fabric care/shrink tip in EN or BN (`locale` prop). Zero raw hex colors (CSS tokens only).
+>    - Wire `<SmartFitWidget locale={locale} />` cleanly into `app/src/components/ProductDetailView.tsx` for apparel/fashion products (or all products with a clean toggle).
+>
+> 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-smart-fit`.
+
+**Dispatch Status:** `completed (exit 0)`
