@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 35
-- **Human prompts (`P-NNN`):** 13
+- **Entries in this file:** 36
+- **Human prompts (`P-NNN`):** 14
 - **Delegated prompts (`SA-NNN`):** 22
-- **Entry IDs:** P-109 – P-131 (human) · SA-128 – SA-269 (delegated)
-- **Share of all prompts:** 35 / 402
-- **Generated:** 2026-12-19 12:33 (+06:00)
+- **Entry IDs:** P-109 – P-132 (human) · SA-128 – SA-269 (delegated)
+- **Share of all prompts:** 36 / 403
+- **Generated:** 2026-12-19 12:35 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 35** — 13 human (`P-NNN`) + 22 delegated (`SA-NNN`)
+**Total entries: 36** — 14 human (`P-NNN`) + 22 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 13 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 14 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 22 |
 
 ### Counts by model
@@ -34,32 +34,32 @@
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `deepseek-v4.1-flash-free` | 2 |
+| `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
 | `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 1 |
 | `deepseek-v4.1-flash-1214-free` | 1 |
 | `deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 | `opencode/hy4-flash-free` | 1 |
-| `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 35 |
+| `OpenCode` | 36 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode` | 13 |
+| `OpenCode` | 14 |
 | `OpenCode CLI (opencode v2.6.4)` | 6 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 34 |
+| `Default` | 35 |
 | `High` | 1 |
 
 ### Counts by status
@@ -67,10 +67,10 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 18 |
-| `logged (human prompt)` | 13 |
+| `logged (human prompt)` | 14 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 13
+## Human Prompts (`P-NNN`) — 14
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -456,6 +456,33 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-seller-orders`.
 
 **Outcome:** Implemented P3-04 on `feat/p3-seller-orders`: `seller-order-schema.ts` + 13 unit tests, `0013_seller_order_queue_packed.sql` (adds `packed` status), `POST /api/seller/shipments` with RLS ownership/transition checks + rate limiting, and Seller Order Queue UI wired into `SellerPanel.tsx` with EN/BN keys and `router.refresh()`. Gates: `lint` ✅ `typecheck` ✅ `check:no-hex` ✅ `test:run` 190 passed / 8 skipped ✅.
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-132`)
+
+### P-132 · 2026-12-19 12:35 (+06:00) · Harness: `OpenCode` · Model: `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d72fdb7b8ffek2Q5kurHRHj71J`
+
+**Prompt (verbatim):**
+
+> Implement P3-08 (Daily Maintenance Cron Route /api/cron/daily-maintenance authorized by CRON_SECRET) on branch feat/p3-daily-cron (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts`, `app/src/db/raw.ts`, `app/src/lib/demo-guard.ts`, and `app/vercel.json` for existing cron config and env conventions.
+>
+> 2. Create pure helper `app/src/lib/cron-auth.ts`:
+>    - Export `verifyCronBearer(authHeader: string | null, expectedSecret: string | undefined): boolean` using `node:crypto` `timingSafeEqual` on SHA-256 digests so it never leaks length or timing (returns `false` if secret missing/empty or `< 16` chars).
+>    - Add unit tests in `app/src/lib/__tests__/cron-auth.test.ts` covering valid Bearer token, missing header, wrong token, malformed prefix, missing/short secret.
+>
+> 3. Create route `app/src/app/api/cron/daily-maintenance/route.ts`:
+>    - `GET` (Vercel Cron default) and `POST`: verify `Authorization: Bearer <CRON_SECRET>` using `verifyCronBearer`; return `401 Unauthorized` with `Cache-Control: no-store` if invalid or missing.
+>    - Using `rawDb`, perform safe, idempotent maintenance inside try/catch:
+>      - Clean up expired `stock_reservations` (mark `released_at = now()` where `released_at IS NULL AND expires_at < now()`).
+>      - Clean up expired `rate_limits` rows (inspect table name/columns in `0000_init.sql` / `rate-limit.ts` first!).
+>    - Return JSON `{ ok: true, releasedReservations, deletedRateLimits, ranAt }` with `Cache-Control: no-store`. Zero secrets logged or returned.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-daily-cron`.
+
+**Outcome:** _pending_
 
 ## Delegated Prompts (`SA-NNN`) — 22
 
