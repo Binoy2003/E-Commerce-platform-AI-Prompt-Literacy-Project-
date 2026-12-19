@@ -180,7 +180,7 @@ async function upsertGoogleUser(email: string, name?: string | null) {
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: getValidatedAuthSecret(),
-  trustHost: Boolean(env.HAAT_DEMO_MODE === "isolated" || env.VERCEL_ENV),
+  trustHost: true,
   session: {
     strategy: "jwt",
     maxAge: 60 * 60 * 24 * 7,

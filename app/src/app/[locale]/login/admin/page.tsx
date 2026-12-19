@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { assertSafeRuntimeMode } from "@/lib/demo-guard";
+import { auth } from "@/lib/auth";
+import { isHaatRole } from "@/lib/rbac";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RoleLoginView } from "@/components/RoleLoginView";
 import { Footer } from "@/components/Footer";
@@ -26,11 +27,12 @@ export default async function AdminLoginPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  const session = await auth();
+  const role = isHaatRole(session?.user?.role) ? session.user.role : null;
 
   return (
     <>
-      <SiteHeader locale={safeLocale} active="account" />
+      <SiteHeader locale={safeLocale} userRole={role} active="login" />
       <RoleLoginView
         locale={safeLocale}
         roleKey="admin"
@@ -39,8 +41,6 @@ export default async function AdminLoginPage({
         subtitleEn="Manage platform roles, staff assignments, and audit logs with elevated Super Admin controls."
         subtitleBn="উন্নত সুপার অ্যাডমিন নিয়ন্ত্রণসহ প্ল্যাটফর্মের ভূমিকা, স্টাফ নিয়োগ ও অডিট লগ পরিচালনা করুন।"
         redirectTo={`/${safeLocale}/admin`}
-        demoEmail="admin@haat.demo"
-        isIsolatedDemo={isIsolatedDemo}
       />
       <Footer locale={safeLocale} />
     </>

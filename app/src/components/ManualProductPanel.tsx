@@ -18,6 +18,7 @@ import {
   type VerifiedMacroImage,
 } from "@/lib/seller-product-schema";
 import { formatPaisaToBdt } from "@/lib/format";
+import { isHaatRole, type HaatRole } from "@/lib/rbac";
 import { SiteHeader } from "./SiteHeader";
 import { Footer } from "./Footer";
 
@@ -44,11 +45,19 @@ const FIELD_CLASS =
 
 export function ManualProductPanel({
   locale,
+  _user,
+  userRole = null,
 }: {
   locale: "en" | "bn";
   _user?: PanelUser | null;
+  userRole?: HaatRole | null;
 }) {
   const t = useTranslations("sellerPanel");
+  const resolvedRole = isHaatRole(userRole)
+    ? userRole
+    : isHaatRole(_user?.role)
+      ? _user.role
+      : null;
 
   const [categorySlug, setCategorySlug] = useState("");
   const [titleEn, setTitleEn] = useState("");
@@ -225,7 +234,7 @@ export function ManualProductPanel({
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <SiteHeader locale={locale} active="panel" />
+      <SiteHeader locale={locale} userRole={resolvedRole} active="panel" />
 
       <main className="haat-stagger mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <section className="haat-glass rounded-2xl border p-6 sm:p-8">

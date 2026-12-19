@@ -64,14 +64,12 @@ export function VisualDemoStorefront({
   products,
   categories = DEMO_CATEGORIES,
   catalogSource,
-  isIsolatedDemo,
   userRole = null,
 }: {
   locale: "en" | "bn";
   products: DemoProduct[];
   categories?: DemoCategory[];
   catalogSource: "postgres_rls" | "static_fallback";
-  isIsolatedDemo: boolean;
   userRole?: HaatRole | null;
 }) {
   const tBrand = useTranslations("brand");
@@ -349,14 +347,6 @@ export function VisualDemoStorefront({
                   ? "স্ট্যাটিক প্রিভিউ"
                   : "Static Preview"}
             </span>
-            {isIsolatedDemo && (
-              <Link
-                href="/account"
-                className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover"
-              >
-                {locale === "bn" ? "ডেমো প্রোফাইল →" : "Demo Personas →"}
-              </Link>
-            )}
           </div>
         </div>
       </div>
@@ -391,7 +381,7 @@ export function VisualDemoStorefront({
           </div>
 
           <div className="flex items-center gap-2.5">
-            {isHaatRole(userRole) && (
+            {isHaatRole(userRole) ? (
               <Link
                 href={getPanelRouteForRole(userRole)}
                 aria-label={`${tNav("rolePanel")}: ${tRoles(userRole)}`}
@@ -401,6 +391,13 @@ export function VisualDemoStorefront({
                 <span className="hidden lg:inline">
                   {tNav("rolePanel")} · {tRoles(userRole)}
                 </span>
+              </Link>
+            ) : (
+              <Link
+                href="/login"
+                className="haat-press inline-flex min-h-[44px] items-center rounded-full border border-primary/40 bg-surface px-3.5 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
+              >
+                {tNav("login")}
               </Link>
             )}
             <LocaleSwitcher />

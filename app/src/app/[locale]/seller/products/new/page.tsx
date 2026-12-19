@@ -27,7 +27,7 @@ export default async function NewSellerProductPage({
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
 
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  assertSafeRuntimeMode();
   const session = await auth();
   const role = isHaatRole(session?.user?.role) ? session.user.role : null;
   const allowed = Boolean(session?.user?.id) && canAccessPanel(role, "seller_new");
@@ -39,7 +39,6 @@ export default async function NewSellerProductPage({
         <RoleRestricted
           locale={safeLocale}
           allowedRoles={PANEL_ACCESS.seller_new}
-          isIsolatedDemo={isIsolatedDemo}
         />
         <Footer locale={safeLocale} />
       </>
@@ -50,6 +49,7 @@ export default async function NewSellerProductPage({
     <>
       <ManualProductPanel
         locale={safeLocale}
+        userRole={role}
         _user={
           session?.user
             ? {

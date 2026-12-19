@@ -1,6 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
-import { assertSafeRuntimeMode } from "@/lib/demo-guard";
 import { AccountPortal } from "@/components/AccountPortal";
 import { Footer } from "@/components/Footer";
 
@@ -15,7 +14,6 @@ export default async function AccountPage({
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
 
-  const isIsolatedDemo = assertSafeRuntimeMode();
   const session = await auth();
 
   return (
@@ -32,7 +30,6 @@ export default async function AccountPage({
               }
             : null
         }
-        isIsolatedDemo={isIsolatedDemo}
       />
       <Footer locale={safeLocale} />
     </>

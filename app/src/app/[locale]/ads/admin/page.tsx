@@ -37,7 +37,7 @@ export default async function AdsAdminPage({
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
 
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  assertSafeRuntimeMode();
   const session = await auth();
   const role = isHaatRole(session?.user?.role) ? session.user.role : null;
   const allowed =
@@ -52,7 +52,6 @@ export default async function AdsAdminPage({
         <RoleRestricted
           locale={safeLocale}
           allowedRoles={PANEL_ACCESS.manager}
-          isIsolatedDemo={isIsolatedDemo}
         />
       )}
       <Footer locale={safeLocale} />

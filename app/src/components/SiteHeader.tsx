@@ -4,9 +4,9 @@ import { useTranslations } from "next-intl";
 import {
   Code2,
   Home,
+  LayoutDashboard,
   LayoutGrid,
   LogIn,
-  ShieldCheck,
   ShoppingBag,
   Store,
   Tag,
@@ -30,7 +30,7 @@ type HeaderSection =
   | "panel"
   | "none";
 
-type HeaderLinkKey = Exclude<HeaderSection, "none" | "panel">;
+type HeaderLinkKey = Exclude<HeaderSection, "none">;
 
 const linkIcons: Record<HeaderLinkKey, typeof Home> = {
   home: Home,
@@ -40,6 +40,7 @@ const linkIcons: Record<HeaderLinkKey, typeof Home> = {
   developers: Code2,
   account: UserRound,
   login: LogIn,
+  panel: LayoutDashboard,
 };
 
 export function SiteHeader({
@@ -52,12 +53,10 @@ export function SiteHeader({
   active?: HeaderSection;
 }) {
   const tNav = useTranslations("nav");
-  const tRoles = useTranslations("roles");
   const { bagCount, setBagOpen } = useBag();
 
   const role = isHaatRole(userRole) ? userRole : null;
   const panelRoute = role ? getPanelRouteForRole(role) : "/account";
-  const panelLabel = role ? tRoles(role) : tNav("rolePanel");
 
   const links: Array<{
     key: HeaderLinkKey;
@@ -67,10 +66,14 @@ export function SiteHeader({
     { key: "home", href: "/", label: tNav("home") },
     { key: "shop", href: "/shop", label: tNav("shop") },
     { key: "makers", href: "/makers", label: tNav("makers") },
-    { key: "account", href: "/account", label: tNav("account") },
     { key: "sell", href: "/sell", label: tNav("sell") },
     { key: "developers", href: "/developers", label: tNav("developers") },
-    { key: "login", href: "/login", label: tNav("login") },
+    ...(role
+      ? [
+          { key: "panel" as const, href: panelRoute, label: tNav("dashboard") },
+          { key: "account" as const, href: "/account", label: tNav("account") },
+        ]
+      : [{ key: "login" as const, href: "/login", label: tNav("login") }]),
   ];
 
   return (
@@ -94,29 +97,9 @@ export function SiteHeader({
               {link.label}
             </Link>
           ))}
-          <Link
-            href={panelRoute}
-            aria-current={active === "panel" ? "page" : undefined}
-            className={`haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-              active === "panel"
-                ? "border-primary bg-primary text-primary-fg hover:bg-primary-hover"
-                : "border-primary/40 bg-surface text-primary hover:border-primary hover:bg-surface-warm"
-            }`}
-          >
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{tNav("rolePanel")}</span>
-            {role && <span className="hidden lg:inline">· {panelLabel}</span>}
-          </Link>
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Link
-            href={panelRoute}
-            aria-label={`${tNav("rolePanel")}${role ? `: ${panelLabel}` : ""}`}
-            className="haat-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-surface text-primary hover:border-primary hover:bg-surface-warm md:hidden"
-          >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          </Link>
           <LocaleSwitcher />
           <ThemeToggle />
           <button
@@ -154,16 +137,6 @@ export function SiteHeader({
             </Link>
           );
         })}
-        <Link
-          href={panelRoute}
-          aria-current={active === "panel" ? "page" : undefined}
-          className={`haat-press inline-flex min-h-[40px] shrink-0 items-center gap-1.5 transition-colors hover:text-ink ${
-            active === "panel" ? "font-semibold text-ink" : ""
-          }`}
-        >
-          <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-          {tNav("rolePanel")}
-        </Link>
       </nav>
     </header>
   );
