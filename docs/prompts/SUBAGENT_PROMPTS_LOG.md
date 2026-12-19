@@ -5933,3 +5933,139 @@
 > - Static audit only (did not execute migration against a live DB).
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-262 · 2026-12-19 11:57 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-admin-staff) · Target: `worktree:p3-admin-staff`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P3-13 (/admin vendor_staff assignment panel — assign/view/revoke vendor_staff users to approved sellers) on branch feat/p3-admin-staff (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts` (`vendorStaffMembers`), `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql`, `app/src/app/api/admin/users/role/route.ts`, `app/src/modules/rbac/queries.ts`, and `app/src/components/panels/AdminPanel.tsx`.
+>
+> 2. Pure Zod schema in `app/src/lib/admin-staff-schema.ts`:
+>    - Export `assignVendorStaffSchema` (`{ userId: z.string().uuid(), sellerId: z.string().uuid(), action: z.enum(["assign", "revoke"]) }.strict()`).
+>    - Add unit tests in `app/src/lib/__tests__/admin-staff-schema.test.ts` covering valid assign/revoke, invalid UUIDs, invalid action, extra fields.
+>
+> 3. API route `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - `POST`: `assertSameOriginJson`, `auth()` required (`admin` or `manager` — verify live `profiles.role` inside `asUser()` tx), rate-limited via `consumeRateLimit`, Zod-validates `assignVendorStaffSchema`.
+>    - For `"assign"`: verify target user has role `"vendor_staff"` (or reject 400/409) and target seller has `status === "approved"`; upsert `vendor_staff_members` with `status: "active"`.
+>    - For `"revoke"`: update `vendor_staff_members` setting `status: "suspended"` (or delete, matching schema enum).
+>    - Insert audit log row into `admin_audit_logs` inside the same transaction (respecting RLS policies in `0008_rls_security_hardening.sql`!).
+>    - Return updated assignment with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code`.
+>
+> 4. Query & UI:
+>    - In `app/src/modules/rbac/queries.ts`, add `getAdminStaffAssignmentData(userId, role)` returning `{ staffUsers, approvedSellers, assignments }`.
+>    - In `app/src/app/[locale]/admin/page.tsx` and `app/src/components/panels/AdminPanel.tsx`: add a clean token-styled **Vendor Staff Assignments** section (dropdown for `vendor_staff` user + approved seller + Assign button, table of current assignments with Revoke button, error/success banners, CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-263 · 2026-12-19 11:57 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P3-13 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Verifier + Bug Finder) on branch `feat/p3-admin-staff` (`git diff main...HEAD`, commit `343e452`).
+> Inspect:
+> - `app/src/lib/admin-staff-schema.ts`
+> - `app/src/lib/__tests__/admin-staff-schema.test.ts`
+> - `app/src/app/api/admin/staff-assignments/route.ts`
+> - `app/src/modules/rbac/queries.ts` (`getAdminStaffAssignmentData`)
+> - `app/src/app/[locale]/admin/page.tsx`
+> - `app/src/components/panels/AdminPanel.tsx`
+> Verify:
+> 1. Security & RLS: `assertSameOriginJson`, `auth()`, live `profiles.role` check inside `asUser()`, rate limit, Zod `.strict()`, `vendor_staff` role check + `approved` seller check, audit log insert (matching `0008_rls_security_hardening.sql`), `Cache-Control: no-store`, `err.code ?? err.cause?.code`, zero privilege escalation.
+>    Note: Verify what happens when `manager` vs `admin` calls `POST /api/admin/staff-assignments` under current RLS (should `manager` be restricted to `admin`-only if RLS forbids it, or fail safely?).
+> 2. UI: zero raw hex colors, matching `en.json`/`bn.json` keys, proper error/success handling, no stale UI after assign/revoke.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings concisely.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-264 · 2026-12-19 11:59 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 8ee11382) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> **VERDICT: FAIL (0 P0, 1 P1, 4 P2)** — branch `feat/p3-admin-staff`, commit `343e452` (`git diff main...HEAD`).
+>
+> ### P1 Finding (1)
+> - **P1-1 — `manager` permitted past authz gate on `/api/admin/staff-assignments`, contradicting `rbac.ts` and Postgres RLS**
+>   - Files: `app/src/app/api/admin/staff-assignments/route.ts:53-59, 108-110, 212-216, 254-262`
+>   - `PANEL_ACCESS.admin = ["admin"]` and `staff:manage:all` in `app/src/lib/rbac.ts:62, 135-149` are strictly `admin`-only (`manager` lacks both).
+>   - Under current RLS:
+>     - `0001_rls.sql:214` (`profiles_select_own`) hides all other users' profiles from `manager`.
+>     - `0006_rbac_multi_roles_and_staff.sql:59` (`vendor_staff_members_owner_admin`) allows `FOR ALL` only for `haat_role() = 'admin' OR sellers.owner_id = haat_uid()`.
+>   - What actually happens when `manager` calls `POST /api/admin/staff-assignments`:
+>     - `action: "assign"` (other user): `profiles` SELECT returns 0 rows → **`404 Target vendor_staff user not found`** (not `403`). Self-assign returns `409`.
+>     - `action: "revoke"` (non-owned seller): Postgres RLS `USING` silently filters `UPDATE` to **0 rows** (does NOT throw `42501`) → **`404 Staff assignment not found`** (not `403`).
+>     - Edge case: if a `manager` account also owns a seller row (`sellers.owner_id = manager.id`), `action: "revoke"` succeeds on their own seller's staff row and inserts `vendor_staff.revoke` into `admin_audit_logs` (via `audit_manager_insert` in `0008_rls_security_hardening.sql:170-178`). No cross-tenant escalation, since RLS confines it to their owned seller, but it bypasses the `admin`-only contract of `/api/admin/*`.
+>     - Line 254 (`code === "42501"` → `"Forbidden: staff assignment requires admin privileges"`) contradicts lines 56 & 214 and is unreachable for `manager`.
+>   - **Fix:** Restrict lines 54 & 108 to `!== "admin"` (matching `POST /api/admin/users/role/route.ts:36`) and update the 403 strings at lines 56 & 214 to `"Forbidden: admin role required"`.
+>
+> ### P2 Findings (Non-blocking)
+> - **P2-1 — Cross-section stale UI in `AdminPanel.tsx`:** Direct assign/revoke updates `staffAssignments` immediately, **but** (a) `audits` is a prop and stays stale after assign/revoke (and `saveRole`) since `router.refresh()` is never called; (b) `saveRole()` (`AdminPanel.tsx:156-189`) updates only `users` state — demoting a `vendor_staff` user auto-suspends their `vendor_staff_members` rows in DB (`app/src/app/api/admin/users/role/route.ts:102-107`), yet the assignments table keeps showing `Active` and `staffUsers` dropdown stays stale (and newly promoted `vendor_staff` users don't appear in the dropdown) until manual reload.
+> - **P2-2 — Non-locking reads during `assign` (`route.ts:113-137`) + pre-existing `haat_is_vendor_staff_for()` gap:** Concurrent role demotion or seller suspension could leave an `active` `vendor_staff_members` row. While `inventory_write_vendor_staff` checks `haat_role() = 'vendor_staff'` and `s.status = 'approved'`, `haat_is_vendor_staff_for()` (`0006:39-49`) used by `products_read`/`variants_read`/`inventory_read`/`images_read` only checks `m.status = 'active'`.
+> - **P2-3 — Duplicate revoke audit entry (`route.ts:176-205`):** Revoking an already-`suspended` assignment bumps `updatedAt` and logs another `vendor_staff.revoke` audit row.
+> - **P2-4 — Defense-in-depth guard missing on `getAdminStaffAssignmentData` (`queries.ts:669-672`):** No explicit `role !== "admin"` check (matches `getAdminDashboard`; safe because `admin/page.tsx` gates on `canAccessPanel(role, "admin")` and RLS enforces scoping).
+>
+> ### Verified Checks (PASS)
+> - **Security & RLS:**
+>   - `assertSameOriginJson(request)` called first (`route.ts:43`, returns 400 matching `/api/admin/users/role`).
+>   - `auth()` required (`route.ts:48-51`, 401); live `profiles.role` checked inside `asUser()` (`route.ts:102-110`); `haat_role()` resolves from `profiles` (no JWT spoofing).
+>   - `consumeRateLimit("admin:staff-assignments:${userId}", 30, 60)` after auth/role check, fail-closed (`route.ts:61-74`).
+>   - Zod `.strict()` schema (`admin-staff-schema.ts:8-14`) + 6 unit tests covering valid assign/revoke, invalid UUIDs, invalid actions, extra/missing/null fields (`admin-staff-schema.test.ts`).
+>   - Enforces `targetUser.role === "vendor_staff"` (`409`), `seller.status === "approved"` (`409`), missing rows (`404`).
+>   - Upsert conflicts on `uq_vendor_staff_members_user_seller` (`0006:25`) and preserves `title`.
+>   - Atomic `admin_audit_logs` insert in same tx (`actorId: session.user.id`, `action`, `targetType`, `targetId`, minimal `{ userId, sellerId, status }` diff), compatible with `0008_rls_security_hardening.sql:169-178`.
+>   - `Cache-Control: no-store` on every return via `jsonNoStore()` (`route.ts:35-40`).
+>   - `err.code ?? err.cause?.code` handles `42501` and `23503` (`route.ts:252-268`).
+>   - `force-dynamic` on route & page; `import "server-only"` on `queries.ts`.
+>   - Zero privilege escalation via forged JWT, customer/seller/vendor_staff/support, mass assignment, or cross-tenant IDs.
+> - **UI & i18n:**
+>   - Zero raw hex colors in any changed file (verified via grep).
+>   - Exact 26/26 `adminStaff*` key parity between `app/messages/en.json` and `app/messages/bn.json`.
+>   - Error/success banners wired (`staffErrorMsg` / `staffSuccessMsg`), selection cleared on assign, `Revoke` disabled when `suspended`, immediate state update on assign/revoke (only cross-section `audits`/`saveRole` staleness noted in P2-1).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-265 · 2026-12-19 11:59 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 8ee11382) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Stop hook fired on pre-existing uncommitted `docs/prompts/` files (`SUBAGENT_PROMPTS_LOG.md`, `by-category/{README,antigravity,cline,opencode,qwen-colab}.md`). As a read-only subagent I left the working tree untouched for you to commit on `feat/p3-admin-staff`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-266 · 2026-12-19 12:02 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-admin-staff-fix) · Target: `worktree:p3-admin-staff-fix`
+
+**Delegated Prompt (verbatim):**
+
+> Apply this 1-line P1 security fix on branch feat/p3-admin-staff (do NOT touch unrelated files):
+>
+> 1. In `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - Restrict BOTH role checks (lines ~54 and ~108) from allowing `"manager"` to strictly `!== "admin"` (matching `POST /api/admin/users/role/route.ts`, `PANEL_ACCESS.admin`, and Postgres RLS `vendor_staff_members_owner_admin`).
+>    - Update the 403 error message to `"Forbidden: admin role required"`.
+>    - Also (optional tiny P2-1 polish): in `app/src/components/panels/AdminPanel.tsx`, call `router.refresh()` after a successful assign/revoke so the `audits` timeline refreshes cleanly (import `useRouter` from `next/navigation` if not already imported).
+>
+> 2. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-267 · 2026-12-19 12:02 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P3-13 R2 Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Quick clean-session R2 verification on `feat/p3-admin-staff` (`git show 472b6c2`): verify `POST /api/admin/staff-assignments` restricts both session and live-profile role checks strictly to `"admin"` with `"Forbidden: admin role required"` 403, and `AdminPanel.tsx` calls `router.refresh()` after assign/revoke. Return `VERDICT: PASS (0 P0, 0 P1)` or any remaining P0/P1. Keep it concise.
+
+**Dispatch Status:** `dispatched`
