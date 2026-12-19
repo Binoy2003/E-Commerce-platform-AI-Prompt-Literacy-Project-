@@ -10,8 +10,8 @@
 - **Human prompts (`P-NNN`):** 119
 - **Delegated prompts (`SA-NNN`):** 234
 - **Entry IDs:** P-001 – P-129 (human) · SA-001 – SA-267 (delegated)
-- **Share of all prompts:** 353 / 398
-- **Generated:** 2026-12-19 12:09 (+06:00)
+- **Share of all prompts:** 353 / 399
+- **Generated:** 2026-12-19 12:22 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
@@ -1727,7 +1727,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Continue with all the tasks that have been left.
 
-**Outcome:** PENDING: implementing P3-13 /admin vendor_staff assignment panel via Bifrost DeepSeek
+**Outcome:** Built P3-13 `/admin` vendor_staff assignment panel (`343e452`), fixed the single R1 P1 restricting `POST /api/admin/staff-assignments` strictly to `admin` + `router.refresh()` (`472b6c2`), verified clean (`lint`/`typecheck`/`no-hex`/166 tests), and merged into `origin/main`.
 
 ---
 

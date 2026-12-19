@@ -47,6 +47,13 @@
    - `BagDrawer.tsx` — token-only per-seller free-shipping progress bar (heading + remaining/unlocked copy + `role="progressbar"` with `aria-valuenow`), bilingual via new `bag.freeShipping*` keys in `messages/en.json` & `messages/bn.json`; auto-syncs once per drawer open when a variantId is present (static demo items never hit the network).
    - `app/src/lib/__tests__/cart-sync-schema.test.ts` (15 tests). Gates: `lint` ✅ `typecheck` ✅ `check:no-hex` ✅ `test:run` 149 passed / 8 skipped ✅. **Merge gates (higher-model Verifier + clean-session Tester + Bug Finder) still pending.**
 
+6. **Phase 2 `P2-09` — Verified-Buyer Reviews + Wishlist API & UI (built on `feat/p2-reviews-wishlist`, NOT yet merged):**
+   - `app/src/lib/reviews-wishlist-schema.ts` — pure `createReviewSchema`, `toggleWishlistSchema`, `productIdQuerySchema` + `reviews-wishlist-schema.test.ts` (11 tests covering valid payloads, rating bounds 0/6/float, short title/body, invalid UUIDs, strict extra fields).
+   - `app/src/db/migrations/0012_reviews.sql` + `schema.ts` `reviews` table — forced RLS, least-privilege grants, owner-write/public-read policies, `haat_is_verified_buyer()` delivered-order helper (malformed snapshots skipped safely), and `haat_reviewer_display_name()` public display-name-only helper. Existing `wishlist_items` table/policies reused unchanged.
+   - `app/src/app/api/wishlist/route.ts` — `GET` (auth, rate-limited, `asUser` whitelist projection) + `POST` (same-origin, auth, rate-limited, strict Zod, active/approved check, delete-or-insert toggle), `Cache-Control: no-store`.
+   - `app/src/app/api/reviews/route.ts` — `GET ?productId=` public `asAnon` read with average/total (`public, s-maxage=30, stale-while-revalidate=60`, no reviewer PII) + `POST` same-origin/auth/rate-limited/Zod, delivered-order `verifiedPurchase` check, duplicate `23505` → 409, `201` with `no-store`.
+   - `ProductDetailView.tsx` — token-only wishlist heart toggle + reviews list/star rating/authored submit form with graceful 401 sign-in prompts; EN/BN `pdp` keys added. Gates: `lint` ✅ `typecheck` ✅ `check:no-hex` ✅ `test:run` 177 passed / 8 skipped ✅. **Merge gates still pending.**
+
 ---
 
 ## 2. Waiting on Human Input (DO NOT GUESS)
