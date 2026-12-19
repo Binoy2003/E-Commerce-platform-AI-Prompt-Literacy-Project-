@@ -6,24 +6,24 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 32
+- **Entries in this file:** 33
 - **Human prompts (`P-NNN`):** 12
-- **Delegated prompts (`SA-NNN`):** 20
-- **Entry IDs:** P-109 – P-130 (human) · SA-128 – SA-266 (delegated)
-- **Share of all prompts:** 32 / 399
+- **Delegated prompts (`SA-NNN`):** 21
+- **Entry IDs:** P-109 – P-130 (human) · SA-128 – SA-268 (delegated)
+- **Share of all prompts:** 33 / 400
 - **Generated:** 2026-12-19 12:22 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 32** — 12 human (`P-NNN`) + 20 delegated (`SA-NNN`)
+**Total entries: 33** — 12 human (`P-NNN`) + 21 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 12 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 20 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 21 |
 
 ### Counts by model
 
@@ -31,8 +31,8 @@
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
 | `mimo-v2.6-flash-free` | 6 |
+| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 5 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
-| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
 | `deepseek-v4.1-flash-free` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
 | `deepseek-v4.1-flash-1214-free` | 1 |
@@ -44,7 +44,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 32 |
+| `OpenCode` | 33 |
 
 ### Counts by harness
 
@@ -52,20 +52,20 @@
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
 | `OpenCode` | 12 |
-| `OpenCode CLI (opencode v2.6.4)` | 4 |
+| `OpenCode CLI (opencode v2.6.4)` | 5 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 31 |
+| `Default` | 32 |
 | `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 16 |
+| `completed (exit 0)` | 17 |
 | `logged (human prompt)` | 12 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
@@ -427,7 +427,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Built P2-09 on `feat/p2-reviews-wishlist`: pure Zod schemas + 11 unit tests, `0012_reviews.sql` (reviews table, forced RLS, verified-buyer/display-name helpers; reused existing `wishlist_items` policies), `/api/wishlist` + `/api/reviews` routes, and token-only wishlist heart + reviews UI with EN/BN keys. Gates: `lint` ✅ `typecheck` ✅ `check:no-hex` ✅ `test:run` 177 passed / 8 skipped ✅.
 
-## Delegated Prompts (`SA-NNN`) — 20
+## Delegated Prompts (`SA-NNN`) — 21
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -903,5 +903,37 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - Also (optional tiny P2-1 polish): in `app/src/components/panels/AdminPanel.tsx`, call `router.refresh()` after a successful assign/revoke so the `audits` timeline refreshes cleanly (import `useRouter` from `next/navigation` if not already imported).
 >
 > 2. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-268`)
+
+### SA-268 · 2026-12-19 12:22 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p2-reviews-wishlist) · Target: `worktree:p2-reviews-wishlist`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P2-09 (Wishlist toggle/list + Verified-Buyer Reviews API & UI) on branch feat/p2-reviews-wishlist (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts`, `app/src/db/migrations/0000_init.sql`, and `app/src/db/migrations/0001_rls.sql` for existing `reviews` and `wishlist_items` (or `wishlists`) tables and RLS policies. Reuse existing tables/policies if present!
+>
+> 2. Pure Zod schemas in `app/src/lib/reviews-wishlist-schema.ts`:
+>    - Export `createReviewSchema` (`{ productId: z.string().uuid(), rating: z.number().int().min(1).max(5), title: z.string().trim().min(2).max(120), body: z.string().trim().min(5).max(1500) }.strict()`).
+>    - Export `toggleWishlistSchema` (`{ productId: z.string().uuid() }.strict()`).
+>    - Add unit tests in `app/src/lib/__tests__/reviews-wishlist-schema.test.ts` covering valid payloads, rating bounds (0/6/float), short title/body, invalid UUIDs, extra fields.
+>
+> 3. API routes:
+>    - `app/src/app/api/wishlist/route.ts`:
+>      - `GET`: `auth()` required (401), rate-limited via `consumeRateLimit`, reads caller wishlist inside `asUser()` joined with active approved products, returns `{ items }` with `Cache-Control: no-store`. Zero private columns.
+>      - `POST`: `assertSameOriginJson`, `auth()` required (401), rate-limited, Zod-validates `toggleWishlistSchema`. Inside `asUser()` tx: verify product is active & from approved seller; toggle (delete if exists, insert if not), return `{ wishlisted: boolean, productId }` with `Cache-Control: no-store`.
+>    - `app/src/app/api/reviews/route.ts`:
+>      - `GET ?productId=<uuid>`: public read via `asAnon()`, Zod-validates UUID, returns `{ reviews, averageRating, totalCount }` (never exposing reviewer email/PII, only display name + verifiedPurchase flag). `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200.
+>      - `POST`: `assertSameOriginJson`, `auth()` required (401), rate-limited, Zod-validates `createReviewSchema`. Inside `asUser()` tx: verify product exists & is active/approved, insert review (set `verifiedPurchase` based on delivered order match if available, default false safely without crashing), return `201 Created` with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code` (handle duplicate `23505` -> 409).
+>
+> 4. UI wiring (token-only CSS, zero raw hex colors, matching `en.json`/`bn.json` keys):
+>    - Add a clean Wishlist heart toggle button and Reviews section (list + star rating + authenticated submit form) in `app/src/components/ProductDetailView.tsx` (fetching/submitting cleanly, handling 401 gracefully by prompting sign-in).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-reviews-wishlist`.
 
 **Dispatch Status:** `completed (exit 0)`

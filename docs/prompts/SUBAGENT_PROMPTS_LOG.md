@@ -6069,3 +6069,33 @@
 > Quick clean-session R2 verification on `feat/p3-admin-staff` (`git show 472b6c2`): verify `POST /api/admin/staff-assignments` restricts both session and live-profile role checks strictly to `"admin"` with `"Forbidden: admin role required"` 403, and `AdminPanel.tsx` calls `router.refresh()` after assign/revoke. Return `VERDICT: PASS (0 P0, 0 P1)` or any remaining P0/P1. Keep it concise.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-268 · 2026-12-19 12:22 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p2-reviews-wishlist) · Target: `worktree:p2-reviews-wishlist`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P2-09 (Wishlist toggle/list + Verified-Buyer Reviews API & UI) on branch feat/p2-reviews-wishlist (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts`, `app/src/db/migrations/0000_init.sql`, and `app/src/db/migrations/0001_rls.sql` for existing `reviews` and `wishlist_items` (or `wishlists`) tables and RLS policies. Reuse existing tables/policies if present!
+>
+> 2. Pure Zod schemas in `app/src/lib/reviews-wishlist-schema.ts`:
+>    - Export `createReviewSchema` (`{ productId: z.string().uuid(), rating: z.number().int().min(1).max(5), title: z.string().trim().min(2).max(120), body: z.string().trim().min(5).max(1500) }.strict()`).
+>    - Export `toggleWishlistSchema` (`{ productId: z.string().uuid() }.strict()`).
+>    - Add unit tests in `app/src/lib/__tests__/reviews-wishlist-schema.test.ts` covering valid payloads, rating bounds (0/6/float), short title/body, invalid UUIDs, extra fields.
+>
+> 3. API routes:
+>    - `app/src/app/api/wishlist/route.ts`:
+>      - `GET`: `auth()` required (401), rate-limited via `consumeRateLimit`, reads caller wishlist inside `asUser()` joined with active approved products, returns `{ items }` with `Cache-Control: no-store`. Zero private columns.
+>      - `POST`: `assertSameOriginJson`, `auth()` required (401), rate-limited, Zod-validates `toggleWishlistSchema`. Inside `asUser()` tx: verify product is active & from approved seller; toggle (delete if exists, insert if not), return `{ wishlisted: boolean, productId }` with `Cache-Control: no-store`.
+>    - `app/src/app/api/reviews/route.ts`:
+>      - `GET ?productId=<uuid>`: public read via `asAnon()`, Zod-validates UUID, returns `{ reviews, averageRating, totalCount }` (never exposing reviewer email/PII, only display name + verifiedPurchase flag). `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200.
+>      - `POST`: `assertSameOriginJson`, `auth()` required (401), rate-limited, Zod-validates `createReviewSchema`. Inside `asUser()` tx: verify product exists & is active/approved, insert review (set `verifiedPurchase` based on delivered order match if available, default false safely without crashing), return `201 Created` with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code` (handle duplicate `23505` -> 409).
+>
+> 4. UI wiring (token-only CSS, zero raw hex colors, matching `en.json`/`bn.json` keys):
+>    - Add a clean Wishlist heart toggle button and Reviews section (list + star rating + authenticated submit form) in `app/src/components/ProductDetailView.tsx` (fetching/submitting cleanly, handling 401 gracefully by prompting sign-in).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-reviews-wishlist`.
+
+**Dispatch Status:** `completed (exit 0)`
