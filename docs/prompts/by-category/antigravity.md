@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 320
-- **Human prompts (`P-NNN`):** 108
+- **Entries in this file:** 321
+- **Human prompts (`P-NNN`):** 109
 - **Delegated prompts (`SA-NNN`):** 212
-- **Entry IDs:** P-001 – P-107 (human) · SA-001 – SA-235 (delegated)
-- **Share of all prompts:** 320 / 344
-- **Generated:** 2026-12-17 21:22 (+06:00)
+- **Entry IDs:** P-001 – P-108 (human) · SA-001 – SA-235 (delegated)
+- **Share of all prompts:** 321 / 347
+- **Generated:** 2026-12-19 08:09 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 320** — 108 human (`P-NNN`) + 212 delegated (`SA-NNN`)
+**Total entries: 321** — 109 human (`P-NNN`) + 212 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 108 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 109 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 212 |
 
 ### Counts by model
@@ -34,7 +34,7 @@
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 55 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-neon` | 14 |
+| `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
@@ -46,7 +46,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 320 |
+| `Antigravity` | 321 |
 
 ### Counts by role (delegated prompts)
 
@@ -156,7 +156,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 120 |
 | `Antigravity` | 94 |
 | `Antigravity (invoke_subagent)` | 92 |
-| `antigravity` | 14 |
+| `antigravity` | 15 |
 
 ### Counts by effort
 
@@ -165,7 +165,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 150 |
 | `XHigh` | 81 |
 | `Medium` | 73 |
-| `medium` | 14 |
+| `medium` | 15 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 204 |
-| `logged (human prompt)` | 108 |
+| `logged (human prompt)` | 109 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -281,7 +281,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 108
+## Human Prompts (`P-NNN`) — 109
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1584,7 +1584,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > fix qwen run it and do the works with it
 
-**Outcome:** PENDING: inspecting qwen4_vllm_server.py and wake-qwen-colab.mjs to fix Colab Qwen startup
+**Outcome:** Completed & merged P3-03 Seller Inventory Manager (`VERDICT: PASS (0 P0, 0 P1)`, 118 unit tests + 8/8 live Postgres RLS tests) to `main` (`482d12b`); inspected Colab cell output over CDP and found Colab fell back to a Tesla T4 (15,360 MiB VRAM), which cannot fit `Qwen3.5-35B-A3B-GPTQ-Int4` (~20+ GB).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-108`)
+
+### P-108 · 2026-12-19 08:00 (+06:00) · Harness: `antigravity` · Model: `gemini-neon` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> continue with the project. use opencode
+
+**Outcome:** PENDING: fixing run-opencode-deepseek.sh worktree persistence and continuing Phase 2/3 backlog via OpenCode
 
 ## Delegated Prompts (`SA-NNN`) — 212
 

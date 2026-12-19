@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 10
-- **Human prompts (`P-NNN`):** 0
+- **Entries in this file:** 12
+- **Human prompts (`P-NNN`):** 2
 - **Delegated prompts (`SA-NNN`):** 10
-- **Entry IDs:** — (human) · SA-128 – SA-201 (delegated)
-- **Share of all prompts:** 10 / 344
-- **Generated:** 2026-12-17 21:22 (+06:00)
+- **Entry IDs:** P-109 – P-110 (human) · SA-128 – SA-201 (delegated)
+- **Share of all prompts:** 12 / 347
+- **Generated:** 2026-12-19 08:09 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 10** — 0 human (`P-NNN`) + 10 delegated (`SA-NNN`)
+**Total entries: 12** — 2 human (`P-NNN`) + 10 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 0 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 2 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 10 |
 
 ### Counts by model
@@ -30,37 +30,100 @@
 | Model | Entries |
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
+| `deepseek-v4.1-flash-free` | 1 |
+| `mimo-v2.6-flash-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 10 |
+| `OpenCode` | 12 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 10 |
+| `OpenCode` | 2 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 10 |
+| `Default` | 11 |
+| `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 8 |
+| `logged (human prompt)` | 2 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 2 |
 
-## Human Prompts (`P-NNN`) — 0
+## Human Prompts (`P-NNN`) — 2
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
-_No human prompts recorded for this harness yet._
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-109`)
+
+### P-109 · 2026-12-19 08:01 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d73f824d8ffe9Ymo3dFEGJYjIL`
+
+**Prompt (verbatim):**
+
+> Implement P2-03 (Typo-tolerant English + Bangla + Banglish search & typeahead /api/search/suggest) on branch feat/p2-search-suggest:
+>
+> 1. Create pure helper module app/src/lib/search-normalize.ts:
+>    - Export normalizeSearchQuery(raw: string): { normalized: string; expandedTerms: string[] }
+>    - Map common Banglish / transliteration & typo variants to canonical English/Bangla craft terms (e.g., shari/sari/sharee -> saree, jamdani/jamdanee -> jamdani, kansha/kasha/kansa -> kansa, nakshi/nokshi/naksha -> nakshi, kantha/katha -> kantha, teracota/terracota/mati -> terracotta, panjabi/punjabi -> panjabi, tangail/tangile -> tangail, rajshahi -> rajshahi, sylhet/sylheti -> sylhet, cha/tea -> tea, honey/modhu -> honey, pottery/mitti -> pottery, leather/chamra -> leather, brass/pitol -> brass, muslin/moslin -> muslin, jewelry/goyna -> jewelry).
+>    - Export scoreProductSearchMatch(query: string, item: { titleEn: string; titleBn: string; categoryNameEn?: string; categoryNameBn?: string; district?: string; slug?: string }): number for fast ranking + trigram/bigram fuzzy fallback when exact substring misses.
+>
+> 2. Create API route app/src/app/api/search/suggest/route.ts:
+>    - GET ?q=...&limit=8: rate-limited via consumeRateLimit, Zod-validated query (1..80 chars).
+>    - Query active approved products (via public catalog query / db.asAnon or catalog module) + rank with scoreProductSearchMatch, returning { suggestions: Array<{ id, slug, titleEn, titleBn, pricePaisa, heroUrl, categorySlug, sellerName }>, normalizedQuery }.
+>    - Strict TypeScript, zero any, no PII.
+>
+> 3. Wire typeahead + Banglish normalization into app/src/components/ShopCatalog.tsx (without breaking existing SSR/filters):
+>    - Use scoreProductSearchMatch in client filtering so Banglish/typo queries like "shari", "nokshi", "teracota", "kansha" match products cleanly.
+>    - Add an accessible typeahead dropdown on the ShopCatalog search input (keyboard Escape / click-outside closes, clicking suggestion navigates to /products/[slug], debounced fetch to /api/search/suggest?q=..., CSS tokens only, zero raw hex colors).
+>
+> 4. Add unit tests in app/src/lib/__tests__/search-normalize.test.ts covering Banglish synonyms, typos, Bangla queries, and ranking.
+>
+> 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Outcome:** Implemented `app/src/lib/search-normalize.ts` (Banglish/Bangla/typo normalization + fuzzy ranking), `app/src/app/api/search/suggest/route.ts` (rate-limited Zod-validated typeahead), ShopCatalog combobox + token-only dropdown, and 10 unit tests; `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, `pnpm test:run` all pass (128 tests).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-110`)
+
+### P-110 · 2026-12-19 08:04 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `High` · Session `ses_d73f548f4ffeP5xMmkNwrMCTwb`
+
+**Prompt (verbatim):**
+
+> Implement P2-03 (Typo-tolerant English + Bangla + Banglish search & typeahead /api/search/suggest) on branch feat/p2-search-suggest:
+>
+> 1. Create pure helper module app/src/lib/search-normalize.ts:
+>    - Export normalizeSearchQuery(raw: string): { normalized: string; expandedTerms: string[] }
+>    - Map common Banglish / transliteration & typo variants to canonical English/Bangla craft terms (e.g., shari/sari/sharee -> saree, jamdani/jamdanee -> jamdani, kansha/kasha/kansa -> kansa, nakshi/nokshi/naksha -> nakshi, kantha/katha -> kantha, teracota/terracota/mati -> terracotta, panjabi/punjabi -> panjabi, tangail/tangile -> tangail, rajshahi -> rajshahi, sylhet/sylheti -> sylhet, cha/tea -> tea, honey/modhu -> honey, pottery/mitti -> pottery, leather/chamra -> leather, brass/pitol -> brass, muslin/moslin -> muslin, jewelry/goyna -> jewelry).
+>    - Export scoreProductSearchMatch(query: string, item: { titleEn: string; titleBn: string; categoryNameEn?: string; categoryNameBn?: string; district?: string; slug?: string }): number for fast ranking + trigram/bigram fuzzy fallback when exact substring misses.
+>
+> 2. Create API route app/src/app/api/search/suggest/route.ts:
+>    - GET ?q=...&limit=8: rate-limited via consumeRateLimit, Zod-validated query (1..80 chars).
+>    - Query active approved products (via public catalog queries in app/src/modules/catalog/queries.ts) + rank with scoreProductSearchMatch, returning { suggestions: Array<{ id, slug, titleEn, titleBn, pricePaisa, heroUrl, categorySlug, sellerName }>, normalizedQuery }.
+>    - Strict TypeScript, zero any, no PII.
+>
+> 3. Wire typeahead + Banglish normalization into app/src/components/ShopCatalog.tsx (without breaking existing SSR/filters):
+>    - Use scoreProductSearchMatch in client filtering so Banglish/typo queries like "shari", "nokshi", "teracota", "kansha" match products cleanly.
+>    - Add an accessible typeahead dropdown on the ShopCatalog search input (keyboard Escape / click-outside closes, clicking suggestion navigates to /products/[slug], debounced fetch to /api/search/suggest?q=..., CSS tokens only, zero raw hex colors).
+>
+> 4. Add unit tests in app/src/lib/__tests__/search-normalize.test.ts covering Banglish synonyms, typos, Bangla queries, and ranking.
+>
+> 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Outcome:** _pending_
 
 ## Delegated Prompts (`SA-NNN`) — 10
 
