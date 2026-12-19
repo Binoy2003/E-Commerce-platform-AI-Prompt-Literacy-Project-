@@ -6,24 +6,24 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 23
-- **Human prompts (`P-NNN`):** 7
-- **Delegated prompts (`SA-NNN`):** 16
-- **Entry IDs:** P-109 – P-121 (human) · SA-128 – SA-250 (delegated)
-- **Share of all prompts:** 23 / 377
-- **Generated:** 2026-12-19 09:50 (+06:00)
+- **Entries in this file:** 27
+- **Human prompts (`P-NNN`):** 9
+- **Delegated prompts (`SA-NNN`):** 18
+- **Entry IDs:** P-109 – P-124 (human) · SA-128 – SA-259 (delegated)
+- **Share of all prompts:** 27 / 387
+- **Generated:** 2026-12-19 11:45 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 23** — 7 human (`P-NNN`) + 16 delegated (`SA-NNN`)
+**Total entries: 27** — 9 human (`P-NNN`) + 18 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 7 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 16 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 9 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 18 |
 
 ### Counts by model
 
@@ -32,38 +32,41 @@
 | `opencode/deepseek-v4.1-flash-free` | 10 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
-| `deepseek-v4.1-flash-free` | 1 |
+| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 2 |
+| `deepseek-v4.1-flash-free` | 2 |
+| `deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 | `opencode/hy4-flash-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 23 |
+| `OpenCode` | 27 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode` | 7 |
+| `OpenCode` | 9 |
+| `OpenCode CLI (opencode v2.6.4)` | 2 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 22 |
+| `Default` | 26 |
 | `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 12 |
-| `logged (human prompt)` | 7 |
+| `completed (exit 0)` | 14 |
+| `logged (human prompt)` | 9 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 7
+## Human Prompts (`P-NNN`) — 9
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -277,7 +280,69 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** pending
 
-## Delegated Prompts (`SA-NNN`) — 16
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-123`)
+
+### P-123 · 2026-12-19 11:25 (+06:00) · Harness: `OpenCode` · Model: `deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d733d6ad1ffe08R31SUckEu1Fi`
+
+**Prompt (verbatim):**
+
+> Implement P3-06 (Coupons EID15/BOISHAKH10 + Seller Earnings & COD Settlement Summary Dashboard) on branch feat/p3-coupons-earnings (do NOT create tmp files):
+>
+> 1. Pure helper + Zod schema in `app/src/lib/coupon-schema.ts`:
+>    - Export `validateCouponRequestSchema` (`{ code: z.string().trim().toUpperCase().min(3).max(32), subtotalPaisa: z.number().int().min(0).max(500_000_000) }.strict()`).
+>    - Export `computeCouponDiscountPaisa(coupon, subtotalPaisa)` computing exact integer `discountPaisa` (supporting `"percent"` and `"fixed"`), clamping to `subtotalPaisa` and enforcing `minSubtotalPaisa` and `maxDiscountPaisa`.
+>    - Export `DEMO_COUPONS` fallback matching `EID15` (15% off, min ৳1,500, cap ৳1,000) and `BOISHAKH10` (10% off, min ৳1,000, cap ৳500).
+>
+> 2. Idempotent SQL migration `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` (recorded in `public._haat_migrations`):
+>    - Inspect `public.coupons` in `app/src/db/migrations/0000_init.sql` and `app/src/db/schema.ts` first so columns match exactly!
+>    - Seed `EID15` and `BOISHAKH10` idempotently (`ON CONFLICT DO NOTHING`) if not already present.
+>
+> 3. API route `app/src/app/api/coupons/validate/route.ts`:
+>    - `POST`: `assertSameOriginJson`, rate-limited via `consumeRateLimit` (`coupons:validate:ip:...`, 30/60s), Zod-validates `validateCouponRequestSchema`.
+>    - Queries `public.coupons` via `asAnon()` (or falls back to `DEMO_COUPONS` only when `SKIP_ENV_VALIDATION === "1"`). Checks active window (`startsAt`/`expiresAt`), `usageLimit`, and `minSubtotalPaisa`. Returns `{ valid, code, discountPaisa, finalSubtotalPaisa, descriptionEn, descriptionBn }` or `{ valid: false, reason }` with `Cache-Control: no-store`. Zero `any`, zero PII.
+>
+> 4. Wire Seller Earnings & COD Settlement Summary in `app/src/modules/rbac/queries.ts` and `app/src/components/panels/SellerPanel.tsx`:
+>    - Add `getSellerEarningsSummary(userId, role)` returning `{ grossSalesPaisa, deliveredPaisa, pendingCodPaisa, platformFeePaisa, netEarningsPaisa, shipmentCount }` computed from `shipments` inside `asUser()` (read-only, RLS-scoped).
+>    - Display a compact token-styled Earnings & COD Settlement Summary card row in `SellerPanel.tsx` (CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Add unit tests in `app/src/lib/__tests__/coupon-schema.test.ts` covering `EID15`, `BOISHAKH10`, min subtotal, max discount cap, invalid code bounds, and `computeCouponDiscountPaisa` clamping.
+>
+> 6. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Outcome:** Implemented P3-06 on `feat/p3-coupons-earnings`: `coupon-schema.ts` (Zod request schema, exact integer `computeCouponDiscountPaisa`, `DEMO_COUPONS`), idempotent `0011_coupons_seed_and_earnings.sql` (coupons table + EID15/BOISHAKH10 seeds + RLS/grants + secure `haat_seller_earnings_rows()`), `POST /api/coupons/validate` (same-origin, 30/60s IP rate limit, Zod, no-store, asAnon lookup with SKIP_ENV_VALIDATION demo fallback), `getSellerEarningsSummary` + token-styled cards in `SellerPanel.tsx` with en/bn keys, and 11 unit tests in `coupon-schema.test.ts`. Passed lint, typecheck, check:no-hex, 160 unit tests, and 8 RLS integration tests; `public.coupons` did not exist in 0000_init/schema so 0011 creates it matching schema.ts.
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-124`)
+
+### P-124 · 2026-12-19 11:42 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d732dac14ffe2ojskEjSjSNXJ0`
+
+**Prompt (verbatim):**
+
+> Fix ALL 3 P1 findings (plus quick SQL hardening) in `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` on branch feat/p3-coupons-earnings (do NOT create tmp files):
+>
+> 1. [P1-1: Cross-tenant revenue leak & double-counting in `haat_seller_earnings_rows()`]
+>    - In the `ELSE o.subtotal_paisa` fallback branch (when `itemsJson` is absent/non-array): ONLY fall back to `o.subtotal_paisa` when `(SELECT count(*) FROM public.shipments s2 WHERE s2.order_id = o.id) = 1`; otherwise return `0`!
+>
+> 2. [P1-2: Blanket `haat_app` read policy on `public.coupons`]
+>    - Restrict `coupons_read_app` (`FOR SELECT TO haat_app`) so only `admin`/`manager` can see inactive/future/expired/exhausted coupons; all other `haat_app` principals only see active-window rows (`(starts_at IS NULL OR starts_at <= now()) AND (expires_at IS NULL OR expires_at >= now()) AND (usage_limit IS NULL OR used_count < usage_limit)`), matching `coupons_read_active_anon`.
+>
+> 3. [P1-3: Suspended-seller / RBAC gap in `vendor_staff` branch of `haat_seller_earnings_rows()`]
+>    - Remove `vendor_staff` from `haat_seller_earnings_rows()` (since `ROLE_PERMISSIONS.vendor_staff` omits `seller:orders:read` and `PANEL_ACCESS.seller` excludes `vendor_staff`). Only allow `admin`, `manager`, `support`, and approved `seller` owners (`s.owner_id = public.haat_uid() AND s.status = 'approved'`).
+>
+> 4. [Quick SQL P2 hardening in the same file]
+>    - Use `bigint` arithmetic when summing `itemsJson` (`::bigint * ::bigint` / `SUM(...)::bigint`) to prevent `int4` overflow.
+>    - Add `SET search_path = public, pg_temp` on `haat_seller_earnings_rows()`.
+>    - Add `REVOKE ALL ON public.coupons FROM PUBLIC;` before `GRANT SELECT`.
+>    - Exclude `o.status IN ('cancelled', 'refunded')` from earnings rows (or return `0` for `sales_paisa`).
+>
+> 5. Re-apply `0011_coupons_seed_and_earnings.sql` twice against local Postgres (`docker exec -i ecommerceproject-postgres-1 psql -v ON_ERROR_STOP=1 -U haat -d haat < app/src/db/migrations/0011_coupons_seed_and_earnings.sql`), run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm test:rls`, and commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Outcome:** Fixed P1-1 (subtotal fallback only for single-shipment orders), P1-2 (role-gated active-window `coupons_read_app`), P1-3 (removed `vendor_staff`), and P2 hardening (bigint sums, `search_path`, `REVOKE ALL ... FROM PUBLIC`, exclude cancelled/refunded). Re-applied 0011 twice; lint/typecheck/no-hex/unit/Rls tests all pass; committed on `feat/p3-coupons-earnings`.
+
+## Delegated Prompts (`SA-NNN`) — 18
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -643,3 +708,65 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
 
 **Dispatch Status:** `quota_exhausted (exit 42 -> failover to Cline CLI free)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-255`)
+
+### SA-255 · 2026-12-19 11:39 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-coupons-earnings) · Target: `worktree:p3-coupons-earnings`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P3-06 (Coupons EID15/BOISHAKH10 + Seller Earnings & COD Settlement Summary Dashboard) on branch feat/p3-coupons-earnings (do NOT create tmp files):
+>
+> 1. Pure helper + Zod schema in `app/src/lib/coupon-schema.ts`:
+>    - Export `validateCouponRequestSchema` (`{ code: z.string().trim().toUpperCase().min(3).max(32), subtotalPaisa: z.number().int().min(0).max(500_000_000) }.strict()`).
+>    - Export `computeCouponDiscountPaisa(coupon, subtotalPaisa)` computing exact integer `discountPaisa` (supporting `"percent"` and `"fixed"`), clamping to `subtotalPaisa` and enforcing `minSubtotalPaisa` and `maxDiscountPaisa`.
+>    - Export `DEMO_COUPONS` fallback matching `EID15` (15% off, min ৳1,500, cap ৳1,000) and `BOISHAKH10` (10% off, min ৳1,000, cap ৳500).
+>
+> 2. Idempotent SQL migration `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` (recorded in `public._haat_migrations`):
+>    - Inspect `public.coupons` in `app/src/db/migrations/0000_init.sql` and `app/src/db/schema.ts` first so columns match exactly!
+>    - Seed `EID15` and `BOISHAKH10` idempotently (`ON CONFLICT DO NOTHING`) if not already present.
+>
+> 3. API route `app/src/app/api/coupons/validate/route.ts`:
+>    - `POST`: `assertSameOriginJson`, rate-limited via `consumeRateLimit` (`coupons:validate:ip:...`, 30/60s), Zod-validates `validateCouponRequestSchema`.
+>    - Queries `public.coupons` via `asAnon()` (or falls back to `DEMO_COUPONS` only when `SKIP_ENV_VALIDATION === "1"`). Checks active window (`startsAt`/`expiresAt`), `usageLimit`, and `minSubtotalPaisa`. Returns `{ valid, code, discountPaisa, finalSubtotalPaisa, descriptionEn, descriptionBn }` or `{ valid: false, reason }` with `Cache-Control: no-store`. Zero `any`, zero PII.
+>
+> 4. Wire Seller Earnings & COD Settlement Summary in `app/src/modules/rbac/queries.ts` and `app/src/components/panels/SellerPanel.tsx`:
+>    - Add `getSellerEarningsSummary(userId, role)` returning `{ grossSalesPaisa, deliveredPaisa, pendingCodPaisa, platformFeePaisa, netEarningsPaisa, shipmentCount }` computed from `shipments` inside `asUser()` (read-only, RLS-scoped).
+>    - Display a compact token-styled Earnings & COD Settlement Summary card row in `SellerPanel.tsx` (CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Add unit tests in `app/src/lib/__tests__/coupon-schema.test.ts` covering `EID15`, `BOISHAKH10`, min subtotal, max discount cap, invalid code bounds, and `computeCouponDiscountPaisa` clamping.
+>
+> 6. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-259`)
+
+### SA-259 · 2026-12-19 11:44 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-coupons-earnings-fixes) · Target: `worktree:p3-coupons-earnings-fixes`
+
+**Delegated Prompt (verbatim):**
+
+> Fix ALL 3 P1 findings (plus quick SQL hardening) in `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` on branch feat/p3-coupons-earnings (do NOT create tmp files):
+>
+> 1. [P1-1: Cross-tenant revenue leak & double-counting in `haat_seller_earnings_rows()`]
+>    - In the `ELSE o.subtotal_paisa` fallback branch (when `itemsJson` is absent/non-array): ONLY fall back to `o.subtotal_paisa` when `(SELECT count(*) FROM public.shipments s2 WHERE s2.order_id = o.id) = 1`; otherwise return `0`!
+>
+> 2. [P1-2: Blanket `haat_app` read policy on `public.coupons`]
+>    - Restrict `coupons_read_app` (`FOR SELECT TO haat_app`) so only `admin`/`manager` can see inactive/future/expired/exhausted coupons; all other `haat_app` principals only see active-window rows (`(starts_at IS NULL OR starts_at <= now()) AND (expires_at IS NULL OR expires_at >= now()) AND (usage_limit IS NULL OR used_count < usage_limit)`), matching `coupons_read_active_anon`.
+>
+> 3. [P1-3: Suspended-seller / RBAC gap in `vendor_staff` branch of `haat_seller_earnings_rows()`]
+>    - Remove `vendor_staff` from `haat_seller_earnings_rows()` (since `ROLE_PERMISSIONS.vendor_staff` omits `seller:orders:read` and `PANEL_ACCESS.seller` excludes `vendor_staff`). Only allow `admin`, `manager`, `support`, and approved `seller` owners (`s.owner_id = public.haat_uid() AND s.status = 'approved'`).
+>
+> 4. [Quick SQL P2 hardening in the same file]
+>    - Use `bigint` arithmetic when summing `itemsJson` (`::bigint * ::bigint` / `SUM(...)::bigint`) to prevent `int4` overflow.
+>    - Add `SET search_path = public, pg_temp` on `haat_seller_earnings_rows()`.
+>    - Add `REVOKE ALL ON public.coupons FROM PUBLIC;` before `GRANT SELECT`.
+>    - Exclude `o.status IN ('cancelled', 'refunded')` from earnings rows (or return `0` for `sales_paisa`).
+>
+> 5. Re-apply `0011_coupons_seed_and_earnings.sql` twice against local Postgres (`docker exec -i ecommerceproject-postgres-1 psql -v ON_ERROR_STOP=1 -U haat -d haat < app/src/db/migrations/0011_coupons_seed_and_earnings.sql`), run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm test:rls`, and commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Dispatch Status:** `completed (exit 0)`

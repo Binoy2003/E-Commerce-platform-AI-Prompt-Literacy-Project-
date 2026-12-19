@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { asUser } from "@/db";
 import {
   adminAuditLogs,
@@ -141,6 +141,102 @@ export async function getSellerDashboard(
       products: mapped,
       totalStock: mapped.reduce((sum, item) => sum + item.stockCount, 0),
       activeCount: mapped.filter((item) => item.status === "active").length,
+    };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Seller Earnings & COD Settlement Summary (P3-06)                           */
+/* -------------------------------------------------------------------------- */
+
+export interface SellerEarningsSummary {
+  grossSalesPaisa: number;
+  deliveredPaisa: number;
+  pendingCodPaisa: number;
+  platformFeePaisa: number;
+  netEarningsPaisa: number;
+  shipmentCount: number;
+}
+
+interface SellerEarningRow {
+  [key: string]: unknown;
+  shipment_id: string;
+  seller_id: string;
+  shipment_status: string;
+  shipping_paisa: number;
+  sales_paisa: number;
+  payment_provider: string;
+}
+
+/** Haat marketplace commission: 10% of delivered sales (basis points). */
+const SELLER_PLATFORM_FEE_BPS = 1_000;
+
+const EMPTY_SELLER_EARNINGS: SellerEarningsSummary = {
+  grossSalesPaisa: 0,
+  deliveredPaisa: 0,
+  pendingCodPaisa: 0,
+  platformFeePaisa: 0,
+  netEarningsPaisa: 0,
+  shipmentCount: 0,
+};
+
+/**
+ * Read-only Seller Earnings & COD Settlement summary computed from shipments
+ * inside `asUser()` so PostgreSQL RLS and the SECURITY DEFINER helper
+ * `haat_seller_earnings_rows()` scope every row to the caller's own approved
+ * workshop (admin/manager/support see all rows; zero buyer PII is projected).
+ */
+export async function getSellerEarningsSummary(
+  userId: string,
+  role: HaatRole
+): Promise<SellerEarningsSummary> {
+  if (role === "customer") {
+    return EMPTY_SELLER_EARNINGS;
+  }
+
+  return asUser({ userId, role }, async (tx) => {
+    const rows = await tx.execute<SellerEarningRow>(sql`
+      SELECT
+        shipment_id,
+        seller_id,
+        shipment_status,
+        shipping_paisa,
+        sales_paisa,
+        payment_provider
+      FROM public.haat_seller_earnings_rows()
+    `);
+
+    let grossSalesPaisa = 0;
+    let deliveredPaisa = 0;
+    let pendingCodPaisa = 0;
+    let shipmentCount = 0;
+
+    for (const row of rows) {
+      if (row.shipment_status === "cancelled") continue;
+
+      const salesPaisa = Math.max(0, Math.floor(Number(row.sales_paisa ?? 0)));
+      grossSalesPaisa += salesPaisa;
+      shipmentCount += 1;
+
+      if (row.shipment_status === "delivered") {
+        deliveredPaisa += salesPaisa;
+      } else if (row.payment_provider === "cod") {
+        pendingCodPaisa += salesPaisa;
+      }
+    }
+
+    const platformFeePaisa = Math.floor(
+      (deliveredPaisa * SELLER_PLATFORM_FEE_BPS) / 10_000
+    );
+    const netEarningsPaisa = Math.max(0, deliveredPaisa - platformFeePaisa);
+
+    return {
+      grossSalesPaisa,
+      deliveredPaisa,
+      pendingCodPaisa,
+      platformFeePaisa,
+      netEarningsPaisa,
+      shipmentCount,
     };
   });
 }

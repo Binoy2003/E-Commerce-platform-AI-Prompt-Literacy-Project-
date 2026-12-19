@@ -3,21 +3,27 @@
 import { useTranslations } from "next-intl";
 import {
   ArrowUpRight,
+  Banknote,
   CheckCircle2,
+  Coins,
   Layers,
   MapPin,
+  Package,
   PackagePlus,
+  Receipt,
   ShieldCheck,
   Sparkles,
   TrendingDown,
   TrendingUp,
+  Truck,
+  Wallet,
   AlertCircle,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
-import type { SellerDashboardData, SellerInventoryDashboardData, StockMovementRow } from "@/modules/rbac/queries";
+import type { SellerDashboardData, SellerEarningsSummary, SellerInventoryDashboardData, StockMovementRow } from "@/modules/rbac/queries";
 
 interface TempValues {
   onHand: number;
@@ -353,10 +359,12 @@ export function SellerPanel({
   locale,
   dashboardData,
   inventoryData,
+  earningsData,
 }: {
   locale: "en" | "bn";
   dashboardData: SellerDashboardData;
   inventoryData: SellerInventoryDashboardData;
+  earningsData: SellerEarningsSummary;
 }) {
   const t = useTranslations("panels");
   const router = useRouter();
@@ -424,6 +432,96 @@ export function SellerPanel({
         <p className="mt-2 max-w-2xl text-sm text-ink-muted">
           {t("sellerSubtitle")}
         </p>
+      </section>
+
+      <section className="mt-6" aria-labelledby="seller-earnings-title">
+        <div className="haat-card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2
+                id="seller-earnings-title"
+                className="inline-flex items-center gap-2 font-display text-xl font-medium text-ink"
+              >
+                <Wallet className="h-5 w-5 text-primary" aria-hidden="true" />
+                {t("sellerEarningsTitle")}
+              </h2>
+              <p className="mt-1 max-w-2xl text-xs text-ink-muted">
+                {t("sellerEarningsSubtitle")}
+              </p>
+            </div>
+            <span className="rounded-full border border-border bg-surface-warm px-2.5 py-1 text-[11px] text-ink-muted">
+              {t("sellerEarningsFeeNote")}
+            </span>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <div className="rounded-xl border border-border bg-bg p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerEarningsGross")}
+                </p>
+                <Banknote className="h-4 w-4 text-primary" aria-hidden="true" />
+              </div>
+              <p className="tabular-price mt-2 text-lg font-semibold text-ink">
+                {formatPaisaToBdt(earningsData.grossSalesPaisa, locale)}
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-bg p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerEarningsDelivered")}
+                </p>
+                <Truck className="h-4 w-4 text-success" aria-hidden="true" />
+              </div>
+              <p className="tabular-price mt-2 text-lg font-semibold text-ink">
+                {formatPaisaToBdt(earningsData.deliveredPaisa, locale)}
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-bg p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerEarningsPendingCod")}
+                </p>
+                <Coins className="h-4 w-4 text-warning" aria-hidden="true" />
+              </div>
+              <p className="tabular-price mt-2 text-lg font-semibold text-ink">
+                {formatPaisaToBdt(earningsData.pendingCodPaisa, locale)}
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-bg p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerEarningsPlatformFee")}
+                </p>
+                <Receipt className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+              </div>
+              <p className="tabular-price mt-2 text-lg font-semibold text-ink">
+                {formatPaisaToBdt(earningsData.platformFeePaisa, locale)}
+              </p>
+            </div>
+            <div className="rounded-xl border border-success/30 bg-success/10 p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerEarningsNet")}
+                </p>
+                <Wallet className="h-4 w-4 text-success" aria-hidden="true" />
+              </div>
+              <p className="tabular-price mt-2 text-lg font-semibold text-success">
+                {formatPaisaToBdt(earningsData.netEarningsPaisa, locale)}
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-bg p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerEarningsShipments")}
+                </p>
+                <Package className="h-4 w-4 text-accent" aria-hidden="true" />
+              </div>
+              <p className="tabular-price mt-2 text-lg font-semibold text-ink">
+                {earningsData.shipmentCount}
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {dashboardData.seller ? (
