@@ -631,8 +631,6 @@ export interface AdminAuditRow {
 export interface AdminDashboardData {
   users: AdminUserRow[];
   audits: AdminAuditRow[];
-  approvedSellerCount: number;
-  pendingSellerCount: number;
 }
 
 export async function getAdminDashboard(
@@ -668,22 +666,6 @@ export async function getAdminDashboard(
       .orderBy(desc(adminAuditLogs.createdAt))
       .limit(20);
 
-    const sellerCountRows = await tx
-      .select({
-        status: sellers.status,
-        count: sql<number>`count(*)::int`,
-      })
-      .from(sellers)
-      .where(inArray(sellers.status, ["approved", "pending"]))
-      .groupBy(sellers.status);
-
-    const approvedSellerCount = Number(
-      sellerCountRows.find((row) => row.status === "approved")?.count ?? 0
-    );
-    const pendingSellerCount = Number(
-      sellerCountRows.find((row) => row.status === "pending")?.count ?? 0
-    );
-
     return {
       users: userRows.map((row) => ({
         id: row.id,
@@ -701,8 +683,6 @@ export async function getAdminDashboard(
         createdAt: row.createdAt.toISOString(),
         diffPreview: JSON.stringify(row.diff ?? {}).slice(0, 180),
       })),
-      approvedSellerCount,
-      pendingSellerCount,
     };
   });
 }

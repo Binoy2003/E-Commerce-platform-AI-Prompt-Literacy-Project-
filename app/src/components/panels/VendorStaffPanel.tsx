@@ -173,7 +173,7 @@ export function VendorStaffPanel({
 
   return (
     <main className="haat-stagger mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="haat-glass rounded-2xl border p-6 sm:p-8">
+      <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           {t("badge")}
@@ -305,7 +305,7 @@ export function VendorStaffPanel({
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-medium text-success">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  {assignment.status}
+                  {t("adminStaffStatusActive")}
                 </span>
                 {assignment.title && (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface-warm px-3 py-1 text-ink-muted">

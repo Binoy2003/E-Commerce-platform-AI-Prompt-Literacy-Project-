@@ -54,6 +54,25 @@ export function ManagerPanel({
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
+  const productStatusLabel = (status: string): string => {
+    if (status === "active") return t("sellerStatusActive");
+    if (status === "draft") return t("sellerStatusDraft");
+    if (status === "archived") return t("sellerStatusArchived");
+    return status;
+  };
+
+  const orderStatusLabel = (status: string): string => {
+    if (status === "pending_payment") return t("orderStatusPendingPayment");
+    if (status === "paid") return t("orderStatusPaid");
+    if (status === "cod_confirmed") return t("orderStatusCodConfirmed");
+    if (status === "processing") return t("orderStatusProcessing");
+    if (status === "shipped") return t("orderStatusShipped");
+    if (status === "delivered") return t("orderStatusDelivered");
+    if (status === "cancelled") return t("orderStatusCancelled");
+    if (status === "refunded") return t("orderStatusRefunded");
+    return status;
+  };
+
   const pendingReviewCount = products.filter(
     (product) => product.status === "draft"
   ).length;
@@ -152,7 +171,7 @@ export function ManagerPanel({
 
   return (
     <main className="haat-stagger mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="haat-glass rounded-2xl border p-6 sm:p-8">
+      <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           {t("badge")} · {t("managerTitle")}
@@ -390,7 +409,7 @@ export function ManagerPanel({
                         STATUS_BADGE[product.status] ?? STATUS_BADGE.archived
                       }`}
                     >
-                      {product.status}
+                      {productStatusLabel(product.status)}
                     </span>
                   </div>
 
@@ -489,7 +508,7 @@ export function ManagerPanel({
                     </td>
                     <td className="px-4 py-3 text-xs">
                       <span className="rounded-full border border-border-strong bg-surface-warm px-2.5 py-0.5 font-medium text-ink">
-                        {order.status}
+                        {orderStatusLabel(order.status)}
                       </span>
                     </td>
                     <td className="tabular-price px-4 py-3 text-xs font-semibold text-ink">

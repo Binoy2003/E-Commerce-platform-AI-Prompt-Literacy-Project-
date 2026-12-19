@@ -318,7 +318,7 @@ export function AdminPanel({
 
   return (
     <main className="haat-stagger mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="haat-glass rounded-2xl border p-6 sm:p-8">
+      <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           {t("badge")} · {t("adminTitle")}
@@ -359,7 +359,7 @@ export function AdminPanel({
             id="admin-kpis-title"
             className="font-display text-xl font-medium text-ink"
           >
-            {t("adminSubtitle")}
+            {t("adminOverviewTitle")}
           </h2>
           <span className="rounded-full border border-border-strong bg-surface px-3 py-1 text-[11px] font-medium text-ink-muted">
             {t("adminSellerApprovalNote")}: {sellerCounts.approved} /{" "}

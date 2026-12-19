@@ -56,6 +56,18 @@ export function SupportPanel({
   const t = useTranslations("panels");
   const [statusFilter, setStatusFilter] = useState<SupportFilter>("all");
 
+  const orderStatusLabel = (status: string): string => {
+    if (status === "pending_payment") return t("orderStatusPendingPayment");
+    if (status === "paid") return t("orderStatusPaid");
+    if (status === "cod_confirmed") return t("orderStatusCodConfirmed");
+    if (status === "processing") return t("orderStatusProcessing");
+    if (status === "shipped") return t("orderStatusShipped");
+    if (status === "delivered") return t("orderStatusDelivered");
+    if (status === "cancelled") return t("orderStatusCancelled");
+    if (status === "refunded") return t("orderStatusRefunded");
+    return status;
+  };
+
   const totalOrders = orders.length;
   const codPendingCount = orders.filter((order) =>
     matchesSupportFilter(order, "cod")
@@ -142,7 +154,7 @@ export function SupportPanel({
 
   return (
     <main className="haat-stagger mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="haat-glass rounded-2xl border p-6 sm:p-8">
+      <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           {t("badge")} · {t("supportTitle")}
@@ -375,7 +387,7 @@ export function SupportPanel({
                       <span
                         className={`rounded-full border px-2.5 py-0.5 font-medium ${supportOrderStatusClass(order.status)}`}
                       >
-                        {order.status}
+                        {orderStatusLabel(order.status)}
                       </span>
                     </td>
                     <td className="tabular-price px-4 py-3 text-xs font-semibold text-ink">
