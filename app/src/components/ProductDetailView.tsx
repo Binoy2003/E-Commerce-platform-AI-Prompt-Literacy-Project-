@@ -23,6 +23,7 @@ import {
 } from "@/lib/format";
 import type { DemoProduct } from "@/modules/catalog/demo-catalog";
 import { useBag } from "./BagContext";
+import { SmartFitWidget } from "./SmartFitWidget";
 
 interface ReviewViewItem {
   id: string;
@@ -437,6 +438,12 @@ export function ProductDetailView({
                 )}
               </p>
             </div>
+
+            {product.categoryKey === "fashion" && (
+              <div className="mt-5">
+                <SmartFitWidget locale={locale} />
+              </div>
+            )}
 
             <div className="mt-5 rounded-xl border border-border bg-surface-warm/70 p-4">
               <label
