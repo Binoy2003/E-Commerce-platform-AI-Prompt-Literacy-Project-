@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   AlertCircle,
@@ -43,6 +44,7 @@ export function AdminPanel({
 }) {
   const t = useTranslations("panels");
   const tRoles = useTranslations("roles");
+  const router = useRouter();
   const [users, setUsers] = useState(initialUsers);
   const [drafts, setDrafts] = useState<Record<string, HaatRole>>(() =>
     Object.fromEntries(initialUsers.map((user) => [user.id, user.role]))
@@ -146,6 +148,7 @@ export function AdminPanel({
         setSelectedStaffUserId("");
         setSelectedSellerId("");
       }
+      router.refresh();
     } catch {
       setStaffErrorMsg(t("adminStaffError"));
     } finally {

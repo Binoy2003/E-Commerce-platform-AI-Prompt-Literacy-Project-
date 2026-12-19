@@ -51,9 +51,9 @@ export async function POST(request: Request) {
   }
 
   const sessionRole = session.user.role;
-  if (sessionRole !== "admin" && sessionRole !== "manager") {
+  if (sessionRole !== "admin") {
     return jsonNoStore(
-      { title: "Forbidden: admin or manager role required", status: 403 },
+      { title: "Forbidden: admin role required", status: 403 },
       403
     );
   }
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
           .where(eq(profiles.id, session.user.id))
           .limit(1);
 
-        if (!actor || (actor.role !== "admin" && actor.role !== "manager")) {
+        if (!actor || actor.role !== "admin") {
           return { kind: "forbidden" };
         }
 
@@ -211,7 +211,7 @@ export async function POST(request: Request) {
     switch (result.kind) {
       case "forbidden":
         return jsonNoStore(
-          { title: "Forbidden: admin or manager role required", status: 403 },
+          { title: "Forbidden: admin role required", status: 403 },
           403
         );
       case "user_not_found":
