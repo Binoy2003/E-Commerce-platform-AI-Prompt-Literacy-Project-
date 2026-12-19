@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 37
-- **Human prompts (`P-NNN`):** 14
+- **Entries in this file:** 38
+- **Human prompts (`P-NNN`):** 15
 - **Delegated prompts (`SA-NNN`):** 23
-- **Entry IDs:** P-109 – P-132 (human) · SA-128 – SA-270 (delegated)
-- **Share of all prompts:** 37 / 404
-- **Generated:** 2026-12-19 12:38 (+06:00)
+- **Entry IDs:** P-109 – P-133 (human) · SA-128 – SA-270 (delegated)
+- **Share of all prompts:** 38 / 405
+- **Generated:** 2026-12-19 12:45 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 37** — 14 human (`P-NNN`) + 23 delegated (`SA-NNN`)
+**Total entries: 38** — 15 human (`P-NNN`) + 23 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 14 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 15 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 23 |
 
 ### Counts by model
@@ -33,8 +33,8 @@
 | `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 7 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
+| `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 3 |
 | `deepseek-v4.1-flash-free` | 2 |
-| `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
 | `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 1 |
 | `deepseek-v4.1-flash-1214-free` | 1 |
@@ -45,21 +45,21 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 37 |
+| `OpenCode` | 38 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode` | 14 |
+| `OpenCode` | 15 |
 | `OpenCode CLI (opencode v2.6.4)` | 7 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 36 |
+| `Default` | 37 |
 | `High` | 1 |
 
 ### Counts by status
@@ -67,10 +67,10 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 19 |
-| `logged (human prompt)` | 14 |
+| `logged (human prompt)` | 15 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 14
+## Human Prompts (`P-NNN`) — 15
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -483,6 +483,33 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-daily-cron`.
 
 **Outcome:** Built P3-08 daily maintenance cron route with constant-time Bearer verification (`verifyCronBearer`), idempotent `stock_reservations` release + expired `rate_limit_buckets` cleanup, and 5 unit tests; lint/typecheck/check:no-hex/tests pass (one pre-existing timing-flake test passed on rerun).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-133`)
+
+### P-133 · 2026-12-19 12:39 (+06:00) · Harness: `OpenCode` · Model: `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d72f8e259ffeXGWD1eYroK83MI`
+
+**Prompt (verbatim):**
+
+> Implement P4-06 (Agent-Ready Storefront: /.well-known/ucp, /llms.txt, /api/agent/v1/feed.json, /api/agent/v1/products) on branch feat/p4-agent-ready (do NOT create tmp files):
+>
+> 1. Inspect `app/src/modules/catalog/queries.ts` (`getPublicSearchIndex`), `app/src/lib/rate-limit.ts`, and `app/next.config.ts`.
+>
+> 2. Create `app/src/lib/agent-feed.ts` (pure helper):
+>    - Export `buildUcpManifest(baseUrl: string)` returning the Universal Commerce Protocol discovery JSON (name, version, currency: "BDT", locale: ["en", "bn"], endpoints: feed, products, searchSuggest, capabilities: ["catalog_read", "search", "coupon_validate"]).
+>    - Export `buildLlmsTxt(baseUrl: string, categories: Array<{ slug: string; nameEn: string; nameBn: string }>)` returning clean Markdown describing Haat, its craft categories, currency/delivery model, and machine-readable API links.
+>    - Add unit tests in `app/src/lib/__tests__/agent-feed.test.ts` validating both helpers (zero raw hex, valid URLs, no secrets/PII).
+>
+> 3. Create Next.js route handlers (public read-only, zero PII, zero private columns):
+>    - `app/src/app/.well-known/ucp/route.ts` (`GET`, returns `buildUcpManifest` JSON, `Cache-Control: public, s-maxage=300, stale-while-revalidate=600`).
+>    - `app/src/app/llms.txt/route.ts` (`GET`, returns `text/plain; charset=utf-8` from `buildLlmsTxt`, `Cache-Control: public, s-maxage=300, stale-while-revalidate=600`).
+>    - `app/src/app/api/agent/v1/feed.json/route.ts` (`GET`, rate-limited via `consumeRateLimit`, reads `getPublicSearchIndex()`, returns `{ version: "1.0", currency: "BDT", count, items }` with public fields only + `Cache-Control: public, s-maxage=60, stale-while-revalidate=120`).
+>    - `app/src/app/api/agent/v1/products/route.ts` (`GET ?q=&category=&limit=`, rate-limited, Zod-validated query, uses `getPublicSearchIndex()` + `createSearchQueryMatcher`, returns `{ items, total, normalizedQuery }` with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60`).
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-agent-ready`.
+
+**Outcome:** Implemented P4-06 Agent-Ready Storefront files: [agent-feed.ts](../../app/src/lib/agent-feed.ts), [agent-feed.test.ts](../../app/src/lib/__tests__/agent-feed.test.ts), `/.well-known/ucp`, `/llms.txt`, `/api/agent/v1/feed.json`, and `/api/agent/v1/products` route handlers. Passed `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and `pnpm test:run` (206 passed, 8 skipped).
 
 ## Delegated Prompts (`SA-NNN`) — 23
 
