@@ -1760,3 +1760,13 @@
 > i have added the elephant gold plugin
 
 **Outcome:** Ran `egm-codebase-details` Goldfish fresh-eyes audit (`flash`) on `docs/plan/28-role-dashboards-and-ad-market.md` vs Ad Market implementation; caught 3 P0 + 3 P1 real contract/RLS/overflow bugs, then offloaded all fixes to Bifrost DeepSeek (`feat/ads-campaign-patch`) and verified + deployed on `main`.
+
+---
+
+### P-145 · 2026-12-19 15:41 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Remove every demo account and account switching option from the header. Make it a real login system with the URL, make users there, and give me the credentials of them. And also look for any gaps, mistakes, or not done things and fix them.
+
+**Outcome:** Audited header/auth/login with EGM Goldfish (`egm-codebase-details`), then merged `feat/real-auth-cleanup` (`abaaa29`, 27 files: `-311/+133`) into `origin/main`: removed all demo switchers, one-click `demo-persona` buttons, and auto-fill cards across `SiteHeader`, `AccountPortal`, `RoleRestricted`, `RoleLoginView`, and `VisualDemoStorefront`; fixed registration deadlock (`emailVerifiedAt` auto-verified without `RESEND_API_KEY`), Auth.js `trustHost: true`, `active="login"` + `userRole` on all 7 login pages, `/ads` server-side `RoleRestricted` guard, and `ManualProductPanel` `userRole`. Verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 306 unit tests, Docker `:3005` rebuild, zero switcher code in components, and all 11 live login/portal routes returning `200`. Provided full credentials table for all 9 real bcrypt-hashed DB users.

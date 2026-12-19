@@ -6276,3 +6276,63 @@
 > 7. **Unbuilt Doc 28 §2.2/§2.6/§2.7 items**: `ad_events`, `ad_moderation_log`, `spent_today_paisa`, `daily_window_start`, `approved_by/at`, and `GET /api/ads/admin/summary` do not exist (`AdsAdminClient` calls `/api/ads/campaigns`). Rate limits diverge (`GET /campaigns` unthrottled vs 120/min; `POST /campaigns` 20/5m vs 10/h; `POST /moderate` 30/1m vs 120/h).
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-276 · 2026-12-19 15:42 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: EGM Goldfish Auth & Header Auditor · Target: `type:egm-codebase-details workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Goldfish fresh-eyes audit (zero prior context, read-only): Inspect Haat's header, account portal, role login pages, and Auth.js setup to find EVERY place where:
+> 1. Demo accounts, one-click role switching, or account switchers appear in the header, nav, `AccountPortal.tsx`, `RoleRestricted.tsx`, or `RoleLoginView.tsx`.
+> 2. Any login URL, role login page, or real credentials sign-in flow is broken, missing, or still relies on demo auto-fill/shortcuts.
+> 3. Any security, UX, or unfinished auth/RBAC gap exists.
+>
+> Files to inspect:
+> - `app/src/components/SiteHeader.tsx`
+> - `app/src/components/AccountPortal.tsx`
+> - `app/src/components/RoleLoginView.tsx`
+> - `app/src/components/panels/RoleRestricted.tsx`
+> - `app/src/app/[locale]/login/**`
+> - `app/src/auth.ts` (or wherever Auth.js is configured)
+> - `app/src/lib/rbac.ts`
+>
+> Report ONLY real, actionable findings with exact file:line citations, prioritized P0/P1/P2, terse under 400 words. Do NOT edit files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-277 · 2026-12-19 15:43 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 9d47e887) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> **Haat Auth, Header & Role-Login Audit (P0/P1/P2)**
+>
+> ### Demo Accounts & One-Click Switchers Found
+> - `app/src/components/AccountPortal.tsx:241-285`: Renders `"Demo Mode Personas (Isolated)"` grid (`DEMO_PERSONAS`) with one-click `signIn("demo-persona", ...)` (`Switch`) and `Open panel` links for all 6 roles.
+> - `app/src/components/panels/RoleRestricted.tsx:35-43,62-84`: Renders one-click `signIn("demo-persona", ...)` buttons (`switchPersona`) for `allowedRoles` when `isIsolatedDemo` is true.
+> - `app/src/components/RoleLoginView.tsx:104-112,213-239`: Renders a `"Demo Account"` card with `"Fill demo email"` auto-fill button (`demoEmail`) in isolated demo mode.
+> - `app/src/components/VisualDemoStorefront.tsx:339-347`: Top demo banner renders a `"Demo Personas →"` link to `/account` when `isIsolatedDemo` is true.
+> - `app/src/lib/auth.ts:94-127` & `app/src/lib/rbac.ts:238-312`: `demo-persona` passwordless provider + `DEMO_PERSONAS` list (`*@haat.demo`).
+>
+> ### Findings
+>
+> **P0 — Standard-mode email verification deadlocks all new registrations**
+> - `app/src/app/api/auth/register/route.ts:129,153-155` inserts `emailVerifiedAt: null` when `!isIsolatedDemo`, and `app/src/lib/auth.ts:81-83` blocks login if `emailVerifiedAt` is null. Yet `app/src/app/api/auth/` has only `[...nextauth]` and `register` — no verification token generation, email dispatch, or verify endpoint exists. Password reset is also absent.
+>
+> **P1 — Auth.js self-hosted `trustHost` gap**
+> - `app/src/lib/auth.ts:183`: `trustHost: Boolean(env.HAAT_DEMO_MODE === "isolated" || env.VERCEL_ENV)` leaves non-Vercel standard/Docker deployments vulnerable to `UntrustedHost` errors unless `AUTH_TRUST_HOST` is injected externally.
+>
+> **P1 — Role-login UX, wrong `active`/missing `userRole`, and phantom `"advertiser"` role**
+> - `app/src/app/[locale]/login/advertiser/page.tsx:33-42`: Uses `roleKey="advertiser"` and `demoEmail="karim@haat.demo"`, but `"advertiser"` is not a `HaatRole` in `app/src/lib/rbac.ts:10-17` or DB `profiles_role_check` (`0006_rbac_multi_roles_and_staff.sql:12-14`); `/api/ads/campaigns` (`route.ts:82-86`) requires `seller|manager|admin`.
+> - `app/src/components/RoleLoginView.tsx:76-92`: Always calls `router.push(redirectTo)` on login without checking whether the authenticated user's role matches `roleKey` (so a customer signing in at `/login/admin` gets redirected to `/admin` -> `RoleRestricted`), and exposes no Google OAuth button despite `Google` provider in `app/src/lib/auth.ts:129-136`.
+> - `app/src/app/[locale]/login/**/page.tsx:28-30` (all 7 login pages): Pass `active="account"` instead of `active="login"` and omit `userRole` on `<SiteHeader />`.
+>
+> **P2 — Header divergence & panel auth polish**
+> - `app/src/components/SiteHeader.tsx:58-70`: Always shows `Login` link even when authenticated (no sign-out/user state); `app/src/components/ManualProductPanel.tsx:229` omits `userRole` when calling `SiteHeader`.
+> - `app/src/components/VisualDemoStorefront.tsx:353-425`: Duplicates `<header>` separately from `SiteHeader.tsx`, omitting `Login`, `Sell`, `Developers`, and mobile nav links.
+> - `app/src/components/panels/RoleRestricted.tsx:77-96`: Links restricted users to `/account` instead of the role's `/login/*` page.
+> - `app/src/app/[locale]/ads/page.tsx:39-44`: Missing server-side `RoleRestricted` check (unlike `ads/admin/page.tsx:41-56`).
+
+**Dispatch Status:** `dispatched`
