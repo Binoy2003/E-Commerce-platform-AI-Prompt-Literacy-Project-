@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 346
-- **Human prompts (`P-NNN`):** 116
+- **Entries in this file:** 347
+- **Human prompts (`P-NNN`):** 117
 - **Delegated prompts (`SA-NNN`):** 230
-- **Entry IDs:** P-001 – P-122 (human) · SA-001 – SA-261 (delegated)
-- **Share of all prompts:** 346 / 387
-- **Generated:** 2026-12-19 11:45 (+06:00)
+- **Entry IDs:** P-001 – P-125 (human) · SA-001 – SA-261 (delegated)
+- **Share of all prompts:** 347 / 388
+- **Generated:** 2026-12-19 11:46 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 346** — 116 human (`P-NNN`) + 230 delegated (`SA-NNN`)
+**Total entries: 347** — 117 human (`P-NNN`) + 230 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 116 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 117 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 230 |
 
 ### Counts by model
@@ -37,8 +37,8 @@
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 9 |
+| `gemini-helium` | 8 |
 | `claude-opus-5-5-high` | 7 |
-| `gemini-helium` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 346 |
+| `Antigravity` | 347 |
 
 ### Counts by role (delegated prompts)
 
@@ -166,7 +166,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 130 |
 | `Antigravity (invoke_subagent)` | 100 |
 | `Antigravity` | 94 |
-| `antigravity` | 22 |
+| `antigravity` | 23 |
 
 ### Counts by effort
 
@@ -175,7 +175,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 152 |
 | `XHigh` | 97 |
 | `Medium` | 73 |
-| `medium` | 22 |
+| `medium` | 23 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -183,7 +183,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 222 |
-| `logged (human prompt)` | 116 |
+| `logged (human prompt)` | 117 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -300,7 +300,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 116
+## Human Prompts (`P-NNN`) — 117
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1699,7 +1699,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > ok now do one thing... you will use opencodes deepseek v4.1 flash 1214 (bifrost) for the jobs. use it where possible for saving your tokes as much possible
 
-**Outcome:** PENDING: locating exact OpenCode Bifrost DeepSeek v4.1 flash 1214 model ID and launching P3-06 Coupons & Seller Earnings
+**Outcome:** Updated `run-opencode-deepseek.sh` default to `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, built & hardened P3-06 (`a41550a` + `5d2a4ab`), passed 160 unit tests + 8/8 live Postgres RLS tests + R2 `pro` audit (`VERDICT: PASS (0 P0, 0 P1)`), and merged into `origin/main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-125`)
+
+### P-125 · 2026-12-19 11:46 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Make our default branch main in GitHub.
+
+**Outcome:** PENDING: setting GitHub default branch to main via gh CLI
 
 ## Delegated Prompts (`SA-NNN`) — 230
 
