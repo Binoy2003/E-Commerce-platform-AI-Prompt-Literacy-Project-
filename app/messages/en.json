@@ -78,6 +78,9 @@
     "sellerPanel": "Add Product",
     "home": "Home",
     "shop": "Shop",
+    "sell": "Sell",
+    "developers": "Developers",
+    "login": "Login",
     "rolePanel": "Role Panel"
   },
   "hero": {
