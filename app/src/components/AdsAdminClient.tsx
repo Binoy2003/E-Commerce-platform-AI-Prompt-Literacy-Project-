@@ -190,7 +190,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
     setLoading(true);
     setLoadError(null);
     try {
-      const res = await fetch("/api/ads/admin/summary", {
+      const res = await fetch("/api/ads/campaigns", {
         method: "GET",
         cache: "no-store",
       });

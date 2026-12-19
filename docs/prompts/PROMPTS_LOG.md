@@ -1719,7 +1719,7 @@
 
 > After you build these things, make sure for every role's dashboard, they have enough things. Do research on them, which things are needed for which dashboard, add them to the to-do or what-to-build md file or something like that, then you start building them using DeepSeek AI swarms. I also want to make a add market init. For that also, I need different dashboards and the user's things. You do the research on yourself and build a full-fledged system on it.
 
-**Outcome:** PENDING: launching 3-worker Bifrost DeepSeek swarm to write docs/plan/28 + build Haat Ad Market & enriched role dashboards
+**Outcome:** Completed 3-worker Bifrost DeepSeek swarm and merged all 3 branches into `origin/main`: (1) `feat/ads-market-core` (`349c139`, `06c81e7` — `0015_ad_market.sql` Force-RLS + moderation guard, `schema.ts`, `ad-market-schema.ts` + 18 tests, `/api/ads/{campaigns,moderate,sponsored}`); (2) `feat/dashboard-enrichment` (`937ba0f`, `658eca5` — all 5 role panels enriched with KPIs, quick actions, visual depth & 288 EN/BN keys); (3) `feat/ads-ui-and-plan` (`193f98c`, `b0013c3` — `docs/plan/28-role-dashboards-and-ad-market.md`, `TODO.md` Phase 4.5, `AdsManagerClient`, `AdsAdminClient`, `/ads`, `/ads/admin`, `/login/advertiser`). Fixed `AdsAdminClient` to query `/api/ads/campaigns`; applied `0015_ad_market.sql` twice cleanly; verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 276 unit tests, 8/8 live RLS tests, Docker `:3005` rebuild, and all 9 live smoke routes (200) + `/api/ads/campaigns` unauth (401).
 
 ---
 
