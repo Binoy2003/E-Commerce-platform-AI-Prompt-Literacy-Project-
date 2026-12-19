@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { asUser } from "@/db";
@@ -89,6 +89,19 @@ export async function POST(request: Request) {
           .returning({ id: profiles.id, role: profiles.role });
 
         if (!profile) return null;
+
+        // If promoting to 'seller', approve their pending /sell onboarding application
+        if (newRole === "seller") {
+          await tx
+            .update(sellers)
+            .set({ status: "approved" })
+            .where(
+              and(
+                eq(sellers.ownerId, profile.id),
+                eq(sellers.status, "pending")
+              )
+            );
+        }
 
         // If demoting away from 'seller', suspend their sellers row
         if (wasSeller && newRole !== "seller") {

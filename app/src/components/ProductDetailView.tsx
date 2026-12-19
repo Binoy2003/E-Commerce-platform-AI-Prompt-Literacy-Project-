@@ -1,11 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
+  Armchair,
   ArrowLeft,
   CheckCircle2,
+  HandCoins,
   Heart,
   MapPin,
   ShieldCheck,
@@ -24,6 +27,16 @@ import {
 import type { DemoProduct } from "@/modules/catalog/demo-catalog";
 import { useBag } from "./BagContext";
 import { SmartFitWidget } from "./SmartFitWidget";
+
+const DorDamModal = dynamic(
+  () => import("./DorDamModal").then((mod) => mod.DorDamModal),
+  { ssr: false }
+);
+
+const RoomVisualizerModal = dynamic(
+  () => import("./RoomVisualizerModal").then((mod) => mod.RoomVisualizerModal),
+  { ssr: false }
+);
 
 interface ReviewViewItem {
   id: string;
@@ -66,6 +79,8 @@ export function ProductDetailView({
   });
   const [showMacro, setShowMacro] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
+  const [dorDamOpen, setDorDamOpen] = useState(false);
+  const [roomOpen, setRoomOpen] = useState(false);
   const flashRef = useRef<number | null>(null);
 
   // Wishlist state (P2-09)
@@ -532,6 +547,27 @@ export function ProductDetailView({
               </Link>
             </div>
 
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setDorDamOpen(true)}
+                className="haat-press haat-card-shadow inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-accent/40 bg-surface px-4 text-xs font-medium text-accent hover:border-accent hover:bg-surface-warm"
+              >
+                <HandCoins className="h-4 w-4" aria-hidden="true" />
+                {locale === "bn" ? "দরদাম করুন · AI Dor-Dam" : "Dor-Dam · Bargain"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setRoomOpen(true)}
+                className="haat-press haat-card-shadow inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-primary/40 bg-surface px-4 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
+              >
+                <Armchair className="h-4 w-4" aria-hidden="true" />
+                {locale === "bn"
+                  ? "ঢাকার ঘরে দেখুন"
+                  : "See in your Dhaka room"}
+              </button>
+            </div>
+
             {wishlistNotice && (
               <p
                 role="status"
@@ -811,6 +847,28 @@ export function ProductDetailView({
           </div>
         </div>
       </section>
+
+      {dorDamOpen && (
+        <DorDamModal
+          open={dorDamOpen}
+          onClose={() => setDorDamOpen(false)}
+          locale={locale}
+          productId={product.id}
+          productName={title}
+          askingPricePaisa={activePrice}
+        />
+      )}
+
+      {roomOpen && (
+        <RoomVisualizerModal
+          open={roomOpen}
+          onClose={() => setRoomOpen(false)}
+          locale={locale}
+          imageSrc={product.heroImage}
+          imageAlt={alt}
+          productName={title}
+        />
+      )}
     </main>
   );
 }

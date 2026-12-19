@@ -85,6 +85,17 @@ export const sellers = pgTable(
   (t) => [index("idx_sellers_status").on(t.status)]
 );
 
+export const sellerPayoutDetails = pgTable("seller_payout_details", {
+  sellerId: uuid("seller_id")
+    .primaryKey()
+    .references(() => sellers.id, { onDelete: "cascade" }),
+  method: text("method", { enum: ["bkash", "nagad", "rocket", "bank"] }).notNull(),
+  accountName: text("account_name").notNull(),
+  accountNumber: text("account_number").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export const vendorStaffMembers = pgTable(
   "vendor_staff_members",
   {
