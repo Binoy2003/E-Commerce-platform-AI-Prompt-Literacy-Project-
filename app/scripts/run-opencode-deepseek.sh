@@ -34,12 +34,11 @@ LOG_FILE="$(mktemp -t haat-opencode-XXXXXX.log)"
 trap 'rm -f "$LOG_FILE"' EXIT
 
 OPENCODE_VER="$("$OPENCODE_BIN" --version 2>/dev/null | head -n1 || echo "opencode")"
-echo "[opencode-deepseek] Launching Tier-0A free worker ($MODEL) via $OPENCODE_VER in worktree '$WORKTREE_NAME'..."
-"$OPENCODE_BIN" run \
+echo "[opencode-deepseek] Launching Tier-0A free worker ($MODEL) via $OPENCODE_VER in '$REPO_ROOT' (tag: $WORKTREE_NAME)..."
+(cd "$REPO_ROOT" && "$OPENCODE_BIN" run \
   --model "$MODEL" \
-  --worktree="$WORKTREE_NAME" \
   --auto \
-  "$TASK_PROMPT" >"$LOG_FILE" 2>&1
+  "$TASK_PROMPT") >"$LOG_FILE" 2>&1
 STATUS=$?
 
 cat "$LOG_FILE"

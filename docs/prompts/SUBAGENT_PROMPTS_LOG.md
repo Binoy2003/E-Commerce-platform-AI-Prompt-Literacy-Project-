@@ -5107,3 +5107,321 @@
 > - **P3 — Working tree hygiene**: Stray empty untracked file `0` exists at repo root.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-236 · 2026-12-19 08:26 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-search-suggest) · Target: `worktree:p2-search-suggest`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P2-03 (Typo-tolerant English + Bangla + Banglish search & typeahead /api/search/suggest) on branch feat/p2-search-suggest:
+>
+> 1. Create pure helper module app/src/lib/search-normalize.ts:
+>    - Export normalizeSearchQuery(raw: string): { normalized: string; expandedTerms: string[] }
+>    - Map common Banglish / transliteration & typo variants to canonical English/Bangla craft terms (e.g., shari/sari/sharee -> saree, jamdani/jamdanee -> jamdani, kansha/kasha/kansa -> kansa, nakshi/nokshi/naksha -> nakshi, kantha/katha -> kantha, teracota/terracota/mati -> terracotta, panjabi/punjabi -> panjabi, tangail/tangile -> tangail, rajshahi -> rajshahi, sylhet/sylheti -> sylhet, cha/tea -> tea, honey/modhu -> honey, pottery/mitti -> pottery, leather/chamra -> leather, brass/pitol -> brass, muslin/moslin -> muslin, jewelry/goyna -> jewelry).
+>    - Export scoreProductSearchMatch(query: string, item: { titleEn: string; titleBn: string; categoryNameEn?: string; categoryNameBn?: string; district?: string; slug?: string }): number for fast ranking + trigram/bigram fuzzy fallback when exact substring misses.
+>
+> 2. Create API route app/src/app/api/search/suggest/route.ts:
+>    - GET ?q=...&limit=8: rate-limited via consumeRateLimit, Zod-validated query (1..80 chars).
+>    - Query active approved products (via public catalog queries in app/src/modules/catalog/queries.ts) + rank with scoreProductSearchMatch, returning { suggestions: Array<{ id, slug, titleEn, titleBn, pricePaisa, heroUrl, categorySlug, sellerName }>, normalizedQuery }.
+>    - Strict TypeScript, zero any, no PII.
+>
+> 3. Wire typeahead + Banglish normalization into app/src/components/ShopCatalog.tsx (without breaking existing SSR/filters):
+>    - Use scoreProductSearchMatch in client filtering so Banglish/typo queries like "shari", "nokshi", "teracota", "kansha" match products cleanly.
+>    - Add an accessible typeahead dropdown on the ShopCatalog search input (keyboard Escape / click-outside closes, clicking suggestion navigates to /products/[slug], debounced fetch to /api/search/suggest?q=..., CSS tokens only, zero raw hex colors).
+>
+> 4. Add unit tests in app/src/lib/__tests__/search-normalize.test.ts covering Banglish synonyms, typos, Bangla queries, and ranking.
+>
+> 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-237 · 2026-12-19 08:26 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Verifier + Bug Finder) on `feat/p2-search-suggest` (`git diff main...HEAD`).
+> Inspect `app/src/lib/search-normalize.ts`, `app/src/app/api/search/suggest/route.ts`, `app/src/components/ShopCatalog.tsx`, and `app/src/lib/__tests__/search-normalize.test.ts`.
+> Verify:
+> 1. `/api/search/suggest/route.ts`: rate limiting (`consumeRateLimit`), Zod validation, no PII/private data leakage, safe error handling, proper cache/response headers, and `getFeaturedStorefrontProducts` behavior (e.g., does it return all 108 products or only 12 featured?).
+> 2. `search-normalize.ts`: ReDoS safety, Unicode/Bangla handling, fuzzy matching performance/accuracy.
+> 3. `ShopCatalog.tsx`: accessibility (`combobox`/`listbox`, keyboard nav, Escape, click-outside), XSS/DOM safety, CSS tokens only (zero raw hex), no broken SSR/hydration.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings with file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-238 · 2026-12-19 08:28 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 0e4ed240) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: FAIL — 0 P0, 2 P1 (search accuracy pollution + CPU/DB amplification), 7 P2 (a11y/UX/defense-in-depth notes)
+>
+> Clean-session Senior Security & Code Quality Audit on `feat/p2-search-suggest` (`git diff main...HEAD`).
+>
+> ---
+>
+> ### P0 Findings (0)
+> None. Security fundamentals are solid:
+> - `/api/search/suggest/route.ts` enforces `consumeRateLimit("search:suggest:ip:<ip>", 60, 60)` using validated `extractClientIp(request)` (`net.isIP()`, platform-gated headers), returns `429` with `Retry-After` + `Cache-Control: no-store`.
+> - Zod validates `q` (`trim().min(1).max(80)`) and `limit` (`coerce.number().int().min(1).max(20).default(8)`).
+> - Zero PII / private data leakage: `getFeaturedStorefrontProducts()` & `getFeaturedStorefrontCategories()` use the read-only `haat_anon` RLS pool (`asAnon`), enforced by `products_read`, `sellers_read`, `categories_read_all`, `variants_read`, `inventory_read`, `images_read` (`0001_rls.sql`, `0006_rbac_multi_roles_and_staff.sql`). Does **not** select `minNegotiablePricePaisa`, owner IDs, email, phone, or addresses. Response strictly projects `{ id, slug, titleEn, titleBn, pricePaisa, heroUrl, categorySlug, sellerName }` (`makerEn`).
+> - ReDoS-safe: all regexes in `search-normalize.ts` (`lines 211, 212, 241, 247`) are simple character classes with zero nested quantifiers/backtracking.
+> - XSS / DOM-safe: zero `dangerouslySetInnerHTML`/`innerHTML` in `ShopCatalog.tsx`. `product_images.url` is allowlisted to `/assets/products/*.webp` (`seller-product-schema.ts:233-234`) and `slug` is restricted to `[a-z0-9-]` (`slugifyProductTitle`).
+> - Design tokens: zero raw `#hex` colors in `ShopCatalog.tsx` (uses CSS tokens only).
+> - SSR/hydration: safe (`"use client"`, closed dropdown on initial render, `shop/page.tsx` has `export const dynamic = "force-dynamic"`).
+>
+> ---
+>
+> ### P1 Findings (2)
+>
+> #### P1-1 — Severe false-positive search pollution in `scoreProductSearchMatch` & `canonicalizeToken`
+> - **Files:** `app/src/lib/search-normalize.ts:279-290`, `401-411`
+> - **Empirical results** (run via read-only `npx tsx -e` against all `ALL_DEMO_PRODUCTS` = 108 items):
+>   - **`"kansa"` / `"কাঁসা"` / `"কাসা"` → 84 / 108 products (78% of catalog!)**: `similarity >= 0.45` (`line 403`) on bigram/trigram Dice similarity matches unrelated items like *Terracotta Festival Diya Set*, *Dhamrai Hammered Brass Jhumka Earrings*, and *Engraved Pital Bridal Tikka* via `district: "Dhamrai, Dhaka ধামরাই, ঢাকা"` at score `7.56` (`24 * 0.45 * 0.7`).
+>   - **`"tea"` / `"cha"` / `"চা"` → 46 / 108 products (43% of catalog!)**: unanchored substring check `variant.length >= 2 && field.text.includes(variant)` (`line 409`) matches `"cha"` inside `"Jhikargacha"` (`district: "Jhikargacha, Jashore"`), pulling in unrelated Jute Cushion Covers & Nakshi Kantha items (score `18.24`).
+>   - **`"wood"` → 22 / 108 products**: ranks *Traditional Kansa Nath Nose Pin* #1 (score `42`) and pulls in Nakshi Kantha items.
+>   - **`"cane"` → 24 / 108 products**: ranks *Brass Rose Water Sprinkler (Attar)* #2 (score `42`).
+>   - **`"indigo"` → 5 hits incl. *Cold-Pressed Satkhira Mustard Oil (1L)* (score `31.5`)** (Dice similarity of `"nil"` vs `"oil"` = `0.50 >= 0.45`).
+>   - **`"mango"` → 3 hits incl. *Hand-Beaten Kansa Bala Bangles* (score `31.5`)**.
+>   - **Over-aggressive alias Levenshtein (`lines 279-290`, `maxDistance = 1` for len ≥ 4)**: `"chat"` canonicalizes to `"tea"` (46 hits, dist 1 from `"chai"`); `"bath"` canonicalizes to `"wood"` (22 hits, dist 1 from `"kath"`).
+> - **Fix:** Raise Dice threshold (e.g., `>= 0.65` and require token length `>= 4` for fuzzy matching), remove or word-boundary-anchor short substring checks (do not run `.includes()` for `variant.length < 4` Latin or short Bangla stems inside unrelated words), and tighten `canonicalizeToken` edit distance (require `length >= 5` for dist 1 and `length >= 8` for dist 2, excluding generic short aliases like `"chai"`, `"kath"`, `"chal"`, `"aam"` from fuzzy fallback). Add negative precision tests against `ALL_DEMO_PRODUCTS`.
+>
+> #### P1-2 — Redundant per-product query normalization (CPU stall) + heavy per-keystroke DB fetch
+> - **Files:** `app/src/lib/search-normalize.ts:426`, `app/src/app/api/search/suggest/route.ts:77-98`, `113-116`
+> - **Issue:**
+>   1. `scoreProductSearchMatch(query, item)` calls `normalizeSearchQuery(query)` (full tokenization + Levenshtein loop over `FUZZY_ALIAS_ENTRIES`) **once per product** instead of once per query. Benchmarked synchronously via `npx tsx -e` over 250 items with an 80-char query: **192.43 ms CPU** per single request (~11.5 s/min of Node event-loop blocking from one IP at 60 req/min).
+>   2. Every debounced keystroke executes `getFeaturedStorefrontProducts()` (3 Postgres RLS queries fetching descriptions, all `product_images`, all `product_variants`, and `inventory` for up to 250 rows) and responds with `Cache-Control: no-store`, forfeiting caching and discarding most fetched columns.
+> - **Fix:** Pre-normalize query tokens/variants once before `.map(...)` (e.g., `createSearchQueryMatcher(query)` or accept pre-normalized tokens). Add a lightweight catalog search query selecting only `{ id, slug, titleEn, titleBn, basePricePaisa, categorySlug, craftOriginEn, craftOriginBn, makerEn, heroImage }` (or cache the public catalog snapshot briefly in-memory/TTL with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 responses, keeping `no-store` on 400/429).
+>
+> ---
+>
+> ### P2 Findings / Notes (7)
+>
+> 1. **`getFeaturedStorefrontProducts` behavior confirmed (`app/src/modules/catalog/queries.ts:65`):** Returns up to **250** active products from approved sellers (NOT 12 featured). Currently covers all **108** seeded/demo products (`ALL_DEMO_PRODUCTS.length === 108`). However, it will silently truncate once catalog > 250 products, and `getFeaturedStorefrontCategories()` (`queries.ts:436-453`) hardcodes `.limit(8)` and drops any DB category slugs not present in `DEMO_CATEGORIES`.
+> 2. **Dropdown auto-opens on initial `?q=` mount (`app/src/components/ShopCatalog.tsx:124-162`):** Loading `/shop?q=jamdani` triggers the suggest fetch on mount and pops open the listbox before the user focuses the input. Track focus/user-input state.
+> 3. **Missing `onBlur` close (`app/src/components/ShopCatalog.tsx:363-384`):** Keyboard users tabbing out of the search input leave the listbox open (only `Escape` and `mousedown`/`touchstart` outside close it).
+> 4. **Minor ARIA polish (`app/src/components/ShopCatalog.tsx:369-374, 399, 405-417`):**
+>    - `aria-controls="shop-search-suggestions"` references a missing DOM ID when collapsed — set conditionally when open.
+>    - Guard `aria-activedescendant` with `suggestionsOpen && activeSuggestionIndex >= 0 && suggestions[activeSuggestionIndex]`.
+>    - Prefer `<li role="option">` rather than overriding `<button type="button">` with `role="option"`.
+>    - Move inline `aria-label` (`line 399`) into `messages/{en,bn}.json`.
+> 5. **No `maxLength={80}` / slice on suggest fetch (`app/src/components/ShopCatalog.tsx:142, 363`):** Queries > 80 chars trigger HTTP 400s from `/api/search/suggest` on each keystroke (silently closes dropdown).
+> 6. **Bangla locale seller name (`app/src/app/api/search/suggest/route.ts:110`, `ShopCatalog.tsx:431`):** Suggest API returns `makerEn` only, so `bn` locale displays English workshop names.
+> 7. **Minor defensive/error handling:**
+>    - `ShopCatalog.tsx:61-65`: `parseSuggestionsPayload` checks `typeof item.pricePaisa !== "number"` without `Number.isFinite(...)` and does not verify `heroUrl` starts with `/` (low risk while allowlisted server-side).
+>    - `ShopCatalog.tsx:483-488`: empty-state clear button duplicates `clearSearch()` logic partially.
+>    - `route.ts`: no top-level `try/catch` around `new URL(request.url)` / handler; DB failures in non-`SKIP_ENV_VALIDATION` mode return HTTP 200 `{ suggestions: [] }` via `queries.ts:158` instead of 503; `rate-limit.ts:63` fails closed (429) if Postgres is unreachable (safe, affects offline demo mode if DB is down).
+>
+> ### Verification Details
+> - **Bangla Unicode normalization (PASS):** Verified via `npx tsx -e` that precomposed `"শাড়ি"` (`U+09DC`) and decomposed `"শাড়ি"` (`U+09A1 U+09BC`) both normalize to `"saree"` and match the exact same 22 items; `"কাসা"` and `"কাঁসা"` both normalize to `"kansa"`.
+> - **Unit test run note:** `npx vitest run src/lib/__tests__/search-normalize.test.ts` failed to start inside this read-only subagent sandbox with `EROFS` writing `app/node_modules/.vite-temp/...`. Please run `pnpm test:run`, `pnpm typecheck`, and `pnpm lint` in the parent/writable shell after applying fixes.
+> - **No files modified.**
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-239 · 2026-12-19 09:02 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-search-suggest-r2) · Target: `worktree:p2-search-suggest-r2`
+
+**Delegated Prompt (verbatim):**
+
+> app/src/lib/search-normalize.ts is ALREADY fixed with createSearchQueryMatcher and tightened P1-1 thresholds. Do NOT modify search-normalize.ts unless a test fails. Complete only these 4 remaining edits:
+>
+> 1. app/src/modules/catalog/queries.ts: add lightweight `getPublicSearchIndex()` using `asAnon` returning only `{ id, slug, titleEn, titleBn, basePricePaisa, categorySlug, categoryNameEn, categoryNameBn, craftOriginEn, craftOriginBn, makerEn, heroUrl }` for active products of approved sellers (no variants, no inventory, no descriptions, no full images list). Fallback cleanly to demo catalog in isolated demo mode when DB fails or is skipped, matching existing queries.ts style.
+>
+> 2. app/src/app/api/search/suggest/route.ts: switch to `getPublicSearchIndex()` + `createSearchQueryMatcher(parsed.data.q)`. Set `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 OK responses (keep `no-store` on 400/429/500). Wrap handler in top-level try/catch returning 500 JSON on unexpected errors.
+>
+> 3. app/src/components/ShopCatalog.tsx:
+>    - Use `useMemo(() => createSearchQueryMatcher(searchQuery), [searchQuery])` for client filtering instead of calling `scoreProductSearchMatch` per item.
+>    - Track focus/interaction state so initial `?q=` mount does not auto-open the typeahead dropdown until the user focuses/types.
+>    - Close suggestions on blur (check `relatedTarget` inside wrapper so clicking a suggestion still works).
+>    - Set `aria-controls="shop-search-suggestions"` only when open, guard `aria-activedescendant`, and add `maxLength={80}` on the search input.
+>
+> 4. app/src/lib/__tests__/search-normalize.test.ts: add negative precision tests against `ALL_DEMO_PRODUCTS` (from `demo-catalog-expanded.ts`): `"kansa"` returns < 25 items, `"tea"`/`"cha"` does NOT match Nakshi Kantha / Jhikargacha, `"indigo"` does NOT match Mustard Oil, `"mango"` does NOT match Kansa Bala, `"chat"` does NOT match `"tea"`.
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-240 · 2026-12-19 09:03 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 R2 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session R2 Senior Security & Code Quality Audit (Verifier + Bug Finder) on branch `feat/p2-search-suggest` (`git diff main...HEAD`).
+> Focus on verifying that BOTH previous P1s are completely resolved with zero new P0/P1 regressions:
+> 1. P1-1 (Search precision pollution): `app/src/lib/search-normalize.ts` — Dice threshold >= 0.68, word-boundary exact-only matching for tokens < 4 chars, tightened Levenshtein edit distances (>= 5 for dist 1, >= 8 for dist 2), and `app/src/lib/__tests__/search-normalize.test.ts` negative precision tests.
+> 2. P1-2 (CPU/DB amplification): `createSearchQueryMatcher` pre-normalizing query once per request/keystroke (used in `route.ts` and `ShopCatalog.tsx`), lightweight `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts`, `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 OK (no-store on errors), top-level try/catch in `route.ts`.
+> 3. P2 polish: `ShopCatalog.tsx` (`hasInteracted` focus gate, blur close with relatedTarget check, `aria-controls` only when open, guarded `aria-activedescendant`, `maxLength={80}`).
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact remaining P0/P1 findings with file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-241 · 2026-12-19 09:05 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from c971469f) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: BLOCKED (0 P0, 2 P1, 4 P2, 3 P3)
+> VERIFIER: BLOCKED | BUG_FINDER: 0 P0, 2 P1, 4 P2, 3 P3
+>
+> Clean-session R2 Senior Security & Code Quality Audit on `feat/p2-search-suggest` (`git diff main...HEAD`, HEAD `748b664`).
+> Read-only audit — zero files modified.
+>
+> ### Static Gates & Test Status
+> - `npm run typecheck` (`tsc --noEmit`): **PASS (exit 0)**
+> - `npm run lint` (`eslint .`): **PASS (exit 0)**
+> - `npm run test:run` (`vitest run`): **NOT RUN (read-only sandbox `EROFS` writing `app/node_modules/.vite-temp/`)** — orchestrator must run `vitest run` and `next build` in a writable shell before merging.
+> - Empirical precision & CPU probes run via `npx tsx -e` against all 108 `ALL_DEMO_PRODUCTS` and a 250-item simulated DB result set.
+>
+> ### Requirement Check Summary
+> - **P1-1 (Search precision):** Core regression fixed — `FUZZY_DICE_THRESHOLD = 0.68` (`search-normalize.ts:460`), `MIN_FUZZY_TOKEN_LENGTH = 4` (`:463`), `MIN_SUBSTRING_TOKEN_LENGTH = 5` (`:470`), `MIN_EDIT_DISTANCE_TOKEN_LENGTH = 5` (`:473`), `osaDistance <= 1` guarded by `isKnownAliasClash` (`:517-521`), Bangla exact-only in `FUZZY_ALIAS_ENTRIES` (`:223`) and `scoreTokenAgainstField` (`:489`). Empirically: `kansa`/`kansha`/`kasha`/`kancha` = 19/108 (down from 83/108: 6 true kansa items + 13 in category `"Dhamrai Metal & Clay" / "ধামরাই কাঁসা ও মাটি"` matching `"কাঁসা"` in `categoryNameBn`); `tea`/`cha`/`chai`/`চা` = 8/108; `chat` = 0/108; `indigo` = 4/108; `mango` = 1/108; `saree`/`shari`/`sari` = 5/108. Residual precision leaks remain in P2 below.
+> - **P1-2 (CPU/DB amplification & caching):** `createSearchQueryMatcher` is used in both `route.ts:67` and `ShopCatalog.tsx:276`; `getPublicSearchIndex()` (`queries.ts:510-586`) projects minimal columns + `kind='hero'` images via `asAnon()` RLS pool (`limit(250)`); `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` is on 200 OK (`route.ts:10,71,107`) and `no-store` on 400/429/500 (`:43,60,118`); top-level `try/catch` is in place (`:111-120`). **Two P1s remain** below.
+> - **P2 polish (`ShopCatalog.tsx`):** Verified `hasInteracted` gate (`:123,139,214,437`), `relatedTarget` blur guard (`:219-232`), conditional `aria-controls` (`:421-425`), guarded `aria-activedescendant` (`:333-336,426-430`), and `maxLength={80}` (`:432`).
+>
+> ### Findings
+>
+> 1. **P1 — Event-loop CPU amplification via non-deduplicated tokens**
+>    - **Location:** `app/src/lib/search-normalize.ts:554-563`, `:587-600`
+>    - **Root cause:** `prepareSearchQuery` does not deduplicate or cap `query.tokens`. Repeating a canonical craft word within the allowed `maxLength=80` runs all ~15 variants × 6 fields per duplicate token per item.
+>    - **Repro (empirically measured on 250 items, matching `limit(250)`):**
+>      - `"jamdani ".repeat(10)` (79 chars): **459.31 ms** sync CPU per uncached request
+>      - `"terracotta ".repeat(7)` (76 chars): **386.82 ms**
+>      - `"nakshi ".repeat(11)` (76 chars): **359.37 ms**
+>      - `"jewelry ".repeat(10)` (79 chars): **350.14 ms**
+>      - `"leather ".repeat(10)` (79 chars): **260.14 ms**
+>      - `"shari ".repeat(13)` (77 chars): **243.01 ms**
+>      Unique cache-busting permutations (`limit=1..20`, whitespace/order variants) bypass CDN caching and can stall the Node.js event loop under the 60 req/min/IP limit.
+>    - **Minimal fix:** Deduplicate tokens (`Array.from(new Set(tokens))`) and cap unique tokens (e.g., `.slice(0, 8)`) when computing `variants` / scoring loop, while keeping `phrase` from the original token order.
+>
+> 2. **P1 — DB errors silently cached as HTTP 200 OK empty suggestions**
+>    - **Location:** `app/src/modules/catalog/queries.ts:579-585` + `app/src/app/api/search/suggest/route.ts:77,105-108`
+>    - **Root cause:** `getPublicSearchIndex()` catches DB errors and returns `{ items: [], source: "postgres_rls" }` instead of rethrowing (or signaling `error: true`). `route.ts` therefore bypasses its top-level `catch` and returns **HTTP 200** `{ suggestions: [], normalizedQuery }` with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` instead of HTTP 500 `no-store`.
+>    - **Impact:** A transient DB outage gets cached on the shared CDN as empty search results for up to 90s (30s fresh + 60s SWR).
+>    - **Minimal fix:** Let `getPublicSearchIndex()` rethrow on DB error (outside `SKIP_ENV_VALIDATION === "1"`) or return a discriminated status/error field so `route.ts` responds 500 with `Cache-Control: no-store`.
+>
+> 3. **P2 — `canonicalizeToken` Levenshtein maps unrelated English words to craft terms**
+>    - **Location:** `app/src/lib/search-normalize.ts:292-303`
+>    - **Root cause:** Edit distance (`1` for 5–7 chars, `2` for ≥8 chars) runs against all aliases ≥5 chars without clash/stopword guardrails.
+>    - **Repro (empirically verified):** `"grass"` -> `"brass"` (17 hits), `"matte"` -> `"terracotta"` via `"matti"` (33 hits), `"ether"` -> `"leather"` (14 hits), `"money"`/`"boney"` -> `"honey"` (5 hits), `"share"`/`"sharp"`/`"shark"` -> `"saree"` (5 hits), `"lottery"` -> `"pottery"` (29 hits), `"weather"`/`"feather"` -> `"leather"` (14 hits).
+>    - **Minimal fix:** Raise `MIN_FUZZY_ALIAS_LENGTH` or restrict Levenshtein in `canonicalizeToken` to `<= 1` at length `>= 6` (and `<= 2` at `>= 9`–`10`) or disallow mapping common non-craft English words / phonetic-prefix mismatches.
+>
+> 4. **P2 — Reverse-prefix match (`variant.startsWith(fieldToken)`) causes false hits**
+>    - **Location:** `app/src/lib/search-normalize.ts:504-505`
+>    - **Root cause:** Any 3-char product token matches any query starting with it.
+>    - **Repro:** `"setting"` matches 19 products (via `"set"`), `"article"` matches 1 product (via `"art"`).
+>    - **Minimal fix:** Require `fieldToken.length >= MIN_SUBSTRING_TOKEN_LENGTH` (5) or drop reverse-prefix matching for non-canonical tokens.
+>
+> 5. **P2 — `ShopCatalog` fallback bypasses P1-1 precision rules**
+>    - **Location:** `app/src/components/ShopCatalog.tsx:300-302` + `app/src/modules/catalog/demo-catalog.ts:540-543`
+>    - **Root cause:** When `searchMatcher` returns `0`, `ShopCatalog` falls back to `matchesDemoProductQuery()`, which uses unanchored `haystack.includes(token)` for `token.length >= 4` and ignores stopword normalization.
+>    - **Repro (on `ALL_DEMO_PRODUCTS`):** `"chai"` adds 4 bogus fallback hits (incl. `leather-keychain-coin-pouch-set`, `heritage-kansa-waist-chain-kamarbandh` via `"chain"`/`"keychain"`); `"kantha"` adds 25 fallback hits; `"brass"` adds 32; `"for"` and `"the"` (normalized to `""`) return 35 and 10 fallback hits respectively.
+>    - **Minimal fix:** Use word-boundary matching in `haystackContainsToken` (or drop the fallback for already-normalized tokens / stopwords).
+>
+> 6. **P2 — Empty live catalog silently serves demo products & gets cached**
+>    - **Location:** `app/src/modules/catalog/queries.ts:574-576`
+>    - **Root cause:** Unlike `getFeaturedStorefrontProducts()` (`queries.ts:152`), `getPublicSearchIndex()` returns `staticPublicSearchIndex()` whenever Postgres returns 0 rows, even outside `SKIP_ENV_VALIDATION === "1"`. `route.ts` caches that as 200 OK.
+>    - **Minimal fix:** Only return `staticPublicSearchIndex()` when `process.env.SKIP_ENV_VALIDATION === "1"` (or verify this behavior is explicitly desired for unseeded envs).
+>
+> 7. **P3 — `heroRows` Map keeps last position instead of first**
+>    - **Location:** `app/src/modules/catalog/queries.ts:560-564`
+>    - **Root cause:** `orderBy(asc(productImages.position))` followed by `new Map(heroRows.map(...))` overwrites earlier keys with later ones, picking the highest `position` if a product has multiple `kind = 'hero'` rows.
+>    - **Minimal fix:** Populate via `if (!heroUrlByProductId.has(row.productId)) heroUrlByProductId.set(...)`.
+>
+> 8. **P3 — Out-of-scope worker script change removes worktree isolation**
+>    - **Location:** `app/scripts/run-opencode-deepseek.sh:37-41`
+>    - **Root cause:** Removes `--worktree="$WORKTREE_NAME"` and executes `opencode run --auto` directly in `$REPO_ROOT`. Parallel runs can collide in the shared working tree. Confirm intentionality or split out of this branch.
+>
+> 9. **P3 — Minor UX/a11y & comment consistency notes**
+>    - `app/src/components/ShopCatalog.tsx:219-232`: Tabbing from `<input>` to the clear `X` button keeps `suggestionsOpen` true (`relatedTarget` is inside `searchBoxRef`); tabbing onward to `<select>` leaves the listbox open until pointerdown outside or `Escape`.
+>    - `app/src/components/ShopCatalog.tsx:114`: Deep-linked `?q=<80+ chars>` initializes `query` unsliced (triggers expected 400 on fetch, handled cleanly without crashing).
+>    - `app/src/lib/search-normalize.ts:488-495,531-536`: The `field.text.includes(variant)` check at `:531` sits outside `exactOnly`, so Bangla variants with UTF-16 `.length >= 5` (e.g., `"শাড়ি"`) still do substring matching despite the comment at `:487` stating Bangla variants are exact-only (helpful for Bangla inflections like `"শাড়ির"`, just tighten the comment).
+>
+> ### Verified Safe Attack Vectors
+> - **RLS & data exposure:** `getPublicSearchIndex()` uses `asAnon()` (`haat_anon` read-only pool), filters `products.status = 'active'` and `sellers.status = 'approved'`, omits `min_negotiable_price_paisa`, PII, descriptions, variants, and inventory.
+> - **SQL / XSS / SSRF / cache-leak:** Drizzle parameterized queries only; Zod bounds `q` (1–80 trimmed) and `limit` (1–20 int); client uses `encodeURIComponent`; React escapes all text; `next.config.ts` has no untrusted `remotePatterns`; response payload is user- and locale-independent (`titleEn` + `titleBn`, no session/cookie variance), so `public` shared caching does not leak private data or poison locales.
+> - **Rate limit:** `consumeRateLimit` (`route.ts:31`) is IP-bucketed (60/60s) via `extractClientIp` with `net.isIP()` validation and fails closed to 429 `no-store`.
+> - **Note on `queries.ts` index:** `product_images` has no index on `(product_id, kind)` (`app/src/db/schema.ts:180-190`), acceptable at `limit(250)` now; worth indexing later as catalog grows.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-242 · 2026-12-19 09:21 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-search-suggest-r3) · Target: `worktree:p2-search-suggest-r3`
+
+**Delegated Prompt (verbatim):**
+
+> Apply these 3 exact surgical fixes on branch feat/p2-search-suggest (do NOT touch unrelated files or create tmp files):
+>
+> 1. [P1-1: Token deduplication & cap] in app/src/lib/search-normalize.ts:
+>    - Inside `prepareSearchQuery(raw: string)`: keep `phrase` from the original token order, but deduplicate and cap the scoring tokens: `const uniqueTokens = Array.from(new Set(tokens)).slice(0, 8);` and use `uniqueTokens` for both `tokens` and `variants` (preventing repeated-word CPU amplification like `"jamdani ".repeat(10)`).
+>
+> 2. [P1-2: Rethrow DB errors + first hero position] in app/src/modules/catalog/queries.ts (inside `getPublicSearchIndex()`):
+>    - In `heroUrlByProductId`: populate with `if (!heroUrlByProductId.has(row.productId)) heroUrlByProductId.set(row.productId, row.url);` so the lowest `position` hero image wins instead of the last.
+>    - Only return `staticPublicSearchIndex()` when `process.env.SKIP_ENV_VALIDATION === "1"` (do NOT silently serve demo products on an empty live DB outside `SKIP_ENV_VALIDATION === "1"`).
+>    - In the `catch (err)` block: rethrow `err` when `process.env.SKIP_ENV_VALIDATION !== "1"` so `/api/search/suggest` returns HTTP 500 `Cache-Control: no-store` instead of caching empty 200 OK results for 90s!
+>
+> 3. [Regression test] in app/src/lib/__tests__/search-normalize.test.ts:
+>    - Add a quick test verifying `"jamdani ".repeat(10)` completes fast and produces the same match score/result as `"jamdani"`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-243 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 R3 Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Quick clean-session R3 verification audit on branch `feat/p2-search-suggest` (`git diff main...HEAD`, specifically verifying the R2 P1 fixes in commit `29bc941`):
+> 1. `app/src/lib/search-normalize.ts`: token deduplication + cap (`Array.from(new Set(tokens)).slice(0, 8)`) in `prepareSearchQuery`, keeping `phrase` from original token order.
+> 2. `app/src/modules/catalog/queries.ts`: `getPublicSearchIndex()` first-wins `heroUrlByProductId`, demo fallback gated on `SKIP_ENV_VALIDATION === "1"`, DB errors rethrown outside `SKIP_ENV_VALIDATION === "1"` so `/api/search/suggest` returns HTTP 500 `no-store`.
+> 3. `app/src/lib/__tests__/search-normalize.test.ts`: regression test for `"jamdani ".repeat(10)`.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list any remaining P0/P1 findings. Keep response concise.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-244 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from ad4e06da) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Clean-session R3 verification audit of `feat/p2-search-suggest` (`main...HEAD`, commit `29bc941`) complete.
+>
+> **VERDICT: PASS (0 P0, 0 P1)**
+>
+> ### Verified R2 P1 Fixes (`29bc941`)
+> 1. **`app/src/lib/search-normalize.ts` (`prepareSearchQuery`, L554–568):** Deduplicates and caps scoring tokens via `Array.from(new Set(tokens)).slice(0, 8)` for both `tokens` and `variants`, bounding per-item scoring loops to ≤8 unique canonical tokens while keeping `phrase: tokens.join(" ")` from the original token order. Safe for client import (no `server-only`).
+> 2. **`app/src/modules/catalog/queries.ts` (`getPublicSearchIndex`, L510–595) + `app/src/app/api/search/suggest/route.ts` (L111–121):**
+>    - `heroRows` ordered by `asc(productImages.position)` and populated with `if (!heroUrlByProductId.has(row.productId))` so the lowest-position hero wins.
+>    - `staticPublicSearchIndex()` only returned when `process.env.SKIP_ENV_VALIDATION === "1"`; empty live DB returns `{ items: [], source: "postgres_rls" }`.
+>    - `catch (err)` rethrows when `process.env.SKIP_ENV_VALIDATION !== "1"`; `GET` in `route.ts` catches it and returns HTTP `500` with `Cache-Control: no-store` (preventing 90s caching of empty 200 OK results).
+> 3. **`app/src/lib/__tests__/search-normalize.test.ts` (L227–283):** Regression test `"caps repeated query words: 'jamdani ' x10 scores fast like 'jamdani'"` checks absolute + relative runtime (`<500ms`, `<1.3x` single-word after warmup), match-set parity (`score > 0`) on `ALL_DEMO_PRODUCTS`, and exact score parity on `slugOnly`.
+>
+> ### Non-blocking P2/Nits
+> - `app/src/modules/catalog/queries.ts:582`: `if (items.length === 0 && process.env.SKIP_ENV_VALIDATION === "1")` is unreachable dead code because L514 already returns when `SKIP_ENV_VALIDATION === "1"`.
+> - `app/src/modules/catalog/queries.ts:560`: `orderBy(asc(productImages.position))` has no secondary tie-breaker (e.g. `productImages.id`) if two hero rows share the same `position`.
+> - `app/src/lib/search-normalize.ts:555`: `normalizeSearchQuery(raw)` still runs `canonicalizeToken` on duplicate raw tokens before deduplication (negligible since it executes once per query, capped at 80 chars in `route.ts`).
+> - `app/src/lib/__tests__/search-normalize.test.ts:257`: relative timing check (`repeatedMs < singleMs * 1.3`) can be mildly flaky under CPU load; test also only exercises duplicate collapsing, not the 8-distinct-token cap.
+>
+> _(Read-only audit; test suite not re-run in this session—`P-117` logs record lint/typecheck/check:no-hex/134 passed, 8 skipped.)_
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-245 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from ad4e06da) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The Stop hook blocked termination due to the pre-existing uncommitted prompt-log files already present at session start (`docs/prompts/SUBAGENT_PROMPTS_LOG.md` and `docs/prompts/by-category/{README,antigravity,cline,opencode,qwen-colab}.md`). As a read-only subagent, I made zero file changes and cannot run `git commit`; leaving them for the orchestrator to commit.
+
+**Dispatch Status:** `dispatched`

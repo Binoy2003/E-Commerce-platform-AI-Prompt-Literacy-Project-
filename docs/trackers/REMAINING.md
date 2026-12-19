@@ -14,24 +14,24 @@
 | 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
 | 1.7 Phase 1.7 — RLS/API Security Hardening (`P-071`) | **[x] DONE** | ✅ Completed |
-| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
+| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **9** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 (P3-03 Seller Inventory DONE; remaining: Multi-variant ManualProductPanel, DB cart sync, /admin staff assignment) |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **66** | |
+| **TOTAL REMAINING** | **65** | |
 
 | Category | Remaining Items | Blocking? |
 |---|---|---|
 | 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
 | 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
-| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **10** | Depends on Phase 1.5 visual approval |
+| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **9** | Depends on Phase 1.5 visual approval |
 | 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **62** | |
+| **TOTAL REMAINING** | **61** | |
 
 ---
 
@@ -59,13 +59,12 @@
 
 ---
 
-## ⬜ 2. Phase 2 — Core Commerce (Bangladesh Market) Not Done Yet (10 items)
+## ⬜ 2. Phase 2 — Core Commerce (Bangladesh Market) Not Done Yet (9 items)
 
 *Target parallel branches: `feat/p2-bd-catalog-search`, `feat/p2-cart-checkout-bd`, `feat/p2-orders-reviews`*
 
 - [ ] **P2-01** (`02-builder-lite` + `image` skill): Build BD seed dataset — 5 categories, ~25 bilingual subcategories, 12 Bangladeshi maker/brand sellers, ~300 products (Tangail/Jamdani/Nakshi Kantha/Sylhet Tea/Sundarbans Honey/etc.) with variants, stock, and compressed AVIF/WebP demo photos.
 - [ ] **P2-02** (`03-builder-fullstack` + `04-ui-craftsman`): Build Category tree pages (SSR/ISR with `revalidateTag`) `[FR-CAT-01]` and URL-persisted multi-facet filters (category, BDT price range, rating, seller, in-stock, sort) `[FR-CAT-02]`.
-- [ ] **P2-03** (`03-builder-fullstack`): Implement typo-tolerant English + Bangla + Banglish search (Postgres FTS + `pg_trgm` + Banglish synonym/transliteration normalization) & typeahead `/api/search/suggest` `[FR-CAT-03]`.
 - [ ] **P2-04** (`04-ui-craftsman`): Build Product Detail Page (zoomable gallery, variant chips, BD delivery zone ETA widget, Verified BD Maker card, Open-Box COD badge, reviews, JSON-LD `Product`/`Offer`/`AggregateRating`) `[FR-CAT-05]`.
 - [ ] **P2-05** (`03-builder-fullstack`): Build Shopping Cart — guest cookie cart + login merge with stock clamping `[FR-CART-01]`, stock-bounded optimistic stepper `[FR-CART-02]`, interactive BD Zone selector with transparent per-seller shipping + per-seller `৳2,500` free-shipping progress bar + 50% second-seller shipping discount `[FR-CART-03, FR-CART-04, DEC-001]`.
 - [ ] **P2-06** (`03-builder-fullstack` + `04-ui-craftsman`): Build ≤ 3-step single-page Checkout + Guest Checkout with BD address & phone validation `[FR-PAY-01, NFR-UX-04]`.

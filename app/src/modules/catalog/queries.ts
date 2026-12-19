@@ -458,3 +458,138 @@ export async function getFeaturedStorefrontCategories(): Promise<{
     return { categories: DEMO_CATEGORIES, source: "static_fallback" };
   }
 }
+
+/** Minimal catalog projection rendered by the search typeahead. */
+export interface PublicSearchIndexEntry {
+  id: string;
+  slug: string;
+  titleEn: string;
+  titleBn: string;
+  basePricePaisa: number;
+  categorySlug: string;
+  categoryNameEn: string;
+  categoryNameBn: string;
+  craftOriginEn: string;
+  craftOriginBn: string;
+  makerEn: string;
+  heroUrl: string;
+}
+
+const DEFAULT_HERO_URL = "/assets/products/jamdani-saree-hero.webp";
+
+function staticPublicSearchIndex(): PublicSearchIndexEntry[] {
+  const categoryBySlug = new Map(DEMO_CATEGORIES.map((c) => [c.slug, c]));
+  return ALL_DEMO_PRODUCTS.map((product) => {
+    const category = categoryBySlug.get(product.categorySlug);
+    return {
+      id: product.id,
+      slug: product.slug,
+      titleEn: product.titleEn,
+      titleBn: product.titleBn,
+      basePricePaisa: product.pricePaisa,
+      categorySlug: product.categorySlug,
+      categoryNameEn:
+        category?.nameEn ?? product.categorySlug.replace(/-/g, " "),
+      categoryNameBn: category?.nameBn ?? "",
+      craftOriginEn: product.craftOriginEn,
+      craftOriginBn: product.craftOriginBn,
+      makerEn: product.makerEn,
+      heroUrl: product.heroImage || DEFAULT_HERO_URL,
+    };
+  });
+}
+
+/**
+ * Lightweight public catalog search index (P1-2) for `/api/search/suggest`.
+ *
+ * Selects only the columns the typeahead renders through the read-only
+ * `haat_anon` RLS pool (ADR-008) — no variants, no inventory, no descriptions
+ * and only the single `hero` image row instead of the whole `product_images`
+ * set — so the suggestion endpoint stays cheap enough to cache.
+ */
+export async function getPublicSearchIndex(): Promise<{
+  items: PublicSearchIndexEntry[];
+  source: "postgres_rls" | "static_fallback";
+}> {
+  if (process.env.SKIP_ENV_VALIDATION === "1") {
+    return { items: staticPublicSearchIndex(), source: "static_fallback" };
+  }
+
+  try {
+    const items = await asAnon(async (tx) => {
+      const rows = await tx
+        .select({
+          id: products.id,
+          slug: products.slug,
+          titleEn: products.titleEn,
+          titleBn: products.titleBn,
+          basePricePaisa: products.basePricePaisa,
+          categorySlug: categories.slug,
+          categoryNameEn: categories.nameEn,
+          categoryNameBn: categories.nameBn,
+          craftOriginEn: products.craftOriginEn,
+          craftOriginBn: products.craftOriginBn,
+          makerEn: sellers.name,
+        })
+        .from(products)
+        .innerJoin(sellers, eq(sellers.id, products.sellerId))
+        .innerJoin(categories, eq(categories.id, products.categoryId))
+        .where(
+          and(eq(products.status, "active"), eq(sellers.status, "approved"))
+        )
+        .orderBy(desc(products.isFeatured), desc(products.createdAt))
+        .limit(250);
+
+      if (rows.length === 0) return [];
+
+      const heroRows = await tx
+        .select({
+          productId: productImages.productId,
+          url: productImages.url,
+        })
+        .from(productImages)
+        .where(
+          and(
+            inArray(
+              productImages.productId,
+              rows.map((row) => row.id)
+            ),
+            eq(productImages.kind, "hero")
+          )
+        )
+        .orderBy(asc(productImages.position));
+
+      const heroUrlByProductId = new Map<string, string>();
+      for (const row of heroRows) {
+        // heroRows is ordered by ascending `position`, so the first row wins:
+        // the lowest-position hero image must not be overwritten by a later one.
+        if (!heroUrlByProductId.has(row.productId)) {
+          heroUrlByProductId.set(row.productId, row.url);
+        }
+      }
+
+      return rows.map(
+        (row): PublicSearchIndexEntry => ({
+          ...row,
+          heroUrl: heroUrlByProductId.get(row.id) ?? DEFAULT_HERO_URL,
+        })
+      );
+    });
+
+    // Only SKIP_ENV_VALIDATION === "1" may serve the static demo index — an
+    // empty live DB must stay an empty live result instead of silently
+    // serving demo products that route.ts would cache for 90s (P1-2).
+    if (items.length === 0 && process.env.SKIP_ENV_VALIDATION === "1") {
+      return { items: staticPublicSearchIndex(), source: "static_fallback" };
+    }
+
+    return { items, source: "postgres_rls" };
+  } catch (err) {
+    console.error("[catalog/queries] Failed to query public search index:", err);
+    // A live DB failure must propagate so /api/search/suggest answers
+    // HTTP 500 Cache-Control: no-store instead of caching empty 200 OK
+    // suggestions for 90s (30s fresh + 60s stale-while-revalidate).
+    if (process.env.SKIP_ENV_VALIDATION !== "1") throw err;
+    return { items: staticPublicSearchIndex(), source: "static_fallback" };
+  }
+}
