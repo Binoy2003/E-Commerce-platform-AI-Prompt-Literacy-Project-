@@ -1730,3 +1730,13 @@
 > Fix where my geminitokens are burning relentlessly, which can be fixed without losing any performance or any details of the work.
 
 **Outcome:** Eliminated two major token leaks with zero detail loss: (1) trimmed `session-start.py` auto-injection from ~7.5 KB to ~0.5 KB (-92% per session/subagent), keeping full docs on disk; (2) changed `run-opencode-deepseek.sh` and `run-opencode-qwen-colab.sh` to save full logs to `/tmp/` and print only the last 30 summary lines (-95% stdout token burn).
+
+---
+
+### P-142 · 2026-12-19 14:52 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use Elephant Gold model in this project.
+
+**Outcome:** Identified "Elephant Gold" as Google's official **Elephant-Goldfish Model (EGM)** workflow plugin (`antigravity-plugins-official/plugin/egm`), not standalone model weights. Surfaced the plugin card for one-click install and noted we can apply its Elephant (context-rich design/plan) + Goldfish (clean-slate stateless review) workflow right away alongside our existing Bifrost DeepSeek builders.

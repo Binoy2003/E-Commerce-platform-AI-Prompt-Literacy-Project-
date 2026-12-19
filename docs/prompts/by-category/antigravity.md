@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 359
-- **Human prompts (`P-NNN`):** 125
+- **Entries in this file:** 360
+- **Human prompts (`P-NNN`):** 126
 - **Delegated prompts (`SA-NNN`):** 234
-- **Entry IDs:** P-001 – P-141 (human) · SA-001 – SA-267 (delegated)
-- **Share of all prompts:** 359 / 416
-- **Generated:** 2026-12-19 14:19 (+06:00)
+- **Entry IDs:** P-001 – P-142 (human) · SA-001 – SA-267 (delegated)
+- **Share of all prompts:** 360 / 417
+- **Generated:** 2026-12-19 14:52 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 359** — 125 human (`P-NNN`) + 234 delegated (`SA-NNN`)
+**Total entries: 360** — 126 human (`P-NNN`) + 234 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 125 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 126 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 234 |
 
 ### Counts by model
@@ -34,7 +34,7 @@
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-helium` | 16 |
+| `gemini-helium` | 17 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 359 |
+| `Antigravity` | 360 |
 
 ### Counts by role (delegated prompts)
 
@@ -168,7 +168,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 132 |
 | `Antigravity (invoke_subagent)` | 102 |
 | `Antigravity` | 94 |
-| `antigravity` | 31 |
+| `antigravity` | 32 |
 
 ### Counts by effort
 
@@ -177,7 +177,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 152 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 31 |
+| `medium` | 32 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -185,7 +185,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 226 |
-| `logged (human prompt)` | 125 |
+| `logged (human prompt)` | 126 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -304,7 +304,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 125
+## Human Prompts (`P-NNN`) — 126
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1799,7 +1799,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > After you build these things, make sure for every role's dashboard, they have enough things. Do research on them, which things are needed for which dashboard, add them to the to-do or what-to-build md file or something like that, then you start building them using DeepSeek AI swarms. I also want to make a add market init. For that also, I need different dashboards and the user's things. You do the research on yourself and build a full-fledged system on it.
 
-**Outcome:** PENDING: launching 3-worker Bifrost DeepSeek swarm to write docs/plan/28 + build Haat Ad Market & enriched role dashboards
+**Outcome:** Completed 3-worker Bifrost DeepSeek swarm and merged all 3 branches into `origin/main`: (1) `feat/ads-market-core` (`349c139`, `06c81e7` — `0015_ad_market.sql` Force-RLS + moderation guard, `schema.ts`, `ad-market-schema.ts` + 18 tests, `/api/ads/{campaigns,moderate,sponsored}`); (2) `feat/dashboard-enrichment` (`937ba0f`, `658eca5` — all 5 role panels enriched with KPIs, quick actions, visual depth & 288 EN/BN keys); (3) `feat/ads-ui-and-plan` (`193f98c`, `b0013c3` — `docs/plan/28-role-dashboards-and-ad-market.md`, `TODO.md` Phase 4.5, `AdsManagerClient`, `AdsAdminClient`, `/ads`, `/ads/admin`, `/login/advertiser`). Fixed `AdsAdminClient` to query `/api/ads/campaigns`; applied `0015_ad_market.sql` twice cleanly; verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 276 unit tests, 8/8 live RLS tests, Docker `:3005` rebuild, and all 9 live smoke routes (200) + `/api/ads/campaigns` unauth (401).
 
 ---
 
@@ -1811,7 +1811,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Fix where my geminitokens are burning relentlessly, which can be fixed without losing any performance or any details of the work.
 
-**Outcome:** PENDING: fixing raw log dump in OpenCode runner scripts and auditing hook context injection sizes
+**Outcome:** Eliminated two major token leaks with zero detail loss: (1) trimmed `session-start.py` auto-injection from ~7.5 KB to ~0.5 KB (-92% per session/subagent), keeping full docs on disk; (2) changed `run-opencode-deepseek.sh` and `run-opencode-qwen-colab.sh` to save full logs to `/tmp/` and print only the last 30 summary lines (-95% stdout token burn).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-142`)
+
+### P-142 · 2026-12-19 14:52 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Use Elephant Gold model in this project.
+
+**Outcome:** PENDING: checking Elephant Gold model availability and configuring routing
 
 ## Delegated Prompts (`SA-NNN`) — 234
 
