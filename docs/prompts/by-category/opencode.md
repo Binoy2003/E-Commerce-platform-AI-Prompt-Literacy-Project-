@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 33
-- **Human prompts (`P-NNN`):** 12
+- **Entries in this file:** 34
+- **Human prompts (`P-NNN`):** 13
 - **Delegated prompts (`SA-NNN`):** 21
-- **Entry IDs:** P-109 – P-130 (human) · SA-128 – SA-268 (delegated)
-- **Share of all prompts:** 33 / 400
-- **Generated:** 2026-12-19 12:22 (+06:00)
+- **Entry IDs:** P-109 – P-131 (human) · SA-128 – SA-268 (delegated)
+- **Share of all prompts:** 34 / 401
+- **Generated:** 2026-12-19 12:32 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 33** — 12 human (`P-NNN`) + 21 delegated (`SA-NNN`)
+**Total entries: 34** — 13 human (`P-NNN`) + 21 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 12 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 13 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 21 |
 
 ### Counts by model
@@ -35,6 +35,7 @@
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `deepseek-v4.1-flash-free` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
+| `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 1 |
 | `deepseek-v4.1-flash-1214-free` | 1 |
 | `deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 | `opencode/hy4-flash-free` | 1 |
@@ -44,21 +45,21 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 33 |
+| `OpenCode` | 34 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode` | 12 |
+| `OpenCode` | 13 |
 | `OpenCode CLI (opencode v2.6.4)` | 5 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 32 |
+| `Default` | 33 |
 | `High` | 1 |
 
 ### Counts by status
@@ -66,10 +67,10 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 17 |
-| `logged (human prompt)` | 12 |
+| `logged (human prompt)` | 13 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 12
+## Human Prompts (`P-NNN`) — 13
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -426,6 +427,35 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-reviews-wishlist`.
 
 **Outcome:** Built P2-09 on `feat/p2-reviews-wishlist`: pure Zod schemas + 11 unit tests, `0012_reviews.sql` (reviews table, forced RLS, verified-buyer/display-name helpers; reused existing `wishlist_items` policies), `/api/wishlist` + `/api/reviews` routes, and token-only wishlist heart + reviews UI with EN/BN keys. Gates: `lint` ✅ `typecheck` ✅ `check:no-hex` ✅ `test:run` 177 passed / 8 skipped ✅.
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-131`)
+
+### P-131 · 2026-12-19 12:24 (+06:00) · Harness: `OpenCode` · Model: `DeepSeek V4.1 Flash 1214 Free (Bifrost)` · Effort: `Default` · Session `ses_d73070826ffeJaefEsy1GsuSOa`
+
+**Prompt (verbatim):**
+
+> Implement P3-04 (Seller Order Queue — view seller shipments, pick BD courier, enter tracking number, advance shipment status) on branch feat/p3-seller-orders (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts` (`shipments`, `orders`), `app/src/db/migrations/0008_rls_security_hardening.sql` (`shipments_update_seller`), `app/src/modules/rbac/queries.ts` (`getSellerDashboard`), and `app/src/components/panels/SellerPanel.tsx`.
+>
+> 2. Pure Zod schema in `app/src/lib/seller-order-schema.ts`:
+>    - Export `BD_COURIERS = ["pathao", "steadfast", "redx", "sundarban", "ecourier", "haat_express"] as const`.
+>    - Export `updateShipmentStatusSchema` (`{ shipmentId: z.string().uuid(), status: z.enum(["pending", "packed", "shipped", "delivered", "cancelled"]), courier: z.enum(BD_COURIERS).optional(), trackingNumber: z.string().trim().min(3).max(64).optional() }.strict()`).
+>    - Export `isAllowedShipmentTransition(from: string, to: string): boolean` enforcing valid state machine transitions (`pending -> packed|cancelled`, `packed -> shipped|cancelled`, `shipped -> delivered`, `delivered -> none`, `cancelled -> none`).
+>    - Add unit tests in `app/src/lib/__tests__/seller-order-schema.test.ts` covering valid/invalid transitions, courier enum, tracking number bounds, and `.strict()`.
+>
+> 3. API route `app/src/app/api/seller/shipments/route.ts`:
+>    - `POST`: `assertSameOriginJson`, `auth()` required (`seller` or `admin` — verify live `profiles.role` inside `asUser()` tx), rate-limited via `consumeRateLimit`, Zod-validates `updateShipmentStatusSchema`.
+>    - Inside `asUser()` tx: select shipment locked with `.for("update")`; verify ownership (for `seller`, owning approved seller); verify `isAllowedShipmentTransition(current.status, parsed.status)` (return `409` if invalid); require `courier` & `trackingNumber` when advancing to `"shipped"` (return `400` if missing); update `shipments` row (status, courier, trackingNumber); return updated shipment with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code`.
+>
+> 4. UI wiring in `app/src/components/panels/SellerPanel.tsx` (+ `en.json` / `bn.json` keys):
+>    - Add a clean token-styled **Seller Order Queue** controls inside the existing shipments section so sellers/admins can select a BD courier, enter a tracking number, and click action buttons to advance valid states (`Pack`, `Ship`, `Mark Delivered`, `Cancel`), updating state immediately and calling `router.refresh()`. Show clear inline success/danger banners. Zero raw hex colors.
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-seller-orders`.
+
+**Outcome:** Implemented P3-04 on `feat/p3-seller-orders`: `seller-order-schema.ts` + 13 unit tests, `0013_seller_order_queue_packed.sql` (adds `packed` status), `POST /api/seller/shipments` with RLS ownership/transition checks + rate limiting, and Seller Order Queue UI wired into `SellerPanel.tsx` with EN/BN keys and `router.refresh()`. Gates: `lint` ✅ `typecheck` ✅ `check:no-hex` ✅ `test:run` 190 passed / 8 skipped ✅.
 
 ## Delegated Prompts (`SA-NNN`) — 21
 

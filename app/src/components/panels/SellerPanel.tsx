@@ -23,7 +23,14 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
-import type { SellerDashboardData, SellerEarningsSummary, SellerInventoryDashboardData, StockMovementRow } from "@/modules/rbac/queries";
+import { BD_COURIERS, type BdCourier } from "@/lib/seller-order-schema";
+import type {
+  SellerDashboardData,
+  SellerEarningsSummary,
+  SellerInventoryDashboardData,
+  SellerShipmentRow,
+  StockMovementRow,
+} from "@/modules/rbac/queries";
 
 interface TempValues {
   onHand: number;
@@ -355,6 +362,363 @@ function StockMovementsTable({ locale, movements }: StockMovementsTableProps) {
   );
 }
 
+interface ShipmentDraft {
+  courier: BdCourier;
+  trackingNumber: string;
+}
+
+const COURIER_LABEL_KEYS: Record<BdCourier, string> = {
+  pathao: "sellerOrdersCourierPathao",
+  steadfast: "sellerOrdersCourierSteadfast",
+  redx: "sellerOrdersCourierRedx",
+  sundarban: "sellerOrdersCourierSundarban",
+  ecourier: "sellerOrdersCourierEcourier",
+  haat_express: "sellerOrdersCourierHaatExpress",
+};
+
+function isBdCourier(value: string): value is BdCourier {
+  return (BD_COURIERS as readonly string[]).includes(value);
+}
+
+function buildShipmentDraft(shipment: SellerShipmentRow): ShipmentDraft {
+  const normalized = (shipment.courier ?? "").trim().toLowerCase();
+  return {
+    courier: isBdCourier(normalized) ? normalized : "pathao",
+    trackingNumber: shipment.trackingNo ?? "",
+  };
+}
+
+function sellerOrderStatusClass(status: string): string {
+  if (status === "delivered") return "bg-success/10 text-success";
+  if (status === "shipped") return "bg-primary/10 text-primary";
+  if (status === "packed") return "bg-warning/10 text-warning";
+  if (status === "cancelled") return "bg-danger/10 text-danger";
+  return "bg-surface-warm text-ink-muted";
+}
+
+function SellerOrderQueue({
+  locale,
+  shipments: initialShipments,
+}: {
+  locale: "en" | "bn";
+  shipments: SellerShipmentRow[];
+}) {
+  const t = useTranslations("panels");
+  const router = useRouter();
+  const [shipments, setShipments] = useState<SellerShipmentRow[]>(initialShipments);
+  const [drafts, setDrafts] = useState<Record<string, ShipmentDraft>>(() =>
+    Object.fromEntries(
+      initialShipments.map((shipment) => [shipment.id, buildShipmentDraft(shipment)])
+    )
+  );
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    setShipments(initialShipments);
+    setDrafts((prev) => {
+      const next = { ...prev };
+      for (const shipment of initialShipments) {
+        if (!next[shipment.id]) {
+          next[shipment.id] = buildShipmentDraft(shipment);
+        }
+      }
+      return next;
+    });
+  }, [initialShipments]);
+
+  const statusLabel = (status: string): string => {
+    if (status === "pending") return t("sellerOrdersStatusPending");
+    if (status === "packed") return t("sellerOrdersStatusPacked");
+    if (status === "shipped") return t("sellerOrdersStatusShipped");
+    if (status === "delivered") return t("sellerOrdersStatusDelivered");
+    if (status === "cancelled") return t("sellerOrdersStatusCancelled");
+    if (status === "processing") return t("sellerOrdersStatusProcessing");
+    return status;
+  };
+
+  const draftFor = (shipment: SellerShipmentRow): ShipmentDraft =>
+    drafts[shipment.id] ?? buildShipmentDraft(shipment);
+
+  const advanceShipment = async (
+    shipment: SellerShipmentRow,
+    nextStatus: "packed" | "shipped" | "delivered" | "cancelled"
+  ) => {
+    if (busyId) return;
+    const draft = draftFor(shipment);
+    const tracking = draft.trackingNumber.trim();
+
+    if (nextStatus === "shipped" && (!draft.courier || tracking.length < 3)) {
+      setSuccessMessage(null);
+      setErrorMessage(t("sellerOrdersMissingTracking"));
+      return;
+    }
+
+    setBusyId(shipment.id);
+    setSuccessMessage(null);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch("/api/seller/shipments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          shipmentId: shipment.id,
+          status: nextStatus,
+          courier: draft.courier,
+          ...(tracking.length >= 3 ? { trackingNumber: tracking } : {}),
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        title?: string;
+        shipment?: {
+          status?: string;
+          courier?: string | null;
+          trackingNo?: string | null;
+        };
+      };
+
+      if (!res.ok || !data.shipment) {
+        setErrorMessage(data.title ?? t("sellerOrdersError"));
+        return;
+      }
+
+      const updatedStatus = data.shipment.status ?? nextStatus;
+      const updatedCourier = data.shipment.courier ?? draft.courier;
+      const updatedTrackingNo = data.shipment.trackingNo ?? shipment.trackingNo;
+
+      setShipments((prev) =>
+        prev.map((item) =>
+          item.id === shipment.id
+            ? {
+                ...item,
+                status: updatedStatus,
+                courier: updatedCourier,
+                trackingNo: updatedTrackingNo,
+              }
+            : item
+        )
+      );
+      setDrafts((prev) => ({
+        ...prev,
+        [shipment.id]: {
+          courier:
+            updatedCourier && isBdCourier(updatedCourier.toLowerCase())
+              ? (updatedCourier.toLowerCase() as BdCourier)
+              : draft.courier,
+          trackingNumber: updatedTrackingNo ?? draft.trackingNumber,
+        },
+      }));
+      setSuccessMessage(t("sellerOrdersSaved"));
+      router.refresh();
+    } catch {
+      setErrorMessage(t("sellerOrdersError"));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const renderActions = (shipment: SellerShipmentRow) => {
+    const disabled = busyId !== null;
+    if (shipment.status === "pending") {
+      return (
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void advanceShipment(shipment, "packed")}
+            disabled={disabled}
+            className="haat-press inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 py-1 text-xs font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
+          >
+            {busyId === shipment.id ? t("sellerOrdersUpdating") : t("sellerOrdersPack")}
+          </button>
+          <button
+            type="button"
+            onClick={() => void advanceShipment(shipment, "cancelled")}
+            disabled={disabled}
+            className="haat-press inline-flex min-h-[44px] items-center rounded-md border border-danger/40 bg-danger/10 px-3 py-1 text-xs font-medium text-danger hover:bg-danger/20 disabled:opacity-50"
+          >
+            {t("sellerOrdersCancel")}
+          </button>
+        </div>
+      );
+    }
+    if (shipment.status === "packed") {
+      return (
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void advanceShipment(shipment, "shipped")}
+            disabled={disabled}
+            className="haat-press inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 py-1 text-xs font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-50"
+          >
+            {busyId === shipment.id ? t("sellerOrdersUpdating") : t("sellerOrdersShip")}
+          </button>
+          <button
+            type="button"
+            onClick={() => void advanceShipment(shipment, "cancelled")}
+            disabled={disabled}
+            className="haat-press inline-flex min-h-[44px] items-center rounded-md border border-danger/40 bg-danger/10 px-3 py-1 text-xs font-medium text-danger hover:bg-danger/20 disabled:opacity-50"
+          >
+            {t("sellerOrdersCancel")}
+          </button>
+        </div>
+      );
+    }
+    if (shipment.status === "shipped") {
+      return (
+        <button
+          type="button"
+          onClick={() => void advanceShipment(shipment, "delivered")}
+          disabled={disabled}
+          className="haat-press inline-flex min-h-[44px] items-center rounded-md border border-success/40 bg-success/10 px-3 py-1 text-xs font-medium text-success hover:bg-success/20 disabled:opacity-50"
+        >
+          {busyId === shipment.id
+            ? t("sellerOrdersUpdating")
+            : t("sellerOrdersMarkDelivered")}
+        </button>
+      );
+    }
+    return <span className="text-xs text-ink-muted">—</span>;
+  };
+
+  return (
+    <div>
+      {successMessage && (
+        <div
+          className="mb-4 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success"
+          role="status"
+          aria-live="polite"
+        >
+          {successMessage}
+        </div>
+      )}
+      {errorMessage && (
+        <div
+          className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+          role="alert"
+          aria-live="assertive"
+        >
+          {errorMessage}
+        </div>
+      )}
+
+      {shipments.length === 0 ? (
+        <div className="rounded-xl border border-border bg-surface-warm/60 p-8 text-center">
+          <p className="text-sm text-ink-muted">{t("sellerOrdersEmpty")}</p>
+        </div>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+          <table className="min-w-full divide-y divide-border">
+            <thead className="bg-surface-warm">
+              <tr>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerOrdersShipment")}
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerOrdersStatus")}
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerOrdersCourier")}
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerOrdersTracking")}
+                </th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  {t("sellerOrdersAction")}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border bg-surface">
+              {shipments.map((shipment) => {
+                const draft = draftFor(shipment);
+                const terminal =
+                  shipment.status === "delivered" || shipment.status === "cancelled";
+                const rowBusy = busyId === shipment.id;
+                return (
+                  <tr key={shipment.id} className="hover:bg-surface-warm/50">
+                    <td className="px-4 py-3 text-sm">
+                      <span className="font-mono text-ink" title={shipment.orderId}>
+                        {shipment.orderId.slice(0, 8)}
+                      </span>
+                      {shipment.eta && (
+                        <span className="mt-1 block text-xs text-ink-muted">
+                          {new Date(shipment.eta).toLocaleDateString(
+                            locale === "bn" ? "bn-BD" : "en-US",
+                            { year: "numeric", month: "short", day: "numeric" }
+                          )}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-sm">
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${sellerOrderStatusClass(shipment.status)}`}
+                      >
+                        {statusLabel(shipment.status)}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-sm">
+                      <select
+                        value={draft.courier}
+                        disabled={terminal || rowBusy}
+                        onChange={(event) => {
+                          const nextCourier = event.target.value;
+                          if (!isBdCourier(nextCourier)) return;
+                          setDrafts((prev) => ({
+                            ...prev,
+                            [shipment.id]: {
+                              ...draftFor(shipment),
+                              ...prev[shipment.id],
+                              courier: nextCourier,
+                            },
+                          }));
+                        }}
+                        className="min-h-[44px] rounded-md border border-border bg-surface px-2 py-1 text-sm text-ink focus:border-primary focus:outline-none disabled:opacity-50"
+                        aria-label={t("sellerOrdersCourier")}
+                      >
+                        {BD_COURIERS.map((courier) => (
+                          <option key={courier} value={courier}>
+                            {t(COURIER_LABEL_KEYS[courier])}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td className="px-4 py-3 text-sm">
+                      <input
+                        type="text"
+                        value={draft.trackingNumber}
+                        disabled={terminal || rowBusy}
+                        maxLength={64}
+                        placeholder={t("sellerOrdersTrackingPlaceholder")}
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          setDrafts((prev) => ({
+                            ...prev,
+                            [shipment.id]: {
+                              ...draftFor(shipment),
+                              ...prev[shipment.id],
+                              trackingNumber: value,
+                            },
+                          }));
+                        }}
+                        className="min-h-[44px] w-44 rounded-md border border-border bg-surface px-2 py-1 text-sm text-ink focus:border-primary focus:outline-none disabled:opacity-50"
+                        aria-label={t("sellerOrdersTracking")}
+                      />
+                    </td>
+                    <td className="px-4 py-3 text-sm">{renderActions(shipment)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SellerPanel({
   locale,
   dashboardData,
@@ -520,6 +884,34 @@ export function SellerPanel({
                 {earningsData.shipmentCount}
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-6" aria-labelledby="seller-orders-title">
+        <div className="haat-card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2
+                id="seller-orders-title"
+                className="inline-flex items-center gap-2 font-display text-xl font-medium text-ink"
+              >
+                <Truck className="h-5 w-5 text-primary" aria-hidden="true" />
+                {t("sellerOrdersTitle")}
+              </h2>
+              <p className="mt-1 max-w-2xl text-xs text-ink-muted">
+                {t("sellerOrdersSubtitle")}
+              </p>
+            </div>
+            <span className="rounded-full border border-border bg-surface-warm px-2.5 py-1 text-[11px] text-ink-muted">
+              {dashboardData.shipments.length}
+            </span>
+          </div>
+          <div className="mt-4">
+            <SellerOrderQueue
+              locale={locale}
+              shipments={dashboardData.shipments}
+            />
           </div>
         </div>
       </section>
