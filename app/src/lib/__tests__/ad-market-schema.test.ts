@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  AD_CAMPAIGN_STATUSES,
   AD_PLACEMENTS,
   computeAdMetrics,
   createAdCampaignSchema,
+  isAllowedSellerCampaignStatusTransition,
   moderateAdCampaignSchema,
+  updateAdCampaignStatusSchema,
 } from "../ad-market-schema";
 
 const PRODUCT_ID = "91111111-1111-4111-8111-111111111111";
@@ -199,6 +202,86 @@ describe("moderateAdCampaignSchema", () => {
         extra: true,
       }).success
     ).toBe(false);
+  });
+});
+
+describe("updateAdCampaignStatusSchema", () => {
+  it.each(["active", "paused"] as const)("accepts status %s", (status) => {
+    const parsed = updateAdCampaignStatusSchema.safeParse({ status });
+    expect(parsed.success).toBe(true);
+    if (!parsed.success) return;
+    expect(parsed.data).toEqual({ status });
+  });
+
+  it.each([
+    "draft",
+    "pending",
+    "rejected",
+    "completed",
+    "ACTIVE",
+    "",
+  ])("rejects non-seller-controllable or malformed status %j", (status) => {
+    expect(updateAdCampaignStatusSchema.safeParse({ status }).success).toBe(false);
+  });
+
+  it("requires status and rejects null, arrays, absent fields, and unknown keys", () => {
+    expect(updateAdCampaignStatusSchema.safeParse({}).success).toBe(false);
+    expect(updateAdCampaignStatusSchema.safeParse(null).success).toBe(false);
+    expect(updateAdCampaignStatusSchema.safeParse([]).success).toBe(false);
+    expect(
+      updateAdCampaignStatusSchema.safeParse({ status: "paused", extra: true })
+        .success
+    ).toBe(false);
+    expect(
+      updateAdCampaignStatusSchema.safeParse({ status: "active", title: "Nope" })
+        .success
+    ).toBe(false);
+  });
+});
+
+describe("isAllowedSellerCampaignStatusTransition", () => {
+  it("allows only active -> paused and paused -> active", () => {
+    expect(isAllowedSellerCampaignStatusTransition("active", "paused")).toBe(true);
+    expect(isAllowedSellerCampaignStatusTransition("paused", "active")).toBe(true);
+  });
+
+  it.each([
+    ["active", "active"],
+    ["paused", "paused"],
+    ["active", "pending"],
+    ["active", "rejected"],
+    ["active", "completed"],
+    ["paused", "pending"],
+    ["paused", "rejected"],
+    ["paused", "completed"],
+    ["pending", "active"],
+    ["pending", "paused"],
+    ["draft", "active"],
+    ["draft", "paused"],
+    ["rejected", "active"],
+    ["rejected", "paused"],
+    ["completed", "active"],
+    ["completed", "paused"],
+  ] as const)("rejects %s -> %s", (from, to) => {
+    expect(isAllowedSellerCampaignStatusTransition(from, to)).toBe(false);
+  });
+
+  it("never allows self-transitions for any campaign status", () => {
+    for (const status of AD_CAMPAIGN_STATUSES) {
+      expect(isAllowedSellerCampaignStatusTransition(status, status)).toBe(false);
+    }
+  });
+
+  it("allows exactly two pairs out of the full status matrix", () => {
+    const allowed: string[] = [];
+    for (const from of AD_CAMPAIGN_STATUSES) {
+      for (const to of AD_CAMPAIGN_STATUSES) {
+        if (isAllowedSellerCampaignStatusTransition(from, to)) {
+          allowed.push(`${from}->${to}`);
+        }
+      }
+    }
+    expect(allowed).toEqual(["active->paused", "paused->active"]);
   });
 });
 

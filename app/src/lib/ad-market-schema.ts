@@ -100,6 +100,30 @@ export const moderateAdCampaignSchema = z
 
 export type ModerateAdCampaignInput = z.infer<typeof moderateAdCampaignSchema>;
 
+export const updateAdCampaignStatusSchema = z
+  .object({
+    status: z.enum(["active", "paused"]),
+  })
+  .strict();
+
+export type UpdateAdCampaignStatusInput = z.infer<
+  typeof updateAdCampaignStatusSchema
+>;
+
+/**
+ * Sellers may only pause an active campaign or resume a paused campaign.
+ * Approval, rejection, and completion remain moderation-only transitions.
+ */
+export function isAllowedSellerCampaignStatusTransition(
+  from: AdCampaignStatus,
+  to: AdCampaignStatus
+): boolean {
+  return (
+    (from === "active" && to === "paused") ||
+    (from === "paused" && to === "active")
+  );
+}
+
 export interface AdMetricsInput {
   impressions: number;
   clicks: number;
