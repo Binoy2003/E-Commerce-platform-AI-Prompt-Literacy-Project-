@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 41
-- **Human prompts (`P-NNN`):** 16
+- **Entries in this file:** 42
+- **Human prompts (`P-NNN`):** 17
 - **Delegated prompts (`SA-NNN`):** 25
-- **Entry IDs:** P-109 – P-134 (human) · SA-128 – SA-272 (delegated)
-- **Share of all prompts:** 41 / 408
-- **Generated:** 2026-12-19 12:53 (+06:00)
+- **Entry IDs:** P-109 – P-135 (human) · SA-128 – SA-272 (delegated)
+- **Share of all prompts:** 42 / 410
+- **Generated:** 2026-12-19 12:54 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 41** — 16 human (`P-NNN`) + 25 delegated (`SA-NNN`)
+**Total entries: 42** — 17 human (`P-NNN`) + 25 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 16 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 17 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 25 |
 
 ### Counts by model
@@ -34,9 +34,9 @@
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
+| `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 2 |
 | `deepseek-v4.1-flash-free` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
-| `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 1 |
 | `deepseek-v4.1-flash-1214-free` | 1 |
 | `deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 | `opencode/hy4-flash-free` | 1 |
@@ -45,13 +45,13 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 41 |
+| `OpenCode` | 42 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode` | 16 |
+| `OpenCode` | 17 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
 | `OpenCode CLI (opencode v2.6.4)` | 9 |
 
@@ -59,7 +59,7 @@
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 40 |
+| `Default` | 41 |
 | `High` | 1 |
 
 ### Counts by status
@@ -67,10 +67,10 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 21 |
-| `logged (human prompt)` | 16 |
+| `logged (human prompt)` | 17 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 16
+## Human Prompts (`P-NNN`) — 17
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -535,6 +535,36 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-smart-fit`.
 
 **Outcome:** Implemented P4-11 South Asian Smart Fit: [smart-fit.ts](../../app/src/lib/smart-fit.ts) pure deterministic Zod-validated sizing engine with EN/BN reasons and Dhaka-summer fabric shrink tips, [smart-fit.test.ts](../../app/src/lib/__tests__/smart-fit.test.ts) (16 tests), token-styled collapsible [SmartFitWidget.tsx](../../app/src/components/SmartFitWidget.tsx) wired into `ProductDetailView.tsx` for `categoryKey === "fashion"`. Passed `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and `pnpm test:run` (222 passed, 8 skipped).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-135`)
+
+### P-135 · 2026-12-19 12:54 (+06:00) · Harness: `OpenCode` · Model: `DeepSeek V4.1 Flash 1214 Free (Bifrost)` · Effort: `Default` · Session `ses_d72ec34e0ffeTKgTDAdGVtYtcd`
+
+**Prompt (verbatim):**
+
+> Implement P4-08 (AI Dor-Dam Bangladeshi Haat Bargain Negotiator — deterministic floor-clamped 3-round negotiation engine + API route + tests) on branch feat/p4-dor-dam (do NOT create tmp files):
+>
+> 1. Create pure module `app/src/lib/dor-dam.ts`:
+>    - Export `bargainRequestSchema` (`{ productId: z.string().uuid(), offerPaisa: z.number().int().min(100).max(500_000_000), round: z.number().int().min(1).max(3).default(1), locale: z.enum(["en", "bn"]).default("en") }.strict()`).
+>    - Export `evaluateDorDamOffer({ basePricePaisa, minNegotiablePricePaisa, offerPaisa, round, locale })` implementing a strict, deterministic 3-round Bangladeshi *Haat* bargaining engine:
+>      - NEVER reveals `minNegotiablePricePaisa` in any field or message!
+>      - Clamps every counter-offer and accepted price to `>= floorPaisa` (where `floorPaisa = Math.max(100, Math.min(basePricePaisa, minNegotiablePricePaisa))`).
+>      - If `offerPaisa >= basePricePaisa`: accept at `basePricePaisa`.
+>      - If `offerPaisa >= floorPaisa`: accept on round 3 or if within 5% of base; otherwise counter gently between offer and base.
+>      - If `offerPaisa < floorPaisa`: polite Bangladeshi refusal/counter in EN or BN without ever exposing the floor price.
+>      - Returns `{ status: "accepted" | "counter" | "declined", counterOfferPaisa: number | null, discountPaisa: number, message: string, finalRound: boolean }`.
+>    - Add unit tests in `app/src/lib/__tests__/dor-dam.test.ts` verifying: floor never leaked, counter/accepted always >= floor, offer >= base accepted at base, round 3 finalization, EN/BN messages, Zod strictness.
+>
+> 2. Create API route `app/src/app/api/bargain/route.ts`:
+>    - `POST`: `assertSameOriginJson`, rate-limited via `consumeRateLimit` (`bargain:ip:${ip}`, 20/60s), Zod-validates `bargainRequestSchema`.
+>    - Fetches authoritative `basePricePaisa` and `minNegotiablePricePaisa` from Postgres via `rawDb` (ONLY for `status = "active"` products of `"approved"` sellers; fallback to `ALL_DEMO_PRODUCTS` with 90% default floor ONLY when `SKIP_ENV_VALIDATION === "1"`).
+>    - Returns `{ status, counterOfferPaisa, discountPaisa, message, finalRound }` (NEVER returning `minNegotiablePricePaisa`!) with `Cache-Control: no-store`. Zero `any`, zero PII.
+>
+> 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-dor-dam`.
+
+**Outcome:** _pending_
 
 ## Delegated Prompts (`SA-NNN`) — 25
 

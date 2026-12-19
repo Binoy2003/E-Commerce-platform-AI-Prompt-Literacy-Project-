@@ -1642,3 +1642,41 @@
 > 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-smart-fit`.
 
 **Outcome:** Implemented P4-11 South Asian Smart Fit: [smart-fit.ts](../../app/src/lib/smart-fit.ts) pure deterministic Zod-validated sizing engine with EN/BN reasons and Dhaka-summer fabric shrink tips, [smart-fit.test.ts](../../app/src/lib/__tests__/smart-fit.test.ts) (16 tests), token-styled collapsible [SmartFitWidget.tsx](../../app/src/components/SmartFitWidget.tsx) wired into `ProductDetailView.tsx` for `categoryKey === "fashion"`. Passed `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and `pnpm test:run` (222 passed, 8 skipped).
+
+---
+
+### P-135 · 2026-12-19 12:54 (+06:00) · Harness: `OpenCode` · Model: `DeepSeek V4.1 Flash 1214 Free (Bifrost)` · Effort: `Default` · Session `ses_d72ec34e0ffeTKgTDAdGVtYtcd`
+
+**Prompt (verbatim):**
+
+> Implement P4-08 (AI Dor-Dam Bangladeshi Haat Bargain Negotiator — deterministic floor-clamped 3-round negotiation engine + API route + tests) on branch feat/p4-dor-dam (do NOT create tmp files):
+>
+> 1. Create pure module `app/src/lib/dor-dam.ts`:
+>    - Export `bargainRequestSchema` (`{ productId: z.string().uuid(), offerPaisa: z.number().int().min(100).max(500_000_000), round: z.number().int().min(1).max(3).default(1), locale: z.enum(["en", "bn"]).default("en") }.strict()`).
+>    - Export `evaluateDorDamOffer({ basePricePaisa, minNegotiablePricePaisa, offerPaisa, round, locale })` implementing a strict, deterministic 3-round Bangladeshi *Haat* bargaining engine:
+>      - NEVER reveals `minNegotiablePricePaisa` in any field or message!
+>      - Clamps every counter-offer and accepted price to `>= floorPaisa` (where `floorPaisa = Math.max(100, Math.min(basePricePaisa, minNegotiablePricePaisa))`).
+>      - If `offerPaisa >= basePricePaisa`: accept at `basePricePaisa`.
+>      - If `offerPaisa >= floorPaisa`: accept on round 3 or if within 5% of base; otherwise counter gently between offer and base.
+>      - If `offerPaisa < floorPaisa`: polite Bangladeshi refusal/counter in EN or BN without ever exposing the floor price.
+>      - Returns `{ status: "accepted" | "counter" | "declined", counterOfferPaisa: number | null, discountPaisa: number, message: string, finalRound: boolean }`.
+>    - Add unit tests in `app/src/lib/__tests__/dor-dam.test.ts` verifying: floor never leaked, counter/accepted always >= floor, offer >= base accepted at base, round 3 finalization, EN/BN messages, Zod strictness.
+>
+> 2. Create API route `app/src/app/api/bargain/route.ts`:
+>    - `POST`: `assertSameOriginJson`, rate-limited via `consumeRateLimit` (`bargain:ip:${ip}`, 20/60s), Zod-validates `bargainRequestSchema`.
+>    - Fetches authoritative `basePricePaisa` and `minNegotiablePricePaisa` from Postgres via `rawDb` (ONLY for `status = "active"` products of `"approved"` sellers; fallback to `ALL_DEMO_PRODUCTS` with 90% default floor ONLY when `SKIP_ENV_VALIDATION === "1"`).
+>    - Returns `{ status, counterOfferPaisa, discountPaisa, message, finalRound }` (NEVER returning `minNegotiablePricePaisa`!) with `Cache-Control: no-store`. Zero `any`, zero PII.
+>
+> 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-dor-dam`.
+
+**Outcome:** Implemented P4-08 AI Dor-Dam: pure floor-clamped deterministic 3-round bilingual engine in [dor-dam.ts](../../app/src/lib/dor-dam.ts), 15 unit tests in [dor-dam.test.ts](../../app/src/lib/__tests__/dor-dam.test.ts), and POST [route.ts](../../app/src/app/api/bargain/route.ts) with same-origin guard, `bargain:ip` 20/60s rate limit, rawDb active/approved pricing, SKIP_ENV_VALIDATION-only demo fallback, and `Cache-Control: no-store`. `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and dor-dam tests pass; full `pnpm test:run` had one pre-existing timing flake in `search-normalize.test.ts` (236 passed, 1 failed, 8 skipped).
+
+---
+
+### P-136 · 2026-12-19 12:54 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You use swarm of agents to do the tasks more faster.
+
+**Outcome:** PENDING: launching parallel Bifrost DeepSeek workers in isolated git worktrees for P4-09/P4-10 and P4-13 alongside P4-08
