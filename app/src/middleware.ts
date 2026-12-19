@@ -108,6 +108,6 @@ export default function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/api/:path*",
-    "/((?!_next/static|_next/image|favicon.ico|assets/|robots.txt|sitemap.xml).*)",
+    "/((?!_next/static|_next/image|favicon.ico|assets/|robots.txt|sitemap.xml|\\.well-known/|llms\\.txt).*)",
   ],
 };

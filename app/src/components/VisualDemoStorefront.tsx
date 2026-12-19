@@ -572,62 +572,65 @@ export function VisualDemoStorefront({
         </section>
 
         {/* Quiet 5-Pillar Category Strip */}
-        <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-          <div className="haat-reveal-scroll">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
-              {tCat("eyebrow")}
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-medium text-ink sm:text-3xl">
-              {tCat("title")}
-            </h2>
-          </div>
+        <section className="haat-section-band py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="haat-reveal-scroll haat-section-header">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+                {tCat("eyebrow")}
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-medium text-ink sm:text-3xl">
+                {tCat("title")}
+              </h2>
+            </div>
 
-          <div className="haat-stagger mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {categories.map((cat) => {
-              const title = locale === "bn" ? cat.nameBn : cat.nameEn;
-              const sub = locale === "bn" ? cat.subtitleBn : cat.subtitleEn;
-              return (
-                <button
-                  key={cat.slug}
-                  type="button"
-                  onClick={() => {
-                    setCategoryFilter(cat.slug);
-                    setSearchQuery("");
-                    document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  aria-pressed={categoryFilter === cat.slug}
-                  className={`haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border bg-surface text-left ${
-                    categoryFilter === cat.slug
-                      ? "border-primary/60 ring-1 ring-primary/30"
-                      : "border-border hover:border-primary/40"
-                  }`}
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-warm">
-                    <Image
-                      src={cat.image}
-                      alt={title}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="haat-img-zoom object-cover"
-                    />
-                  </div>
-                  <div className="p-3.5">
-                    <span className="block font-display text-sm font-medium text-ink group-hover:text-primary transition-colors">
-                      {title}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-ink-muted">{sub}</span>
-                  </div>
-                </button>
-              );
-            })}
+            <div className="haat-stagger mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              {categories.map((cat) => {
+                const title = locale === "bn" ? cat.nameBn : cat.nameEn;
+                const sub = locale === "bn" ? cat.subtitleBn : cat.subtitleEn;
+                return (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    onClick={() => {
+                      setCategoryFilter(cat.slug);
+                      setSearchQuery("");
+                      document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    aria-pressed={categoryFilter === cat.slug}
+                    className={`haat-card-elevated group flex flex-col overflow-hidden rounded-2xl text-left ${
+                      categoryFilter === cat.slug
+                        ? "outline-2 outline-offset-2 outline-primary"
+                        : ""
+                    }`}
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border-strong/60 bg-surface-warm">
+                      <Image
+                        src={cat.image}
+                        alt={title}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="haat-img-zoom object-cover"
+                      />
+                    </div>
+                    <div className="p-3.5">
+                      <span className="block font-display text-sm font-medium text-ink group-hover:text-primary transition-colors">
+                        {title}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-ink-muted">{sub}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </section>
 
         {/* Curated Editorial Product Grid with Lazy Macro-Weave Hover */}
-        <section id="collections" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <section id="collections" className="bg-bg py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="haat-reveal-scroll flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
+            <div className="haat-section-header max-w-2xl">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
                 {tCatalog("eyebrow")}
               </p>
@@ -744,12 +747,12 @@ export function VisualDemoStorefront({
                       setLoadedMacroIds((prev) => ({ ...prev, [product.id]: true }));
                     }
                   }}
-                  className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
+                  className="haat-card-elevated group flex flex-col overflow-hidden rounded-2xl"
                 >
                   <button
                     type="button"
                     onClick={() => setSelectedProduct(product)}
-                    className="relative aspect-[4/5] w-full overflow-hidden bg-surface-warm text-left"
+                    className="relative aspect-[4/5] w-full overflow-hidden border-b border-border-strong/60 bg-surface-warm text-left"
                   >
                     <Image
                       src={product.heroImage}
@@ -773,23 +776,23 @@ export function VisualDemoStorefront({
                     )}
 
                     <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                      <span className="rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
+                      <span className="rounded-full border border-border-strong/60 bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
                         {origin}
                       </span>
                       {product.variants.length > 1 && (
-                        <span className="rounded-full border border-border bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-primary">
+                        <span className="rounded-full border border-border-strong/60 bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-primary">
                           {tCatalog("optionsCount", { count: product.variants.length })}
                         </span>
                       )}
                       {product.compareAtPaisa && (
-                        <span className="haat-shimmer rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg">
+                        <span className="haat-shimmer rounded-full border border-accent/40 bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg">
                           {locale === "bn" ? "উৎসবের ছাড়" : "Festive Edit"}
                         </span>
                       )}
                     </div>
 
                     {product.macroImage && (
-                      <span className="haat-badge-float absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink-muted">
+                      <span className="haat-badge-float absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full border border-border-strong/60 bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink-muted">
                         <ZoomIn className="h-3 w-3 text-primary" />
                         {tCatalog("macroHint")}
                       </span>
@@ -817,7 +820,7 @@ export function VisualDemoStorefront({
                     </h3>
 
                     <div className="mt-3 flex items-baseline gap-2.5">
-                      <span className="tabular-price text-lg font-semibold text-ink">
+                      <span className="tabular-price inline-flex items-center rounded-full border border-border-strong/70 bg-surface-warm/80 px-2.5 py-0.5 text-lg font-semibold text-ink">
                         {formatPaisaToBdt(product.pricePaisa, locale)}
                       </span>
                       {product.compareAtPaisa && (
@@ -885,17 +888,18 @@ export function VisualDemoStorefront({
               </button>
             </div>
           )}
+          </div>
         </section>
 
         {/* Meet the Makers — 3 Human Documentary Reels with Lazy IntersectionObserver Video */}
         <section
           id="makers"
           ref={makersSectionRef}
-          className="kantha-texture mt-20 border-y border-border bg-surface-warm/80 py-16"
+          className="kantha-texture haat-section-band py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="haat-reveal-scroll flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
+              <div className="haat-section-header max-w-2xl">
                 <p className="text-xs font-medium uppercase tracking-[0.12em] text-accent">
                   {tMakers("eyebrow")}
                 </p>
@@ -985,9 +989,9 @@ export function VisualDemoStorefront({
               ].map((maker, idx) => (
                 <article
                   key={maker.name}
-                  className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
+                  className="haat-card-elevated group flex flex-col overflow-hidden rounded-2xl"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-warm">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-border-strong/60 bg-surface-warm">
                     <Image
                       src={maker.img}
                       alt={maker.alt}
@@ -1017,7 +1021,7 @@ export function VisualDemoStorefront({
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <span className="haat-shimmer inline-flex items-center gap-1.5 rounded-full bg-surface-warm px-3 py-1 text-[11px] font-medium text-success">
+                      <span className="haat-shimmer inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-surface-warm px-3 py-1 text-[11px] font-medium text-success">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         {tMakers("verifiedMaker")}
                       </span>
