@@ -41,6 +41,11 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
                 </Link>
               </li>
               <li>
+                <Link href="/sell" className="inline-block transition-colors hover:text-ink">
+                  {t("becomeSeller")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/makers" className="inline-block transition-colors hover:text-ink">
                   {nav("makers")}
                 </Link>
