@@ -5,13 +5,21 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   AlertCircle,
+  ArrowUpRight,
+  BookOpen,
   CheckCircle2,
+  Code2,
   History,
+  Megaphone,
+  PackageSearch,
   ShieldCheck,
   Sparkles,
+  Store,
+  Ticket,
   UserPlus,
   Users,
 } from "lucide-react";
+import { Link } from "@/i18n/routing";
 import {
   HAAT_ROLES,
   ROLE_PERMISSIONS,
@@ -20,10 +28,20 @@ import {
 import type {
   AdminApprovedSellerRow,
   AdminAuditRow,
+  AdminSellerStatusCounts,
   AdminStaffAssignmentRow,
   AdminStaffUserRow,
   AdminUserRow,
 } from "@/modules/rbac/queries";
+
+const ROLE_BAR_COLORS: Record<HaatRole, string> = {
+  customer: "bg-primary",
+  seller: "bg-success",
+  vendor_staff: "bg-marigold",
+  manager: "bg-accent",
+  support: "bg-warning",
+  admin: "bg-danger",
+};
 
 export function AdminPanel({
   locale,
@@ -32,6 +50,7 @@ export function AdminPanel({
   audits,
   staffUsers,
   approvedSellers,
+  sellerStatusCounts,
   assignments: initialAssignments,
 }: {
   locale: "en" | "bn";
@@ -40,6 +59,7 @@ export function AdminPanel({
   audits: AdminAuditRow[];
   staffUsers: AdminStaffUserRow[];
   approvedSellers: AdminApprovedSellerRow[];
+  sellerStatusCounts?: AdminSellerStatusCounts;
   assignments: AdminStaffAssignmentRow[];
 }) {
   const t = useTranslations("panels");
@@ -59,6 +79,111 @@ export function AdminPanel({
   const [staffBusy, setStaffBusy] = useState<string | null>(null);
   const [staffErrorMsg, setStaffErrorMsg] = useState<string | null>(null);
   const [staffSuccessMsg, setStaffSuccessMsg] = useState<string | null>(null);
+
+  const sellerCounts: AdminSellerStatusCounts = sellerStatusCounts ?? {
+    approved: approvedSellers.length,
+    pending: 0,
+    suspended: 0,
+  };
+
+  const roleCounts = HAAT_ROLES.reduce<Record<HaatRole, number>>(
+    (acc, role) => {
+      acc[role] = users.filter((user) => user.role === role).length;
+      return acc;
+    },
+    {
+      customer: 0,
+      seller: 0,
+      vendor_staff: 0,
+      manager: 0,
+      support: 0,
+      admin: 0,
+    }
+  );
+
+  const totalUsers = users.length;
+  const rolePct = (count: number) =>
+    totalUsers > 0 ? Math.round((count / totalUsers) * 100) : 0;
+
+  const kpis = [
+    {
+      key: "users",
+      label: t("adminKpiUsers"),
+      hint: t("adminKpiUsersHint"),
+      value: totalUsers,
+      icon: Users,
+      badgeClass: "border-primary/30 bg-primary/10 text-primary",
+    },
+    {
+      key: "approved-sellers",
+      label: t("adminKpiApprovedSellers"),
+      hint: t("adminKpiApprovedSellersHint"),
+      value: sellerCounts.approved,
+      icon: Store,
+      badgeClass: "border-success/30 bg-success/10 text-success",
+    },
+    {
+      key: "pending-sellers",
+      label: t("adminKpiPendingSellers"),
+      hint: t("adminKpiPendingSellersHint"),
+      value: sellerCounts.pending,
+      icon: PackageSearch,
+      badgeClass: "border-warning/30 bg-warning/10 text-warning",
+    },
+    {
+      key: "audit-events",
+      label: t("adminKpiAuditEvents"),
+      hint: t("adminKpiAuditEventsHint"),
+      value: audits.length,
+      icon: History,
+      badgeClass: "border-accent/30 bg-accent/10 text-accent",
+    },
+  ];
+
+  const portals = [
+    {
+      key: "seller",
+      href: "/seller",
+      label: t("adminPortalSeller"),
+      icon: Store,
+    },
+    {
+      key: "manager",
+      href: "/manager",
+      label: t("adminPortalManager"),
+      icon: ShieldCheck,
+    },
+    {
+      key: "support",
+      href: "/support",
+      label: t("adminPortalSupport"),
+      icon: Ticket,
+    },
+    {
+      key: "vendor-staff",
+      href: "/vendor-staff",
+      label: t("adminPortalVendorStaff"),
+      icon: PackageSearch,
+    },
+    {
+      key: "ads-admin",
+      href: "/ads/admin",
+      label: t("adminPortalAds"),
+      icon: Megaphone,
+    },
+    {
+      key: "developers",
+      href: "/developers",
+      label: t("adminPortalDevelopers"),
+      icon: Code2,
+    },
+    {
+      key: "how-we-built-it",
+      href: "/how-we-built-it",
+      label: t("adminPortalHowBuilt"),
+      icon: BookOpen,
+    },
+  ];
 
   function staffStatusLabel(status: string) {
     if (status === "active") return t("adminStaffStatusActive");
@@ -225,23 +350,156 @@ export function AdminPanel({
         </p>
       )}
 
-      <section className="mt-8 rounded-2xl border border-border bg-surface p-6">
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-5 sm:p-6"
+        aria-labelledby="admin-kpis-title"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2
+            id="admin-kpis-title"
+            className="font-display text-xl font-medium text-ink"
+          >
+            {t("adminSubtitle")}
+          </h2>
+          <span className="rounded-full border border-border-strong bg-surface px-3 py-1 text-[11px] font-medium text-ink-muted">
+            {t("adminSellerApprovalNote")}: {sellerCounts.approved} /{" "}
+            {sellerCounts.pending}
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {kpis.map((kpi) => {
+            const Icon = kpi.icon;
+            return (
+              <article key={kpi.key} className="haat-card-elevated rounded-xl p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                      {kpi.label}
+                    </p>
+                    <p className="tabular-price mt-2 text-2xl font-semibold text-ink">
+                      {kpi.value}
+                    </p>
+                  </div>
+                  <span
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${kpi.badgeClass}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                  {kpi.hint}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("adminRoleBreakdownTitle")}
+            </h3>
+            <span className="text-[11px] text-ink-muted">{totalUsers}</span>
+          </div>
+          <div
+            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
+            role="img"
+            aria-label={t("adminRoleBreakdownTitle")}
+          >
+            {HAAT_ROLES.map((role) =>
+              roleCounts[role] > 0 ? (
+                <div
+                  key={role}
+                  className={`haat-progress h-full ${ROLE_BAR_COLORS[role]}`}
+                  style={{ width: `${rolePct(roleCounts[role])}%` }}
+                  title={`${tRoles(role)}: ${roleCounts[role]}`}
+                />
+              ) : null
+            )}
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {HAAT_ROLES.map((role) => (
+              <div
+                key={role}
+                className="rounded-lg border border-border-strong bg-bg p-3"
+              >
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${ROLE_BAR_COLORS[role]}`}
+                    aria-hidden="true"
+                  />
+                  <p className="truncate text-[11px] font-medium text-ink-muted">
+                    {tRoles(role)}
+                  </p>
+                </div>
+                <p className="tabular-price mt-1 text-lg font-semibold text-ink">
+                  {roleCounts[role]}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-6" aria-labelledby="admin-portals-title">
+        <h2
+          id="admin-portals-title"
+          className="font-display text-xl font-medium text-ink"
+        >
+          {t("adminPortalLinksTitle")}
+        </h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {portals.map((portal) => {
+            const Icon = portal.icon;
+            return (
+              <Link
+                key={portal.key}
+                href={portal.href}
+                className="haat-card-elevated group flex items-center justify-between gap-3 rounded-xl p-4"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-ink">
+                      {portal.label}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-ink-muted">
+                      {t("adminPortalOpen")}
+                    </span>
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="haat-card-elevated mt-8 rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
             <Users className="h-5 w-5 text-primary" aria-hidden="true" />
             {t("adminUsersTitle")}
           </h2>
-          <span className="text-xs text-ink-muted">{users.length}</span>
+          <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
+            {users.length}
+          </span>
         </div>
 
-        <div className="haat-stagger mt-5 overflow-x-auto">
+        <div className="haat-stagger mt-5 overflow-x-auto rounded-xl border border-border-strong bg-bg">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
               <tr className="border-b border-border text-xs uppercase tracking-wider text-ink-muted">
-                <th className="py-2 pr-4 font-medium">{t("adminName")}</th>
-                <th className="py-2 pr-4 font-medium">{t("adminEmail")}</th>
-                <th className="py-2 pr-4 font-medium">{t("adminRole")}</th>
-                <th className="py-2 font-medium">{t("adminChangeRole")}</th>
+                <th className="px-4 py-3 font-medium">{t("adminName")}</th>
+                <th className="px-4 py-3 font-medium">{t("adminEmail")}</th>
+                <th className="px-4 py-3 font-medium">{t("adminRole")}</th>
+                <th className="px-4 py-3 font-medium">{t("adminChangeRole")}</th>
               </tr>
             </thead>
             <tbody>
@@ -253,7 +511,7 @@ export function AdminPanel({
                     key={user.id}
                     className="border-b border-border/60 last:border-b-0"
                   >
-                    <td className="py-3 pr-4 text-xs font-medium text-ink">
+                    <td className="px-4 py-3 text-xs font-medium text-ink">
                       {user.fullName}
                       {isSelf && (
                         <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
@@ -261,15 +519,15 @@ export function AdminPanel({
                         </span>
                       )}
                     </td>
-                    <td className="py-3 pr-4 text-xs text-ink-muted">
+                    <td className="px-4 py-3 text-xs text-ink-muted">
                       {user.email}
                     </td>
-                    <td className="py-3 pr-4 text-xs">
-                      <span className="rounded-full border border-border bg-surface-warm px-2.5 py-0.5 font-medium text-ink">
+                    <td className="px-4 py-3 text-xs">
+                      <span className="rounded-full border border-border-strong bg-surface-warm px-2.5 py-0.5 font-medium text-ink">
                         {tRoles(user.role)}
                       </span>
                     </td>
-                    <td className="py-3">
+                    <td className="px-4 py-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <label htmlFor={`role-${user.id}`} className="sr-only">
                           {t("adminChangeRole")}
@@ -284,7 +542,7 @@ export function AdminPanel({
                               [user.id]: e.target.value as HaatRole,
                             }))
                           }
-                          className="haat-field min-h-[40px] rounded-md border border-border bg-bg px-2.5 text-xs text-ink disabled:opacity-60"
+                          className="haat-field min-h-[40px] rounded-md border border-border-strong bg-surface px-2.5 text-xs text-ink disabled:opacity-60"
                         >
                           {HAAT_ROLES.map((role) => (
                             <option key={role} value={role}>
@@ -321,7 +579,7 @@ export function AdminPanel({
         </div>
       </section>
 
-      <section className="mt-8 rounded-2xl border border-border bg-surface p-6">
+      <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
@@ -332,7 +590,7 @@ export function AdminPanel({
               {t("adminStaffSubtitle")}
             </p>
           </div>
-          <span className="text-xs text-ink-muted">
+          <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
             {staffAssignments.length}
           </span>
         </div>
@@ -359,7 +617,7 @@ export function AdminPanel({
           </p>
         )}
 
-        <div className="mt-5 grid gap-3 rounded-xl border border-border bg-bg p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+        <div className="mt-5 grid gap-3 rounded-xl border border-border-strong bg-surface p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <div>
             <label
               htmlFor="admin-staff-user"
@@ -372,7 +630,7 @@ export function AdminPanel({
               value={selectedStaffUserId}
               disabled={staffBusy !== null}
               onChange={(e) => setSelectedStaffUserId(e.target.value)}
-              className="haat-field min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-sm text-ink disabled:opacity-60"
+              className="haat-field min-h-[44px] w-full rounded-md border border-border-strong bg-bg px-3 text-sm text-ink disabled:opacity-60"
             >
               <option value="">
                 {staffUsers.length === 0
@@ -398,7 +656,7 @@ export function AdminPanel({
               value={selectedSellerId}
               disabled={staffBusy !== null}
               onChange={(e) => setSelectedSellerId(e.target.value)}
-              className="haat-field min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-sm text-ink disabled:opacity-60"
+              className="haat-field min-h-[44px] w-full rounded-md border border-border-strong bg-bg px-3 text-sm text-ink disabled:opacity-60"
             >
               <option value="">
                 {approvedSellers.length === 0
@@ -440,27 +698,27 @@ export function AdminPanel({
           {t("adminStaffTableTitle")}
         </h3>
         {staffAssignments.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-border bg-surface-warm/60 p-5 text-sm text-ink-muted">
+          <p className="mt-3 rounded-xl border border-border-strong bg-surface p-5 text-sm text-ink-muted">
             {t("adminStaffEmpty")}
           </p>
         ) : (
-          <div className="haat-stagger mt-4 overflow-x-auto">
+          <div className="haat-stagger mt-4 overflow-x-auto rounded-xl border border-border-strong bg-surface">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
                 <tr className="border-b border-border text-xs uppercase tracking-wider text-ink-muted">
-                  <th className="py-2 pr-4 font-medium">
+                  <th className="px-4 py-3 font-medium">
                     {t("adminStaffColUser")}
                   </th>
-                  <th className="py-2 pr-4 font-medium">
+                  <th className="px-4 py-3 font-medium">
                     {t("adminStaffColSeller")}
                   </th>
-                  <th className="py-2 pr-4 font-medium">
+                  <th className="px-4 py-3 font-medium">
                     {t("adminStaffColStatus")}
                   </th>
-                  <th className="py-2 pr-4 font-medium">
+                  <th className="px-4 py-3 font-medium">
                     {t("adminStaffColUpdated")}
                   </th>
-                  <th className="py-2 font-medium">
+                  <th className="px-4 py-3 font-medium">
                     {t("adminStaffColAction")}
                   </th>
                 </tr>
@@ -474,13 +732,13 @@ export function AdminPanel({
                       ? "border-success/40 bg-success/10 text-success"
                       : isSuspended
                         ? "border-danger/40 bg-danger/10 text-danger"
-                        : "border-border bg-surface-warm text-ink-muted";
+                        : "border-border-strong bg-surface-warm text-ink-muted";
                   return (
                     <tr
                       key={assignment.id}
                       className="border-b border-border/60 last:border-b-0"
                     >
-                      <td className="py-3 pr-4 text-xs">
+                      <td className="px-4 py-3 text-xs">
                         <p className="font-medium text-ink">
                           {assignment.userName ?? "—"}
                         </p>
@@ -490,25 +748,25 @@ export function AdminPanel({
                           </p>
                         )}
                       </td>
-                      <td className="py-3 pr-4 text-xs text-ink">
+                      <td className="px-4 py-3 text-xs text-ink">
                         {locale === "bn"
                           ? assignment.sellerNameBn
                           : assignment.sellerName}
                       </td>
-                      <td className="py-3 pr-4 text-xs">
+                      <td className="px-4 py-3 text-xs">
                         <span
                           className={`rounded-full border px-2.5 py-0.5 font-medium ${statusClass}`}
                         >
                           {staffStatusLabel(assignment.status)}
                         </span>
                       </td>
-                      <td className="py-3 pr-4 text-xs text-ink-muted">
+                      <td className="px-4 py-3 text-xs text-ink-muted">
                         {new Date(assignment.updatedAt).toLocaleString(
                           locale === "bn" ? "bn-BD" : "en-BD",
                           { timeZone: "Asia/Dhaka" }
                         )}
                       </td>
-                      <td className="py-3">
+                      <td className="px-4 py-3">
                         <button
                           type="button"
                           disabled={
@@ -538,7 +796,7 @@ export function AdminPanel({
         )}
       </section>
 
-      <section className="mt-8 rounded-2xl border border-border bg-surface p-6">
+      <section className="haat-card-elevated mt-8 rounded-2xl p-6">
         <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
           <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
           {t("adminRoleMatrixTitle")}
@@ -547,7 +805,7 @@ export function AdminPanel({
           {HAAT_ROLES.map((role) => (
             <article
               key={role}
-              className="rounded-xl border border-border bg-bg p-4"
+              className="rounded-xl border border-border-strong bg-bg p-4"
             >
               <h3 className="font-display text-lg font-medium text-ink">
                 {tRoles(role)}
@@ -562,7 +820,7 @@ export function AdminPanel({
                 {ROLE_PERMISSIONS[role].map((permission) => (
                   <span
                     key={permission}
-                    className="rounded-full border border-border bg-surface px-2 py-0.5 text-[10px] font-medium text-ink-muted"
+                    className="rounded-full border border-border-strong bg-surface px-2 py-0.5 text-[10px] font-medium text-ink-muted"
                   >
                     {permission}
                   </span>
@@ -573,14 +831,19 @@ export function AdminPanel({
         </div>
       </section>
 
-      <section className="mt-8 rounded-2xl border border-border bg-surface p-6">
-        <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
-          <History className="h-5 w-5 text-primary" aria-hidden="true" />
-          {t("adminAuditTitle")}
-        </h2>
+      <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
+            <History className="h-5 w-5 text-primary" aria-hidden="true" />
+            {t("adminAuditTitle")}
+          </h2>
+          <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
+            {audits.length}
+          </span>
+        </div>
 
         {audits.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-border bg-surface-warm/60 p-5 text-sm text-ink-muted">
+          <p className="mt-4 rounded-xl border border-border-strong bg-surface p-5 text-sm text-ink-muted">
             {t("adminAuditEmpty")}
           </p>
         ) : (
@@ -588,7 +851,7 @@ export function AdminPanel({
             {audits.map((audit) => (
               <li
                 key={audit.id}
-                className="rounded-xl border border-border bg-bg p-4 text-xs"
+                className="haat-card-elevated rounded-xl p-4 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold text-ink">

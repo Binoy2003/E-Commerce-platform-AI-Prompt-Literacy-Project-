@@ -321,6 +321,7 @@ export interface VendorInventoryRow {
   pricePaisa: number;
   onHand: number;
   reserved: number;
+  lowStockThreshold: number;
   sellerId: string;
   sellerName: string;
 }
@@ -381,6 +382,7 @@ export async function getVendorStaffDashboard(
         pricePaisa: productVariants.pricePaisa,
         onHand: inventory.onHand,
         reserved: inventory.reserved,
+        lowStockThreshold: inventory.lowStockThreshold,
         sellerId: products.sellerId,
         sellerName: sellers.name,
       })
@@ -404,6 +406,7 @@ export async function getVendorStaffDashboard(
       pricePaisa: row.pricePaisa,
       onHand: row.onHand ?? 0,
       reserved: row.reserved ?? 0,
+      lowStockThreshold: row.lowStockThreshold ?? 3,
       sellerId: row.sellerId,
       sellerName: row.sellerName,
     }));
@@ -628,6 +631,8 @@ export interface AdminAuditRow {
 export interface AdminDashboardData {
   users: AdminUserRow[];
   audits: AdminAuditRow[];
+  approvedSellerCount: number;
+  pendingSellerCount: number;
 }
 
 export async function getAdminDashboard(
@@ -663,6 +668,22 @@ export async function getAdminDashboard(
       .orderBy(desc(adminAuditLogs.createdAt))
       .limit(20);
 
+    const sellerCountRows = await tx
+      .select({
+        status: sellers.status,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(sellers)
+      .where(inArray(sellers.status, ["approved", "pending"]))
+      .groupBy(sellers.status);
+
+    const approvedSellerCount = Number(
+      sellerCountRows.find((row) => row.status === "approved")?.count ?? 0
+    );
+    const pendingSellerCount = Number(
+      sellerCountRows.find((row) => row.status === "pending")?.count ?? 0
+    );
+
     return {
       users: userRows.map((row) => ({
         id: row.id,
@@ -680,6 +701,8 @@ export async function getAdminDashboard(
         createdAt: row.createdAt.toISOString(),
         diffPreview: JSON.stringify(row.diff ?? {}).slice(0, 180),
       })),
+      approvedSellerCount,
+      pendingSellerCount,
     };
   });
 }
@@ -714,10 +737,17 @@ export interface AdminStaffAssignmentRow {
   updatedAt: string;
 }
 
+export interface AdminSellerStatusCounts {
+  approved: number;
+  pending: number;
+  suspended: number;
+}
+
 export interface AdminStaffAssignmentData {
   staffUsers: AdminStaffUserRow[];
   approvedSellers: AdminApprovedSellerRow[];
   assignments: AdminStaffAssignmentRow[];
+  sellerStatusCounts: AdminSellerStatusCounts;
 }
 
 export async function getAdminStaffAssignmentData(
@@ -749,6 +779,26 @@ export async function getAdminStaffAssignmentData(
       .orderBy(asc(sellers.name))
       .limit(200);
 
+    const sellerStatusRows = await tx
+      .select({
+        status: sellers.status,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(sellers)
+      .groupBy(sellers.status);
+
+    const sellerStatusCounts: AdminSellerStatusCounts = {
+      approved: 0,
+      pending: 0,
+      suspended: 0,
+    };
+    for (const row of sellerStatusRows) {
+      const count = Number(row.count ?? 0);
+      if (row.status === "approved") sellerStatusCounts.approved = count;
+      else if (row.status === "pending") sellerStatusCounts.pending = count;
+      else if (row.status === "suspended") sellerStatusCounts.suspended = count;
+    }
+
     const assignmentRows = await tx
       .select({
         id: vendorStaffMembers.id,
@@ -772,6 +822,7 @@ export async function getAdminStaffAssignmentData(
     return {
       staffUsers: staffUserRows,
       approvedSellers: approvedSellerRows,
+      sellerStatusCounts,
       assignments: assignmentRows.map((row) => ({
         id: row.id,
         userId: row.userId,
