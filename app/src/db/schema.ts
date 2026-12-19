@@ -13,6 +13,10 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { HAAT_ROLES } from "../lib/rbac";
+import {
+  AD_CAMPAIGN_STATUSES,
+  AD_PLACEMENTS,
+} from "../lib/ad-market-schema";
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -337,6 +341,49 @@ export const reviews = pgTable(
   (t) => [
     uniqueIndex("uq_reviews_product_user").on(t.productId, t.userId),
     index("idx_reviews_product_created_at").on(t.productId, t.createdAt),
+  ]
+);
+
+export const adCampaigns = pgTable(
+  "ad_campaigns",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    sellerId: uuid("seller_id")
+      .notNull()
+      .references(() => sellers.id, { onDelete: "cascade" }),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    placement: text("placement", { enum: AD_PLACEMENTS }).notNull(),
+    bidCpcPaisa: integer("bid_cpc_paisa").notNull(),
+    dailyBudgetPaisa: integer("daily_budget_paisa").notNull(),
+    totalBudgetPaisa: integer("total_budget_paisa").notNull(),
+    spentPaisa: integer("spent_paisa").default(0).notNull(),
+    impressions: integer("impressions").default(0).notNull(),
+    clicks: integer("clicks").default(0).notNull(),
+    conversions: integer("conversions").default(0).notNull(),
+    status: text("status", { enum: AD_CAMPAIGN_STATUSES })
+      .default("pending")
+      .notNull(),
+    rejectionReason: text("rejection_reason"),
+    startsAt: timestamp("starts_at", { withTimezone: true }),
+    endsAt: timestamp("ends_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [
+    index("idx_ad_campaigns_seller_id").on(t.sellerId),
+    index("idx_ad_campaigns_product_id").on(t.productId),
+    index("idx_ad_campaigns_placement_status_bid").on(
+      t.placement,
+      t.status,
+      t.bidCpcPaisa.desc()
+    ),
   ]
 );
 
