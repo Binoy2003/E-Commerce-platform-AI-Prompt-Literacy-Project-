@@ -1,7 +1,17 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Home, LayoutGrid, ShieldCheck, ShoppingBag, Store, UserRound } from "lucide-react";
+import {
+  Code2,
+  Home,
+  LayoutGrid,
+  LogIn,
+  ShieldCheck,
+  ShoppingBag,
+  Store,
+  Tag,
+  UserRound,
+} from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
 import { useBag } from "./BagContext";
@@ -9,7 +19,28 @@ import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
-type HeaderSection = "home" | "shop" | "makers" | "account" | "panel" | "none";
+type HeaderSection =
+  | "home"
+  | "shop"
+  | "makers"
+  | "sell"
+  | "developers"
+  | "account"
+  | "login"
+  | "panel"
+  | "none";
+
+type HeaderLinkKey = Exclude<HeaderSection, "none" | "panel">;
+
+const linkIcons: Record<HeaderLinkKey, typeof Home> = {
+  home: Home,
+  shop: LayoutGrid,
+  makers: Store,
+  sell: Tag,
+  developers: Code2,
+  account: UserRound,
+  login: LogIn,
+};
 
 export function SiteHeader({
   locale,
@@ -29,7 +60,7 @@ export function SiteHeader({
   const panelLabel = role ? tRoles(role) : tNav("rolePanel");
 
   const links: Array<{
-    key: Exclude<HeaderSection, "none" | "panel">;
+    key: HeaderLinkKey;
     href: string;
     label: string;
   }> = [
@@ -37,6 +68,9 @@ export function SiteHeader({
     { key: "shop", href: "/shop", label: tNav("shop") },
     { key: "makers", href: "/makers", label: tNav("makers") },
     { key: "account", href: "/account", label: tNav("account") },
+    { key: "sell", href: "/sell", label: tNav("sell") },
+    { key: "developers", href: "/developers", label: tNav("developers") },
+    { key: "login", href: "/login", label: tNav("login") },
   ];
 
   return (
@@ -46,7 +80,7 @@ export function SiteHeader({
 
         <nav
           aria-label={locale === "bn" ? "মূল নেভিগেশন" : "Main navigation"}
-          className="hidden items-center gap-6 text-sm text-ink-muted md:flex"
+          className="hidden items-center gap-4 text-sm text-ink-muted lg:flex"
         >
           {links.map((link) => (
             <Link
@@ -102,17 +136,10 @@ export function SiteHeader({
 
       <nav
         aria-label={locale === "bn" ? "মোবাইল নেভিগেশন" : "Mobile navigation"}
-        className="flex items-center gap-4 overflow-x-auto border-t border-border px-4 py-1.5 text-xs text-ink-muted md:hidden"
+        className="flex items-center gap-4 overflow-x-auto border-t border-border px-4 py-1.5 text-xs text-ink-muted lg:hidden"
       >
         {links.map((link) => {
-          const Icon =
-            link.key === "home"
-              ? Home
-              : link.key === "shop"
-                ? LayoutGrid
-                : link.key === "makers"
-                  ? Store
-                  : UserRound;
+          const Icon = linkIcons[link.key];
           return (
             <Link
               key={link.key}
