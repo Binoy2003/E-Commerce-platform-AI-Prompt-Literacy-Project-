@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 347
-- **Human prompts (`P-NNN`):** 117
+- **Entries in this file:** 348
+- **Human prompts (`P-NNN`):** 118
 - **Delegated prompts (`SA-NNN`):** 230
-- **Entry IDs:** P-001 – P-125 (human) · SA-001 – SA-261 (delegated)
-- **Share of all prompts:** 347 / 388
-- **Generated:** 2026-12-19 11:46 (+06:00)
+- **Entry IDs:** P-001 – P-126 (human) · SA-001 – SA-261 (delegated)
+- **Share of all prompts:** 348 / 390
+- **Generated:** 2026-12-19 11:56 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 347** — 117 human (`P-NNN`) + 230 delegated (`SA-NNN`)
+**Total entries: 348** — 118 human (`P-NNN`) + 230 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 117 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 118 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 230 |
 
 ### Counts by model
@@ -36,8 +36,8 @@
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
+| `gemini-helium` | 9 |
 | `gemini-helium-tiered-xhigh` | 9 |
-| `gemini-helium` | 8 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 347 |
+| `Antigravity` | 348 |
 
 ### Counts by role (delegated prompts)
 
@@ -166,7 +166,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 130 |
 | `Antigravity (invoke_subagent)` | 100 |
 | `Antigravity` | 94 |
-| `antigravity` | 23 |
+| `antigravity` | 24 |
 
 ### Counts by effort
 
@@ -175,7 +175,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 152 |
 | `XHigh` | 97 |
 | `Medium` | 73 |
-| `medium` | 23 |
+| `medium` | 24 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -183,7 +183,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 222 |
-| `logged (human prompt)` | 117 |
+| `logged (human prompt)` | 118 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -300,7 +300,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 117
+## Human Prompts (`P-NNN`) — 118
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1711,7 +1711,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Make our default branch main in GitHub.
 
-**Outcome:** PENDING: setting GitHub default branch to main via gh CLI
+**Outcome:** Switched GitHub default branch from `feat/p1-5-complete-assets` to `main` via `/home/tasin/.local/bin/gh repo edit` and updated local `origin/HEAD` to `main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-126`)
+
+### P-126 · 2026-12-19 11:49 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Continue with all the tasks that have been left.
+
+**Outcome:** PENDING: implementing P3-13 /admin vendor_staff assignment panel via Bifrost DeepSeek
 
 ## Delegated Prompts (`SA-NNN`) — 230
 

@@ -1446,3 +1446,42 @@
 > Make our default branch main in GitHub.
 
 **Outcome:** Switched GitHub default branch from `feat/p1-5-complete-assets` to `main` via `/home/tasin/.local/bin/gh repo edit` and updated local `origin/HEAD` to `main`.
+
+---
+
+### P-126 · 2026-12-19 11:49 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Continue with all the tasks that have been left.
+
+**Outcome:** PENDING: implementing P3-13 /admin vendor_staff assignment panel via Bifrost DeepSeek
+
+---
+
+### P-127 · 2026-12-19 11:49 (+06:00) · Harness: `OpenCode` · Model: `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d7326f9dfffe1NIgYze8pJa3NG`
+
+**Prompt (verbatim):**
+
+> Implement P3-13 (/admin vendor_staff assignment panel — assign/view/revoke vendor_staff users to approved sellers) on branch feat/p3-admin-staff (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts` (`vendorStaffMembers`), `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql`, `app/src/app/api/admin/users/role/route.ts`, `app/src/modules/rbac/queries.ts`, and `app/src/components/panels/AdminPanel.tsx`.
+>
+> 2. Pure Zod schema in `app/src/lib/admin-staff-schema.ts`:
+>    - Export `assignVendorStaffSchema` (`{ userId: z.string().uuid(), sellerId: z.string().uuid(), action: z.enum(["assign", "revoke"]) }.strict()`).
+>    - Add unit tests in `app/src/lib/__tests__/admin-staff-schema.test.ts` covering valid assign/revoke, invalid UUIDs, invalid action, extra fields.
+>
+> 3. API route `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - `POST`: `assertSameOriginJson`, `auth()` required (`admin` or `manager` — verify live `profiles.role` inside `asUser()` tx), rate-limited via `consumeRateLimit`, Zod-validates `assignVendorStaffSchema`.
+>    - For `"assign"`: verify target user has role `"vendor_staff"` (or reject 400/409) and target seller has `status === "approved"`; upsert `vendor_staff_members` with `status: "active"`.
+>    - For `"revoke"`: update `vendor_staff_members` setting `status: "suspended"` (or delete, matching schema enum).
+>    - Insert audit log row into `admin_audit_logs` inside the same transaction (respecting RLS policies in `0008_rls_security_hardening.sql`!).
+>    - Return updated assignment with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code`.
+>
+> 4. Query & UI:
+>    - In `app/src/modules/rbac/queries.ts`, add `getAdminStaffAssignmentData(userId, role)` returning `{ staffUsers, approvedSellers, assignments }`.
+>    - In `app/src/app/[locale]/admin/page.tsx` and `app/src/components/panels/AdminPanel.tsx`: add a clean token-styled **Vendor Staff Assignments** section (dropdown for `vendor_staff` user + approved seller + Assign button, table of current assignments with Revoke button, error/success banners, CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Outcome:** Implemented P3-13 vendor_staff assignment panel: pure strict Zod schema + 6 unit tests, `POST /api/admin/staff-assignments` (same-origin, auth+live role check, rate limit, RLS `asUser()` tx, assign/revoke upsert/update, audit log, no-store), `getAdminStaffAssignmentData()` query, token-styled AdminPanel section with en/bn keys. All gates passed (lint, typecheck, no-hex, 166 tests passed / 8 skipped).

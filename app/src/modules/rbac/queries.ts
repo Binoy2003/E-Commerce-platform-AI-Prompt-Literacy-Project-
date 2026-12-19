@@ -631,6 +631,110 @@ export async function getAdminDashboard(
 }
 
 /* -------------------------------------------------------------------------- */
+/* Admin Vendor Staff Assignments (P3-13)                                     */
+/* -------------------------------------------------------------------------- */
+
+export interface AdminStaffUserRow {
+  id: string;
+  email: string;
+  fullName: string;
+}
+
+export interface AdminApprovedSellerRow {
+  id: string;
+  name: string;
+  nameBn: string;
+  slug: string;
+}
+
+export interface AdminStaffAssignmentRow {
+  id: string;
+  userId: string;
+  userName: string | null;
+  userEmail: string | null;
+  sellerId: string;
+  sellerName: string;
+  sellerNameBn: string;
+  status: string;
+  title: string | null;
+  updatedAt: string;
+}
+
+export interface AdminStaffAssignmentData {
+  staffUsers: AdminStaffUserRow[];
+  approvedSellers: AdminApprovedSellerRow[];
+  assignments: AdminStaffAssignmentRow[];
+}
+
+export async function getAdminStaffAssignmentData(
+  userId: string,
+  role: HaatRole
+): Promise<AdminStaffAssignmentData> {
+  return asUser({ userId, role }, async (tx) => {
+    const staffUserRows = await tx
+      .select({
+        id: users.id,
+        email: users.email,
+        fullName: profiles.fullName,
+      })
+      .from(users)
+      .innerJoin(profiles, eq(profiles.id, users.id))
+      .where(eq(profiles.role, "vendor_staff"))
+      .orderBy(asc(users.email))
+      .limit(200);
+
+    const approvedSellerRows = await tx
+      .select({
+        id: sellers.id,
+        name: sellers.name,
+        nameBn: sellers.nameBn,
+        slug: sellers.slug,
+      })
+      .from(sellers)
+      .where(eq(sellers.status, "approved"))
+      .orderBy(asc(sellers.name))
+      .limit(200);
+
+    const assignmentRows = await tx
+      .select({
+        id: vendorStaffMembers.id,
+        userId: vendorStaffMembers.userId,
+        userName: profiles.fullName,
+        userEmail: users.email,
+        sellerId: vendorStaffMembers.sellerId,
+        sellerName: sellers.name,
+        sellerNameBn: sellers.nameBn,
+        status: vendorStaffMembers.status,
+        title: vendorStaffMembers.title,
+        updatedAt: vendorStaffMembers.updatedAt,
+      })
+      .from(vendorStaffMembers)
+      .innerJoin(profiles, eq(profiles.id, vendorStaffMembers.userId))
+      .innerJoin(sellers, eq(sellers.id, vendorStaffMembers.sellerId))
+      .leftJoin(users, eq(users.id, vendorStaffMembers.userId))
+      .orderBy(asc(sellers.name), asc(profiles.fullName))
+      .limit(300);
+
+    return {
+      staffUsers: staffUserRows,
+      approvedSellers: approvedSellerRows,
+      assignments: assignmentRows.map((row) => ({
+        id: row.id,
+        userId: row.userId,
+        userName: row.userName ?? null,
+        userEmail: row.userEmail ?? null,
+        sellerId: row.sellerId,
+        sellerName: row.sellerName,
+        sellerNameBn: row.sellerNameBn,
+        status: row.status,
+        title: row.title ?? null,
+        updatedAt: row.updatedAt.toISOString(),
+      })),
+    };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
 /* Seller Inventory Dashboard                                                 */
 /* -------------------------------------------------------------------------- */
 
