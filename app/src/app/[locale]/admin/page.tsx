@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { assertSafeRuntimeMode } from "@/lib/demo-guard";
 import { canAccessPanel, isHaatRole, PANEL_ACCESS } from "@/lib/rbac";
-import { getAdminDashboard } from "@/modules/rbac/queries";
+import { getAdminDashboard, getAdminStaffAssignmentData } from "@/modules/rbac/queries";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { RoleRestricted } from "@/components/panels/RoleRestricted";
@@ -25,7 +25,10 @@ export default async function AdminPage({
   const allowed = Boolean(session?.user?.id) && canAccessPanel(role, "admin");
 
   if (allowed && session?.user?.id && role) {
-    const data = await getAdminDashboard(session.user.id, role);
+    const [data, staffData] = await Promise.all([
+      getAdminDashboard(session.user.id, role),
+      getAdminStaffAssignmentData(session.user.id, role),
+    ]);
     return (
       <>
         <SiteHeader locale={safeLocale} userRole={role} active="panel" />
@@ -34,6 +37,9 @@ export default async function AdminPage({
           currentUserId={session.user.id}
           users={data.users}
           audits={data.audits}
+          staffUsers={staffData.staffUsers}
+          approvedSellers={staffData.approvedSellers}
+          assignments={staffData.assignments}
         />
         <Footer locale={safeLocale} />
       </>

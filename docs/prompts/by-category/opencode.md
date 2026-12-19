@@ -6,24 +6,24 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 27
-- **Human prompts (`P-NNN`):** 9
-- **Delegated prompts (`SA-NNN`):** 18
-- **Entry IDs:** P-109 – P-124 (human) · SA-128 – SA-259 (delegated)
-- **Share of all prompts:** 27 / 388
-- **Generated:** 2026-12-19 11:46 (+06:00)
+- **Entries in this file:** 31
+- **Human prompts (`P-NNN`):** 11
+- **Delegated prompts (`SA-NNN`):** 20
+- **Entry IDs:** P-109 – P-128 (human) · SA-128 – SA-266 (delegated)
+- **Share of all prompts:** 31 / 398
+- **Generated:** 2026-12-19 12:09 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 27** — 9 human (`P-NNN`) + 18 delegated (`SA-NNN`)
+**Total entries: 31** — 11 human (`P-NNN`) + 20 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 9 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 18 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 11 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 20 |
 
 ### Counts by model
 
@@ -32,41 +32,43 @@
 | `opencode/deepseek-v4.1-flash-free` | 10 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
-| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 2 |
+| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
 | `deepseek-v4.1-flash-free` | 2 |
+| `DeepSeek V4.1 Flash 1214 Free` | 1 |
 | `deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 | `opencode/hy4-flash-free` | 1 |
+| `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 27 |
+| `OpenCode` | 31 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode` | 9 |
-| `OpenCode CLI (opencode v2.6.4)` | 2 |
+| `OpenCode` | 11 |
+| `OpenCode CLI (opencode v2.6.4)` | 4 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 26 |
+| `Default` | 30 |
 | `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 14 |
-| `logged (human prompt)` | 9 |
+| `completed (exit 0)` | 16 |
+| `logged (human prompt)` | 11 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 9
+## Human Prompts (`P-NNN`) — 11
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -342,7 +344,57 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Fixed P1-1 (subtotal fallback only for single-shipment orders), P1-2 (role-gated active-window `coupons_read_app`), P1-3 (removed `vendor_staff`), and P2 hardening (bigint sums, `search_path`, `REVOKE ALL ... FROM PUBLIC`, exclude cancelled/refunded). Re-applied 0011 twice; lint/typecheck/no-hex/unit/Rls tests all pass; committed on `feat/p3-coupons-earnings`.
 
-## Delegated Prompts (`SA-NNN`) — 18
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-127`)
+
+### P-127 · 2026-12-19 11:49 (+06:00) · Harness: `OpenCode` · Model: `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d7326f9dfffe1NIgYze8pJa3NG`
+
+**Prompt (verbatim):**
+
+> Implement P3-13 (/admin vendor_staff assignment panel — assign/view/revoke vendor_staff users to approved sellers) on branch feat/p3-admin-staff (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts` (`vendorStaffMembers`), `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql`, `app/src/app/api/admin/users/role/route.ts`, `app/src/modules/rbac/queries.ts`, and `app/src/components/panels/AdminPanel.tsx`.
+>
+> 2. Pure Zod schema in `app/src/lib/admin-staff-schema.ts`:
+>    - Export `assignVendorStaffSchema` (`{ userId: z.string().uuid(), sellerId: z.string().uuid(), action: z.enum(["assign", "revoke"]) }.strict()`).
+>    - Add unit tests in `app/src/lib/__tests__/admin-staff-schema.test.ts` covering valid assign/revoke, invalid UUIDs, invalid action, extra fields.
+>
+> 3. API route `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - `POST`: `assertSameOriginJson`, `auth()` required (`admin` or `manager` — verify live `profiles.role` inside `asUser()` tx), rate-limited via `consumeRateLimit`, Zod-validates `assignVendorStaffSchema`.
+>    - For `"assign"`: verify target user has role `"vendor_staff"` (or reject 400/409) and target seller has `status === "approved"`; upsert `vendor_staff_members` with `status: "active"`.
+>    - For `"revoke"`: update `vendor_staff_members` setting `status: "suspended"` (or delete, matching schema enum).
+>    - Insert audit log row into `admin_audit_logs` inside the same transaction (respecting RLS policies in `0008_rls_security_hardening.sql`!).
+>    - Return updated assignment with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code`.
+>
+> 4. Query & UI:
+>    - In `app/src/modules/rbac/queries.ts`, add `getAdminStaffAssignmentData(userId, role)` returning `{ staffUsers, approvedSellers, assignments }`.
+>    - In `app/src/app/[locale]/admin/page.tsx` and `app/src/components/panels/AdminPanel.tsx`: add a clean token-styled **Vendor Staff Assignments** section (dropdown for `vendor_staff` user + approved seller + Assign button, table of current assignments with Revoke button, error/success banners, CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Outcome:** Implemented P3-13 vendor_staff assignment panel: pure strict Zod schema + 6 unit tests, `POST /api/admin/staff-assignments` (same-origin, auth+live role check, rate limit, RLS `asUser()` tx, assign/revoke upsert/update, audit log, no-store), `getAdminStaffAssignmentData()` query, token-styled AdminPanel section with en/bn keys. All gates passed (lint, typecheck, no-hex, 166 tests passed / 8 skipped).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-128`)
+
+### P-128 · 2026-12-19 12:00 (+06:00) · Harness: `OpenCode` · Model: `DeepSeek V4.1 Flash 1214 Free (Bifrost) (tokenrouter/deepseek/deepseek-v4.1-flash-1214-free)` · Effort: `Default` · Session `ses_d731d4a6cffeS9JLqXcN0k5feG`
+
+**Prompt (verbatim):**
+
+> Apply this 1-line P1 security fix on branch feat/p3-admin-staff (do NOT touch unrelated files):
+>
+> 1. In `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - Restrict BOTH role checks (lines ~54 and ~108) from allowing `"manager"` to strictly `!== "admin"` (matching `POST /api/admin/users/role/route.ts`, `PANEL_ACCESS.admin`, and Postgres RLS `vendor_staff_members_owner_admin`).
+>    - Update the 403 error message to `"Forbidden: admin role required"`.
+>    - Also (optional tiny P2-1 polish): in `app/src/components/panels/AdminPanel.tsx`, call `router.refresh()` after a successful assign/revoke so the `audits` timeline refreshes cleanly (import `useRouter` from `next/navigation` if not already imported).
+>
+> 2. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Outcome:** Restored admin-only checks in `POST /api/admin/staff-assignments` (session + live `profiles.role`) with `"Forbidden: admin role required"` 403s, added `router.refresh()` after successful assign/revoke in `AdminPanel.tsx`. Lint, typecheck, no-hex, and vitest (166 passed / 8 skipped) all pass; committed `[push]` on `feat/p3-admin-staff`.
+
+## Delegated Prompts (`SA-NNN`) — 20
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -768,5 +820,55 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - Exclude `o.status IN ('cancelled', 'refunded')` from earnings rows (or return `0` for `sales_paisa`).
 >
 > 5. Re-apply `0011_coupons_seed_and_earnings.sql` twice against local Postgres (`docker exec -i ecommerceproject-postgres-1 psql -v ON_ERROR_STOP=1 -U haat -d haat < app/src/db/migrations/0011_coupons_seed_and_earnings.sql`), run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm test:rls`, and commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-262`)
+
+### SA-262 · 2026-12-19 11:57 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-admin-staff) · Target: `worktree:p3-admin-staff`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P3-13 (/admin vendor_staff assignment panel — assign/view/revoke vendor_staff users to approved sellers) on branch feat/p3-admin-staff (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts` (`vendorStaffMembers`), `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql`, `app/src/app/api/admin/users/role/route.ts`, `app/src/modules/rbac/queries.ts`, and `app/src/components/panels/AdminPanel.tsx`.
+>
+> 2. Pure Zod schema in `app/src/lib/admin-staff-schema.ts`:
+>    - Export `assignVendorStaffSchema` (`{ userId: z.string().uuid(), sellerId: z.string().uuid(), action: z.enum(["assign", "revoke"]) }.strict()`).
+>    - Add unit tests in `app/src/lib/__tests__/admin-staff-schema.test.ts` covering valid assign/revoke, invalid UUIDs, invalid action, extra fields.
+>
+> 3. API route `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - `POST`: `assertSameOriginJson`, `auth()` required (`admin` or `manager` — verify live `profiles.role` inside `asUser()` tx), rate-limited via `consumeRateLimit`, Zod-validates `assignVendorStaffSchema`.
+>    - For `"assign"`: verify target user has role `"vendor_staff"` (or reject 400/409) and target seller has `status === "approved"`; upsert `vendor_staff_members` with `status: "active"`.
+>    - For `"revoke"`: update `vendor_staff_members` setting `status: "suspended"` (or delete, matching schema enum).
+>    - Insert audit log row into `admin_audit_logs` inside the same transaction (respecting RLS policies in `0008_rls_security_hardening.sql`!).
+>    - Return updated assignment with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code`.
+>
+> 4. Query & UI:
+>    - In `app/src/modules/rbac/queries.ts`, add `getAdminStaffAssignmentData(userId, role)` returning `{ staffUsers, approvedSellers, assignments }`.
+>    - In `app/src/app/[locale]/admin/page.tsx` and `app/src/components/panels/AdminPanel.tsx`: add a clean token-styled **Vendor Staff Assignments** section (dropdown for `vendor_staff` user + approved seller + Assign button, table of current assignments with Revoke button, error/success banners, CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-266`)
+
+### SA-266 · 2026-12-19 12:02 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-admin-staff-fix) · Target: `worktree:p3-admin-staff-fix`
+
+**Delegated Prompt (verbatim):**
+
+> Apply this 1-line P1 security fix on branch feat/p3-admin-staff (do NOT touch unrelated files):
+>
+> 1. In `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - Restrict BOTH role checks (lines ~54 and ~108) from allowing `"manager"` to strictly `!== "admin"` (matching `POST /api/admin/users/role/route.ts`, `PANEL_ACCESS.admin`, and Postgres RLS `vendor_staff_members_owner_admin`).
+>    - Update the 403 error message to `"Forbidden: admin role required"`.
+>    - Also (optional tiny P2-1 polish): in `app/src/components/panels/AdminPanel.tsx`, call `router.refresh()` after a successful assign/revoke so the `audits` timeline refreshes cleanly (import `useRouter` from `next/navigation` if not already imported).
+>
+> 2. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
 
 **Dispatch Status:** `completed (exit 0)`

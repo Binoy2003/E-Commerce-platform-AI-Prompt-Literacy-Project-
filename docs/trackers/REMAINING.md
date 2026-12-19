@@ -92,7 +92,7 @@
 - [ ] **P3-10** (`04-ui-craftsman` + `03-builder-fullstack`): Build **Multi-variant ManualProductPanel** with variant selector chips, live stock display (onHand/reserved/available), and per-variant quick-edit `[FR-PM-01, XF-10]`.
 - [ ] **P3-11** (`03-builder-fullstack`): Implement **DB-backed cart sync** — merge guest cart → logged-in cart server-side on login, persist cart mutations to `cart_items`, and add `/api/cart/sync` endpoint `[FR-CART-01, NFR-UX-05]`. **Partial (2026-12-19, `feat/p2-cart-sync`):** `GET`/`POST /api/cart/sync` (auth + same-origin + rate-limited + Zod + `asUser()` RLS, stock-clamped upsert merge) and `BagContext.syncWithServer()` shipped; ⬜ explicit login-triggered merge hook still open.
 - [ ] **P3-12** (`03-builder-fullstack`): Build **/checkout** single-page checkout with address selection, shipping calculation, COD/SSLCommerz/Stripe integration, and order confirmation `[FR-PAY-01, FR-PAY-02, FR-PAY-03, FR-PAY-04]`.
-- [ ] **P3-13** (`03-builder-fullstack`): Build **/admin staff assignment panel** — UI for managers/admins to assign vendor_staff users to sellers, view assignments, and revoke access `[FR-ADM-05, DEC-002]`.
+- [x] **P3-13** (`03-builder-fullstack`): Built **/admin staff assignment panel** — admin-only `POST /api/admin/staff-assignments`, `getAdminStaffAssignmentData()`, `AdminPanel.tsx` assign/revoke UI with `router.refresh()`, audit logging, and 6 unit tests (merged to `main`).
 
 ---
 

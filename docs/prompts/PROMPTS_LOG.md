@@ -1446,3 +1446,69 @@
 > Make our default branch main in GitHub.
 
 **Outcome:** Switched GitHub default branch from `feat/p1-5-complete-assets` to `main` via `/home/tasin/.local/bin/gh repo edit` and updated local `origin/HEAD` to `main`.
+
+---
+
+### P-126 · 2026-12-19 11:49 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Continue with all the tasks that have been left.
+
+**Outcome:** Built P3-13 `/admin` vendor_staff assignment panel (`343e452`), fixed the single R1 P1 restricting `POST /api/admin/staff-assignments` strictly to `admin` + `router.refresh()` (`472b6c2`), verified clean (`lint`/`typecheck`/`no-hex`/166 tests), and merged into `origin/main`.
+
+---
+
+### P-127 · 2026-12-19 11:49 (+06:00) · Harness: `OpenCode` · Model: `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d7326f9dfffe1NIgYze8pJa3NG`
+
+**Prompt (verbatim):**
+
+> Implement P3-13 (/admin vendor_staff assignment panel — assign/view/revoke vendor_staff users to approved sellers) on branch feat/p3-admin-staff (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts` (`vendorStaffMembers`), `app/src/db/migrations/0006_rbac_multi_roles_and_staff.sql`, `app/src/app/api/admin/users/role/route.ts`, `app/src/modules/rbac/queries.ts`, and `app/src/components/panels/AdminPanel.tsx`.
+>
+> 2. Pure Zod schema in `app/src/lib/admin-staff-schema.ts`:
+>    - Export `assignVendorStaffSchema` (`{ userId: z.string().uuid(), sellerId: z.string().uuid(), action: z.enum(["assign", "revoke"]) }.strict()`).
+>    - Add unit tests in `app/src/lib/__tests__/admin-staff-schema.test.ts` covering valid assign/revoke, invalid UUIDs, invalid action, extra fields.
+>
+> 3. API route `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - `POST`: `assertSameOriginJson`, `auth()` required (`admin` or `manager` — verify live `profiles.role` inside `asUser()` tx), rate-limited via `consumeRateLimit`, Zod-validates `assignVendorStaffSchema`.
+>    - For `"assign"`: verify target user has role `"vendor_staff"` (or reject 400/409) and target seller has `status === "approved"`; upsert `vendor_staff_members` with `status: "active"`.
+>    - For `"revoke"`: update `vendor_staff_members` setting `status: "suspended"` (or delete, matching schema enum).
+>    - Insert audit log row into `admin_audit_logs` inside the same transaction (respecting RLS policies in `0008_rls_security_hardening.sql`!).
+>    - Return updated assignment with `Cache-Control: no-store`. Check `err.code ?? err.cause?.code`.
+>
+> 4. Query & UI:
+>    - In `app/src/modules/rbac/queries.ts`, add `getAdminStaffAssignmentData(userId, role)` returning `{ staffUsers, approvedSellers, assignments }`.
+>    - In `app/src/app/[locale]/admin/page.tsx` and `app/src/components/panels/AdminPanel.tsx`: add a clean token-styled **Vendor Staff Assignments** section (dropdown for `vendor_staff` user + approved seller + Assign button, table of current assignments with Revoke button, error/success banners, CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Outcome:** Implemented P3-13 vendor_staff assignment panel: pure strict Zod schema + 6 unit tests, `POST /api/admin/staff-assignments` (same-origin, auth+live role check, rate limit, RLS `asUser()` tx, assign/revoke upsert/update, audit log, no-store), `getAdminStaffAssignmentData()` query, token-styled AdminPanel section with en/bn keys. All gates passed (lint, typecheck, no-hex, 166 tests passed / 8 skipped).
+
+---
+
+### P-128 · 2026-12-19 12:00 (+06:00) · Harness: `OpenCode` · Model: `DeepSeek V4.1 Flash 1214 Free (Bifrost) (tokenrouter/deepseek/deepseek-v4.1-flash-1214-free)` · Effort: `Default` · Session `ses_d731d4a6cffeS9JLqXcN0k5feG`
+
+**Prompt (verbatim):**
+
+> Apply this 1-line P1 security fix on branch feat/p3-admin-staff (do NOT touch unrelated files):
+>
+> 1. In `app/src/app/api/admin/staff-assignments/route.ts`:
+>    - Restrict BOTH role checks (lines ~54 and ~108) from allowing `"manager"` to strictly `!== "admin"` (matching `POST /api/admin/users/role/route.ts`, `PANEL_ACCESS.admin`, and Postgres RLS `vendor_staff_members_owner_admin`).
+>    - Update the 403 error message to `"Forbidden: admin role required"`.
+>    - Also (optional tiny P2-1 polish): in `app/src/components/panels/AdminPanel.tsx`, call `router.refresh()` after a successful assign/revoke so the `audits` timeline refreshes cleanly (import `useRouter` from `next/navigation` if not already imported).
+>
+> 2. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-admin-staff`.
+
+**Outcome:** Restored admin-only checks in `POST /api/admin/staff-assignments` (session + live `profiles.role`) with `"Forbidden: admin role required"` 403s, added `router.refresh()` after successful assign/revoke in `AdminPanel.tsx`. Lint, typecheck, no-hex, and vitest (166 passed / 8 skipped) all pass; committed `[push]` on `feat/p3-admin-staff`.
+
+---
+
+### P-129 · 2026-12-19 12:09 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> continue your tasks untill you finish... use the deepseek model that you have been told to save your credits
+
+**Outcome:** PENDING: merging P3-13 to main and continuing remaining tasks via Bifrost DeepSeek

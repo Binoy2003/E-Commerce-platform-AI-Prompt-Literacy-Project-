@@ -6,24 +6,24 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 347
-- **Human prompts (`P-NNN`):** 117
-- **Delegated prompts (`SA-NNN`):** 230
-- **Entry IDs:** P-001 – P-125 (human) · SA-001 – SA-261 (delegated)
-- **Share of all prompts:** 347 / 388
-- **Generated:** 2026-12-19 11:46 (+06:00)
+- **Entries in this file:** 353
+- **Human prompts (`P-NNN`):** 119
+- **Delegated prompts (`SA-NNN`):** 234
+- **Entry IDs:** P-001 – P-129 (human) · SA-001 – SA-267 (delegated)
+- **Share of all prompts:** 353 / 398
+- **Generated:** 2026-12-19 12:09 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 347** — 117 human (`P-NNN`) + 230 delegated (`SA-NNN`)
+**Total entries: 353** — 119 human (`P-NNN`) + 234 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 117 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 230 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 119 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 234 |
 
 ### Counts by model
 
@@ -31,13 +31,13 @@
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High` | 74 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 62 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
-| `gemini-helium-tiered-xhigh` | 9 |
-| `gemini-helium` | 8 |
+| `gemini-helium-tiered-xhigh` | 11 |
+| `gemini-helium` | 10 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 347 |
+| `Antigravity` | 353 |
 
 ### Counts by role (delegated prompts)
 
@@ -56,7 +56,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 80 |
+| subagent message | 82 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -125,6 +125,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | P3-03 Surgical Fixer | 1 |
 | P3-06 R2 Verifier | 1 |
 | P3-06 Verifier & Bug Finder | 1 |
+| P3-13 R2 Verifier | 1 |
+| P3-13 Verifier & Bug Finder | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
 | Product 2 Generator | 1 |
@@ -163,27 +165,27 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 130 |
-| `Antigravity (invoke_subagent)` | 100 |
+| `Antigravity (send_message)` | 132 |
+| `Antigravity (invoke_subagent)` | 102 |
 | `Antigravity` | 94 |
-| `antigravity` | 23 |
+| `antigravity` | 25 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
 | `High` | 152 |
-| `XHigh` | 97 |
+| `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 23 |
+| `medium` | 25 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 222 |
-| `logged (human prompt)` | 117 |
+| `dispatched` | 226 |
+| `logged (human prompt)` | 119 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -193,7 +195,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 56 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
-| subagent message | `gemini-helium-tiered-xhigh` | 9 |
+| subagent message | `gemini-helium-tiered-xhigh` | 11 |
 | subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 8 |
 | subagent message | `gemini-4-hydrogen-medium` | 7 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
@@ -264,6 +266,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | P3-03 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | P3-06 R2 Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P3-06 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| P3-13 R2 Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| P3-13 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 2 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -300,7 +304,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 117
+## Human Prompts (`P-NNN`) — 119
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1711,9 +1715,33 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Make our default branch main in GitHub.
 
-**Outcome:** PENDING: setting GitHub default branch to main via gh CLI
+**Outcome:** Switched GitHub default branch from `feat/p1-5-complete-assets` to `main` via `/home/tasin/.local/bin/gh repo edit` and updated local `origin/HEAD` to `main`.
 
-## Delegated Prompts (`SA-NNN`) — 230
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-126`)
+
+### P-126 · 2026-12-19 11:49 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Continue with all the tasks that have been left.
+
+**Outcome:** PENDING: implementing P3-13 /admin vendor_staff assignment panel via Bifrost DeepSeek
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-129`)
+
+### P-129 · 2026-12-19 12:09 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> continue your tasks untill you finish... use the deepseek model that you have been told to save your credits
+
+**Outcome:** PENDING: merging P3-13 to main and continuing remaining tasks via Bifrost DeepSeek
+
+## Delegated Prompts (`SA-NNN`) — 234
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -7392,5 +7420,103 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - Individual cancelled shipments (`sh.status = 'cancelled'`) are filtered in `queries.ts:215`, not inside the SQL helper.
 > - `::jsonb`/`::bigint` casts rely on server-written `itemsJson` (`checkout/route.ts:304`), and final `::integer` assumes per-shipment sales <= 2,147,483,647 paisa.
 > - Static audit only (did not execute migration against a live DB).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-263`)
+
+### SA-263 · 2026-12-19 11:57 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P3-13 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Verifier + Bug Finder) on branch `feat/p3-admin-staff` (`git diff main...HEAD`, commit `343e452`).
+> Inspect:
+> - `app/src/lib/admin-staff-schema.ts`
+> - `app/src/lib/__tests__/admin-staff-schema.test.ts`
+> - `app/src/app/api/admin/staff-assignments/route.ts`
+> - `app/src/modules/rbac/queries.ts` (`getAdminStaffAssignmentData`)
+> - `app/src/app/[locale]/admin/page.tsx`
+> - `app/src/components/panels/AdminPanel.tsx`
+> Verify:
+> 1. Security & RLS: `assertSameOriginJson`, `auth()`, live `profiles.role` check inside `asUser()`, rate limit, Zod `.strict()`, `vendor_staff` role check + `approved` seller check, audit log insert (matching `0008_rls_security_hardening.sql`), `Cache-Control: no-store`, `err.code ?? err.cause?.code`, zero privilege escalation.
+>    Note: Verify what happens when `manager` vs `admin` calls `POST /api/admin/staff-assignments` under current RLS (should `manager` be restricted to `admin`-only if RLS forbids it, or fail safely?).
+> 2. UI: zero raw hex colors, matching `en.json`/`bn.json` keys, proper error/success handling, no stale UI after assign/revoke.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings concisely.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-264`)
+
+### SA-264 · 2026-12-19 11:59 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 8ee11382) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> **VERDICT: FAIL (0 P0, 1 P1, 4 P2)** — branch `feat/p3-admin-staff`, commit `343e452` (`git diff main...HEAD`).
+>
+> ### P1 Finding (1)
+> - **P1-1 — `manager` permitted past authz gate on `/api/admin/staff-assignments`, contradicting `rbac.ts` and Postgres RLS**
+>   - Files: `app/src/app/api/admin/staff-assignments/route.ts:53-59, 108-110, 212-216, 254-262`
+>   - `PANEL_ACCESS.admin = ["admin"]` and `staff:manage:all` in `app/src/lib/rbac.ts:62, 135-149` are strictly `admin`-only (`manager` lacks both).
+>   - Under current RLS:
+>     - `0001_rls.sql:214` (`profiles_select_own`) hides all other users' profiles from `manager`.
+>     - `0006_rbac_multi_roles_and_staff.sql:59` (`vendor_staff_members_owner_admin`) allows `FOR ALL` only for `haat_role() = 'admin' OR sellers.owner_id = haat_uid()`.
+>   - What actually happens when `manager` calls `POST /api/admin/staff-assignments`:
+>     - `action: "assign"` (other user): `profiles` SELECT returns 0 rows → **`404 Target vendor_staff user not found`** (not `403`). Self-assign returns `409`.
+>     - `action: "revoke"` (non-owned seller): Postgres RLS `USING` silently filters `UPDATE` to **0 rows** (does NOT throw `42501`) → **`404 Staff assignment not found`** (not `403`).
+>     - Edge case: if a `manager` account also owns a seller row (`sellers.owner_id = manager.id`), `action: "revoke"` succeeds on their own seller's staff row and inserts `vendor_staff.revoke` into `admin_audit_logs` (via `audit_manager_insert` in `0008_rls_security_hardening.sql:170-178`). No cross-tenant escalation, since RLS confines it to their owned seller, but it bypasses the `admin`-only contract of `/api/admin/*`.
+>     - Line 254 (`code === "42501"` → `"Forbidden: staff assignment requires admin privileges"`) contradicts lines 56 & 214 and is unreachable for `manager`.
+>   - **Fix:** Restrict lines 54 & 108 to `!== "admin"` (matching `POST /api/admin/users/role/route.ts:36`) and update the 403 strings at lines 56 & 214 to `"Forbidden: admin role required"`.
+>
+> ### P2 Findings (Non-blocking)
+> - **P2-1 — Cross-section stale UI in `AdminPanel.tsx`:** Direct assign/revoke updates `staffAssignments` immediately, **but** (a) `audits` is a prop and stays stale after assign/revoke (and `saveRole`) since `router.refresh()` is never called; (b) `saveRole()` (`AdminPanel.tsx:156-189`) updates only `users` state — demoting a `vendor_staff` user auto-suspends their `vendor_staff_members` rows in DB (`app/src/app/api/admin/users/role/route.ts:102-107`), yet the assignments table keeps showing `Active` and `staffUsers` dropdown stays stale (and newly promoted `vendor_staff` users don't appear in the dropdown) until manual reload.
+> - **P2-2 — Non-locking reads during `assign` (`route.ts:113-137`) + pre-existing `haat_is_vendor_staff_for()` gap:** Concurrent role demotion or seller suspension could leave an `active` `vendor_staff_members` row. While `inventory_write_vendor_staff` checks `haat_role() = 'vendor_staff'` and `s.status = 'approved'`, `haat_is_vendor_staff_for()` (`0006:39-49`) used by `products_read`/`variants_read`/`inventory_read`/`images_read` only checks `m.status = 'active'`.
+> - **P2-3 — Duplicate revoke audit entry (`route.ts:176-205`):** Revoking an already-`suspended` assignment bumps `updatedAt` and logs another `vendor_staff.revoke` audit row.
+> - **P2-4 — Defense-in-depth guard missing on `getAdminStaffAssignmentData` (`queries.ts:669-672`):** No explicit `role !== "admin"` check (matches `getAdminDashboard`; safe because `admin/page.tsx` gates on `canAccessPanel(role, "admin")` and RLS enforces scoping).
+>
+> ### Verified Checks (PASS)
+> - **Security & RLS:**
+>   - `assertSameOriginJson(request)` called first (`route.ts:43`, returns 400 matching `/api/admin/users/role`).
+>   - `auth()` required (`route.ts:48-51`, 401); live `profiles.role` checked inside `asUser()` (`route.ts:102-110`); `haat_role()` resolves from `profiles` (no JWT spoofing).
+>   - `consumeRateLimit("admin:staff-assignments:${userId}", 30, 60)` after auth/role check, fail-closed (`route.ts:61-74`).
+>   - Zod `.strict()` schema (`admin-staff-schema.ts:8-14`) + 6 unit tests covering valid assign/revoke, invalid UUIDs, invalid actions, extra/missing/null fields (`admin-staff-schema.test.ts`).
+>   - Enforces `targetUser.role === "vendor_staff"` (`409`), `seller.status === "approved"` (`409`), missing rows (`404`).
+>   - Upsert conflicts on `uq_vendor_staff_members_user_seller` (`0006:25`) and preserves `title`.
+>   - Atomic `admin_audit_logs` insert in same tx (`actorId: session.user.id`, `action`, `targetType`, `targetId`, minimal `{ userId, sellerId, status }` diff), compatible with `0008_rls_security_hardening.sql:169-178`.
+>   - `Cache-Control: no-store` on every return via `jsonNoStore()` (`route.ts:35-40`).
+>   - `err.code ?? err.cause?.code` handles `42501` and `23503` (`route.ts:252-268`).
+>   - `force-dynamic` on route & page; `import "server-only"` on `queries.ts`.
+>   - Zero privilege escalation via forged JWT, customer/seller/vendor_staff/support, mass assignment, or cross-tenant IDs.
+> - **UI & i18n:**
+>   - Zero raw hex colors in any changed file (verified via grep).
+>   - Exact 26/26 `adminStaff*` key parity between `app/messages/en.json` and `app/messages/bn.json`.
+>   - Error/success banners wired (`staffErrorMsg` / `staffSuccessMsg`), selection cleared on assign, `Revoke` disabled when `suspended`, immediate state update on assign/revoke (only cross-section `audits`/`saveRole` staleness noted in P2-1).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-265`)
+
+### SA-265 · 2026-12-19 11:59 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 8ee11382) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Stop hook fired on pre-existing uncommitted `docs/prompts/` files (`SUBAGENT_PROMPTS_LOG.md`, `by-category/{README,antigravity,cline,opencode,qwen-colab}.md`). As a read-only subagent I left the working tree untouched for you to commit on `feat/p3-admin-staff`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-267`)
+
+### SA-267 · 2026-12-19 12:02 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P3-13 R2 Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Quick clean-session R2 verification on `feat/p3-admin-staff` (`git show 472b6c2`): verify `POST /api/admin/staff-assignments` restricts both session and live-profile role checks strictly to `"admin"` with `"Forbidden: admin role required"` 403, and `AdminPanel.tsx` calls `router.refresh()` after assign/revoke. Return `VERDICT: PASS (0 P0, 0 P1)` or any remaining P0/P1. Keep it concise.
 
 **Dispatch Status:** `dispatched`
