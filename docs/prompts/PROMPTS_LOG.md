@@ -1241,4 +1241,4 @@
 >
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
 
-**Outcome:** _pending_
+**Outcome:** Finished the 4 remaining P1-2 search edits — `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts`, cached `createSearchQueryMatcher` suggest route, `useMemo` matcher + typeahead focus/blur/ARIA guards in `app/src/components/ShopCatalog.tsx`, and negative precision tests in `app/src/lib/__tests__/search-normalize.test.ts` (items 1, 2, 4 were already in the tree). `pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` all pass (133 tests, 15 in search-normalize). `search-normalize.ts` untouched. Committed `6dcb020` on `feat/p2-search-suggest`.
