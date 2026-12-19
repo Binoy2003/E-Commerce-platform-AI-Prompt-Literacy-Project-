@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 340
-- **Human prompts (`P-NNN`):** 115
+- **Entries in this file:** 341
+- **Human prompts (`P-NNN`):** 116
 - **Delegated prompts (`SA-NNN`):** 225
-- **Entry IDs:** P-001 – P-119 (human) · SA-001 – SA-254 (delegated)
-- **Share of all prompts:** 340 / 377
-- **Generated:** 2026-12-19 09:50 (+06:00)
+- **Entry IDs:** P-001 – P-122 (human) · SA-001 – SA-254 (delegated)
+- **Share of all prompts:** 341 / 379
+- **Generated:** 2026-12-19 11:38 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 340** — 115 human (`P-NNN`) + 225 delegated (`SA-NNN`)
+**Total entries: 341** — 116 human (`P-NNN`) + 225 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 115 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 116 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 225 |
 
 ### Counts by model
@@ -37,7 +37,7 @@
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `gemini-helium` | 6 |
+| `gemini-helium` | 7 |
 | `gemini-helium-tiered-xhigh` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 340 |
+| `Antigravity` | 341 |
 
 ### Counts by role (delegated prompts)
 
@@ -164,7 +164,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 127 |
 | `Antigravity (invoke_subagent)` | 98 |
 | `Antigravity` | 94 |
-| `antigravity` | 21 |
+| `antigravity` | 22 |
 
 ### Counts by effort
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 152 |
 | `XHigh` | 92 |
 | `Medium` | 73 |
-| `medium` | 21 |
+| `medium` | 22 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -181,7 +181,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 217 |
-| `logged (human prompt)` | 115 |
+| `logged (human prompt)` | 116 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -296,7 +296,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 115
+## Human Prompts (`P-NNN`) — 116
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1683,7 +1683,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Okay, continue doing your task.
 
-**Outcome:** PENDING: implementing P2-05 / P3-11 DB-backed cart sync (/api/cart/sync) & free-shipping progress bar via OpenCode
+**Outcome:** Implemented P2-05 / P3-11 DB-backed cart sync (`GET`/`POST /api/cart/sync`, `0010_unique_user_cart.sql`, `BagContext` `syncWithServer()`, `BagDrawer` per-seller `৳2,500` free-shipping progress bar, 15 unit tests), fixed both R1 P1s, applied `0010` to Postgres 16, passed **149 unit tests + 8/8 live RLS tests** and R2 `pro` audit (`VERDICT: PASS (0 P0, 0 P1)`), and merged into `origin/main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-122`)
+
+### P-122 · 2026-12-19 11:24 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> ok now do one thing... you will use opencodes deepseek v4.1 flash 1214 (bifrost) for the jobs. use it where possible for saving your tokes as much possible
+
+**Outcome:** PENDING: locating exact OpenCode Bifrost DeepSeek v4.1 flash 1214 model ID and launching P3-06 Coupons & Seller Earnings
 
 ## Delegated Prompts (`SA-NNN`) — 225
 

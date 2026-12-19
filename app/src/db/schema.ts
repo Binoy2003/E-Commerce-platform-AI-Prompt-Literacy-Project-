@@ -260,6 +260,22 @@ export const shipments = pgTable("shipments", {
   eta: timestamp("eta", { withTimezone: true }),
 });
 
+export const coupons = pgTable("coupons", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  code: text("code").notNull().unique(),
+  type: text("type", { enum: ["percent", "fixed"] }).notNull(),
+  value: integer("value").notNull(),
+  minSubtotalPaisa: integer("min_subtotal_paisa").default(0).notNull(),
+  maxDiscountPaisa: integer("max_discount_paisa"),
+  descriptionEn: text("description_en").notNull(),
+  descriptionBn: text("description_bn").notNull(),
+  startsAt: timestamp("starts_at", { withTimezone: true }).defaultNow().notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  usageLimit: integer("usage_limit"),
+  usedCount: integer("used_count").default(0).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export const payments = pgTable(
   "payments",
   {

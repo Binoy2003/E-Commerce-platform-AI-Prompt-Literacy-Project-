@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 23
-- **Human prompts (`P-NNN`):** 7
+- **Entries in this file:** 24
+- **Human prompts (`P-NNN`):** 8
 - **Delegated prompts (`SA-NNN`):** 16
-- **Entry IDs:** P-109 – P-121 (human) · SA-128 – SA-250 (delegated)
-- **Share of all prompts:** 23 / 377
-- **Generated:** 2026-12-19 09:50 (+06:00)
+- **Entry IDs:** P-109 – P-123 (human) · SA-128 – SA-250 (delegated)
+- **Share of all prompts:** 24 / 379
+- **Generated:** 2026-12-19 11:38 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 23** — 7 human (`P-NNN`) + 16 delegated (`SA-NNN`)
+**Total entries: 24** — 8 human (`P-NNN`) + 16 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 7 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 8 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 16 |
 
 ### Counts by model
@@ -33,26 +33,27 @@
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `deepseek-v4.1-flash-free` | 1 |
+| `deepseek/deepseek-v4.1-flash-1214-free` | 1 |
 | `opencode/hy4-flash-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 23 |
+| `OpenCode` | 24 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode` | 7 |
+| `OpenCode` | 8 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 22 |
+| `Default` | 23 |
 | `High` | 1 |
 
 ### Counts by status
@@ -60,10 +61,10 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 12 |
-| `logged (human prompt)` | 7 |
+| `logged (human prompt)` | 8 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 7
+## Human Prompts (`P-NNN`) — 8
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -276,6 +277,39 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
 
 **Outcome:** pending
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-123`)
+
+### P-123 · 2026-12-19 11:25 (+06:00) · Harness: `OpenCode` · Model: `deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d733d6ad1ffe08R31SUckEu1Fi`
+
+**Prompt (verbatim):**
+
+> Implement P3-06 (Coupons EID15/BOISHAKH10 + Seller Earnings & COD Settlement Summary Dashboard) on branch feat/p3-coupons-earnings (do NOT create tmp files):
+>
+> 1. Pure helper + Zod schema in `app/src/lib/coupon-schema.ts`:
+>    - Export `validateCouponRequestSchema` (`{ code: z.string().trim().toUpperCase().min(3).max(32), subtotalPaisa: z.number().int().min(0).max(500_000_000) }.strict()`).
+>    - Export `computeCouponDiscountPaisa(coupon, subtotalPaisa)` computing exact integer `discountPaisa` (supporting `"percent"` and `"fixed"`), clamping to `subtotalPaisa` and enforcing `minSubtotalPaisa` and `maxDiscountPaisa`.
+>    - Export `DEMO_COUPONS` fallback matching `EID15` (15% off, min ৳1,500, cap ৳1,000) and `BOISHAKH10` (10% off, min ৳1,000, cap ৳500).
+>
+> 2. Idempotent SQL migration `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` (recorded in `public._haat_migrations`):
+>    - Inspect `public.coupons` in `app/src/db/migrations/0000_init.sql` and `app/src/db/schema.ts` first so columns match exactly!
+>    - Seed `EID15` and `BOISHAKH10` idempotently (`ON CONFLICT DO NOTHING`) if not already present.
+>
+> 3. API route `app/src/app/api/coupons/validate/route.ts`:
+>    - `POST`: `assertSameOriginJson`, rate-limited via `consumeRateLimit` (`coupons:validate:ip:...`, 30/60s), Zod-validates `validateCouponRequestSchema`.
+>    - Queries `public.coupons` via `asAnon()` (or falls back to `DEMO_COUPONS` only when `SKIP_ENV_VALIDATION === "1"`). Checks active window (`startsAt`/`expiresAt`), `usageLimit`, and `minSubtotalPaisa`. Returns `{ valid, code, discountPaisa, finalSubtotalPaisa, descriptionEn, descriptionBn }` or `{ valid: false, reason }` with `Cache-Control: no-store`. Zero `any`, zero PII.
+>
+> 4. Wire Seller Earnings & COD Settlement Summary in `app/src/modules/rbac/queries.ts` and `app/src/components/panels/SellerPanel.tsx`:
+>    - Add `getSellerEarningsSummary(userId, role)` returning `{ grossSalesPaisa, deliveredPaisa, pendingCodPaisa, platformFeePaisa, netEarningsPaisa, shipmentCount }` computed from `shipments` inside `asUser()` (read-only, RLS-scoped).
+>    - Display a compact token-styled Earnings & COD Settlement Summary card row in `SellerPanel.tsx` (CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Add unit tests in `app/src/lib/__tests__/coupon-schema.test.ts` covering `EID15`, `BOISHAKH10`, min subtotal, max discount cap, invalid code bounds, and `computeCouponDiscountPaisa` clamping.
+>
+> 6. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Outcome:** Implemented P3-06 on `feat/p3-coupons-earnings`: `coupon-schema.ts` (Zod request schema, exact integer `computeCouponDiscountPaisa`, `DEMO_COUPONS`), idempotent `0011_coupons_seed_and_earnings.sql` (coupons table + EID15/BOISHAKH10 seeds + RLS/grants + secure `haat_seller_earnings_rows()`), `POST /api/coupons/validate` (same-origin, 30/60s IP rate limit, Zod, no-store, asAnon lookup with SKIP_ENV_VALIDATION demo fallback), `getSellerEarningsSummary` + token-styled cards in `SellerPanel.tsx` with en/bn keys, and 11 unit tests in `coupon-schema.test.ts`. Passed lint, typecheck, check:no-hex, 160 unit tests, and 8 RLS integration tests; `public.coupons` did not exist in 0000_init/schema so 0011 creates it matching schema.ts.
 
 ## Delegated Prompts (`SA-NNN`) — 16
 

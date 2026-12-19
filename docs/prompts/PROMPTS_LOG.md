@@ -1368,3 +1368,44 @@
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
 
 **Outcome:** pending
+
+---
+
+### P-122 · 2026-12-19 11:24 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> ok now do one thing... you will use opencodes deepseek v4.1 flash 1214 (bifrost) for the jobs. use it where possible for saving your tokes as much possible
+
+**Outcome:** PENDING: locating exact OpenCode Bifrost DeepSeek v4.1 flash 1214 model ID and launching P3-06 Coupons & Seller Earnings
+
+---
+
+### P-123 · 2026-12-19 11:25 (+06:00) · Harness: `OpenCode` · Model: `deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d733d6ad1ffe08R31SUckEu1Fi`
+
+**Prompt (verbatim):**
+
+> Implement P3-06 (Coupons EID15/BOISHAKH10 + Seller Earnings & COD Settlement Summary Dashboard) on branch feat/p3-coupons-earnings (do NOT create tmp files):
+>
+> 1. Pure helper + Zod schema in `app/src/lib/coupon-schema.ts`:
+>    - Export `validateCouponRequestSchema` (`{ code: z.string().trim().toUpperCase().min(3).max(32), subtotalPaisa: z.number().int().min(0).max(500_000_000) }.strict()`).
+>    - Export `computeCouponDiscountPaisa(coupon, subtotalPaisa)` computing exact integer `discountPaisa` (supporting `"percent"` and `"fixed"`), clamping to `subtotalPaisa` and enforcing `minSubtotalPaisa` and `maxDiscountPaisa`.
+>    - Export `DEMO_COUPONS` fallback matching `EID15` (15% off, min ৳1,500, cap ৳1,000) and `BOISHAKH10` (10% off, min ৳1,000, cap ৳500).
+>
+> 2. Idempotent SQL migration `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` (recorded in `public._haat_migrations`):
+>    - Inspect `public.coupons` in `app/src/db/migrations/0000_init.sql` and `app/src/db/schema.ts` first so columns match exactly!
+>    - Seed `EID15` and `BOISHAKH10` idempotently (`ON CONFLICT DO NOTHING`) if not already present.
+>
+> 3. API route `app/src/app/api/coupons/validate/route.ts`:
+>    - `POST`: `assertSameOriginJson`, rate-limited via `consumeRateLimit` (`coupons:validate:ip:...`, 30/60s), Zod-validates `validateCouponRequestSchema`.
+>    - Queries `public.coupons` via `asAnon()` (or falls back to `DEMO_COUPONS` only when `SKIP_ENV_VALIDATION === "1"`). Checks active window (`startsAt`/`expiresAt`), `usageLimit`, and `minSubtotalPaisa`. Returns `{ valid, code, discountPaisa, finalSubtotalPaisa, descriptionEn, descriptionBn }` or `{ valid: false, reason }` with `Cache-Control: no-store`. Zero `any`, zero PII.
+>
+> 4. Wire Seller Earnings & COD Settlement Summary in `app/src/modules/rbac/queries.ts` and `app/src/components/panels/SellerPanel.tsx`:
+>    - Add `getSellerEarningsSummary(userId, role)` returning `{ grossSalesPaisa, deliveredPaisa, pendingCodPaisa, platformFeePaisa, netEarningsPaisa, shipmentCount }` computed from `shipments` inside `asUser()` (read-only, RLS-scoped).
+>    - Display a compact token-styled Earnings & COD Settlement Summary card row in `SellerPanel.tsx` (CSS tokens only, zero raw hex colors, matching `en.json` / `bn.json` keys).
+>
+> 5. Add unit tests in `app/src/lib/__tests__/coupon-schema.test.ts` covering `EID15`, `BOISHAKH10`, min subtotal, max discount cap, invalid code bounds, and `computeCouponDiscountPaisa` clamping.
+>
+> 6. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Outcome:** Implemented P3-06 on `feat/p3-coupons-earnings`: `coupon-schema.ts` (Zod request schema, exact integer `computeCouponDiscountPaisa`, `DEMO_COUPONS`), idempotent `0011_coupons_seed_and_earnings.sql` (coupons table + EID15/BOISHAKH10 seeds + RLS/grants + secure `haat_seller_earnings_rows()`), `POST /api/coupons/validate` (same-origin, 30/60s IP rate limit, Zod, no-store, asAnon lookup with SKIP_ENV_VALIDATION demo fallback), `getSellerEarningsSummary` + token-styled cards in `SellerPanel.tsx` with en/bn keys, and 11 unit tests in `coupon-schema.test.ts`. Passed lint, typecheck, check:no-hex, 160 unit tests, and 8 RLS integration tests; `public.coupons` did not exist in 0000_init/schema so 0011 creates it matching schema.ts.

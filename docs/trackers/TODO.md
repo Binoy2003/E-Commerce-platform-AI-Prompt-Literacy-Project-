@@ -107,7 +107,7 @@
 - [ ] Build Seller Order Queue (accept, mark shipped with tracking number) `[FR-PM-03]` and live buyer Realtime order updates + Resend emails `[FR-ORD-03]`
 - [ ] Support pre-ship cancellation & post-delivery return request `[FR-ORD-04]`
 - [ ] Build Real-Time Messaging (Supabase Realtime): buyer ↔ seller conversations `[FR-MSG-01]`, typing indicators & read receipts `[FR-MSG-02]`, product/order/image attachments `[FR-MSG-03]`, unread badges + 10-min email fallback `[FR-MSG-05]`
-- [ ] Build Coupons & seller discounts `[XF-06]` and Seller analytics dashboard `[XF-08]`
+- [x] Build Coupons & seller discounts `[XF-06]` and Seller analytics dashboard `[XF-08]`
 - [ ] Build Admin Console: seller approvals, product moderation, featuring `[FR-PM-04]`, support inbox, and order refunds
 - [ ] **Phase 3 Gates:** All 7 required FRs 100% complete; E2E journeys 3, 5, 7 passing + Verifier + Clean-Session Tester + Clean-Session Bug Finder + Different-Model Feature Finder scout #2
 
