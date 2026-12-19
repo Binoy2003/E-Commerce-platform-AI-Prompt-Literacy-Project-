@@ -6,24 +6,24 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 17
+- **Entries in this file:** 18
 - **Human prompts (`P-NNN`):** 5
-- **Delegated prompts (`SA-NNN`):** 12
-- **Entry IDs:** P-109 – P-117 (human) · SA-128 – SA-239 (delegated)
-- **Share of all prompts:** 17 / 360
-- **Generated:** 2026-12-19 09:21 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 13
+- **Entry IDs:** P-109 – P-117 (human) · SA-128 – SA-242 (delegated)
+- **Share of all prompts:** 18 / 364
+- **Generated:** 2026-12-19 09:22 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 17** — 5 human (`P-NNN`) + 12 delegated (`SA-NNN`)
+**Total entries: 18** — 5 human (`P-NNN`) + 13 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 5 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 12 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 13 |
 
 ### Counts by model
 
@@ -31,34 +31,34 @@
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
 | `mimo-v2.6-flash-free` | 4 |
-| `opencode/mimo-v2.6-flash-free` | 2 |
+| `opencode/mimo-v2.6-flash-free` | 3 |
 | `deepseek-v4.1-flash-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 17 |
+| `OpenCode` | 18 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1)` | 12 |
+| `OpenCode CLI (opencode v2.5.1)` | 13 |
 | `OpenCode` | 5 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 16 |
+| `Default` | 17 |
 | `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 10 |
+| `completed (exit 0)` | 11 |
 | `logged (human prompt)` | 5 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 2 |
 
@@ -209,7 +209,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Applied all 3 surgical fixes on `feat/p2-search-suggest` in [`app/src/lib/search-normalize.ts`](../../app/src/lib/search-normalize.ts) (P1-1: `uniqueTokens = Array.from(new Set(tokens)).slice(0, 8)` for `tokens`/`variants`, `phrase` keeps original order), [`app/src/modules/catalog/queries.ts`](../../app/src/modules/catalog/queries.ts) (P1-2: first-position hero wins, static index only under `SKIP_ENV_VALIDATION === "1"`, DB errors rethrow → route 500 `no-store`), and [`app/src/lib/__tests__/search-normalize.test.ts`](../../app/src/lib/__tests__/search-normalize.test.ts) (regression test: `"jamdani ".repeat(10)` ≤500ms and <1.3x single-query time — verified failing pre-fix at 1.61x via `git stash`, passing post-fix). Gates: `pnpm lint` ✅, `pnpm typecheck` ✅, `pnpm check:no-hex` ✅, `pnpm test:run` ✅ (134 passed, 8 skipped).
 
-## Delegated Prompts (`SA-NNN`) — 12
+## Delegated Prompts (`SA-NNN`) — 13
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -446,5 +446,30 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 4. app/src/lib/__tests__/search-normalize.test.ts: add negative precision tests against `ALL_DEMO_PRODUCTS` (from `demo-catalog-expanded.ts`): `"kansa"` returns < 25 items, `"tea"`/`"cha"` does NOT match Nakshi Kantha / Jhikargacha, `"indigo"` does NOT match Mustard Oil, `"mango"` does NOT match Kansa Bala, `"chat"` does NOT match `"tea"`.
 >
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-242`)
+
+### SA-242 · 2026-12-19 09:21 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-search-suggest-r3) · Target: `worktree:p2-search-suggest-r3`
+
+**Delegated Prompt (verbatim):**
+
+> Apply these 3 exact surgical fixes on branch feat/p2-search-suggest (do NOT touch unrelated files or create tmp files):
+>
+> 1. [P1-1: Token deduplication & cap] in app/src/lib/search-normalize.ts:
+>    - Inside `prepareSearchQuery(raw: string)`: keep `phrase` from the original token order, but deduplicate and cap the scoring tokens: `const uniqueTokens = Array.from(new Set(tokens)).slice(0, 8);` and use `uniqueTokens` for both `tokens` and `variants` (preventing repeated-word CPU amplification like `"jamdani ".repeat(10)`).
+>
+> 2. [P1-2: Rethrow DB errors + first hero position] in app/src/modules/catalog/queries.ts (inside `getPublicSearchIndex()`):
+>    - In `heroUrlByProductId`: populate with `if (!heroUrlByProductId.has(row.productId)) heroUrlByProductId.set(row.productId, row.url);` so the lowest `position` hero image wins instead of the last.
+>    - Only return `staticPublicSearchIndex()` when `process.env.SKIP_ENV_VALIDATION === "1"` (do NOT silently serve demo products on an empty live DB outside `SKIP_ENV_VALIDATION === "1"`).
+>    - In the `catch (err)` block: rethrow `err` when `process.env.SKIP_ENV_VALIDATION !== "1"` so `/api/search/suggest` returns HTTP 500 `Cache-Control: no-store` instead of caching empty 200 OK results for 90s!
+>
+> 3. [Regression test] in app/src/lib/__tests__/search-normalize.test.ts:
+>    - Add a quick test verifying `"jamdani ".repeat(10)` completes fast and produces the same match score/result as `"jamdani"`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
 
 **Dispatch Status:** `completed (exit 0)`

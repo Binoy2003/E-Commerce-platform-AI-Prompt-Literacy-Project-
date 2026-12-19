@@ -5350,3 +5350,78 @@
 > - **Note on `queries.ts` index:** `product_images` has no index on `(product_id, kind)` (`app/src/db/schema.ts:180-190`), acceptable at `limit(250)` now; worth indexing later as catalog grows.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-242 · 2026-12-19 09:21 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-search-suggest-r3) · Target: `worktree:p2-search-suggest-r3`
+
+**Delegated Prompt (verbatim):**
+
+> Apply these 3 exact surgical fixes on branch feat/p2-search-suggest (do NOT touch unrelated files or create tmp files):
+>
+> 1. [P1-1: Token deduplication & cap] in app/src/lib/search-normalize.ts:
+>    - Inside `prepareSearchQuery(raw: string)`: keep `phrase` from the original token order, but deduplicate and cap the scoring tokens: `const uniqueTokens = Array.from(new Set(tokens)).slice(0, 8);` and use `uniqueTokens` for both `tokens` and `variants` (preventing repeated-word CPU amplification like `"jamdani ".repeat(10)`).
+>
+> 2. [P1-2: Rethrow DB errors + first hero position] in app/src/modules/catalog/queries.ts (inside `getPublicSearchIndex()`):
+>    - In `heroUrlByProductId`: populate with `if (!heroUrlByProductId.has(row.productId)) heroUrlByProductId.set(row.productId, row.url);` so the lowest `position` hero image wins instead of the last.
+>    - Only return `staticPublicSearchIndex()` when `process.env.SKIP_ENV_VALIDATION === "1"` (do NOT silently serve demo products on an empty live DB outside `SKIP_ENV_VALIDATION === "1"`).
+>    - In the `catch (err)` block: rethrow `err` when `process.env.SKIP_ENV_VALIDATION !== "1"` so `/api/search/suggest` returns HTTP 500 `Cache-Control: no-store` instead of caching empty 200 OK results for 90s!
+>
+> 3. [Regression test] in app/src/lib/__tests__/search-normalize.test.ts:
+>    - Add a quick test verifying `"jamdani ".repeat(10)` completes fast and produces the same match score/result as `"jamdani"`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-243 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 R3 Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Quick clean-session R3 verification audit on branch `feat/p2-search-suggest` (`git diff main...HEAD`, specifically verifying the R2 P1 fixes in commit `29bc941`):
+> 1. `app/src/lib/search-normalize.ts`: token deduplication + cap (`Array.from(new Set(tokens)).slice(0, 8)`) in `prepareSearchQuery`, keeping `phrase` from original token order.
+> 2. `app/src/modules/catalog/queries.ts`: `getPublicSearchIndex()` first-wins `heroUrlByProductId`, demo fallback gated on `SKIP_ENV_VALIDATION === "1"`, DB errors rethrown outside `SKIP_ENV_VALIDATION === "1"` so `/api/search/suggest` returns HTTP 500 `no-store`.
+> 3. `app/src/lib/__tests__/search-normalize.test.ts`: regression test for `"jamdani ".repeat(10)`.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list any remaining P0/P1 findings. Keep response concise.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-244 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from ad4e06da) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Clean-session R3 verification audit of `feat/p2-search-suggest` (`main...HEAD`, commit `29bc941`) complete.
+>
+> **VERDICT: PASS (0 P0, 0 P1)**
+>
+> ### Verified R2 P1 Fixes (`29bc941`)
+> 1. **`app/src/lib/search-normalize.ts` (`prepareSearchQuery`, L554–568):** Deduplicates and caps scoring tokens via `Array.from(new Set(tokens)).slice(0, 8)` for both `tokens` and `variants`, bounding per-item scoring loops to ≤8 unique canonical tokens while keeping `phrase: tokens.join(" ")` from the original token order. Safe for client import (no `server-only`).
+> 2. **`app/src/modules/catalog/queries.ts` (`getPublicSearchIndex`, L510–595) + `app/src/app/api/search/suggest/route.ts` (L111–121):**
+>    - `heroRows` ordered by `asc(productImages.position)` and populated with `if (!heroUrlByProductId.has(row.productId))` so the lowest-position hero wins.
+>    - `staticPublicSearchIndex()` only returned when `process.env.SKIP_ENV_VALIDATION === "1"`; empty live DB returns `{ items: [], source: "postgres_rls" }`.
+>    - `catch (err)` rethrows when `process.env.SKIP_ENV_VALIDATION !== "1"`; `GET` in `route.ts` catches it and returns HTTP `500` with `Cache-Control: no-store` (preventing 90s caching of empty 200 OK results).
+> 3. **`app/src/lib/__tests__/search-normalize.test.ts` (L227–283):** Regression test `"caps repeated query words: 'jamdani ' x10 scores fast like 'jamdani'"` checks absolute + relative runtime (`<500ms`, `<1.3x` single-word after warmup), match-set parity (`score > 0`) on `ALL_DEMO_PRODUCTS`, and exact score parity on `slugOnly`.
+>
+> ### Non-blocking P2/Nits
+> - `app/src/modules/catalog/queries.ts:582`: `if (items.length === 0 && process.env.SKIP_ENV_VALIDATION === "1")` is unreachable dead code because L514 already returns when `SKIP_ENV_VALIDATION === "1"`.
+> - `app/src/modules/catalog/queries.ts:560`: `orderBy(asc(productImages.position))` has no secondary tie-breaker (e.g. `productImages.id`) if two hero rows share the same `position`.
+> - `app/src/lib/search-normalize.ts:555`: `normalizeSearchQuery(raw)` still runs `canonicalizeToken` on duplicate raw tokens before deduplication (negligible since it executes once per query, capped at 80 chars in `route.ts`).
+> - `app/src/lib/__tests__/search-normalize.test.ts:257`: relative timing check (`repeatedMs < singleMs * 1.3`) can be mildly flaky under CPU load; test also only exercises duplicate collapsing, not the 8-distinct-token cap.
+>
+> _(Read-only audit; test suite not re-run in this session—`P-117` logs record lint/typecheck/check:no-hex/134 passed, 8 skipped.)_
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-245 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from ad4e06da) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The Stop hook blocked termination due to the pre-existing uncommitted prompt-log files already present at session start (`docs/prompts/SUBAGENT_PROMPTS_LOG.md` and `docs/prompts/by-category/{README,antigravity,cline,opencode,qwen-colab}.md`). As a read-only subagent, I made zero file changes and cannot run `git commit`; leaving them for the orchestrator to commit.
+
+**Dispatch Status:** `dispatched`

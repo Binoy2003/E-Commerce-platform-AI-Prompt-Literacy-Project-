@@ -1251,7 +1251,7 @@
 
 > conitnue finishing your work
 
-**Outcome:** PENDING: running R2 clean-session pro audit on P2-03, merging to main, and verifying
+**Outcome:** Fixed both R2 P1 findings via OpenCode (`29bc941`), passed R3 clean-session `pro` audit (`VERDICT: PASS (0 P0, 0 P1)`), merged `feat/p2-search-suggest` into `main`, and pushed.
 
 ---
 

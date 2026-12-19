@@ -6,24 +6,24 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 329
+- **Entries in this file:** 332
 - **Human prompts (`P-NNN`):** 113
-- **Delegated prompts (`SA-NNN`):** 216
-- **Entry IDs:** P-001 – P-116 (human) · SA-001 – SA-241 (delegated)
-- **Share of all prompts:** 329 / 360
-- **Generated:** 2026-12-19 09:21 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 219
+- **Entry IDs:** P-001 – P-116 (human) · SA-001 – SA-245 (delegated)
+- **Share of all prompts:** 332 / 364
+- **Generated:** 2026-12-19 09:22 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 329** — 113 human (`P-NNN`) + 216 delegated (`SA-NNN`)
+**Total entries: 332** — 113 human (`P-NNN`) + 219 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 113 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 216 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 219 |
 
 ### Counts by model
 
@@ -32,14 +32,14 @@
 | `Gemini 4 Flash / Hydrogen Tiered High` | 72 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 57 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 58 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-helium` | 4 |
+| `gemini-helium-tiered-xhigh` | 4 |
 | `gemini-3.5-flash-lite` | 2 |
-| `gemini-helium-tiered-xhigh` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
 | `gemini-4-neon-medium` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 329 |
+| `Antigravity` | 332 |
 
 ### Counts by role (delegated prompts)
 
@@ -56,7 +56,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 72 |
+| subagent message | 74 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -117,6 +117,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Multi-Variant Catalog Builder | 1 |
 | Nano Banana Quota Probe | 1 |
 | P2-03 R2 Verifier & Bug Finder | 1 |
+| P2-03 R3 Verifier | 1 |
 | P2-03 Verifier & Bug Finder | 1 |
 | P3-03 Surgical Fixer | 1 |
 | Pottery Category Generator | 1 |
@@ -157,9 +158,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 122 |
+| `Antigravity (send_message)` | 124 |
+| `Antigravity (invoke_subagent)` | 95 |
 | `Antigravity` | 94 |
-| `Antigravity (invoke_subagent)` | 94 |
 | `antigravity` | 19 |
 
 ### Counts by effort
@@ -167,7 +168,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Effort | Entries |
 |---|---:|
 | `High` | 150 |
-| `XHigh` | 85 |
+| `XHigh` | 88 |
 | `Medium` | 73 |
 | `medium` | 19 |
 | `Default` | 2 |
@@ -176,7 +177,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 208 |
+| `dispatched` | 211 |
 | `logged (human prompt)` | 113 |
 | `completed` | 8 |
 
@@ -190,11 +191,11 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 8 |
 | subagent message | `gemini-4-hydrogen-medium` | 7 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
+| subagent message | `gemini-helium-tiered-xhigh` | 4 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Security Critic | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Systems Architect | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
-| subagent message | `gemini-helium-tiered-xhigh` | 2 |
 | Category Photographer - Festival Gifting | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Category Photographer - Handloom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Category Photographer - Living | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -250,6 +251,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Multi-Variant Catalog Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Nano Banana Quota Probe | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | P2-03 R2 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| P2-03 R3 Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P2-03 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P3-03 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -1653,7 +1655,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Confirmed token-saver mode: routing all upcoming coding tasks to OpenCode free models (deepseek-v4.1-flash-free / mimo-v2.6-flash-free) while reserving Antigravity for lean orchestration and final merge-gate audits.
 
-## Delegated Prompts (`SA-NNN`) — 216
+## Delegated Prompts (`SA-NNN`) — 219
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -6898,5 +6900,63 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - **SQL / XSS / SSRF / cache-leak:** Drizzle parameterized queries only; Zod bounds `q` (1–80 trimmed) and `limit` (1–20 int); client uses `encodeURIComponent`; React escapes all text; `next.config.ts` has no untrusted `remotePatterns`; response payload is user- and locale-independent (`titleEn` + `titleBn`, no session/cookie variance), so `public` shared caching does not leak private data or poison locales.
 > - **Rate limit:** `consumeRateLimit` (`route.ts:31`) is IP-bucketed (60/60s) via `extractClientIp` with `net.isIP()` validation and fails closed to 429 `no-store`.
 > - **Note on `queries.ts` index:** `product_images` has no index on `(product_id, kind)` (`app/src/db/schema.ts:180-190`), acceptable at `limit(250)` now; worth indexing later as catalog grows.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-243`)
+
+### SA-243 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 R3 Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Quick clean-session R3 verification audit on branch `feat/p2-search-suggest` (`git diff main...HEAD`, specifically verifying the R2 P1 fixes in commit `29bc941`):
+> 1. `app/src/lib/search-normalize.ts`: token deduplication + cap (`Array.from(new Set(tokens)).slice(0, 8)`) in `prepareSearchQuery`, keeping `phrase` from original token order.
+> 2. `app/src/modules/catalog/queries.ts`: `getPublicSearchIndex()` first-wins `heroUrlByProductId`, demo fallback gated on `SKIP_ENV_VALIDATION === "1"`, DB errors rethrown outside `SKIP_ENV_VALIDATION === "1"` so `/api/search/suggest` returns HTTP 500 `no-store`.
+> 3. `app/src/lib/__tests__/search-normalize.test.ts`: regression test for `"jamdani ".repeat(10)`.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list any remaining P0/P1 findings. Keep response concise.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-244`)
+
+### SA-244 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from ad4e06da) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Clean-session R3 verification audit of `feat/p2-search-suggest` (`main...HEAD`, commit `29bc941`) complete.
+>
+> **VERDICT: PASS (0 P0, 0 P1)**
+>
+> ### Verified R2 P1 Fixes (`29bc941`)
+> 1. **`app/src/lib/search-normalize.ts` (`prepareSearchQuery`, L554–568):** Deduplicates and caps scoring tokens via `Array.from(new Set(tokens)).slice(0, 8)` for both `tokens` and `variants`, bounding per-item scoring loops to ≤8 unique canonical tokens while keeping `phrase: tokens.join(" ")` from the original token order. Safe for client import (no `server-only`).
+> 2. **`app/src/modules/catalog/queries.ts` (`getPublicSearchIndex`, L510–595) + `app/src/app/api/search/suggest/route.ts` (L111–121):**
+>    - `heroRows` ordered by `asc(productImages.position)` and populated with `if (!heroUrlByProductId.has(row.productId))` so the lowest-position hero wins.
+>    - `staticPublicSearchIndex()` only returned when `process.env.SKIP_ENV_VALIDATION === "1"`; empty live DB returns `{ items: [], source: "postgres_rls" }`.
+>    - `catch (err)` rethrows when `process.env.SKIP_ENV_VALIDATION !== "1"`; `GET` in `route.ts` catches it and returns HTTP `500` with `Cache-Control: no-store` (preventing 90s caching of empty 200 OK results).
+> 3. **`app/src/lib/__tests__/search-normalize.test.ts` (L227–283):** Regression test `"caps repeated query words: 'jamdani ' x10 scores fast like 'jamdani'"` checks absolute + relative runtime (`<500ms`, `<1.3x` single-word after warmup), match-set parity (`score > 0`) on `ALL_DEMO_PRODUCTS`, and exact score parity on `slugOnly`.
+>
+> ### Non-blocking P2/Nits
+> - `app/src/modules/catalog/queries.ts:582`: `if (items.length === 0 && process.env.SKIP_ENV_VALIDATION === "1")` is unreachable dead code because L514 already returns when `SKIP_ENV_VALIDATION === "1"`.
+> - `app/src/modules/catalog/queries.ts:560`: `orderBy(asc(productImages.position))` has no secondary tie-breaker (e.g. `productImages.id`) if two hero rows share the same `position`.
+> - `app/src/lib/search-normalize.ts:555`: `normalizeSearchQuery(raw)` still runs `canonicalizeToken` on duplicate raw tokens before deduplication (negligible since it executes once per query, capped at 80 chars in `route.ts`).
+> - `app/src/lib/__tests__/search-normalize.test.ts:257`: relative timing check (`repeatedMs < singleMs * 1.3`) can be mildly flaky under CPU load; test also only exercises duplicate collapsing, not the 8-distinct-token cap.
+>
+> _(Read-only audit; test suite not re-run in this session—`P-117` logs record lint/typecheck/check:no-hex/134 passed, 8 skipped.)_
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-245`)
+
+### SA-245 · 2026-12-19 09:22 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from ad4e06da) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The Stop hook blocked termination due to the pre-existing uncommitted prompt-log files already present at session start (`docs/prompts/SUBAGENT_PROMPTS_LOG.md` and `docs/prompts/by-category/{README,antigravity,cline,opencode,qwen-colab}.md`). As a read-only subagent, I made zero file changes and cannot run `git commit`; leaving them for the orchestrator to commit.
 
 **Dispatch Status:** `dispatched`
