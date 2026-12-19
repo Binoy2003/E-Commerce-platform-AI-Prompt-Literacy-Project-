@@ -28,6 +28,17 @@
   --hero-scrim-end: rgba(251, 248, 243, 0.06);
   --shadow-soft: 0 8px 24px rgba(30, 26, 22, 0.07);
   --shadow-lift: 0 14px 36px rgba(30, 26, 22, 0.11);
+  --surface-band: color-mix(in srgb, var(--surface-warm) 64%, var(--bg));
+  --border-strong: color-mix(in srgb, var(--ink) 22%, var(--border));
+  --shadow-card:
+    0 1px 2px color-mix(in srgb, var(--ink) 7%, transparent),
+    0 10px 24px -12px color-mix(in srgb, var(--ink) 20%, transparent);
+  --shadow-card-hover:
+    0 2px 4px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 18px 38px -14px color-mix(in srgb, var(--ink) 28%, transparent);
+  --shadow-section:
+    0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent),
+    0 18px 44px -24px color-mix(in srgb, var(--ink) 18%, transparent);
   --glass-surface: color-mix(in srgb, var(--surface) 72%, transparent);
   --glass-surface-strong: color-mix(in srgb, var(--surface) 86%, transparent);
   --glass-border: color-mix(in srgb, var(--border) 78%, transparent);
@@ -74,6 +85,17 @@
   --hero-scrim-end: rgba(18, 17, 15, 0.12);
   --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.32);
   --shadow-lift: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --surface-band: color-mix(in srgb, var(--surface-warm) 58%, var(--bg));
+  --border-strong: color-mix(in srgb, var(--ink) 24%, var(--border));
+  --shadow-card:
+    0 1px 2px color-mix(in srgb, var(--bg) 82%, transparent),
+    0 10px 26px -12px color-mix(in srgb, var(--bg) 88%, transparent);
+  --shadow-card-hover:
+    0 2px 4px color-mix(in srgb, var(--bg) 86%, transparent),
+    0 18px 40px -14px color-mix(in srgb, var(--bg) 94%, transparent);
+  --shadow-section:
+    0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent),
+    0 18px 46px -24px color-mix(in srgb, var(--bg) 92%, transparent);
   --glass-surface: color-mix(in srgb, var(--surface) 72%, transparent);
   --glass-surface-strong: color-mix(in srgb, var(--surface) 86%, transparent);
   --glass-border: color-mix(in srgb, var(--border) 78%, transparent);
@@ -86,9 +108,11 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-warm: var(--surface-warm);
+  --color-surface-band: var(--surface-band);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
@@ -425,6 +449,58 @@
   box-shadow: var(--shadow-lift);
 }
 
+/* ============================================================================
+ * Haat Depth & Hierarchy System — crisp elevation, tinted bands, section headers
+ * Theme-aware tokens only (light + dark parity via CSS variables / color-mix)
+ * ============================================================================ */
+
+.haat-section-band {
+  background-color: var(--surface-band);
+  border-top: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 55%, transparent),
+    var(--shadow-section);
+}
+
+.haat-card-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-med) var(--ease-haat),
+    box-shadow var(--dur-med) var(--ease-haat),
+    border-color var(--dur-med) var(--ease-haat),
+    background-color var(--dur-med) var(--ease-haat);
+  will-change: transform;
+}
+
+.haat-card-elevated:hover,
+.haat-card-elevated:focus-within {
+  transform: translate3d(0, var(--motion-lift), 0);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border-strong));
+  box-shadow: var(--shadow-card-hover);
+}
+
+.haat-section-header {
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.haat-section-header::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin-top: 0.85rem;
+  border-radius: var(--r-full);
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    color-mix(in srgb, var(--marigold) 72%, transparent) 100%
+  );
+}
+
 /* Media crossfade & gentle zoom (macro weave hover, category banners, makers) */
 .haat-media-fade {
   transition:
@@ -613,6 +689,9 @@
 
   .haat-card-shadow,
   .haat-card-shadow:hover,
+  .haat-card-elevated,
+  .haat-card-elevated:hover,
+  .haat-card-elevated:focus-within,
   .haat-media-fade,
   .haat-img-zoom,
   .group:hover .haat-img-zoom,

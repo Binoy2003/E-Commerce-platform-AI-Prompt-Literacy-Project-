@@ -29,6 +29,7 @@ import {
   type DemoProduct,
 } from "@/modules/catalog/demo-catalog";
 import { useBag } from "./BagContext";
+import { VoiceSearchButton } from "./VoiceSearchButton";
 
 const ProductQuickViewModal = dynamic(
   () => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal),
@@ -345,26 +346,29 @@ export function ShopCatalog({
 
   return (
     <main className="pb-16">
-      <section className="border-b border-border bg-surface-warm">
+      <section className="haat-section-band">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            {t("eyebrow")}
-          </p>
-          <h1 className="mt-2 max-w-2xl font-display text-3xl font-medium leading-tight text-ink sm:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            {t("subtitle")}
-          </p>
-          <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-muted">
+          <div className="haat-section-header max-w-2xl">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              {t("eyebrow")}
+            </p>
+            <h1 className="mt-2 max-w-2xl font-display text-3xl font-medium leading-tight text-ink sm:text-5xl">
+              {t("title")}
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
+              {t("subtitle")}
+            </p>
+          </div>
+          <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border-strong/70 bg-surface px-3 py-1 text-xs font-medium text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden="true" />
             {products.length} · {tCatalog("openBoxCod")}
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="bg-bg py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             <button
@@ -404,102 +408,116 @@ export function ShopCatalog({
           </div>
 
           <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
-            <div ref={searchBoxRef} className="relative w-full lg:max-w-sm">
-              <label htmlFor="shop-search" className="sr-only">
-                {t("searchLabel")}
-              </label>
-              <Search
-                aria-hidden="true"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
-              />
-              <input
-                id="shop-search"
-                type="search"
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded={suggestionsOpen && suggestions.length > 0}
-                aria-controls={
-                  suggestionsOpen && suggestions.length > 0
-                    ? "shop-search-suggestions"
-                    : undefined
-                }
-                aria-activedescendant={
-                  activeSuggestionId
-                    ? `shop-search-option-${activeSuggestionId}`
-                    : undefined
-                }
-                autoComplete="off"
-                maxLength={80}
-                value={query}
-                onFocus={handleSearchFocus}
-                onBlur={handleSearchBlur}
-                onChange={(e) => {
+            <div
+              ref={searchBoxRef}
+              className="flex w-full items-center gap-2 lg:max-w-xl"
+            >
+              <div className="relative min-w-0 flex-1">
+                <label htmlFor="shop-search" className="sr-only">
+                  {t("searchLabel")}
+                </label>
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                />
+                <input
+                  id="shop-search"
+                  type="search"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded={suggestionsOpen && suggestions.length > 0}
+                  aria-controls={
+                    suggestionsOpen && suggestions.length > 0
+                      ? "shop-search-suggestions"
+                      : undefined
+                  }
+                  aria-activedescendant={
+                    activeSuggestionId
+                      ? `shop-search-option-${activeSuggestionId}`
+                      : undefined
+                  }
+                  autoComplete="off"
+                  maxLength={80}
+                  value={query}
+                  onFocus={handleSearchFocus}
+                  onBlur={handleSearchBlur}
+                  onChange={(e) => {
+                    setHasInteracted(true);
+                    setQuery(e.target.value);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  onKeyDown={handleSearchKeyDown}
+                  placeholder={t("searchPlaceholder")}
+                  className="haat-field min-h-[44px] w-full rounded-full border border-border-strong/70 bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={clearSearch}
+                    aria-label={tCatalog("clearSearch")}
+                    className="haat-press absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:text-ink"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+                {suggestionsOpen && suggestions.length > 0 && (
+                  <ul
+                    id="shop-search-suggestions"
+                    role="listbox"
+                    aria-label={locale === "bn" ? "খোঁজার প্রস্তাব" : "Search suggestions"}
+                    className="haat-card-shadow absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-2xl border border-border-strong bg-surface py-1"
+                  >
+                    {suggestions.map((suggestion, index) => {
+                      const isActive = index === activeSuggestionIndex;
+                      return (
+                        <li key={suggestion.id} role="presentation">
+                          <button
+                            id={`shop-search-option-${suggestion.id}`}
+                            type="button"
+                            role="option"
+                            aria-selected={isActive}
+                            tabIndex={-1}
+                            onMouseDown={(e) => e.preventDefault()}
+                            onMouseEnter={() => setActiveSuggestionIndex(index)}
+                            onClick={() => selectSuggestion(suggestion)}
+                            className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${
+                              isActive ? "bg-surface-warm" : "hover:bg-surface-warm"
+                            }`}
+                          >
+                            <Image
+                              src={suggestion.heroUrl}
+                              alt=""
+                              width={40}
+                              height={40}
+                              className="h-10 w-10 shrink-0 rounded-lg border border-border-strong/60 object-cover"
+                            />
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-sm font-medium text-ink">
+                                {locale === "bn" ? suggestion.titleBn : suggestion.titleEn}
+                              </span>
+                              <span className="block truncate text-xs text-ink-muted">
+                                {suggestion.sellerName}
+                              </span>
+                            </span>
+                            <span className="tabular-price shrink-0 text-xs font-semibold text-ink">
+                              {formatPaisaToBdt(suggestion.pricePaisa, locale)}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+              <VoiceSearchButton
+                locale={locale}
+                onTranscript={(text) => {
                   setHasInteracted(true);
-                  setQuery(e.target.value);
+                  setQuery(text);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                onKeyDown={handleSearchKeyDown}
-                placeholder={t("searchPlaceholder")}
-                className="haat-field min-h-[44px] w-full rounded-full border border-border bg-surface pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted"
+                className="shrink-0"
               />
-              {query && (
-                <button
-                  type="button"
-                  onClick={clearSearch}
-                  aria-label={tCatalog("clearSearch")}
-                  className="haat-press absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:text-ink"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-              {suggestionsOpen && suggestions.length > 0 && (
-                <ul
-                  id="shop-search-suggestions"
-                  role="listbox"
-                  aria-label={locale === "bn" ? "খোঁজার প্রস্তাব" : "Search suggestions"}
-                  className="haat-card-shadow absolute left-0 right-0 z-30 mt-2 overflow-hidden rounded-2xl border border-border bg-surface py-1"
-                >
-                  {suggestions.map((suggestion, index) => {
-                    const isActive = index === activeSuggestionIndex;
-                    return (
-                      <li key={suggestion.id} role="presentation">
-                        <button
-                          id={`shop-search-option-${suggestion.id}`}
-                          type="button"
-                          role="option"
-                          aria-selected={isActive}
-                          tabIndex={-1}
-                          onMouseDown={(e) => e.preventDefault()}
-                          onMouseEnter={() => setActiveSuggestionIndex(index)}
-                          onClick={() => selectSuggestion(suggestion)}
-                          className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${
-                            isActive ? "bg-surface-warm" : "hover:bg-surface-warm"
-                          }`}
-                        >
-                          <Image
-                            src={suggestion.heroUrl}
-                            alt=""
-                            width={40}
-                            height={40}
-                            className="h-10 w-10 shrink-0 rounded-lg border border-border object-cover"
-                          />
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium text-ink">
-                              {locale === "bn" ? suggestion.titleBn : suggestion.titleEn}
-                            </span>
-                            <span className="block truncate text-xs text-ink-muted">
-                              {suggestion.sellerName}
-                            </span>
-                          </span>
-                          <span className="tabular-price shrink-0 text-xs font-semibold text-ink">
-                            {formatPaisaToBdt(suggestion.pricePaisa, locale)}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
             </div>
 
             <div className="flex items-center gap-2">
@@ -564,11 +582,11 @@ export function ShopCatalog({
               return (
                 <article
                   key={product.id}
-                  className="haat-card-shadow group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
+                  className="haat-card-elevated group flex flex-col overflow-hidden rounded-2xl"
                 >
                   <Link
                     href={`/products/${product.slug}`}
-                    className="relative block aspect-[4/5] w-full overflow-hidden bg-surface-warm text-left"
+                    className="relative block aspect-[4/5] w-full overflow-hidden border-b border-border-strong/60 bg-surface-warm text-left"
                   >
                     <Image
                       src={product.heroImage}
@@ -593,11 +611,11 @@ export function ShopCatalog({
                       />
                     )}
                     <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                      <span className="rounded-full bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
+                      <span className="rounded-full border border-border-strong/60 bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-ink">
                         {origin}
                       </span>
                       {product.variants.length > 1 && (
-                        <span className="rounded-full border border-border bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-primary">
+                        <span className="rounded-full border border-border-strong/60 bg-surface/92 px-2.5 py-1 text-[11px] font-medium text-primary">
                           {tCatalog("optionsCount", {
                             count: product.variants.length,
                           })}
@@ -626,7 +644,7 @@ export function ShopCatalog({
                       </Link>
                     </h2>
                     <div className="mt-2 flex items-baseline gap-2">
-                      <span className="tabular-price text-base font-semibold text-ink">
+                      <span className="tabular-price inline-flex items-center rounded-full border border-border-strong/70 bg-surface-warm/80 px-2.5 py-0.5 text-base font-semibold text-ink">
                         {formatPaisaToBdt(product.pricePaisa, locale)}
                       </span>
                       {product.compareAtPaisa && (
@@ -698,6 +716,7 @@ export function ShopCatalog({
             </button>
           </div>
         )}
+        </div>
       </section>
 
       {selectedProduct !== null && (
