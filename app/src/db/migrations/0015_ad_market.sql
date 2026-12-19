@@ -148,7 +148,8 @@ CREATE POLICY ad_campaigns_app_update ON public.ad_campaigns
   );
 
 -- 5) Trigger: sellers cannot self-approve campaigns or tamper with metrics,
---    moderation fields, or campaign ownership.
+--    moderation fields, or campaign ownership. Managers may only touch
+--    moderation fields (status / rejection_reason); admins have full control.
 CREATE OR REPLACE FUNCTION public.guard_ad_campaign_seller_write()
 RETURNS TRIGGER
 LANGUAGE plpgsql AS $$
@@ -165,18 +166,47 @@ BEGIN
           USING ERRCODE = '42501';
       END IF;
     ELSIF TG_OP = 'UPDATE' THEN
-      IF NEW.seller_id IS DISTINCT FROM OLD.seller_id
+      IF NEW.id IS DISTINCT FROM OLD.id
+         OR NEW.seller_id IS DISTINCT FROM OLD.seller_id
+         OR NEW.status IS DISTINCT FROM OLD.status
          OR NEW.spent_paisa IS DISTINCT FROM OLD.spent_paisa
          OR NEW.impressions IS DISTINCT FROM OLD.impressions
          OR NEW.clicks IS DISTINCT FROM OLD.clicks
          OR NEW.conversions IS DISTINCT FROM OLD.conversions
-         OR NEW.rejection_reason IS DISTINCT FROM OLD.rejection_reason THEN
-        RAISE EXCEPTION 'Forbidden: seller may not modify campaign ownership, metrics, or moderation fields'
+         OR NEW.rejection_reason IS DISTINCT FROM OLD.rejection_reason
+         OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+        RAISE EXCEPTION 'Forbidden: seller may not modify campaign ownership, status, metrics, or moderation fields'
           USING ERRCODE = '42501';
       END IF;
-      IF NEW.status IS DISTINCT FROM OLD.status
-         AND NEW.status NOT IN ('draft', 'pending', 'paused') THEN
-        RAISE EXCEPTION 'Forbidden: seller campaign status changes require manager/admin moderation'
+    END IF;
+  ELSIF current_user IN ('haat_app', 'haat_anon') AND public.haat_role() = 'manager' THEN
+    IF TG_OP = 'INSERT' THEN
+      IF NEW.status IS DISTINCT FROM 'pending'
+         OR NEW.rejection_reason IS NOT NULL
+         OR NEW.spent_paisa <> 0
+         OR NEW.impressions <> 0
+         OR NEW.clicks <> 0
+         OR NEW.conversions <> 0 THEN
+        RAISE EXCEPTION 'Forbidden: manager ad campaigns must start pending with zero metrics'
+          USING ERRCODE = '42501';
+      END IF;
+    ELSIF TG_OP = 'UPDATE' THEN
+      IF NEW.id IS DISTINCT FROM OLD.id
+         OR NEW.seller_id IS DISTINCT FROM OLD.seller_id
+         OR NEW.product_id IS DISTINCT FROM OLD.product_id
+         OR NEW.title IS DISTINCT FROM OLD.title
+         OR NEW.placement IS DISTINCT FROM OLD.placement
+         OR NEW.bid_cpc_paisa IS DISTINCT FROM OLD.bid_cpc_paisa
+         OR NEW.daily_budget_paisa IS DISTINCT FROM OLD.daily_budget_paisa
+         OR NEW.total_budget_paisa IS DISTINCT FROM OLD.total_budget_paisa
+         OR NEW.spent_paisa IS DISTINCT FROM OLD.spent_paisa
+         OR NEW.impressions IS DISTINCT FROM OLD.impressions
+         OR NEW.clicks IS DISTINCT FROM OLD.clicks
+         OR NEW.conversions IS DISTINCT FROM OLD.conversions
+         OR NEW.starts_at IS DISTINCT FROM OLD.starts_at
+         OR NEW.ends_at IS DISTINCT FROM OLD.ends_at
+         OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+        RAISE EXCEPTION 'Forbidden: manager role may only moderate campaign status and rejection reason'
           USING ERRCODE = '42501';
       END IF;
     END IF;
