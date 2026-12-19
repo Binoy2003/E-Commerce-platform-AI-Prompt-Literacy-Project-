@@ -8,11 +8,13 @@ import {
   Coins,
   Layers,
   MapPin,
+  Megaphone,
   Package,
   PackagePlus,
   Receipt,
   ShieldCheck,
   Sparkles,
+  Store,
   TrendingDown,
   TrendingUp,
   Truck,
@@ -108,7 +110,7 @@ function SellerInventoryTable({ locale, variants, lowStockFilter, onUpdateInvent
   };
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+    <div className="overflow-x-auto rounded-xl border border-border-strong bg-surface">
       <table className="min-w-full divide-y divide-border">
         <thead className="bg-surface-warm">
           <tr>
@@ -288,7 +290,7 @@ function StockMovementsTable({ locale, movements }: StockMovementsTableProps) {
   const t = useTranslations("panels");
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+    <div className="overflow-x-auto rounded-xl border border-border-strong bg-surface">
       <table className="min-w-full divide-y divide-border">
         <thead className="bg-surface-warm">
           <tr>
@@ -606,11 +608,11 @@ function SellerOrderQueue({
       )}
 
       {shipments.length === 0 ? (
-        <div className="rounded-xl border border-border bg-surface-warm/60 p-8 text-center">
+        <div className="rounded-xl border border-border-strong bg-surface-warm/60 p-8 text-center">
           <p className="text-sm text-ink-muted">{t("sellerOrdersEmpty")}</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+        <div className="overflow-x-auto rounded-xl border border-border-strong bg-surface">
           <table className="min-w-full divide-y divide-border">
             <thead className="bg-surface-warm">
               <tr>
@@ -783,9 +785,97 @@ export function SellerPanel({
     }
   };
 
+  const lowStockCount = inventoryData.variants.filter(
+    (variant) => variant.available > 0 && variant.isLowStock
+  ).length;
+  const outOfStockCount = inventoryData.variants.filter(
+    (variant) => variant.available === 0
+  ).length;
+  const shipmentStatusCounts = {
+    pending: dashboardData.shipments.filter((s) => s.status === "pending").length,
+    packed: dashboardData.shipments.filter((s) => s.status === "packed").length,
+    shipped: dashboardData.shipments.filter((s) => s.status === "shipped").length,
+    delivered: dashboardData.shipments.filter((s) => s.status === "delivered").length,
+    cancelled: dashboardData.shipments.filter((s) => s.status === "cancelled").length,
+  };
+  const pendingShipments =
+    shipmentStatusCounts.pending + shipmentStatusCounts.packed;
+  const fulfillableShipments = Math.max(
+    0,
+    dashboardData.shipments.length - shipmentStatusCounts.cancelled
+  );
+  const fulfillmentPct =
+    fulfillableShipments > 0
+      ? Math.round(
+          (shipmentStatusCounts.delivered / fulfillableShipments) * 100
+        )
+      : 0;
+
+  const sellerKpis = [
+    {
+      key: "low-stock",
+      label: t("sellerKpiLowStock"),
+      hint: t("sellerKpiLowStockHint"),
+      value: lowStockCount,
+      icon: AlertCircle,
+      badgeClass: "border-warning/30 bg-warning/10 text-warning",
+    },
+    {
+      key: "out-of-stock",
+      label: t("sellerKpiOutOfStock"),
+      hint: t("sellerKpiOutOfStockHint"),
+      value: outOfStockCount,
+      icon: Package,
+      badgeClass: "border-danger/30 bg-danger/10 text-danger",
+    },
+    {
+      key: "pending-shipments",
+      label: t("sellerKpiPendingShipments"),
+      hint: t("sellerKpiPendingShipmentsHint"),
+      value: pendingShipments,
+      icon: Truck,
+      badgeClass: "border-primary/30 bg-primary/10 text-primary",
+    },
+    {
+      key: "active-products",
+      label: t("sellerKpiActiveProducts"),
+      hint: t("sellerKpiActiveProductsHint"),
+      value: dashboardData.activeCount,
+      icon: Layers,
+      badgeClass: "border-success/30 bg-success/10 text-success",
+    },
+  ];
+
+  const sellerQuickLinks = [
+    {
+      key: "add-product",
+      href: "/seller/products/new",
+      label: t("sellerQuickAddProduct"),
+      icon: PackagePlus,
+    },
+    {
+      key: "ads",
+      href: "/ads",
+      label: t("sellerQuickAdCampaigns"),
+      icon: Megaphone,
+    },
+    {
+      key: "storefront",
+      href: "/shop",
+      label: t("sellerQuickStorefront"),
+      icon: Store,
+    },
+    {
+      key: "makers",
+      href: "/makers",
+      label: t("sellerQuickMakerProfile"),
+      icon: MapPin,
+    },
+  ];
+
   return (
     <main className="haat-stagger mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="haat-glass rounded-2xl border p-6 sm:p-8">
+      <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           {t("badge")}
@@ -798,8 +888,150 @@ export function SellerPanel({
         </p>
       </section>
 
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-5 sm:p-6"
+        aria-labelledby="seller-kpis-title"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2
+            id="seller-kpis-title"
+            className="font-display text-xl font-medium text-ink"
+          >
+            {t("sellerOverviewTitle")}
+          </h2>
+          <span className="rounded-full border border-border-strong bg-surface px-3 py-1 text-[11px] font-medium text-ink-muted">
+            {t("sellerStatusSummaryTitle")}
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {sellerKpis.map((kpi) => {
+            const Icon = kpi.icon;
+            return (
+              <article key={kpi.key} className="haat-card-elevated rounded-xl p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                      {kpi.label}
+                    </p>
+                    <p className="tabular-price mt-2 text-2xl font-semibold text-ink">
+                      {kpi.value}
+                    </p>
+                  </div>
+                  <span
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${kpi.badgeClass}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                  {kpi.hint}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                {t("sellerFulfillmentTitle")}
+              </p>
+              <p className="mt-1 text-xs text-ink-muted">
+                {t("sellerFulfillmentSubtitle")}
+              </p>
+            </div>
+            <span className="rounded-full border border-success/30 bg-success/10 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-success">
+              {fulfillmentPct}%
+            </span>
+          </div>
+          <div
+            className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={fulfillmentPct}
+            aria-label={t("sellerFulfillmentTitle")}
+          >
+            {fulfillmentPct > 0 && (
+              <div
+                className="haat-progress h-full rounded-full bg-success"
+                style={{ width: `${fulfillmentPct}%` }}
+              />
+            )}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
+            <span className="font-medium">
+              {fulfillableShipments > 0
+                ? t("sellerFulfillmentProgress", {
+                    delivered: shipmentStatusCounts.delivered,
+                    total: fulfillableShipments,
+                  })
+                : t("sellerFulfillmentEmpty")}
+            </span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
+                {t("sellerOrdersStatusPending")} ({shipmentStatusCounts.pending})
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                {t("sellerOrdersStatusPacked")} ({shipmentStatusCounts.packed})
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                {t("sellerOrdersStatusShipped")} ({shipmentStatusCounts.shipped})
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+                {t("sellerOrdersStatusDelivered")} ({shipmentStatusCounts.delivered})
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-danger" aria-hidden="true" />
+                {t("sellerOrdersStatusCancelled")} ({shipmentStatusCounts.cancelled})
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-6" aria-labelledby="seller-quick-actions-title">
+        <h2
+          id="seller-quick-actions-title"
+          className="font-display text-xl font-medium text-ink"
+        >
+          {t("sellerQuickActionsTitle")}
+        </h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {sellerQuickLinks.map((link) => {
+            const Icon = link.icon;
+            return (
+              <Link
+                key={link.key}
+                href={link.href}
+                className="haat-card-elevated group flex items-center justify-between gap-3 rounded-xl p-4"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="truncate text-sm font-medium text-ink">
+                    {link.label}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="mt-6" aria-labelledby="seller-earnings-title">
-        <div className="haat-card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div className="haat-card-elevated rounded-2xl p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2
@@ -818,7 +1050,7 @@ export function SellerPanel({
             </span>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            <div className="rounded-xl border border-border bg-bg p-3.5">
+            <div className="rounded-xl border border-border-strong bg-bg p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                   {t("sellerEarningsGross")}
@@ -829,7 +1061,7 @@ export function SellerPanel({
                 {formatPaisaToBdt(earningsData.grossSalesPaisa, locale)}
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-bg p-3.5">
+            <div className="rounded-xl border border-border-strong bg-bg p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                   {t("sellerEarningsDelivered")}
@@ -840,7 +1072,7 @@ export function SellerPanel({
                 {formatPaisaToBdt(earningsData.deliveredPaisa, locale)}
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-bg p-3.5">
+            <div className="rounded-xl border border-border-strong bg-bg p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                   {t("sellerEarningsPendingCod")}
@@ -851,7 +1083,7 @@ export function SellerPanel({
                 {formatPaisaToBdt(earningsData.pendingCodPaisa, locale)}
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-bg p-3.5">
+            <div className="rounded-xl border border-border-strong bg-bg p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                   {t("sellerEarningsPlatformFee")}
@@ -873,7 +1105,7 @@ export function SellerPanel({
                 {formatPaisaToBdt(earningsData.netEarningsPaisa, locale)}
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-bg p-3.5">
+            <div className="rounded-xl border border-border-strong bg-bg p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                   {t("sellerEarningsShipments")}
@@ -889,7 +1121,7 @@ export function SellerPanel({
       </section>
 
       <section className="mt-6" aria-labelledby="seller-orders-title">
-        <div className="haat-card-shadow rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div className="haat-section-band rounded-2xl border border-border-strong p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2
@@ -919,7 +1151,7 @@ export function SellerPanel({
       {dashboardData.seller ? (
         <>
           <section className="mt-6 grid gap-4 lg:grid-cols-12">
-            <div className="haat-card-shadow rounded-2xl border border-border bg-surface p-6 lg:col-span-7">
+            <div className="haat-card-elevated rounded-2xl p-6 lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 {t("sellerWorkshop")}
               </p>
@@ -956,7 +1188,7 @@ export function SellerPanel({
 
             <Link
               href="/seller/products/new"
-              className="haat-card-shadow group flex flex-col justify-between rounded-2xl border border-primary/30 bg-primary/5 p-6 transition-colors hover:border-primary lg:col-span-5"
+              className="haat-card-elevated group flex flex-col justify-between rounded-2xl p-6 lg:col-span-5"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-fg">
                 <PackagePlus className="h-5 w-5" aria-hidden="true" />
@@ -976,18 +1208,18 @@ export function SellerPanel({
             </Link>
           </section>
 
-          <section className="mt-8 rounded-2xl border border-border bg-surface p-6">
+          <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-2xl font-medium text-ink">
                 {t("sellerCatalogTitle")}
               </h2>
-              <span className="text-xs text-ink-muted">
+              <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
                 {dashboardData.products.length}
               </span>
             </div>
 
             {dashboardData.products.length === 0 ? (
-              <p className="mt-4 rounded-xl border border-border bg-surface-warm/60 p-5 text-sm text-ink-muted">
+              <p className="mt-4 rounded-xl border border-border-strong bg-surface-warm/60 p-5 text-sm text-ink-muted">
                 {t("sellerCatalogEmpty")}
               </p>
             ) : (
@@ -995,7 +1227,7 @@ export function SellerPanel({
                 {dashboardData.products.map((product) => (
                   <article
                     key={product.id}
-                    className="haat-card-shadow flex flex-col justify-between rounded-xl border border-border bg-bg p-4"
+                    className="haat-card-elevated flex flex-col justify-between rounded-xl p-4"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -1054,7 +1286,7 @@ export function SellerPanel({
           </section>
         </>
       ) : (
-        <section className="haat-glass mt-6 rounded-2xl border p-6 sm:p-8">
+        <section className="haat-card-elevated mt-6 rounded-2xl p-6 sm:p-8">
           <p className="text-sm text-ink-muted">{t("sellerNoWorkshop")}</p>
           <Link
             href="/seller/products/new"
@@ -1067,7 +1299,7 @@ export function SellerPanel({
       )}
 
       {(dashboardData.seller || inventoryData.variants.length > 0) && (
-        <section className="mt-8">
+        <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-display text-2xl font-medium text-ink">
@@ -1106,7 +1338,7 @@ export function SellerPanel({
           )}
 
           {inventoryData.variants.length === 0 ? (
-            <div className="rounded-xl border border-border bg-surface-warm/60 p-8 text-center">
+            <div className="rounded-xl border border-border-strong bg-surface-warm/60 p-8 text-center">
               <p className="text-sm text-ink-muted">
                 {t("vendorInventoryEmpty")}
               </p>

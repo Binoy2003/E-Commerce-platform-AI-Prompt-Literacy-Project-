@@ -39,6 +39,7 @@ export default async function AdminPage({
           audits={data.audits}
           staffUsers={staffData.staffUsers}
           approvedSellers={staffData.approvedSellers}
+          sellerStatusCounts={staffData.sellerStatusCounts}
           assignments={staffData.assignments}
         />
         <Footer locale={safeLocale} />
