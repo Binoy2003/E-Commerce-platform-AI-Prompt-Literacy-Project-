@@ -6126,3 +6126,28 @@
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-seller-orders`.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-270 · 2026-12-19 12:38 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p3-daily-cron) · Target: `worktree:p3-daily-cron`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P3-08 (Daily Maintenance Cron Route /api/cron/daily-maintenance authorized by CRON_SECRET) on branch feat/p3-daily-cron (do NOT create tmp files):
+>
+> 1. Inspect `app/src/db/schema.ts`, `app/src/db/raw.ts`, `app/src/lib/demo-guard.ts`, and `app/vercel.json` for existing cron config and env conventions.
+>
+> 2. Create pure helper `app/src/lib/cron-auth.ts`:
+>    - Export `verifyCronBearer(authHeader: string | null, expectedSecret: string | undefined): boolean` using `node:crypto` `timingSafeEqual` on SHA-256 digests so it never leaks length or timing (returns `false` if secret missing/empty or `< 16` chars).
+>    - Add unit tests in `app/src/lib/__tests__/cron-auth.test.ts` covering valid Bearer token, missing header, wrong token, malformed prefix, missing/short secret.
+>
+> 3. Create route `app/src/app/api/cron/daily-maintenance/route.ts`:
+>    - `GET` (Vercel Cron default) and `POST`: verify `Authorization: Bearer <CRON_SECRET>` using `verifyCronBearer`; return `401 Unauthorized` with `Cache-Control: no-store` if invalid or missing.
+>    - Using `rawDb`, perform safe, idempotent maintenance inside try/catch:
+>      - Clean up expired `stock_reservations` (mark `released_at = now()` where `released_at IS NULL AND expires_at < now()`).
+>      - Clean up expired `rate_limits` rows (inspect table name/columns in `0000_init.sql` / `rate-limit.ts` first!).
+>    - Return JSON `{ ok: true, releasedReservations, deletedRateLimits, ranAt }` with `Cache-Control: no-store`. Zero secrets logged or returned.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-daily-cron`.
+
+**Dispatch Status:** `completed (exit 0)`
