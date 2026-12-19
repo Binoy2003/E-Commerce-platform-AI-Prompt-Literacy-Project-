@@ -198,6 +198,14 @@ export function BagProvider({ children }: { children: ReactNode }) {
     );
     if (sendable.length === 0) return null;
 
+    const sentQtyByVariantId = new Map<string, number>();
+    for (const item of sendable) {
+      sentQtyByVariantId.set(
+        item.variantId,
+        (sentQtyByVariantId.get(item.variantId) ?? 0) + item.qty
+      );
+    }
+
     const payload = cartSyncRequestSchema.safeParse({
       items: sendable.map((item) => ({
         variantId: item.variantId,
@@ -223,7 +231,6 @@ export function BagProvider({ children }: { children: ReactNode }) {
       const parsed = cartSyncResponseSchema.safeParse(await res.json());
       if (!parsed.success) return null;
 
-      const pushedVariantIds = new Set(sendable.map((item) => item.variantId));
       const serverByVariantId = new Map(
         parsed.data.items.map((item) => [item.variantId, item])
       );
@@ -232,10 +239,13 @@ export function BagProvider({ children }: { children: ReactNode }) {
         prev
           .map((item): BagItem | null => {
             if (typeof item.variantId !== "string") return item;
-            if (!pushedVariantIds.has(item.variantId)) return item;
+            const sentQty = sentQtyByVariantId.get(item.variantId);
+            if (sentQty === undefined) return item;
             const serverItem = serverByVariantId.get(item.variantId);
-            // Server dropped it (zero stock / hidden product): mirror that locally
-            if (!serverItem) return null;
+            // Server dropped it (hidden/unapproved) or marked it out-of-stock: mirror locally
+            if (!serverItem || !serverItem.available) return null;
+            // Guard against stale-response clobbering if qty was changed while in-flight
+            if (item.qty !== sentQty) return item;
             return { ...item, qty: Math.min(item.qty, serverItem.quantity) };
           })
           .filter((item): item is BagItem => item !== null)

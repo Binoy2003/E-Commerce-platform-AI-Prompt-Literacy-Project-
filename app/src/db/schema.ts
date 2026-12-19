@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   pgTable,
   uuid,
@@ -189,12 +190,20 @@ export const productImages = pgTable("product_images", {
   position: integer("position").default(0).notNull(),
 });
 
-export const carts = pgTable("carts", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  userId: uuid("user_id").references(() => profiles.id, { onDelete: "cascade" }),
-  guestToken: text("guest_token").unique(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
-});
+export const carts = pgTable(
+  "carts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id").references(() => profiles.id, { onDelete: "cascade" }),
+    guestToken: text("guest_token").unique(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("uq_carts_user_id")
+      .on(t.userId)
+      .where(sql`${t.userId} IS NOT NULL`),
+  ]
+);
 
 export const cartItems = pgTable(
   "cart_items",

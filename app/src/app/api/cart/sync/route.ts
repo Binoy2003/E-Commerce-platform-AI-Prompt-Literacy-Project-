@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { asUser } from "@/db";
 import {
@@ -93,7 +93,13 @@ async function readCartRows(tx: DbTx, cartId: string): Promise<CartJoinRow[]> {
     .innerJoin(products, eq(products.id, productVariants.productId))
     .innerJoin(sellers, eq(sellers.id, products.sellerId))
     .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
-    .where(eq(cartItems.cartId, cartId))
+    .where(
+      and(
+        eq(cartItems.cartId, cartId),
+        eq(products.status, "active"),
+        eq(sellers.status, "approved")
+      )
+    )
     .orderBy(asc(products.titleEn), asc(productVariants.sku));
 }
 
@@ -123,6 +129,7 @@ export async function GET() {
           .select({ id: carts.id })
           .from(carts)
           .where(eq(carts.userId, session.user.id))
+          .orderBy(asc(carts.updatedAt), asc(carts.id))
           .limit(1);
 
         if (!cart) return [];
@@ -197,23 +204,25 @@ export async function POST(request: Request) {
     const result = await asUser(
       { userId: session.user.id, role: session.user.role },
       async (tx) => {
-        const [existing] = await tx
+        await tx
+          .insert(carts)
+          .values({ userId: session.user.id })
+          .onConflictDoNothing({
+            target: carts.userId,
+            where: sql`${carts.userId} IS NOT NULL`,
+          });
+
+        const [cart] = await tx
           .select({ id: carts.id })
           .from(carts)
           .where(eq(carts.userId, session.user.id))
+          .orderBy(asc(carts.updatedAt), asc(carts.id))
           .limit(1);
 
-        let cartId = existing?.id;
-        if (!cartId) {
-          const [created] = await tx
-            .insert(carts)
-            .values({ userId: session.user.id })
-            .returning({ id: carts.id });
-          if (!created) {
-            throw new Error("Cart creation returned no row");
-          }
-          cartId = created.id;
+        if (!cart) {
+          throw new Error("Cart creation returned no row");
         }
+        const cartId = cart.id;
 
         let clampedCount = 0;
 
@@ -238,17 +247,40 @@ export async function POST(request: Request) {
             .innerJoin(products, eq(products.id, productVariants.productId))
             .innerJoin(sellers, eq(sellers.id, products.sellerId))
             .leftJoin(inventory, eq(inventory.variantId, productVariants.id))
-            .where(eq(productVariants.id, variantId))
+            .where(
+              and(
+                eq(productVariants.id, variantId),
+                eq(products.status, "active"),
+                eq(sellers.status, "approved")
+              )
+            )
             .limit(1);
 
-          // Invisible variant (draft product / unknown id): never persisted, counted as clamped
+          // Invisible variant (draft/archived product, unapproved seller, or unknown id):
+          // delete any stale row in this cart, count as clamped, and skip.
           if (!row) {
+            await tx
+              .delete(cartItems)
+              .where(
+                and(
+                  eq(cartItems.cartId, cartId),
+                  eq(cartItems.variantId, variantId)
+                )
+              );
             clampedCount += 1;
             continue;
           }
 
           const available = Math.max(0, (row.onHand ?? 0) - (row.reserved ?? 0));
           if (available <= 0) {
+            await tx
+              .delete(cartItems)
+              .where(
+                and(
+                  eq(cartItems.cartId, cartId),
+                  eq(cartItems.variantId, variantId)
+                )
+              );
             clampedCount += 1;
             continue;
           }
@@ -274,8 +306,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json(result, { headers: NO_STORE_HEADERS });
   } catch (err: unknown) {
-    const code = (err as { code?: string } | null)?.code;
-    if (code === "42501") {
+    const pgCode =
+      (err as { code?: string } | null)?.code ??
+      (err instanceof Error
+        ? (err.cause as { code?: string } | null)?.code
+        : undefined);
+    if (pgCode === "42501") {
       return cartJson({ title: "Forbidden: cart access denied", status: 403 }, 403);
     }
     console.error("[api/cart/sync] POST error:", err);

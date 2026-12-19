@@ -6,63 +6,64 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 19
-- **Human prompts (`P-NNN`):** 6
-- **Delegated prompts (`SA-NNN`):** 13
-- **Entry IDs:** P-109 – P-120 (human) · SA-128 – SA-242 (delegated)
-- **Share of all prompts:** 19 / 367
-- **Generated:** 2026-12-19 09:42 (+06:00)
+- **Entries in this file:** 23
+- **Human prompts (`P-NNN`):** 7
+- **Delegated prompts (`SA-NNN`):** 16
+- **Entry IDs:** P-109 – P-121 (human) · SA-128 – SA-250 (delegated)
+- **Share of all prompts:** 23 / 377
+- **Generated:** 2026-12-19 09:50 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 19** — 6 human (`P-NNN`) + 13 delegated (`SA-NNN`)
+**Total entries: 23** — 7 human (`P-NNN`) + 16 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 6 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 13 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 7 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 16 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
-| `mimo-v2.6-flash-free` | 5 |
-| `opencode/mimo-v2.6-flash-free` | 3 |
+| `mimo-v2.6-flash-free` | 6 |
+| `opencode/mimo-v2.6-flash-free` | 5 |
 | `deepseek-v4.1-flash-free` | 1 |
+| `opencode/hy4-flash-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 19 |
+| `OpenCode` | 23 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1)` | 13 |
-| `OpenCode` | 6 |
+| `OpenCode CLI (opencode v2.5.1)` | 16 |
+| `OpenCode` | 7 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 18 |
+| `Default` | 22 |
 | `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 11 |
-| `logged (human prompt)` | 6 |
-| `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 2 |
+| `completed (exit 0)` | 12 |
+| `logged (human prompt)` | 7 |
+| `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 
-## Human Prompts (`P-NNN`) — 6
+## Human Prompts (`P-NNN`) — 7
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -241,7 +242,42 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Built `P2-05`/`P3-11` on `feat/p2-cart-sync`: pure `app/src/lib/cart-sync-schema.ts` (strict Zod schemas + `FREE_SHIPPING_THRESHOLD_PAISA` + `computeSellerFreeShippingProgress`), RLS-scoped `GET`/`POST /api/cart/sync` (auth, same-origin, rate-limited, stock-clamped merge, `Cache-Control: no-store`), `BagContext.syncWithServer()` + optional `variantId` plumbing, token-only bilingual per-seller ৳2,500 free-shipping progress bar in `BagDrawer` (4 new `bag.freeShipping*` message keys). 15 new tests; `lint`/`typecheck`/`check:no-hex`/`test:run` (149 passed) all green. Trackers updated; committed with `[push]` — clean-session merge gates still pending.
 
-## Delegated Prompts (`SA-NNN`) — 13
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-121`)
+
+### P-121 · 2026-12-19 09:46 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d7397dbf9ffewpaAYSYKbfWAw3`
+
+**Prompt (verbatim):**
+
+> Fix BOTH P1 findings and the key P2 findings from the Senior Audit on branch feat/p2-cart-sync (do NOT create tmp files):
+>
+> 1. [P1-1: Unique user cart partial index + atomic get-or-create]
+>    - Create idempotent migration `app/src/db/migrations/0010_unique_user_cart.sql` (recorded in `_haat_migrations`):
+>      - Deduplicate any existing duplicate `carts` rows sharing the same non-null `user_id` (keep oldest/first, reassign/merge `cart_items` if needed, delete extras).
+>      - Add `CREATE UNIQUE INDEX IF NOT EXISTS uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL;`
+>    - Mirror the partial unique index in `app/src/db/schema.ts` on `carts` table definition.
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Replace SELECT-then-INSERT with atomic `INSERT ... ON CONFLICT DO NOTHING` (or catch/re-select) and add deterministic `.orderBy(asc(carts.updatedAt))` on cart lookup.
+>
+> 2. [P1-2 + P2-3: Delete stale OOS/hidden cart_items + active/approved filter]
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Add `eq(products.status, "active")` and `eq(sellers.status, "approved")` to both `readCartRows` and the `POST` variant lookup query so privileged roles cannot persist draft/suspended items.
+>      - When `!row` OR `available <= 0` in `POST`, delete any pre-existing `cart_items` row for `(cartId, variantId)` before incrementing `clampedCount` and continuing!
+>      - In `catch`, check `err.cause?.code` as well as `err.code`.
+>    - In `app/src/components/BagContext.tsx`:
+>      - Drop items when `!serverItem || !serverItem.available`.
+>      - Guard against stale-response clobbering: only apply `serverItem.quantity` cap when `item.qty === sentQty` (track sent quantities in a Map captured before `fetch`).
+>
+> 3. [P2-5: Progress bar rounding cap]
+>    - In `app/src/lib/cart-sync-schema.ts`: in `computeSellerFreeShippingProgress()`, use `Math.floor((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)` (or cap at `99` whenever `!qualified`) so `248_750` paisa never shows `100%` while `remainingPaisa > 0`.
+>    - Add a unit test in `app/src/lib/__tests__/cart-sync-schema.test.ts` for `248_750` and `249_999` asserting `percent <= 99` and `qualified === false`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
+
+**Outcome:** pending
+
+## Delegated Prompts (`SA-NNN`) — 16
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -505,3 +541,105 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-246`)
+
+### SA-246 · 2026-12-19 09:43 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-cart-sync) · Target: `worktree:p2-cart-sync`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P2-05 / P3-11 (DB-backed cart sync API /api/cart/sync + per-seller ৳2,500 free-shipping progress bar in BagDrawer) on branch feat/p2-cart-sync:
+>
+> 1. Create pure helper + Zod schema in app/src/lib/cart-sync-schema.ts:
+>    - Export `cartSyncItemSchema` (`{ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(50) }`).
+>    - Export `cartSyncRequestSchema` (`{ items: z.array(cartSyncItemSchema).max(50) }.strict()`).
+>    - Export `FREE_SHIPPING_THRESHOLD_PAISA = 250000` (৳2,500).
+>    - Export `computeSellerFreeShippingProgress(subtotalPaisa: number)` returning `{ remainingPaisa, percent, qualified }`.
+>
+> 2. Create API route app/src/app/api/cart/sync/route.ts:
+>    - `GET`: auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, reads caller cart via `asUser(userId, role)` (`carts` + `cartItems` joined with `productVariants`, `products`, `inventory`, `sellers`), returns `{ items: Array<{ variantId, productId, slug, titleEn, titleBn, variantLabelEn, variantLabelBn, sellerId, sellerNameEn, sellerNameBn, unitPricePaisa, quantity, available }> }` (never leaking private columns).
+>    - `POST`: `assertSameOriginJson`, auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, Zod-validates `cartSyncRequestSchema`. Inside `asUser(userId, role)` tx: get-or-create user cart, merge/upsert incoming items clamped to available stock (`Math.max(0, onHand - reserved)` — skip 0-stock items), return the merged cart items in the exact same shape as `GET` plus `{ clampedCount }`.
+>    - Use `Cache-Control: no-store`, strict TypeScript, zero `any`.
+>
+> 3. Wire into `app/src/components/BagContext.tsx` and `app/src/components/BagDrawer.tsx`:
+>    - Inspect `BagContext.tsx` and `BagDrawer.tsx` first; keep guest localStorage cart working seamlessly!
+>    - In `BagDrawer.tsx`, show a clean token-styled per-seller **৳2,500 free-shipping progress bar** (using `computeSellerFreeShippingProgress` and `formatPaisaToBdt`, CSS tokens only, zero raw hex colors, bilingual EN/BN text via `messages/{en,bn}.json` or matching existing BagDrawer localization).
+>    - Optionally provide a `syncWithServer()` helper on `BagContext` that calls `POST /api/cart/sync` safely (ignoring 401 when guest).
+>
+> 4. Add unit tests in `app/src/lib/__tests__/cart-sync-schema.test.ts` covering `cartSyncRequestSchema` bounds/strict mode and `computeSellerFreeShippingProgress` (0, partial, exact ৳2,500, over ৳2,500).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p2-cart-sync`. Do NOT create tmp files in the repo.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-249`)
+
+### SA-249 · 2026-12-19 09:46 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-cart-sync-fixes) · Target: `worktree:p2-cart-sync-fixes`
+
+**Delegated Prompt (verbatim):**
+
+> Fix BOTH P1 findings and the key P2 findings from the Senior Audit on branch feat/p2-cart-sync (do NOT create tmp files):
+>
+> 1. [P1-1: Unique user cart partial index + atomic get-or-create]
+>    - Create idempotent migration `app/src/db/migrations/0010_unique_user_cart.sql` (recorded in `_haat_migrations`):
+>      - Deduplicate any existing duplicate `carts` rows sharing the same non-null `user_id` (keep oldest/first, reassign/merge `cart_items` if needed, delete extras).
+>      - Add `CREATE UNIQUE INDEX IF NOT EXISTS uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL;`
+>    - Mirror the partial unique index in `app/src/db/schema.ts` on `carts` table definition.
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Replace SELECT-then-INSERT with atomic `INSERT ... ON CONFLICT DO NOTHING` (or catch/re-select) and add deterministic `.orderBy(asc(carts.updatedAt))` on cart lookup.
+>
+> 2. [P1-2 + P2-3: Delete stale OOS/hidden cart_items + active/approved filter]
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Add `eq(products.status, "active")` and `eq(sellers.status, "approved")` to both `readCartRows` and the `POST` variant lookup query so privileged roles cannot persist draft/suspended items.
+>      - When `!row` OR `available <= 0` in `POST`, delete any pre-existing `cart_items` row for `(cartId, variantId)` before incrementing `clampedCount` and continuing!
+>      - In `catch`, check `err.cause?.code` as well as `err.code`.
+>    - In `app/src/components/BagContext.tsx`:
+>      - Drop items when `!serverItem || !serverItem.available`.
+>      - Guard against stale-response clobbering: only apply `serverItem.quantity` cap when `item.qty === sentQty` (track sent quantities in a Map captured before `fetch`).
+>
+> 3. [P2-5: Progress bar rounding cap]
+>    - In `app/src/lib/cart-sync-schema.ts`: in `computeSellerFreeShippingProgress()`, use `Math.floor((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)` (or cap at `99` whenever `!qualified`) so `248_750` paisa never shows `100%` while `remainingPaisa > 0`.
+>    - Add a unit test in `app/src/lib/__tests__/cart-sync-schema.test.ts` for `248_750` and `249_999` asserting `percent <= 99` and `qualified === false`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
+
+**Dispatch Status:** `quota_exhausted (exit 42 -> failover to Cline CLI free)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-250`)
+
+### SA-250 · 2026-12-19 09:46 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/hy4-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-cart-sync-fixes) · Target: `worktree:p2-cart-sync-fixes`
+
+**Delegated Prompt (verbatim):**
+
+> Fix BOTH P1 findings and the key P2 findings from the Senior Audit on branch feat/p2-cart-sync (do NOT create tmp files):
+>
+> 1. [P1-1: Unique user cart partial index + atomic get-or-create]
+>    - Create idempotent migration `app/src/db/migrations/0010_unique_user_cart.sql` (recorded in `_haat_migrations`):
+>      - Deduplicate any existing duplicate `carts` rows sharing the same non-null `user_id` (keep oldest/first, reassign/merge `cart_items` if needed, delete extras).
+>      - Add `CREATE UNIQUE INDEX IF NOT EXISTS uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL;`
+>    - Mirror the partial unique index in `app/src/db/schema.ts` on `carts` table definition.
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Replace SELECT-then-INSERT with atomic `INSERT ... ON CONFLICT DO NOTHING` (or catch/re-select) and add deterministic `.orderBy(asc(carts.updatedAt))` on cart lookup.
+>
+> 2. [P1-2 + P2-3: Delete stale OOS/hidden cart_items + active/approved filter]
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Add `eq(products.status, "active")` and `eq(sellers.status, "approved")` to both `readCartRows` and the `POST` variant lookup query so privileged roles cannot persist draft/suspended items.
+>      - When `!row` OR `available <= 0` in `POST`, delete any pre-existing `cart_items` row for `(cartId, variantId)` before incrementing `clampedCount` and continuing!
+>      - In `catch`, check `err.cause?.code` as well as `err.code`.
+>    - In `app/src/components/BagContext.tsx`:
+>      - Drop items when `!serverItem || !serverItem.available`.
+>      - Guard against stale-response clobbering: only apply `serverItem.quantity` cap when `item.qty === sentQty` (track sent quantities in a Map captured before `fetch`).
+>
+> 3. [P2-5: Progress bar rounding cap]
+>    - In `app/src/lib/cart-sync-schema.ts`: in `computeSellerFreeShippingProgress()`, use `Math.floor((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)` (or cap at `99` whenever `!qualified`) so `248_750` paisa never shows `100%` while `remainingPaisa > 0`.
+>    - Add a unit test in `app/src/lib/__tests__/cart-sync-schema.test.ts` for `248_750` and `249_999` asserting `percent <= 99` and `qualified === false`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
+
+**Dispatch Status:** `quota_exhausted (exit 42 -> failover to Cline CLI free)`

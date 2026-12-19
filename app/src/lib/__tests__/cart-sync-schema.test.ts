@@ -118,6 +118,16 @@ describe("computeSellerFreeShippingProgress", () => {
 
     const small = computeSellerFreeShippingProgress(1);
     expect(small).toEqual({ remainingPaisa: 249_999, percent: 0, qualified: false });
+
+    const nearThreshold = computeSellerFreeShippingProgress(248_750);
+    expect(nearThreshold.qualified).toBe(false);
+    expect(nearThreshold.remainingPaisa).toBe(1_250);
+    expect(nearThreshold.percent).toBeLessThanOrEqual(99);
+
+    const onePaisaShort = computeSellerFreeShippingProgress(249_999);
+    expect(onePaisaShort.qualified).toBe(false);
+    expect(onePaisaShort.remainingPaisa).toBe(1);
+    expect(onePaisaShort.percent).toBeLessThanOrEqual(99);
   });
 
   it("qualifies exactly at ৳2,500 (250,000 paisa)", () => {

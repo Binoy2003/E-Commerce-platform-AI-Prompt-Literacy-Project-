@@ -1304,7 +1304,7 @@
 
 > Okay, continue doing your task.
 
-**Outcome:** PENDING: implementing P2-05 / P3-11 DB-backed cart sync (/api/cart/sync) & free-shipping progress bar via OpenCode
+**Outcome:** Implemented P2-05 / P3-11 DB-backed cart sync (`GET`/`POST /api/cart/sync`, `0010_unique_user_cart.sql`, `BagContext` `syncWithServer()`, `BagDrawer` per-seller `৳2,500` free-shipping progress bar, 15 unit tests), fixed both R1 P1s, applied `0010` to Postgres 16, passed **149 unit tests + 8/8 live RLS tests** and R2 `pro` audit (`VERDICT: PASS (0 P0, 0 P1)`), and merged into `origin/main`.
 
 ---
 
@@ -1335,3 +1335,36 @@
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p2-cart-sync`. Do NOT create tmp files in the repo.
 
 **Outcome:** Built `P2-05`/`P3-11` on `feat/p2-cart-sync`: pure `app/src/lib/cart-sync-schema.ts` (strict Zod schemas + `FREE_SHIPPING_THRESHOLD_PAISA` + `computeSellerFreeShippingProgress`), RLS-scoped `GET`/`POST /api/cart/sync` (auth, same-origin, rate-limited, stock-clamped merge, `Cache-Control: no-store`), `BagContext.syncWithServer()` + optional `variantId` plumbing, token-only bilingual per-seller ৳2,500 free-shipping progress bar in `BagDrawer` (4 new `bag.freeShipping*` message keys). 15 new tests; `lint`/`typecheck`/`check:no-hex`/`test:run` (149 passed) all green. Trackers updated; committed with `[push]` — clean-session merge gates still pending.
+
+---
+
+### P-121 · 2026-12-19 09:46 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d7397dbf9ffewpaAYSYKbfWAw3`
+
+**Prompt (verbatim):**
+
+> Fix BOTH P1 findings and the key P2 findings from the Senior Audit on branch feat/p2-cart-sync (do NOT create tmp files):
+>
+> 1. [P1-1: Unique user cart partial index + atomic get-or-create]
+>    - Create idempotent migration `app/src/db/migrations/0010_unique_user_cart.sql` (recorded in `_haat_migrations`):
+>      - Deduplicate any existing duplicate `carts` rows sharing the same non-null `user_id` (keep oldest/first, reassign/merge `cart_items` if needed, delete extras).
+>      - Add `CREATE UNIQUE INDEX IF NOT EXISTS uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL;`
+>    - Mirror the partial unique index in `app/src/db/schema.ts` on `carts` table definition.
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Replace SELECT-then-INSERT with atomic `INSERT ... ON CONFLICT DO NOTHING` (or catch/re-select) and add deterministic `.orderBy(asc(carts.updatedAt))` on cart lookup.
+>
+> 2. [P1-2 + P2-3: Delete stale OOS/hidden cart_items + active/approved filter]
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Add `eq(products.status, "active")` and `eq(sellers.status, "approved")` to both `readCartRows` and the `POST` variant lookup query so privileged roles cannot persist draft/suspended items.
+>      - When `!row` OR `available <= 0` in `POST`, delete any pre-existing `cart_items` row for `(cartId, variantId)` before incrementing `clampedCount` and continuing!
+>      - In `catch`, check `err.cause?.code` as well as `err.code`.
+>    - In `app/src/components/BagContext.tsx`:
+>      - Drop items when `!serverItem || !serverItem.available`.
+>      - Guard against stale-response clobbering: only apply `serverItem.quantity` cap when `item.qty === sentQty` (track sent quantities in a Map captured before `fetch`).
+>
+> 3. [P2-5: Progress bar rounding cap]
+>    - In `app/src/lib/cart-sync-schema.ts`: in `computeSellerFreeShippingProgress()`, use `Math.floor((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)` (or cap at `99` whenever `!qualified`) so `248_750` paisa never shows `100%` while `remainingPaisa > 0`.
+>    - Add a unit test in `app/src/lib/__tests__/cart-sync-schema.test.ts` for `248_750` and `249_999` asserting `percent <= 99` and `qualified === false`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
+
+**Outcome:** pending

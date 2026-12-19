@@ -83,17 +83,17 @@ export function computeSellerFreeShippingProgress(
     0,
     FREE_SHIPPING_THRESHOLD_PAISA - safeSubtotal
   );
-  const percent = Math.min(
-    100,
-    Math.max(
-      0,
-      Math.round((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)
-    )
+  const qualified = safeSubtotal >= FREE_SHIPPING_THRESHOLD_PAISA;
+  const rawPercent = Math.floor(
+    (safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100
   );
+  const percent = qualified
+    ? 100
+    : Math.min(99, Math.max(0, rawPercent));
 
   return {
     remainingPaisa,
     percent,
-    qualified: safeSubtotal >= FREE_SHIPPING_THRESHOLD_PAISA,
+    qualified,
   };
 }
