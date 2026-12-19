@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 355
-- **Human prompts (`P-NNN`):** 121
+- **Entries in this file:** 357
+- **Human prompts (`P-NNN`):** 123
 - **Delegated prompts (`SA-NNN`):** 234
-- **Entry IDs:** P-001 – P-137 (human) · SA-001 – SA-267 (delegated)
-- **Share of all prompts:** 355 / 412
-- **Generated:** 2026-12-19 13:11 (+06:00)
+- **Entry IDs:** P-001 – P-139 (human) · SA-001 – SA-267 (delegated)
+- **Share of all prompts:** 357 / 414
+- **Generated:** 2026-12-19 14:12 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 355** — 121 human (`P-NNN`) + 234 delegated (`SA-NNN`)
+**Total entries: 357** — 123 human (`P-NNN`) + 234 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 121 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 123 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 234 |
 
 ### Counts by model
@@ -35,7 +35,7 @@
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
-| `gemini-helium` | 12 |
+| `gemini-helium` | 14 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 355 |
+| `Antigravity` | 357 |
 
 ### Counts by role (delegated prompts)
 
@@ -168,7 +168,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 132 |
 | `Antigravity (invoke_subagent)` | 102 |
 | `Antigravity` | 94 |
-| `antigravity` | 27 |
+| `antigravity` | 29 |
 
 ### Counts by effort
 
@@ -177,7 +177,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 152 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 27 |
+| `medium` | 29 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -185,7 +185,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 226 |
-| `logged (human prompt)` | 121 |
+| `logged (human prompt)` | 123 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -304,7 +304,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 121
+## Human Prompts (`P-NNN`) — 123
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1763,7 +1763,31 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > We are all done with this project. Isn't there anything left?
 
-**Outcome:** PENDING: giving an honest summary of shipped work vs remaining backlog from REMAINING.md
+**Outcome:** Gave an honest, complete breakdown comparing everything merged on `origin/main` (`b67cc82`) against what is genuinely still left (1 quick bugfix on `middleware.ts`, partial Phase 2/3 items, live-AI/cloud-key features, Phase 5 benchmarks/autoresearch, and Phase 6 demo video/submission).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-138`)
+
+### P-138 · 2026-12-19 13:15 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Build all the things that are left. And for the roles, make separate login pages. You do it by yourself. Be my technical translator. Make sure that it's a fully working production-grade system. You build it, everything like that. You evaluate the whole website, find where it looks immature or where it feels immature, and where it could be a thing added that will make it a real production-grade website. You create accounts for all of the login pages and give me the credentials of them. Think that I will deploy it now and the company will use it for real-life work. You find the gaps after you finish the tasks that are left and work on them and build the full system. Use the AI swarms. Heavily rely on DeepSeek because I'm running low on tokens. And also, I want to mention that the UI looks a little bit flat to me because I cannot distinguish between different sections or items. They all see as a flat thing. I'm not able to give the proper description of it because I don't know about these things. Be my guest. Help me with that.
+
+**Outcome:** PENDING: running 4-worker Bifrost DeepSeek swarm for role login pages, UI depth/hierarchy upgrade, middleware fix, /developers, /sell, /how-we-built-it, and Voice/Room/Dor-Dam wiring
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-139`)
+
+### P-139 · 2026-12-19 14:12 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Continue doing your task and find what is using most of your tokens because you are running out of tokens very soon that I cannot afford. Make it more optimized way.
+
+**Outcome:** PENDING: merging 3 remaining swarm branches, applying migration 0014, running verification, rebuilding Docker, and reporting token usage drivers
 
 ## Delegated Prompts (`SA-NNN`) — 234
 

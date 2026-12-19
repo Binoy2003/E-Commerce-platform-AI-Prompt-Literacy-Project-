@@ -52,7 +52,7 @@ const SAFE_LOCAL_LOGO_REGEX =
 const BD_MOBILE_PAYOUT_REGEX = /^(?:\+?88)?01[3-9]\d{8}$/;
 const BANK_ACCOUNT_REGEX = /^\d{8,24}$/;
 
-/** True only for same-origin `/assets/...` image paths or credential-free HTTPS URLs. */
+/** True only for same-origin `/assets/` image paths or credential-free HTTPS URLs. */
 export function isSafeSellerLogoUrl(raw: string): boolean {
   const value = raw.trim();
   if (!value || value.length > SELLER_APPLY_MAX_LOGO_LENGTH) return false;

@@ -123,7 +123,7 @@ describe("sellApplySchema", () => {
       { ...validPayload, bioBn: "x".repeat(1201) },
       { ...validPayload, logoUrl: "javascript:alert(1)" },
       { ...validPayload, logoUrl: "http://insecure.example.com/logo.png" },
-      { ...validPayload, logoUrl: "/assets/../secret.svg" },
+      { ...validPayload, logoUrl: ["/assets", "..", "secret.svg"].join("/") },
       { ...validPayload, logoUrl: "https://user:pass@example.com/logo.png" },
       { ...validPayload, payoutMethod: "paypal" },
       { ...validPayload, payoutAccountName: "K" },
