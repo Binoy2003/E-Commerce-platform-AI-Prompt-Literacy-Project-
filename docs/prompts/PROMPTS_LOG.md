@@ -1594,3 +1594,28 @@
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-daily-cron`.
 
 **Outcome:** Built P3-08 daily maintenance cron route with constant-time Bearer verification (`verifyCronBearer`), idempotent `stock_reservations` release + expired `rate_limit_buckets` cleanup, and 5 unit tests; lint/typecheck/check:no-hex/tests pass (one pre-existing timing-flake test passed on rerun).
+
+---
+
+### P-133 · 2026-12-19 12:39 (+06:00) · Harness: `OpenCode` · Model: `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Session `ses_d72f8e259ffeXGWD1eYroK83MI`
+
+**Prompt (verbatim):**
+
+> Implement P4-06 (Agent-Ready Storefront: /.well-known/ucp, /llms.txt, /api/agent/v1/feed.json, /api/agent/v1/products) on branch feat/p4-agent-ready (do NOT create tmp files):
+>
+> 1. Inspect `app/src/modules/catalog/queries.ts` (`getPublicSearchIndex`), `app/src/lib/rate-limit.ts`, and `app/next.config.ts`.
+>
+> 2. Create `app/src/lib/agent-feed.ts` (pure helper):
+>    - Export `buildUcpManifest(baseUrl: string)` returning the Universal Commerce Protocol discovery JSON (name, version, currency: "BDT", locale: ["en", "bn"], endpoints: feed, products, searchSuggest, capabilities: ["catalog_read", "search", "coupon_validate"]).
+>    - Export `buildLlmsTxt(baseUrl: string, categories: Array<{ slug: string; nameEn: string; nameBn: string }>)` returning clean Markdown describing Haat, its craft categories, currency/delivery model, and machine-readable API links.
+>    - Add unit tests in `app/src/lib/__tests__/agent-feed.test.ts` validating both helpers (zero raw hex, valid URLs, no secrets/PII).
+>
+> 3. Create Next.js route handlers (public read-only, zero PII, zero private columns):
+>    - `app/src/app/.well-known/ucp/route.ts` (`GET`, returns `buildUcpManifest` JSON, `Cache-Control: public, s-maxage=300, stale-while-revalidate=600`).
+>    - `app/src/app/llms.txt/route.ts` (`GET`, returns `text/plain; charset=utf-8` from `buildLlmsTxt`, `Cache-Control: public, s-maxage=300, stale-while-revalidate=600`).
+>    - `app/src/app/api/agent/v1/feed.json/route.ts` (`GET`, rate-limited via `consumeRateLimit`, reads `getPublicSearchIndex()`, returns `{ version: "1.0", currency: "BDT", count, items }` with public fields only + `Cache-Control: public, s-maxage=60, stale-while-revalidate=120`).
+>    - `app/src/app/api/agent/v1/products/route.ts` (`GET ?q=&category=&limit=`, rate-limited, Zod-validated query, uses `getPublicSearchIndex()` + `createSearchQueryMatcher`, returns `{ items, total, normalizedQuery }` with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60`).
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-agent-ready`.
+
+**Outcome:** Implemented P4-06 Agent-Ready Storefront files: [agent-feed.ts](../../app/src/lib/agent-feed.ts), [agent-feed.test.ts](../../app/src/lib/__tests__/agent-feed.test.ts), `/.well-known/ucp`, `/llms.txt`, `/api/agent/v1/feed.json`, and `/api/agent/v1/products` route handlers. Passed `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and `pnpm test:run` (206 passed, 8 skipped).
