@@ -1740,3 +1740,23 @@
 > Use Elephant Gold model in this project.
 
 **Outcome:** Identified "Elephant Gold" as Google's official **Elephant-Goldfish Model (EGM)** workflow plugin (`antigravity-plugins-official/plugin/egm`), not standalone model weights. Surfaced the plugin card for one-click install and noted we can apply its Elephant (context-rich design/plan) + Goldfish (clean-slate stateless review) workflow right away alongside our existing Bifrost DeepSeek builders.
+
+---
+
+### P-143 · 2026-12-19 14:54 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> fix the gaps that you have mentioned
+
+**Outcome:** Merged `feat/ads-campaign-patch` (`159f471`, `1653b1c`) fixing `PATCH /api/ads/campaigns/[id]` + all 6 EGM Goldfish audit findings (P0-1 UI↔API payload/normalizer, P0-2 6-state status enum, P0-3 `0016_ad_market_rls_hardening.sql` trigger guard, P1-1 `/api/ads/sponsored` filters, P1-2 int32/৳500k caps, P1-3 rejection reason `5..300`). Applied `0016` twice cleanly; passed `lint`, `typecheck`, `check:no-hex`, `check:assets`, 306 unit tests, 8/8 live RLS tests, Docker `:3005` rebuild, and live smoke checks (`200` UI/feed, `401` unauth GET/PATCH).
+
+---
+
+### P-144 · 2026-12-19 14:55 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i have added the elephant gold plugin
+
+**Outcome:** Ran `egm-codebase-details` Goldfish fresh-eyes audit (`flash`) on `docs/plan/28-role-dashboards-and-ad-market.md` vs Ad Market implementation; caught 3 P0 + 3 P1 real contract/RLS/overflow bugs, then offloaded all fixes to Bifrost DeepSeek (`feat/ads-campaign-patch`) and verified + deployed on `main`.

@@ -6,35 +6,35 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 360
-- **Human prompts (`P-NNN`):** 126
-- **Delegated prompts (`SA-NNN`):** 234
-- **Entry IDs:** P-001 – P-142 (human) · SA-001 – SA-267 (delegated)
-- **Share of all prompts:** 360 / 417
-- **Generated:** 2026-12-19 14:52 (+06:00)
+- **Entries in this file:** 364
+- **Human prompts (`P-NNN`):** 128
+- **Delegated prompts (`SA-NNN`):** 236
+- **Entry IDs:** P-001 – P-144 (human) · SA-001 – SA-275 (delegated)
+- **Share of all prompts:** 364 / 421
+- **Generated:** 2026-12-19 14:55 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 360** — 126 human (`P-NNN`) + 234 delegated (`SA-NNN`)
+**Total entries: 364** — 128 human (`P-NNN`) + 236 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 126 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 234 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 128 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 236 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High` | 74 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 76 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-helium` | 17 |
+| `gemini-helium` | 19 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 360 |
+| `Antigravity` | 364 |
 
 ### Counts by role (delegated prompts)
 
@@ -56,7 +56,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 82 |
+| subagent message | 83 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -98,6 +98,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Colab Qwen Auto-Waker | 1 |
 | Different-Model Feature Finder Scout #1 | 1 |
 | Drive & Colab Inspector | 1 |
+| EGM Goldfish Ad Market Auditor | 1 |
 | Feature & Gap Finder | 1 |
 | GitHub Device Auth Browser Helper | 1 |
 | Hero Editorial Photographer | 1 |
@@ -165,34 +166,34 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 132 |
-| `Antigravity (invoke_subagent)` | 102 |
+| `Antigravity (send_message)` | 133 |
+| `Antigravity (invoke_subagent)` | 103 |
 | `Antigravity` | 94 |
-| `antigravity` | 32 |
+| `antigravity` | 34 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 152 |
+| `High` | 154 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 32 |
+| `medium` | 34 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 226 |
-| `logged (human prompt)` | 126 |
+| `dispatched` | 228 |
+| `logged (human prompt)` | 128 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 56 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 57 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-helium-tiered-xhigh` | 11 |
@@ -239,6 +240,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Colab Qwen Auto-Waker | `gemini-4-hydrogen-medium` | 1 |
 | Different-Model Feature Finder Scout #1 | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Drive & Colab Inspector | `gemini-4-hydrogen-medium` | 1 |
+| EGM Goldfish Ad Market Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Feature & Gap Finder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | GitHub Device Auth Browser Helper | `gemini-4-hydrogen-medium` | 1 |
 | Hero Editorial Photographer | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -304,7 +306,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 126
+## Human Prompts (`P-NNN`) — 128
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1823,9 +1825,33 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Use Elephant Gold model in this project.
 
-**Outcome:** PENDING: checking Elephant Gold model availability and configuring routing
+**Outcome:** Identified "Elephant Gold" as Google's official **Elephant-Goldfish Model (EGM)** workflow plugin (`antigravity-plugins-official/plugin/egm`), not standalone model weights. Surfaced the plugin card for one-click install and noted we can apply its Elephant (context-rich design/plan) + Goldfish (clean-slate stateless review) workflow right away alongside our existing Bifrost DeepSeek builders.
 
-## Delegated Prompts (`SA-NNN`) — 234
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-143`)
+
+### P-143 · 2026-12-19 14:54 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> fix the gaps that you have mentioned
+
+**Outcome:** PENDING: adding PATCH /api/ads/campaigns/[id] route, verifying live Postgres/RLS + Goldfish review of Ad Market
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-144`)
+
+### P-144 · 2026-12-19 14:55 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> i have added the elephant gold plugin
+
+**Outcome:** PENDING: running EGM Goldfish audit on Ad Market alongside DeepSeek PATCH route fix
+
+## Delegated Prompts (`SA-NNN`) — 236
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -7602,5 +7628,58 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 **Delegated Prompt (verbatim):**
 
 > Quick clean-session R2 verification on `feat/p3-admin-staff` (`git show 472b6c2`): verify `POST /api/admin/staff-assignments` restricts both session and live-profile role checks strictly to `"admin"` with `"Forbidden: admin role required"` 403, and `AdminPanel.tsx` calls `router.refresh()` after assign/revoke. Return `VERDICT: PASS (0 P0, 0 P1)` or any remaining P0/P1. Keep it concise.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-274`)
+
+### SA-274 · 2026-12-19 14:55 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: EGM Goldfish Ad Market Auditor · Target: `type:egm-codebase-details workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Goldfish fresh-eyes audit (zero prior context): Compare `docs/plan/28-role-dashboards-and-ad-market.md` against the actual Haat Ad Market implementation:
+> - `app/src/db/migrations/0015_ad_market.sql`
+> - `app/src/lib/ad-market-schema.ts`
+> - `app/src/app/api/ads/campaigns/route.ts`
+> - `app/src/app/api/ads/moderate/route.ts`
+> - `app/src/app/api/ads/sponsored/route.ts`
+> - `app/src/components/AdsManagerClient.tsx`
+> - `app/src/components/AdsAdminClient.tsx`
+>
+> Note: `PATCH /api/ads/campaigns/[id]` is already being added in parallel by another worker. Do NOT edit files. Report ONLY real, actionable code/contract/RLS/UI mismatches or security gaps (prioritized P0/P1/P2 with exact file:line citations), terse and structured under 400 words.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-275`)
+
+### SA-275 · 2026-12-19 14:55 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from c323a232) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ### Haat Ad Market Audit (`docs/plan/28-role-dashboards-and-ad-market.md` vs Implementation)
+>
+> **P0 — Critical Contract, Data & Security Gaps**
+> 1. **UI ↔ API payload & response break** (`AdsManagerClient.tsx:111-125,359-367`, `AdsAdminClient.tsx:115-130,194` vs `ad-market-schema.ts:47-58`, `campaigns/route.ts:13-31`)
+>    - `AdsManagerClient` POSTs `{name, headline, targetUrl, ...}` without `productId` or `title`; `createAdCampaignSchema` is `.strict()` and requires `{productId, title, ...}` → every launch fails `400`.
+>    - `GET /api/ads/campaigns` returns `title` (no `name`, `sellerName`, `headline`, or `targetUrl`). Both UI normalizers return `null` unless `typeof record.name === "string"`, silently dropping **all** DB campaigns.
+> 2. **Status enum mismatch** (`0015_ad_market.sql:23`, `ad-market-schema.ts:18-25` vs `28-role-dashboards-and-ad-market.md:49,129`, `AdsManagerClient.tsx:36-49`, `AdsAdminClient.tsx:36-49,266`)
+>    - DB/Zod use `draft | pending | active | paused | rejected | completed`; Doc 28 & UI use `pending_approval | active | paused | rejected | exhausted`. `AdsAdminClient` filters `status === "pending_approval"`, so DB `pending` campaigns never enter the approval queue (and `draft`/`completed` coerce to `pending_approval`).
+> 3. **RLS trigger blocks seller pause/resume & allows post-approval tampering** (`0015_ad_market.sql:117-143,173-186` vs `28-role-dashboards-and-ad-market.md:19,130`)
+>    - `guard_ad_campaign_seller_write()` rejects any seller `status` change (`42501`), breaking planned seller `active <-> paused` via `PATCH /api/ads/campaigns/:id`. Meanwhile, seller `UPDATE` lets owners alter `product_id`, `title`, and `placement` on already-`active` campaigns without re-moderation.
+>
+> **P1 — Functional, Integrity & Spec Gaps**
+> 4. **Exhausted / unapproved / out-of-stock ads still serve** (`sponsored/route.ts:53-76` vs `28-role-dashboards-and-ad-market.md:62,79-85`)
+>    - `GET /api/ads/sponsored` filters only `status = 'active'` and `startsAt/endsAt`, ordering solely by `bid_cpc_paisa DESC`. Missing: `spent_paisa < total_budget_paisa`, daily cap, seller `approved` check, product stock/status, and quality score.
+> 5. **32-bit `INTEGER` overflow & missing campaign ceiling** (`ad-market-schema.ts:36,52-54` vs `0015_ad_market.sql:16-18`, `28-role-dashboards-and-ad-market.md:85`)
+>    - Zod permits `Number.MAX_SAFE_INTEGER` for DB `INTEGER` columns (`max 2147483647`), risking `500` DB errors; Doc 28's `total <= ৳500,000` (`50_000_000` paisa) cap and 20 active/pending campaigns/seller limit are absent.
+> 6. **Rejection reason bounds mismatch** (`ad-market-schema.ts:86` vs `AdsAdminClient.tsx:379-396`, `28-role-dashboards-and-ad-market.md:94,131`)
+>    - Zod allows `1..500` chars; Doc 28 & UI require `5..300`.
+>
+> **P2 — Spec & Rate-Limit Drift**
+> 7. **Unbuilt Doc 28 §2.2/§2.6/§2.7 items**: `ad_events`, `ad_moderation_log`, `spent_today_paisa`, `daily_window_start`, `approved_by/at`, and `GET /api/ads/admin/summary` do not exist (`AdsAdminClient` calls `/api/ads/campaigns`). Rate limits diverge (`GET /campaigns` unthrottled vs 120/min; `POST /campaigns` 20/5m vs 10/h; `POST /moderate` 30/1m vs 120/h).
 
 **Dispatch Status:** `dispatched`

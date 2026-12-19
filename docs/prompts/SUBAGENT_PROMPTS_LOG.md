@@ -6227,3 +6227,52 @@
 > 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-dor-dam`.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-274 · 2026-12-19 14:55 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: EGM Goldfish Ad Market Auditor · Target: `type:egm-codebase-details workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Goldfish fresh-eyes audit (zero prior context): Compare `docs/plan/28-role-dashboards-and-ad-market.md` against the actual Haat Ad Market implementation:
+> - `app/src/db/migrations/0015_ad_market.sql`
+> - `app/src/lib/ad-market-schema.ts`
+> - `app/src/app/api/ads/campaigns/route.ts`
+> - `app/src/app/api/ads/moderate/route.ts`
+> - `app/src/app/api/ads/sponsored/route.ts`
+> - `app/src/components/AdsManagerClient.tsx`
+> - `app/src/components/AdsAdminClient.tsx`
+>
+> Note: `PATCH /api/ads/campaigns/[id]` is already being added in parallel by another worker. Do NOT edit files. Report ONLY real, actionable code/contract/RLS/UI mismatches or security gaps (prioritized P0/P1/P2 with exact file:line citations), terse and structured under 400 words.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-275 · 2026-12-19 14:55 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from c323a232) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ### Haat Ad Market Audit (`docs/plan/28-role-dashboards-and-ad-market.md` vs Implementation)
+>
+> **P0 — Critical Contract, Data & Security Gaps**
+> 1. **UI ↔ API payload & response break** (`AdsManagerClient.tsx:111-125,359-367`, `AdsAdminClient.tsx:115-130,194` vs `ad-market-schema.ts:47-58`, `campaigns/route.ts:13-31`)
+>    - `AdsManagerClient` POSTs `{name, headline, targetUrl, ...}` without `productId` or `title`; `createAdCampaignSchema` is `.strict()` and requires `{productId, title, ...}` → every launch fails `400`.
+>    - `GET /api/ads/campaigns` returns `title` (no `name`, `sellerName`, `headline`, or `targetUrl`). Both UI normalizers return `null` unless `typeof record.name === "string"`, silently dropping **all** DB campaigns.
+> 2. **Status enum mismatch** (`0015_ad_market.sql:23`, `ad-market-schema.ts:18-25` vs `28-role-dashboards-and-ad-market.md:49,129`, `AdsManagerClient.tsx:36-49`, `AdsAdminClient.tsx:36-49,266`)
+>    - DB/Zod use `draft | pending | active | paused | rejected | completed`; Doc 28 & UI use `pending_approval | active | paused | rejected | exhausted`. `AdsAdminClient` filters `status === "pending_approval"`, so DB `pending` campaigns never enter the approval queue (and `draft`/`completed` coerce to `pending_approval`).
+> 3. **RLS trigger blocks seller pause/resume & allows post-approval tampering** (`0015_ad_market.sql:117-143,173-186` vs `28-role-dashboards-and-ad-market.md:19,130`)
+>    - `guard_ad_campaign_seller_write()` rejects any seller `status` change (`42501`), breaking planned seller `active <-> paused` via `PATCH /api/ads/campaigns/:id`. Meanwhile, seller `UPDATE` lets owners alter `product_id`, `title`, and `placement` on already-`active` campaigns without re-moderation.
+>
+> **P1 — Functional, Integrity & Spec Gaps**
+> 4. **Exhausted / unapproved / out-of-stock ads still serve** (`sponsored/route.ts:53-76` vs `28-role-dashboards-and-ad-market.md:62,79-85`)
+>    - `GET /api/ads/sponsored` filters only `status = 'active'` and `startsAt/endsAt`, ordering solely by `bid_cpc_paisa DESC`. Missing: `spent_paisa < total_budget_paisa`, daily cap, seller `approved` check, product stock/status, and quality score.
+> 5. **32-bit `INTEGER` overflow & missing campaign ceiling** (`ad-market-schema.ts:36,52-54` vs `0015_ad_market.sql:16-18`, `28-role-dashboards-and-ad-market.md:85`)
+>    - Zod permits `Number.MAX_SAFE_INTEGER` for DB `INTEGER` columns (`max 2147483647`), risking `500` DB errors; Doc 28's `total <= ৳500,000` (`50_000_000` paisa) cap and 20 active/pending campaigns/seller limit are absent.
+> 6. **Rejection reason bounds mismatch** (`ad-market-schema.ts:86` vs `AdsAdminClient.tsx:379-396`, `28-role-dashboards-and-ad-market.md:94,131`)
+>    - Zod allows `1..500` chars; Doc 28 & UI require `5..300`.
+>
+> **P2 — Spec & Rate-Limit Drift**
+> 7. **Unbuilt Doc 28 §2.2/§2.6/§2.7 items**: `ad_events`, `ad_moderation_log`, `spent_today_paisa`, `daily_window_start`, `approved_by/at`, and `GET /api/ads/admin/summary` do not exist (`AdsAdminClient` calls `/api/ads/campaigns`). Rate limits diverge (`GET /campaigns` unthrottled vs 120/min; `POST /campaigns` 20/5m vs 10/h; `POST /moderate` 30/1m vs 120/h).
+
+**Dispatch Status:** `dispatched`
