@@ -86,7 +86,7 @@
 
 - [ ] Seed database: 5 categories, ~25 subcategories (en/bn), 12 demo sellers, ~300 products with variants, stock, and studio demo imagery
 - [ ] Build Category tree pages (SSR/ISR) `[FR-CAT-01]` and multi-facet filtering/sorting (category, price, rating, seller, in-stock) `[FR-CAT-02]`
-- [ ] Implement keyword search with typo tolerance (Postgres FTS + `pg_trgm`) & typeahead `/api/search/suggest` `[FR-CAT-03]`
+- [x] Implement keyword search with typo tolerance (EN/BN/Banglish normalization + bigram/trigram fuzzy scoring) & typeahead `/api/search/suggest` `[FR-CAT-03]` — done on `feat/p2-search-suggest` 2026-12-19 (`lint`/`typecheck`/`check:no-hex`/`test:run` 128 passed, `next build` OK, live smoke-tested)
 - [ ] Build Product Detail Page (gallery, variants, stock indicator, seller card, reviews, JSON-LD `Product`/`Offer`/`AggregateRating`) `[FR-CAT-05]`
 - [ ] Build Shopping Cart: guest cookie cart + login merge `[FR-CART-01]`, stock-bounded optimistic quantity stepper `[FR-CART-02]`, upfront totals incl. shipping/tax/discounts `[FR-CART-03]`, per-seller shipment split `[FR-CART-04]`
 - [ ] Build 3-step single-page Checkout + guest checkout `[FR-PAY-01, NFR-UX-04]`

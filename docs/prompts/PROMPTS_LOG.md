@@ -1167,4 +1167,4 @@
 >
 > 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
 
-**Outcome:** _pending_
+**Outcome:** P2-03 DONE on `feat/p2-search-suggest` — P-109 (DeepSeek) built `search-normalize.ts`, `/api/search/suggest`, typeahead in `ShopCatalog.tsx` & 10 unit tests; P-110 (mimo) refactored the suggest route onto public `modules/catalog/queries.ts` per spec, then verified `pnpm lint` / `pnpm typecheck` / `pnpm check:no-hex` (0 hex) / `pnpm test:run` (128 passed) / `SKIP_ENV_VALIDATION=1 pnpm build` + live smoke (`shari`→saree, `nokshi`→nakshi, `teracota`→terracotta, `জামদানি শাড়ি`, `goyna`; 400 on empty/81-char/limit=0). Trackers updated (REMAINING/TODO/STATUS/HANDOFF); merge gates (Verifier/Tester/Bug-Finder) still pending.
