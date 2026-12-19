@@ -5,7 +5,7 @@
 -- seeds the two launch promo coupons idempotently with ON CONFLICT DO NOTHING,
 -- and adds a SECURITY DEFINER read helper that exposes shipment-level financial
 -- fields scoped strictly to the calling seller's own approved workshop (or
--- admin/manager/support / assigned vendor_staff) with zero buyer PII.
+-- elevated admin/manager/support roles) with zero buyer PII.
 --
 -- Idempotent: safe to re-run on existing Docker or Supabase databases.
 -- =============================================================================
@@ -85,6 +85,7 @@ ALTER TABLE public.coupons ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.coupons FORCE ROW LEVEL SECURITY;
 
 -- 4) Least-privilege grants: public validation may only SELECT active coupons
+REVOKE ALL ON public.coupons FROM PUBLIC;
 GRANT SELECT ON public.coupons TO haat_anon, haat_app;
 
 DROP POLICY IF EXISTS coupons_read_active_anon ON public.coupons;
@@ -99,12 +100,18 @@ CREATE POLICY coupons_read_active_anon ON public.coupons
 DROP POLICY IF EXISTS coupons_read_app ON public.coupons;
 CREATE POLICY coupons_read_app ON public.coupons
   FOR SELECT TO haat_app
-  USING (true);
+  USING (
+    public.haat_role() IN ('admin', 'manager')
+    OR (
+      (starts_at IS NULL OR starts_at <= now())
+      AND (expires_at IS NULL OR expires_at >= now())
+      AND (usage_limit IS NULL OR used_count < usage_limit)
+    )
+  );
 
 -- 5) Seller Earnings & COD Settlement read helper
 --    Returns only shipment-level financial fields (zero buyer PII) and scopes
---    rows to the caller's own approved seller, assigned vendor staff workshop,
---    or elevated order/ops roles.
+--    rows to the caller's own approved seller or elevated order/ops roles.
 CREATE OR REPLACE FUNCTION public.haat_seller_earnings_rows()
 RETURNS TABLE (
   shipment_id UUID,
@@ -117,7 +124,7 @@ RETURNS TABLE (
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, pg_temp
 AS $$
   SELECT
     sh.id AS shipment_id,
@@ -129,15 +136,17 @@ AS $$
       THEN COALESCE(
         (
           SELECT SUM(
-            GREATEST(0, COALESCE((item ->> 'unitPricePaisa')::int, 0))
-            * GREATEST(0, COALESCE((item ->> 'quantity')::int, 0))
-          )::int
+            GREATEST(0::bigint, COALESCE((item ->> 'unitPricePaisa')::bigint, 0))
+            * GREATEST(0::bigint, COALESCE((item ->> 'quantity')::bigint, 0))
+          )::bigint
           FROM jsonb_array_elements((o.address_snapshot ->> 'itemsJson')::jsonb) AS item
           WHERE item ->> 'sellerId' = sh.seller_id::text
         ),
         0
-      )
-      ELSE o.subtotal_paisa
+      )::integer
+      WHEN (SELECT count(*) FROM public.shipments s2 WHERE s2.order_id = o.id) = 1
+      THEN o.subtotal_paisa
+      ELSE 0
     END AS sales_paisa,
     COALESCE(
       (
@@ -151,21 +160,20 @@ AS $$
     ) AS payment_provider
   FROM public.shipments sh
   JOIN public.orders o ON o.id = sh.order_id
-  WHERE public.haat_role() IN ('admin', 'manager', 'support')
-     OR (
-       public.haat_role() = 'seller'
-       AND EXISTS (
-         SELECT 1
-         FROM public.sellers s
-         WHERE s.id = sh.seller_id
-           AND s.owner_id = public.haat_uid()
-           AND s.status = 'approved'
-       )
-     )
-     OR (
-       public.haat_role() = 'vendor_staff'
-       AND public.haat_is_vendor_staff_for(sh.seller_id)
-     );
+  WHERE o.status NOT IN ('cancelled', 'refunded')
+    AND (
+      public.haat_role() IN ('admin', 'manager', 'support')
+      OR (
+        public.haat_role() = 'seller'
+        AND EXISTS (
+          SELECT 1
+          FROM public.sellers s
+          WHERE s.id = sh.seller_id
+            AND s.owner_id = public.haat_uid()
+            AND s.status = 'approved'
+        )
+      )
+    );
 $$;
 
 REVOKE ALL ON FUNCTION public.haat_seller_earnings_rows() FROM PUBLIC, haat_anon;
