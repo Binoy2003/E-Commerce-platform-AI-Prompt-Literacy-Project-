@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 367
-- **Human prompts (`P-NNN`):** 129
+- **Entries in this file:** 368
+- **Human prompts (`P-NNN`):** 130
 - **Delegated prompts (`SA-NNN`):** 238
-- **Entry IDs:** P-001 – P-145 (human) · SA-001 – SA-277 (delegated)
-- **Share of all prompts:** 367 / 424
-- **Generated:** 2026-12-19 15:43 (+06:00)
+- **Entry IDs:** P-001 – P-146 (human) · SA-001 – SA-277 (delegated)
+- **Share of all prompts:** 368 / 425
+- **Generated:** 2026-12-19 16:20 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 367** — 129 human (`P-NNN`) + 238 delegated (`SA-NNN`)
+**Total entries: 368** — 130 human (`P-NNN`) + 238 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 129 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 130 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 238 |
 
 ### Counts by model
@@ -34,7 +34,7 @@
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-helium` | 20 |
+| `gemini-helium` | 21 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 367 |
+| `Antigravity` | 368 |
 
 ### Counts by role (delegated prompts)
 
@@ -170,7 +170,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 134 |
 | `Antigravity (invoke_subagent)` | 104 |
 | `Antigravity` | 94 |
-| `antigravity` | 35 |
+| `antigravity` | 36 |
 
 ### Counts by effort
 
@@ -179,7 +179,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 156 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 35 |
+| `medium` | 36 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -187,7 +187,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 230 |
-| `logged (human prompt)` | 129 |
+| `logged (human prompt)` | 130 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -308,7 +308,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 129
+## Human Prompts (`P-NNN`) — 130
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1863,7 +1863,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Remove every demo account and account switching option from the header. Make it a real login system with the URL, make users there, and give me the credentials of them. And also look for any gaps, mistakes, or not done things and fix them.
 
-**Outcome:** PENDING: inspecting header demo switcher, real Auth.js login pages, seeded DB users, and running Goldfish gap check
+**Outcome:** Audited header/auth/login with EGM Goldfish (`egm-codebase-details`), then merged `feat/real-auth-cleanup` (`abaaa29`, 27 files: `-311/+133`) into `origin/main`: removed all demo switchers, one-click `demo-persona` buttons, and auto-fill cards across `SiteHeader`, `AccountPortal`, `RoleRestricted`, `RoleLoginView`, and `VisualDemoStorefront`; fixed registration deadlock (`emailVerifiedAt` auto-verified without `RESEND_API_KEY`), Auth.js `trustHost: true`, `active="login"` + `userRole` on all 7 login pages, `/ads` server-side `RoleRestricted` guard, and `ManualProductPanel` `userRole`. Verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 306 unit tests, Docker `:3005` rebuild, zero switcher code in components, and all 11 live login/portal routes returning `200`. Provided full credentials table for all 9 real bcrypt-hashed DB users.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-146`)
+
+### P-146 · 2026-12-19 16:20 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> And on the chat button thing, I think there is a hardcoded thing. Anything I text, it gives me same results. Why is that?
+
+**Outcome:** PENDING: inspecting Concierge chat widget and API route
 
 ## Delegated Prompts (`SA-NNN`) — 238
 
