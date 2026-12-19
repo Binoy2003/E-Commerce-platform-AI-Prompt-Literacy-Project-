@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq, gte, isNull, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, isNull, lt, lte, or } from "drizzle-orm";
 import { asAnon } from "@/db";
-import { adCampaigns } from "@/db/schema";
+import { adCampaigns, products, sellers } from "@/db/schema";
 import { AD_PLACEMENTS, type AdPlacement } from "@/lib/ad-market-schema";
 
 export const dynamic = "force-dynamic";
@@ -55,6 +55,9 @@ export async function GET(request: Request) {
     const campaigns = await asAnon(async (tx) => {
       const whereClause = and(
         eq(adCampaigns.status, "active"),
+        lt(adCampaigns.spentPaisa, adCampaigns.totalBudgetPaisa),
+        eq(sellers.status, "approved"),
+        eq(products.status, "active"),
         placement ? eq(adCampaigns.placement, placement) : undefined,
         or(isNull(adCampaigns.startsAt), lte(adCampaigns.startsAt, now)),
         or(isNull(adCampaigns.endsAt), gte(adCampaigns.endsAt, now))
@@ -68,6 +71,8 @@ export async function GET(request: Request) {
           placement: adCampaigns.placement,
         })
         .from(adCampaigns)
+        .innerJoin(sellers, eq(sellers.id, adCampaigns.sellerId))
+        .innerJoin(products, eq(products.id, adCampaigns.productId))
         .where(whereClause)
         .orderBy(
           desc(adCampaigns.bidCpcPaisa),
