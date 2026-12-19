@@ -92,7 +92,7 @@
 - [ ] Build 3-step single-page Checkout + guest checkout `[FR-PAY-01, NFR-UX-04]`
 - [ ] Integrate Payments behind `PaymentProvider` interface: Stripe test mode `[FR-PAY-02]`, SSLCommerz sandbox (bKash/Nagad/cards) `[FR-PAY-03]`, COD `[FR-PAY-04]`, webhook signature verification + idempotent order creation + 15-min stock reservation TTL `[FR-PAY-05, NFR-SEC-04]`
 - [ ] Build Order history `[FR-ORD-01]` & Order status timeline `[FR-ORD-02]`
-- [ ] Build Verified Reviews with photo uploads `[XF-04]` and Wishlist + back-in-stock alerts `[XF-05]`
+- [ ] Build Verified Reviews with photo uploads `[XF-04]` and Wishlist + back-in-stock alerts `[XF-05]` — **Partial (2026-12-19, `feat/p2-reviews-wishlist`):** verified-buyer reviews list/submit API + UI (migration `0012_reviews.sql`) and wishlist toggle/list API + PDP heart shipped; ⬜ photo uploads & back-in-stock alerts still open.
 - [ ] **Phase 2 Gates:** E2E journeys 1–2 passing + Higher-Model Verifier + Clean-Session Tester + Clean-Session Bug Finder (0 P0/P1)
 
 ---
