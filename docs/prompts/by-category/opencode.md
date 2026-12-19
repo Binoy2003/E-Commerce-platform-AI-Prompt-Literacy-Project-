@@ -6,24 +6,24 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 15
+- **Entries in this file:** 16
 - **Human prompts (`P-NNN`):** 4
-- **Delegated prompts (`SA-NNN`):** 11
-- **Entry IDs:** P-109 – P-114 (human) · SA-128 – SA-236 (delegated)
-- **Share of all prompts:** 15 / 354
-- **Generated:** 2026-12-19 08:51 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 12
+- **Entry IDs:** P-109 – P-114 (human) · SA-128 – SA-239 (delegated)
+- **Share of all prompts:** 16 / 358
+- **Generated:** 2026-12-19 09:04 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 15** — 4 human (`P-NNN`) + 11 delegated (`SA-NNN`)
+**Total entries: 16** — 4 human (`P-NNN`) + 12 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 4 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 11 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 12 |
 
 ### Counts by model
 
@@ -31,34 +31,34 @@
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
 | `mimo-v2.6-flash-free` | 3 |
+| `opencode/mimo-v2.6-flash-free` | 2 |
 | `deepseek-v4.1-flash-free` | 1 |
-| `opencode/mimo-v2.6-flash-free` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 15 |
+| `OpenCode` | 16 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode CLI (opencode v2.5.1)` | 11 |
+| `OpenCode CLI (opencode v2.5.1)` | 12 |
 | `OpenCode` | 4 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 14 |
+| `Default` | 15 |
 | `High` | 1 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 9 |
+| `completed (exit 0)` | 10 |
 | `logged (human prompt)` | 4 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 2 |
 
@@ -182,9 +182,9 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 >
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
 
-**Outcome:** _pending_
+**Outcome:** Finished the 4 remaining P1-2 search edits — `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts`, cached `createSearchQueryMatcher` suggest route, `useMemo` matcher + typeahead focus/blur/ARIA guards in `app/src/components/ShopCatalog.tsx`, and negative precision tests in `app/src/lib/__tests__/search-normalize.test.ts` (items 1, 2, 4 were already in the tree). `pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` all pass (133 tests, 15 in search-normalize). `search-normalize.ts` untouched. Committed `6dcb020` on `feat/p2-search-suggest`.
 
-## Delegated Prompts (`SA-NNN`) — 11
+## Delegated Prompts (`SA-NNN`) — 12
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -395,5 +395,31 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 4. Add unit tests in app/src/lib/__tests__/search-normalize.test.ts covering Banglish synonyms, typos, Bangla queries, and ranking.
 >
 > 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-239`)
+
+### SA-239 · 2026-12-19 09:02 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-search-suggest-r2) · Target: `worktree:p2-search-suggest-r2`
+
+**Delegated Prompt (verbatim):**
+
+> app/src/lib/search-normalize.ts is ALREADY fixed with createSearchQueryMatcher and tightened P1-1 thresholds. Do NOT modify search-normalize.ts unless a test fails. Complete only these 4 remaining edits:
+>
+> 1. app/src/modules/catalog/queries.ts: add lightweight `getPublicSearchIndex()` using `asAnon` returning only `{ id, slug, titleEn, titleBn, basePricePaisa, categorySlug, categoryNameEn, categoryNameBn, craftOriginEn, craftOriginBn, makerEn, heroUrl }` for active products of approved sellers (no variants, no inventory, no descriptions, no full images list). Fallback cleanly to demo catalog in isolated demo mode when DB fails or is skipped, matching existing queries.ts style.
+>
+> 2. app/src/app/api/search/suggest/route.ts: switch to `getPublicSearchIndex()` + `createSearchQueryMatcher(parsed.data.q)`. Set `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 OK responses (keep `no-store` on 400/429/500). Wrap handler in top-level try/catch returning 500 JSON on unexpected errors.
+>
+> 3. app/src/components/ShopCatalog.tsx:
+>    - Use `useMemo(() => createSearchQueryMatcher(searchQuery), [searchQuery])` for client filtering instead of calling `scoreProductSearchMatch` per item.
+>    - Track focus/interaction state so initial `?q=` mount does not auto-open the typeahead dropdown until the user focuses/types.
+>    - Close suggestions on blur (check `relatedTarget` inside wrapper so clicking a suggestion still works).
+>    - Set `aria-controls="shop-search-suggestions"` only when open, guard `aria-activedescendant`, and add `maxLength={80}` on the search input.
+>
+> 4. app/src/lib/__tests__/search-normalize.test.ts: add negative precision tests against `ALL_DEMO_PRODUCTS` (from `demo-catalog-expanded.ts`): `"kansa"` returns < 25 items, `"tea"`/`"cha"` does NOT match Nakshi Kantha / Jhikargacha, `"indigo"` does NOT match Mustard Oil, `"mango"` does NOT match Kansa Bala, `"chat"` does NOT match `"tea"`.
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
 
 **Dispatch Status:** `completed (exit 0)`

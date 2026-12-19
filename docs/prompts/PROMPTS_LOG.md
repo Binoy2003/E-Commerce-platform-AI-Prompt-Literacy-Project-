@@ -1197,7 +1197,7 @@
 >
 > 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
 
-**Outcome:** _pending_
+**Outcome:** DONE — all 5 items landed and gates green. (1) `app/src/lib/search-normalize.ts`: `FUZZY_DICE_THRESHOLD` 0.45 → 0.68, `MIN_FUZZY_TOKEN_LENGTH = 4`, `MIN_SUBSTRING_TOKEN_LENGTH = 5`, `MIN_FUZZY_ALIAS_LENGTH = 5`, `MIN_EDIT_DISTANCE_TOKEN_LENGTH = 5`, `isKnownAliasClash()` guard, `canonicalizeToken` exact-only for < 5 chars. (2) `createSearchQueryMatcher()` / `prepareSearchQuery()` normalize once; wired into `ShopCatalog.tsx` (`useMemo`), `app/src/app/api/search/suggest/route.ts`, plus new `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts` and `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 / `no-store` on 400/429/500 with top-level try→500. (3) `ShopCatalog.tsx` typeahead: `hasInteracted` gate, 120ms blur close, conditional `aria-controls`, guarded `aria-activedescendant`, `maxLength={80}`. (4) `app/src/lib/__tests__/search-normalize.test.ts`: 5 new precision tests vs `ALL_DEMO_PRODUCTS` (kansa < 25, tea/cha/চা zero inside Kantha/Jhikargacha, indigo↛mustard oil, mango↛kansa bala, chat↛tea). Baseline → now: kansa 83→19, tea 46→9, chat 46→0, indigo/mango cross-hits 0. Also tightened `matchesDemoProductQuery` short-token fallback in `demo-catalog.ts`. (5) `pnpm lint` / `pnpm typecheck` / `pnpm check:no-hex` / `pnpm test:run` all pass (15/15 search-normalize tests). Committed as `6dcb020` (hook auto-commit) + `748b664`.
 
 ---
 
@@ -1242,3 +1242,23 @@
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
 
 **Outcome:** Finished the 4 remaining P1-2 search edits — `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts`, cached `createSearchQueryMatcher` suggest route, `useMemo` matcher + typeahead focus/blur/ARIA guards in `app/src/components/ShopCatalog.tsx`, and negative precision tests in `app/src/lib/__tests__/search-normalize.test.ts` (items 1, 2, 4 were already in the tree). `pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` all pass (133 tests, 15 in search-normalize). `search-normalize.ts` untouched. Committed `6dcb020` on `feat/p2-search-suggest`.
+
+---
+
+### P-115 · 2026-12-19 09:03 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> conitnue finishing your work
+
+**Outcome:** PENDING: running R2 clean-session pro audit on P2-03, merging to main, and verifying
+
+---
+
+### P-116 · 2026-12-19 09:04 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> use opencode deepseek or other things... make sure you save your tokens where possible
+
+**Outcome:** Confirmed token-saver mode: routing all upcoming coding tasks to OpenCode free models (deepseek-v4.1-flash-free / mimo-v2.6-flash-free) while reserving Antigravity for lean orchestration and final merge-gate audits.

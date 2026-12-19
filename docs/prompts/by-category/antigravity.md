@@ -6,24 +6,24 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 325
-- **Human prompts (`P-NNN`):** 111
-- **Delegated prompts (`SA-NNN`):** 214
-- **Entry IDs:** P-001 – P-113 (human) · SA-001 – SA-238 (delegated)
-- **Share of all prompts:** 325 / 354
-- **Generated:** 2026-12-19 08:51 (+06:00)
+- **Entries in this file:** 328
+- **Human prompts (`P-NNN`):** 113
+- **Delegated prompts (`SA-NNN`):** 215
+- **Entry IDs:** P-001 – P-116 (human) · SA-001 – SA-240 (delegated)
+- **Share of all prompts:** 328 / 358
+- **Generated:** 2026-12-19 09:04 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 325** — 111 human (`P-NNN`) + 214 delegated (`SA-NNN`)
+**Total entries: 328** — 113 human (`P-NNN`) + 215 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 111 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 214 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 113 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 215 |
 
 ### Counts by model
 
@@ -32,13 +32,13 @@
 | `Gemini 4 Flash / Hydrogen Tiered High` | 72 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 56 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 57 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
+| `gemini-helium` | 4 |
 | `gemini-3.5-flash-lite` | 2 |
-| `gemini-helium` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
 | `gemini-4-neon-medium` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 325 |
+| `Antigravity` | 328 |
 
 ### Counts by role (delegated prompts)
 
@@ -116,6 +116,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Loom | 1 |
 | Multi-Variant Catalog Builder | 1 |
 | Nano Banana Quota Probe | 1 |
+| P2-03 R2 Verifier & Bug Finder | 1 |
 | P2-03 Verifier & Bug Finder | 1 |
 | P3-03 Surgical Fixer | 1 |
 | Pottery Category Generator | 1 |
@@ -158,25 +159,25 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 |---|---:|
 | `Antigravity (send_message)` | 121 |
 | `Antigravity` | 94 |
-| `Antigravity (invoke_subagent)` | 93 |
-| `antigravity` | 17 |
+| `Antigravity (invoke_subagent)` | 94 |
+| `antigravity` | 19 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
 | `High` | 150 |
-| `XHigh` | 83 |
+| `XHigh` | 84 |
 | `Medium` | 73 |
-| `medium` | 17 |
+| `medium` | 19 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 206 |
-| `logged (human prompt)` | 111 |
+| `dispatched` | 207 |
+| `logged (human prompt)` | 113 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -247,6 +248,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Loom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Multi-Variant Catalog Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Nano Banana Quota Probe | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| P2-03 R2 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P2-03 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P3-03 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -286,7 +288,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 111
+## Human Prompts (`P-NNN`) — 113
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1627,7 +1629,31 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** PENDING: summarizing progress and finishing remaining P2-03 P1/P2 fixes via OpenCode
 
-## Delegated Prompts (`SA-NNN`) — 214
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-115`)
+
+### P-115 · 2026-12-19 09:03 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> conitnue finishing your work
+
+**Outcome:** PENDING: running R2 clean-session pro audit on P2-03, merging to main, and verifying
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-116`)
+
+### P-116 · 2026-12-19 09:04 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> use opencode deepseek or other things... make sure you save your tokens where possible
+
+**Outcome:** Confirmed token-saver mode: routing all upcoming coding tasks to OpenCode free models (deepseek-v4.1-flash-free / mimo-v2.6-flash-free) while reserving Antigravity for lean orchestration and final merge-gate audits.
+
+## Delegated Prompts (`SA-NNN`) — 215
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -6764,5 +6790,22 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - **Bangla Unicode normalization (PASS):** Verified via `npx tsx -e` that precomposed `"শাড়ি"` (`U+09DC`) and decomposed `"শাড়ি"` (`U+09A1 U+09BC`) both normalize to `"saree"` and match the exact same 22 items; `"কাসা"` and `"কাঁসা"` both normalize to `"kansa"`.
 > - **Unit test run note:** `npx vitest run src/lib/__tests__/search-normalize.test.ts` failed to start inside this read-only subagent sandbox with `EROFS` writing `app/node_modules/.vite-temp/...`. Please run `pnpm test:run`, `pnpm typecheck`, and `pnpm lint` in the parent/writable shell after applying fixes.
 > - **No files modified.**
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-240`)
+
+### SA-240 · 2026-12-19 09:03 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 R2 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session R2 Senior Security & Code Quality Audit (Verifier + Bug Finder) on branch `feat/p2-search-suggest` (`git diff main...HEAD`).
+> Focus on verifying that BOTH previous P1s are completely resolved with zero new P0/P1 regressions:
+> 1. P1-1 (Search precision pollution): `app/src/lib/search-normalize.ts` — Dice threshold >= 0.68, word-boundary exact-only matching for tokens < 4 chars, tightened Levenshtein edit distances (>= 5 for dist 1, >= 8 for dist 2), and `app/src/lib/__tests__/search-normalize.test.ts` negative precision tests.
+> 2. P1-2 (CPU/DB amplification): `createSearchQueryMatcher` pre-normalizing query once per request/keystroke (used in `route.ts` and `ShopCatalog.tsx`), lightweight `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts`, `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 OK (no-store on errors), top-level try/catch in `route.ts`.
+> 3. P2 polish: `ShopCatalog.tsx` (`hasInteracted` focus gate, blur close with relatedTarget check, `aria-controls` only when open, guarded `aria-activedescendant`, `maxLength={80}`).
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact remaining P0/P1 findings with file paths and line numbers.
 
 **Dispatch Status:** `dispatched`
