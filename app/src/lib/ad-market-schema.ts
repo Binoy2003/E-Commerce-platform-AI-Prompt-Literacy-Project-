@@ -35,7 +35,9 @@ export const AD_MODERATION_ACTIONS = [
 
 export type AdModerationAction = (typeof AD_MODERATION_ACTIONS)[number];
 
-const MAX_SAFE_PAISA = Number.MAX_SAFE_INTEGER;
+export const MAX_BID_CPC_PAISA = 100_000_000;
+export const MAX_DAILY_BUDGET_PAISA = 50_000_000;
+export const MAX_TOTAL_BUDGET_PAISA = 50_000_000;
 
 const dateTimeStringSchema = z
   .string()
@@ -50,9 +52,9 @@ export const createAdCampaignSchema = z
     productId: z.string().uuid(),
     title: z.string().trim().min(2).max(120),
     placement: z.enum(AD_PLACEMENTS),
-    bidCpcPaisa: z.number().int().min(100).max(MAX_SAFE_PAISA),
-    dailyBudgetPaisa: z.number().int().min(10_000).max(MAX_SAFE_PAISA),
-    totalBudgetPaisa: z.number().int().min(10_000).max(MAX_SAFE_PAISA),
+    bidCpcPaisa: z.number().int().min(100).max(MAX_BID_CPC_PAISA),
+    dailyBudgetPaisa: z.number().int().min(10_000).max(MAX_DAILY_BUDGET_PAISA),
+    totalBudgetPaisa: z.number().int().min(10_000).max(MAX_TOTAL_BUDGET_PAISA),
     startsAt: dateTimeStringSchema.optional(),
     endsAt: dateTimeStringSchema.optional(),
   })
@@ -85,7 +87,7 @@ export const moderateAdCampaignSchema = z
   .object({
     campaignId: z.string().uuid(),
     action: z.enum(AD_MODERATION_ACTIONS),
-    reason: z.string().trim().min(1).max(500).optional(),
+    reason: z.string().trim().min(5).max(300).optional(),
   })
   .strict()
   .superRefine((data, ctx) => {

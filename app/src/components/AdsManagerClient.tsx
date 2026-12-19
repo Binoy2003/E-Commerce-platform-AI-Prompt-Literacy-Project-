@@ -35,23 +35,26 @@ type Placement = (typeof PLACEMENTS)[number];
 const PLACEMENT_SET: ReadonlySet<string> = new Set(PLACEMENTS);
 
 type CampaignStatus =
-  | "pending_approval"
+  | "draft"
+  | "pending"
   | "active"
   | "paused"
   | "rejected"
-  | "exhausted";
+  | "completed";
 
 const STATUS_SET: ReadonlySet<string> = new Set<CampaignStatus>([
-  "pending_approval",
+  "draft",
+  "pending",
   "active",
   "paused",
   "rejected",
-  "exhausted",
+  "completed",
 ]);
 
 interface AdCampaign {
   id: string;
-  name: string;
+  productId: string;
+  title: string;
   placement: Placement;
   status: CampaignStatus;
   bidCpcPaisa: number;
@@ -83,27 +86,30 @@ const STATUS_LABELS: Record<
   Record<CampaignStatus, string>
 > = {
   en: {
-    pending_approval: "Pending approval",
+    draft: "Draft",
+    pending: "Pending approval",
     active: "Active",
     paused: "Paused",
     rejected: "Rejected",
-    exhausted: "Budget exhausted",
+    completed: "Completed",
   },
   bn: {
-    pending_approval: "অনুমোদনের অপেক্ষায়",
+    draft: "খসড়া",
+    pending: "অনুমোদনের অপেক্ষায়",
     active: "সক্রিয়",
     paused: "স্থগিত",
     rejected: "প্রত্যাখ্যাত",
-    exhausted: "বাজেট শেষ",
+    completed: "সম্পন্ন",
   },
 };
 
 const STATUS_BADGE: Record<CampaignStatus, string> = {
+  draft: "bg-surface-warm text-ink-muted border-border",
+  pending: "bg-warning/10 text-warning border-warning/30",
   active: "bg-success/10 text-success border-success/30",
-  pending_approval: "bg-warning/10 text-warning border-warning/30",
   paused: "bg-surface-warm text-ink-muted border-border",
   rejected: "bg-danger/10 text-danger border-danger/30",
-  exhausted: "bg-marigold/10 text-ink border-marigold/30",
+  completed: "bg-marigold/10 text-ink border-marigold/30",
 };
 
 function isPlacement(value: unknown): value is Placement {
@@ -123,22 +129,28 @@ function asFiniteNumber(value: unknown): number {
 function normalizeCampaign(raw: unknown): AdCampaign | null {
   if (typeof raw !== "object" || raw === null) return null;
   const record = raw as Record<string, unknown>;
-  if (typeof record.id !== "string" || typeof record.name !== "string") {
+  const title =
+    typeof record.title === "string" && record.title.trim()
+      ? record.title
+      : typeof record.name === "string"
+        ? record.name
+        : null;
+  if (typeof record.id !== "string" || !title) {
     return null;
   }
   return {
     id: record.id,
-    name: record.name,
+    productId:
+      typeof record.productId === "string" ? record.productId : "",
+    title,
     placement: isPlacement(record.placement)
       ? record.placement
       : "search_sponsored",
-    status: isCampaignStatus(record.status)
-      ? record.status
-      : "pending_approval",
+    status: isCampaignStatus(record.status) ? record.status : "pending",
     bidCpcPaisa: asFiniteNumber(record.bidCpcPaisa),
     dailyBudgetPaisa: asFiniteNumber(record.dailyBudgetPaisa),
     totalBudgetPaisa: asFiniteNumber(record.totalBudgetPaisa),
-    spendPaisa: asFiniteNumber(record.spendPaisa ?? record.spentPaisa),
+    spendPaisa: asFiniteNumber(record.spentPaisa ?? record.spendPaisa),
     impressions: asFiniteNumber(record.impressions),
     clicks: asFiniteNumber(record.clicks),
     rejectionReason:
@@ -178,10 +190,9 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [actionId, setActionId] = useState<string | null>(null);
 
-  const [name, setName] = useState("");
+  const [productId, setProductId] = useState("");
+  const [title, setTitle] = useState("");
   const [placement, setPlacement] = useState<Placement>("search_sponsored");
-  const [headline, setHeadline] = useState("");
-  const [targetUrl, setTargetUrl] = useState("");
   const [bidCpc, setBidCpc] = useState("8");
   const [dailyBudget, setDailyBudget] = useState("500");
   const [totalBudget, setTotalBudget] = useState("3000");
@@ -313,35 +324,62 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
     setSuccessMsg(null);
     setActionError(null);
 
-    const trimmedName = name.trim();
-    const trimmedHeadline = headline.trim();
-    const trimmedTarget = targetUrl.trim();
-    const bidBdt = Number(bidCpc);
-    const dailyBdt = Number(dailyBudget);
-    const totalBdt = Number(totalBudget);
+    const trimmedProductId = productId.trim();
+    const trimmedTitle = title.trim();
+    const bidPaisa = Math.round(Number(bidCpc) * 100);
+    const dailyPaisa = Math.round(Number(dailyBudget) * 100);
+    const totalPaisa = Math.round(Number(totalBudget) * 100);
 
-    if (!trimmedName || !trimmedHeadline) {
+    if (
+      !/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(
+        trimmedProductId
+      )
+    ) {
       setFormError(
         tx(
-          "Campaign name and ad headline are required.",
-          "ক্যাম্পেইনের নাম ও বিজ্ঞাপনের শিরোনাম আবশ্যক।"
+          "Enter a valid product UUID to promote.",
+          "বিজ্ঞাপন দেওয়ার জন্য একটি বৈধ প্রোডাক্ট UUID লিখুন।"
         )
       );
       return;
     }
-    if (!Number.isFinite(bidBdt) || bidBdt < 1) {
+    if (trimmedTitle.length < 2 || trimmedTitle.length > 120) {
+      setFormError(
+        tx(
+          "Campaign title must be between 2 and 120 characters.",
+          "ক্যাম্পেইনের শিরোনাম ২ থেকে ১২০ অক্ষরের মধ্যে হতে হবে।"
+        )
+      );
+      return;
+    }
+    if (!Number.isFinite(bidPaisa) || bidPaisa < 100) {
       setFormError(
         tx("Minimum CPC bid is ৳1.", "সর্বনিম্ন সিপিসি বিড ৳১।")
       );
       return;
     }
-    if (!Number.isFinite(dailyBdt) || dailyBdt < 100) {
+    if (bidPaisa > 100_000_000) {
+      setFormError(
+        tx("Maximum CPC bid is ৳1,000,000.", "সর্বোচ্চ সিপিসি বিড ৳১০,০০,০০০।")
+      );
+      return;
+    }
+    if (!Number.isFinite(dailyPaisa) || dailyPaisa < 10_000) {
       setFormError(
         tx("Minimum daily budget is ৳100.", "সর্বনিম্ন দৈনিক বাজেট ৳১০০।")
       );
       return;
     }
-    if (!Number.isFinite(totalBdt) || totalBdt < dailyBdt) {
+    if (dailyPaisa > 50_000_000) {
+      setFormError(
+        tx(
+          "Maximum daily budget is ৳500,000.",
+          "সর্বোচ্চ দৈনিক বাজেট ৳৫,০০,০০০।"
+        )
+      );
+      return;
+    }
+    if (!Number.isFinite(totalPaisa) || totalPaisa < dailyPaisa) {
       setFormError(
         tx(
           "Total budget must be at least the daily budget.",
@@ -350,28 +388,23 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
       );
       return;
     }
-    if (
-      trimmedTarget &&
-      !trimmedTarget.startsWith("/") &&
-      !trimmedTarget.startsWith("https://")
-    ) {
+    if (totalPaisa > 50_000_000) {
       setFormError(
         tx(
-          "Target URL must start with / or https://.",
-          "টার্গেট URL অবশ্যই / অথবা https:// দিয়ে শুরু হতে হবে।"
+          "Maximum total budget is ৳500,000.",
+          "সর্বোচ্চ মোট বাজেট ৳৫,০০,০০০।"
         )
       );
       return;
     }
 
     const payload = {
-      name: trimmedName,
+      productId: trimmedProductId,
+      title: trimmedTitle,
       placement,
-      headline: trimmedHeadline,
-      targetUrl: trimmedTarget || "/shop",
-      bidCpcPaisa: Math.round(bidBdt * 100),
-      dailyBudgetPaisa: Math.round(dailyBdt * 100),
-      totalBudgetPaisa: Math.round(totalBdt * 100),
+      bidCpcPaisa: bidPaisa,
+      dailyBudgetPaisa: dailyPaisa,
+      totalBudgetPaisa: totalPaisa,
     };
 
     setSubmitting(true);
@@ -423,9 +456,8 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
           "ক্যাম্পেইন মডারেশনে জমা হয়েছে। অনুমোদনের পর লাইভ হবে।"
         )
       );
-      setName("");
-      setHeadline("");
-      setTargetUrl("");
+      setProductId("");
+      setTitle("");
     } catch {
       setFormError(
         tx(
@@ -440,7 +472,7 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
 
   async function toggleCampaignStatus(campaign: AdCampaign) {
     if (actionId) return;
-    const nextStatus: CampaignStatus =
+    const nextStatus: "active" | "paused" =
       campaign.status === "active" ? "paused" : "active";
     setActionId(campaign.id);
     setActionError(null);
@@ -676,19 +708,41 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
           <form onSubmit={handleLaunch} className="mt-5 space-y-4">
             <div>
               <label
-                htmlFor="ad-campaign-name"
+                htmlFor="ad-product-id"
                 className="block text-xs font-semibold text-ink"
               >
-                {tx("Campaign name", "ক্যাম্পেইনের নাম")}
+                {tx("Product ID (UUID)", "প্রোডাক্ট আইডি (UUID)")}
               </label>
               <input
-                id="ad-campaign-name"
+                id="ad-product-id"
                 type="text"
                 required
-                maxLength={80}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={tx("Eid Jamdani Collection", "ঈদ জামদানি কালেকশন")}
+                value={productId}
+                onChange={(e) => setProductId(e.target.value)}
+                placeholder="91111111-1111-4111-8111-111111111111"
+                className="haat-field mt-1.5 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink placeholder:text-ink-muted/60"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="ad-campaign-title"
+                className="block text-xs font-semibold text-ink"
+              >
+                {tx("Campaign title", "ক্যাম্পেইনের শিরোনাম")}
+              </label>
+              <input
+                id="ad-campaign-title"
+                type="text"
+                required
+                minLength={2}
+                maxLength={120}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder={tx(
+                  "Eid Jamdani Collection",
+                  "ঈদ জামদানি কালেকশন"
+                )}
                 className="haat-field mt-1.5 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink placeholder:text-ink-muted/60"
               />
             </div>
@@ -714,46 +768,6 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
                   </option>
                 ))}
               </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="ad-headline"
-                className="block text-xs font-semibold text-ink"
-              >
-                {tx("Ad headline / creative copy", "বিজ্ঞাপনের শিরোনাম / ক্রিয়েটিভ কপি")}
-              </label>
-              <input
-                id="ad-headline"
-                type="text"
-                required
-                maxLength={120}
-                value={headline}
-                onChange={(e) => setHeadline(e.target.value)}
-                placeholder={tx(
-                  "Handwoven Tangail Jamdani — free Dhaka delivery",
-                  "হাতে বোনা টাঙ্গাইল জামদানি — ঢাকায় ফ্রি ডেলিভারি"
-                )}
-                className="haat-field mt-1.5 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink placeholder:text-ink-muted/60"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="ad-target-url"
-                className="block text-xs font-semibold text-ink"
-              >
-                {tx("Target path or URL (optional)", "টার্গেট পাথ বা URL (ঐচ্ছিক)")}
-              </label>
-              <input
-                id="ad-target-url"
-                type="text"
-                maxLength={240}
-                value={targetUrl}
-                onChange={(e) => setTargetUrl(e.target.value)}
-                placeholder="/products/tangail-jamdani-saree"
-                className="haat-field mt-1.5 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink placeholder:text-ink-muted/60"
-              />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
@@ -932,7 +946,7 @@ export function AdsManagerClient({ locale }: { locale: "en" | "bn" }) {
                       <tr key={campaign.id} className="align-top">
                         <td className="px-3 py-3">
                           <p className="text-sm font-semibold text-ink">
-                            {campaign.name}
+                            {campaign.title}
                           </p>
                           <p className="mt-0.5 text-[11px] text-ink-muted">
                             {PLACEMENT_LABELS[locale][campaign.placement]}

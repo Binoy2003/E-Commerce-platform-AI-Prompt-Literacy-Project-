@@ -32,34 +32,36 @@ type Placement = (typeof PLACEMENTS)[number];
 const PLACEMENT_SET: ReadonlySet<string> = new Set(PLACEMENTS);
 
 type CampaignStatus =
-  | "pending_approval"
+  | "draft"
+  | "pending"
   | "active"
   | "paused"
   | "rejected"
-  | "exhausted";
+  | "completed";
 
 const STATUS_SET: ReadonlySet<string> = new Set<CampaignStatus>([
-  "pending_approval",
+  "draft",
+  "pending",
   "active",
   "paused",
   "rejected",
-  "exhausted",
+  "completed",
 ]);
 
 type ModerationAction = "approve" | "reject" | "pause";
 
 interface AdminAdCampaign {
   id: string;
-  name: string;
+  productId: string;
+  sellerId: string;
+  title: string;
   sellerName: string | null;
   placement: Placement;
   status: CampaignStatus;
-  headline: string | null;
-  targetUrl: string | null;
   bidCpcPaisa: number;
   dailyBudgetPaisa: number;
   totalBudgetPaisa: number;
-  spendPaisa: number;
+  spentPaisa: number;
   impressions: number;
   clicks: number;
   rejectionReason: string | null;
@@ -82,27 +84,30 @@ const PLACEMENT_LABELS: Record<"en" | "bn", Record<Placement, string>> = {
 
 const STATUS_LABELS: Record<"en" | "bn", Record<CampaignStatus, string>> = {
   en: {
-    pending_approval: "Pending approval",
+    draft: "Draft",
+    pending: "Pending approval",
     active: "Active",
     paused: "Paused",
     rejected: "Rejected",
-    exhausted: "Exhausted",
+    completed: "Completed",
   },
   bn: {
-    pending_approval: "অনুমোদনের অপেক্ষায়",
+    draft: "খসড়া",
+    pending: "অনুমোদনের অপেক্ষায়",
     active: "সক্রিয়",
     paused: "স্থগিত",
     rejected: "প্রত্যাখ্যাত",
-    exhausted: "বাজেট শেষ",
+    completed: "সম্পন্ন",
   },
 };
 
 const STATUS_BADGE: Record<CampaignStatus, string> = {
+  draft: "bg-surface-warm text-ink-muted border-border",
+  pending: "bg-warning/10 text-warning border-warning/30",
   active: "bg-success/10 text-success border-success/30",
-  pending_approval: "bg-warning/10 text-warning border-warning/30",
   paused: "bg-surface-warm text-ink-muted border-border",
   rejected: "bg-danger/10 text-danger border-danger/30",
-  exhausted: "bg-marigold/10 text-ink border-marigold/30",
+  completed: "bg-marigold/10 text-ink border-marigold/30",
 };
 
 function isPlacement(value: unknown): value is Placement {
@@ -126,27 +131,27 @@ function asOptionalString(value: unknown): string | null {
 function normalizeAdminCampaign(raw: unknown): AdminAdCampaign | null {
   if (typeof raw !== "object" || raw === null) return null;
   const record = raw as Record<string, unknown>;
-  if (typeof record.id !== "string" || typeof record.name !== "string") {
+  const title =
+    asOptionalString(record.title) ?? asOptionalString(record.name);
+  if (typeof record.id !== "string" || !title) {
     return null;
   }
   return {
     id: record.id,
-    name: record.name,
+    productId: asOptionalString(record.productId) ?? "",
+    sellerId: asOptionalString(record.sellerId) ?? "",
+    title,
     sellerName:
       asOptionalString(record.sellerName) ??
       asOptionalString(record.shopName),
     placement: isPlacement(record.placement)
       ? record.placement
       : "search_sponsored",
-    status: isCampaignStatus(record.status)
-      ? record.status
-      : "pending_approval",
-    headline: asOptionalString(record.headline),
-    targetUrl: asOptionalString(record.targetUrl),
+    status: isCampaignStatus(record.status) ? record.status : "pending",
     bidCpcPaisa: asFiniteNumber(record.bidCpcPaisa),
     dailyBudgetPaisa: asFiniteNumber(record.dailyBudgetPaisa),
     totalBudgetPaisa: asFiniteNumber(record.totalBudgetPaisa),
-    spendPaisa: asFiniteNumber(record.spendPaisa ?? record.spentPaisa),
+    spentPaisa: asFiniteNumber(record.spentPaisa ?? record.spendPaisa),
     impressions: asFiniteNumber(record.impressions),
     clicks: asFiniteNumber(record.clicks),
     rejectionReason: asOptionalString(record.rejectionReason),
@@ -249,14 +254,13 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
   }, [loadSummary]);
 
   const pendingCampaigns = useMemo(
-    () =>
-      campaigns.filter((campaign) => campaign.status === "pending_approval"),
+    () => campaigns.filter((campaign) => campaign.status === "pending"),
     [campaigns]
   );
 
   const kpis = useMemo(() => {
     const revenuePaisa = campaigns.reduce(
-      (sum, campaign) => sum + campaign.spendPaisa,
+      (sum, campaign) => sum + campaign.spentPaisa,
       0
     );
     const activeCampaigns = campaigns.filter(
@@ -287,7 +291,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
         (campaign) => campaign.placement === placement
       );
       const spendPaisa = rows.reduce(
-        (sum, campaign) => sum + campaign.spendPaisa,
+        (sum, campaign) => sum + campaign.spentPaisa,
         0
       );
       const impressions = rows.reduce(
@@ -303,7 +307,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
         campaignCount: rows.length,
         activeCount: rows.filter((campaign) => campaign.status === "active")
           .length,
-        spendPaisa,
+        spentPaisa: spendPaisa,
         impressions,
         clicks,
         ctr,
@@ -686,7 +690,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-display text-lg font-medium text-ink">
-                          {campaign.name}
+                          {campaign.title}
                         </h3>
                         <span
                           className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
@@ -701,16 +705,6 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
                         {" · "}
                         {PLACEMENT_LABELS[locale][campaign.placement]}
                       </p>
-                      {campaign.headline && (
-                        <p className="mt-2 text-sm text-ink">
-                          “{campaign.headline}”
-                        </p>
-                      )}
-                      {campaign.targetUrl && (
-                        <p className="mt-1 break-all text-[11px] text-ink-muted">
-                          {tx("Destination:", "গন্তব্য:")} {campaign.targetUrl}
-                        </p>
-                      )}
                     </div>
                     <div className="tabular-price grid shrink-0 grid-cols-2 gap-x-6 gap-y-1 text-right text-xs text-ink-muted sm:grid-cols-3">
                       <span>
@@ -864,7 +858,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
                 </span>
               </div>
               <p className="tabular-price mt-3 font-display text-2xl font-medium text-ink">
-                {formatPaisaToBdt(item.spendPaisa, locale)}
+                {formatPaisaToBdt(item.spentPaisa, locale)}
               </p>
               <p className="mt-1 text-[11px] text-ink-muted">
                 {formatCount(item.campaignCount, locale)}{" "}
@@ -980,7 +974,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
                     <tr key={campaign.id} className="align-top">
                       <td className="px-3 py-3">
                         <p className="text-sm font-semibold text-ink">
-                          {campaign.name}
+                          {campaign.title}
                         </p>
                         {campaign.rejectionReason && (
                           <p className="mt-0.5 max-w-[240px] text-[11px] text-danger">
@@ -1005,7 +999,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
                       </td>
                       <td className="tabular-price whitespace-nowrap px-3 py-3 text-xs text-ink-muted">
                         <span className="block font-medium text-ink">
-                          {formatPaisaToBdt(campaign.spendPaisa, locale)}
+                          {formatPaisaToBdt(campaign.spentPaisa, locale)}
                         </span>
                         {formatPaisaToBdt(campaign.totalBudgetPaisa, locale)}
                       </td>

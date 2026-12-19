@@ -168,14 +168,33 @@ BEGIN
     ELSIF TG_OP = 'UPDATE' THEN
       IF NEW.id IS DISTINCT FROM OLD.id
          OR NEW.seller_id IS DISTINCT FROM OLD.seller_id
-         OR NEW.status IS DISTINCT FROM OLD.status
          OR NEW.spent_paisa IS DISTINCT FROM OLD.spent_paisa
          OR NEW.impressions IS DISTINCT FROM OLD.impressions
          OR NEW.clicks IS DISTINCT FROM OLD.clicks
          OR NEW.conversions IS DISTINCT FROM OLD.conversions
          OR NEW.rejection_reason IS DISTINCT FROM OLD.rejection_reason
          OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
-        RAISE EXCEPTION 'Forbidden: seller may not modify campaign ownership, status, metrics, or moderation fields'
+        RAISE EXCEPTION 'Forbidden: seller may not modify campaign ownership, metrics, or moderation fields'
+          USING ERRCODE = '42501';
+      END IF;
+
+      IF NEW.status IS DISTINCT FROM OLD.status THEN
+        IF NOT (
+          (OLD.status = 'active' AND NEW.status = 'paused')
+          OR (OLD.status = 'paused' AND NEW.status = 'active')
+        ) THEN
+          RAISE EXCEPTION 'Forbidden: seller may only transition campaign status between active and paused'
+            USING ERRCODE = '42501';
+        END IF;
+      END IF;
+
+      IF OLD.status IN ('active', 'paused')
+         AND (
+           NEW.product_id IS DISTINCT FROM OLD.product_id
+           OR NEW.title IS DISTINCT FROM OLD.title
+           OR NEW.placement IS DISTINCT FROM OLD.placement
+         ) THEN
+        RAISE EXCEPTION 'Forbidden: modifying campaign product, title, or placement requires re-moderation'
           USING ERRCODE = '42501';
       END IF;
     END IF;

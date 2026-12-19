@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   AD_CAMPAIGN_STATUSES,
   AD_PLACEMENTS,
+  MAX_BID_CPC_PAISA,
+  MAX_DAILY_BUDGET_PAISA,
+  MAX_TOTAL_BUDGET_PAISA,
   computeAdMetrics,
   createAdCampaignSchema,
   isAllowedSellerCampaignStatusTransition,
@@ -100,6 +103,49 @@ describe("createAdCampaignSchema", () => {
     ).toBe(false);
   });
 
+  it("caps bid CPC, daily budget, and total budget to safe Postgres INTEGER values", () => {
+    expect(MAX_BID_CPC_PAISA).toBe(100_000_000);
+    expect(MAX_DAILY_BUDGET_PAISA).toBe(50_000_000);
+    expect(MAX_TOTAL_BUDGET_PAISA).toBe(50_000_000);
+
+    expect(
+      createAdCampaignSchema.safeParse({
+        ...validCampaign,
+        bidCpcPaisa: MAX_BID_CPC_PAISA,
+        dailyBudgetPaisa: 50_000,
+        totalBudgetPaisa: 50_000,
+      }).success
+    ).toBe(true);
+    expect(
+      createAdCampaignSchema.safeParse({
+        ...validCampaign,
+        bidCpcPaisa: MAX_BID_CPC_PAISA + 1,
+      }).success
+    ).toBe(false);
+
+    expect(
+      createAdCampaignSchema.safeParse({
+        ...validCampaign,
+        dailyBudgetPaisa: MAX_DAILY_BUDGET_PAISA,
+        totalBudgetPaisa: MAX_TOTAL_BUDGET_PAISA,
+      }).success
+    ).toBe(true);
+    expect(
+      createAdCampaignSchema.safeParse({
+        ...validCampaign,
+        dailyBudgetPaisa: MAX_DAILY_BUDGET_PAISA + 1,
+      }).success
+    ).toBe(false);
+
+    expect(
+      createAdCampaignSchema.safeParse({
+        ...validCampaign,
+        dailyBudgetPaisa: 50_000,
+        totalBudgetPaisa: MAX_TOTAL_BUDGET_PAISA + 1,
+      }).success
+    ).toBe(false);
+  });
+
   it("rejects unknown placements and malformed product ids", () => {
     expect(
       createAdCampaignSchema.safeParse({
@@ -180,6 +226,37 @@ describe("moderateAdCampaignSchema", () => {
         reason: "Misleading claim in title",
       }).success
     ).toBe(true);
+  });
+
+  it("requires rejection reasons to be 5 to 300 characters", () => {
+    expect(
+      moderateAdCampaignSchema.safeParse({
+        campaignId: CAMPAIGN_ID,
+        action: "reject",
+        reason: "abcd",
+      }).success
+    ).toBe(false);
+    expect(
+      moderateAdCampaignSchema.safeParse({
+        campaignId: CAMPAIGN_ID,
+        action: "reject",
+        reason: "abcde",
+      }).success
+    ).toBe(true);
+    expect(
+      moderateAdCampaignSchema.safeParse({
+        campaignId: CAMPAIGN_ID,
+        action: "reject",
+        reason: "x".repeat(300),
+      }).success
+    ).toBe(true);
+    expect(
+      moderateAdCampaignSchema.safeParse({
+        campaignId: CAMPAIGN_ID,
+        action: "reject",
+        reason: "x".repeat(301),
+      }).success
+    ).toBe(false);
   });
 
   it("rejects unknown actions, bad ids, and extra fields", () => {
