@@ -14,7 +14,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: locale === "bn" ? "বিজ্ঞাপনদাতা সাইন ইন" : "Advertiser Sign In",
+    title:
+      locale === "bn"
+        ? "বিজ্ঞাপনদাতা সাইন ইন — হাট অ্যাড মার্কেট"
+        : "Advertiser Sign In — Haat Ad Market",
   };
 }
 
@@ -36,8 +39,8 @@ export default async function AdvertiserLoginPage({
         roleKey="advertiser"
         titleEn="Advertiser Sign In"
         titleBn="বিজ্ঞাপনদাতা সাইন ইন"
-        subtitleEn="Launch Sponsored Listings, manage daily and total CPC budgets, and track clicks across Haat's home, shop, search and product placements."
-        subtitleBn="হাটের হোম, দোকান, সার্চ ও পণ্য পাতায় স্পন্সরড লিস্টিং চালু করুন, দৈনিক ও মোট CPC বাজেট পরিচালনা করুন এবং ক্লিক ট্র্যাক করুন।"
+        subtitleEn="Launch CPC Sponsored Listings across Homepage Hero, Shop Top, Search Sponsored, and Product Page placements from the Haat Ad Market portal."
+        subtitleBn="হাট অ্যাড মার্কেট পোর্টাল থেকে হোমপেজ হিরো, শপ টপ, সার্চ স্পনসরড ও প্রোডাক্ট পেজ প্লেসমেন্টে সিপিসি স্পনসরড লিস্টিং চালু করুন।"
         redirectTo={`/${safeLocale}/ads`}
         demoEmail="karim@haat.demo"
         isIsolatedDemo={isIsolatedDemo}

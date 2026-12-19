@@ -3,8 +3,8 @@ import { setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { isHaatRole } from "@/lib/rbac";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Footer } from "@/components/Footer";
 import { AdsManagerClient } from "@/components/AdsManagerClient";
+import { Footer } from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 
@@ -17,16 +17,16 @@ export async function generateMetadata({
   return {
     title:
       locale === "bn"
-        ? "হাট বিজ্ঞাপন বাজার — স্পন্সরড লিস্টিং"
-        : "Haat Ad Market — Sponsored Listings",
+        ? "হাট অ্যাড মার্কেট — বিজ্ঞাপনদাতা ও বিক্রেতা পোর্টাল"
+        : "Haat Ad Market — Advertiser & Seller Portal",
     description:
       locale === "bn"
-        ? "বিক্রেতা ও বিজ্ঞাপনদাতাদের জন্য সীমিত CPC স্পন্সরড লিস্টিং ক্যাম্পেইন পরিচালনা করুন।"
-        : "Launch and manage capped CPC Sponsored Listings campaigns across Haat's storefront placements.",
+        ? "হোমপেজ হিরো, শপ টপ, সার্চ স্পনসরড ও প্রোডাক্ট পেজে সিপিসি স্পনসরড লিস্টিং চালু করুন এবং পারফরম্যান্স ট্র্যাক করুন।"
+        : "Launch and manage CPC Sponsored Listings across Homepage Hero, Shop Top, Search Sponsored, and Product Page placements.",
   };
 }
 
-export default async function AdsPortalPage({
+export default async function AdsMarketPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -40,7 +40,7 @@ export default async function AdsPortalPage({
 
   return (
     <>
-      <SiteHeader locale={safeLocale} userRole={role} active="none" />
+      <SiteHeader locale={safeLocale} userRole={role} active="panel" />
       <AdsManagerClient locale={safeLocale} />
       <Footer locale={safeLocale} />
     </>

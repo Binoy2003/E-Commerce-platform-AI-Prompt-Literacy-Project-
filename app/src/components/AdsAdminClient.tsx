@@ -778,11 +778,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
                       onClick={() => void moderate(campaign, "pause")}
                       className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-surface px-3 text-xs font-semibold text-ink hover:border-primary hover:bg-surface-warm disabled:opacity-50"
                     >
-                      {isBusy && isRejecting ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                      ) : (
-                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
+                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                       {tx("Pause", "স্থগিত")}
                     </button>
                   </div>
