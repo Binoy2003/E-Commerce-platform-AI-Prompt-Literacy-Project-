@@ -6151,3 +6151,28 @@
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p3-daily-cron`.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-271 · 2026-12-19 12:45 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p4-agent-ready) · Target: `worktree:p4-agent-ready`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P4-06 (Agent-Ready Storefront: /.well-known/ucp, /llms.txt, /api/agent/v1/feed.json, /api/agent/v1/products) on branch feat/p4-agent-ready (do NOT create tmp files):
+>
+> 1. Inspect `app/src/modules/catalog/queries.ts` (`getPublicSearchIndex`), `app/src/lib/rate-limit.ts`, and `app/next.config.ts`.
+>
+> 2. Create `app/src/lib/agent-feed.ts` (pure helper):
+>    - Export `buildUcpManifest(baseUrl: string)` returning the Universal Commerce Protocol discovery JSON (name, version, currency: "BDT", locale: ["en", "bn"], endpoints: feed, products, searchSuggest, capabilities: ["catalog_read", "search", "coupon_validate"]).
+>    - Export `buildLlmsTxt(baseUrl: string, categories: Array<{ slug: string; nameEn: string; nameBn: string }>)` returning clean Markdown describing Haat, its craft categories, currency/delivery model, and machine-readable API links.
+>    - Add unit tests in `app/src/lib/__tests__/agent-feed.test.ts` validating both helpers (zero raw hex, valid URLs, no secrets/PII).
+>
+> 3. Create Next.js route handlers (public read-only, zero PII, zero private columns):
+>    - `app/src/app/.well-known/ucp/route.ts` (`GET`, returns `buildUcpManifest` JSON, `Cache-Control: public, s-maxage=300, stale-while-revalidate=600`).
+>    - `app/src/app/llms.txt/route.ts` (`GET`, returns `text/plain; charset=utf-8` from `buildLlmsTxt`, `Cache-Control: public, s-maxage=300, stale-while-revalidate=600`).
+>    - `app/src/app/api/agent/v1/feed.json/route.ts` (`GET`, rate-limited via `consumeRateLimit`, reads `getPublicSearchIndex()`, returns `{ version: "1.0", currency: "BDT", count, items }` with public fields only + `Cache-Control: public, s-maxage=60, stale-while-revalidate=120`).
+>    - `app/src/app/api/agent/v1/products/route.ts` (`GET ?q=&category=&limit=`, rate-limited, Zod-validated query, uses `getPublicSearchIndex()` + `createSearchQueryMatcher`, returns `{ items, total, normalizedQuery }` with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60`).
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-agent-ready`.
+
+**Dispatch Status:** `completed (exit 0)`
