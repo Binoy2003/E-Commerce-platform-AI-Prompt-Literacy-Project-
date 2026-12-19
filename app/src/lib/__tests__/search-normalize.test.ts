@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  createSearchQueryMatcher,
   normalizeSearchQuery,
   scoreProductSearchMatch,
   type SearchMatchItem,
 } from "../search-normalize";
+import {
+  ALL_DEMO_PRODUCTS,
+  DEMO_CATEGORIES,
+  type DemoProduct,
+} from "@/modules/catalog/demo-catalog";
 
 describe("normalizeSearchQuery", () => {
   it("maps Banglish transliterations and synonyms to canonical craft terms", () => {
@@ -216,5 +222,99 @@ describe("scoreProductSearchMatch", () => {
       scoreProductSearchMatch("jamdani saree", scattered)
     );
     expect(scoreProductSearchMatch("jamdani saree", scattered)).toBeGreaterThan(0);
+  });
+});
+
+const CATEGORY_BY_SLUG = new Map(DEMO_CATEGORIES.map((category) => [category.slug, category]));
+
+/** Mirrors the fields the storefront/suggestion routes actually score. */
+function toMatchItem(product: DemoProduct): SearchMatchItem {
+  const category = CATEGORY_BY_SLUG.get(product.categorySlug);
+  return {
+    titleEn: product.titleEn,
+    titleBn: product.titleBn,
+    categoryNameEn: category?.nameEn ?? product.categorySlug.replace(/-/g, " "),
+    categoryNameBn: category?.nameBn,
+    district: `${product.craftOriginEn} ${product.craftOriginBn}`,
+    slug: product.slug,
+  };
+}
+
+function matchedProducts(query: string): DemoProduct[] {
+  const matcher = createSearchQueryMatcher(query);
+  return ALL_DEMO_PRODUCTS.filter((product) => matcher(toMatchItem(product)) > 0);
+}
+
+describe("search precision against ALL_DEMO_PRODUCTS", () => {
+  it("keeps 'kansa' on a small, genuinely relevant result set", () => {
+    const matches = matchedProducts("kansa");
+    const slugs = matches.map((product) => product.slug);
+
+    // Was 83 of 108 before the precision fixes.
+    expect(matches.length).toBeLessThan(25);
+    expect(matches.length).toBeGreaterThan(0);
+    expect(slugs).toContain("kansa-thali-set");
+    expect(slugs).toContain("hand-beaten-kansa-bala-bangles");
+    // Pure leather/kantha pieces are not bronze craft.
+    expect(slugs).not.toContain("full-grain-leather-belt-brass-buckle");
+    expect(slugs).not.toContain("nakshi-kantha-queen-bedspread");
+  });
+
+  it("never matches short tokens ('tea' / 'cha') inside Jhikargacha or Kantha words", () => {
+    const kanthaItems = ALL_DEMO_PRODUCTS.filter((product) =>
+      /kantha|jhikargacha/i.test(`${product.slug} ${product.craftOriginEn}`)
+      // Shared gift boxes that really do contain tea stay out of scope.
+    ).filter((product) => !/\btea\b/i.test(`${product.titleEn} ${product.slug}`));
+
+    expect(kanthaItems.length).toBeGreaterThan(5);
+
+    for (const product of kanthaItems) {
+      const item = toMatchItem(product);
+      expect(scoreProductSearchMatch("tea", item), product.slug).toBe(0);
+      expect(scoreProductSearchMatch("cha", item), product.slug).toBe(0);
+      expect(scoreProductSearchMatch("চা", item), product.slug).toBe(0);
+    }
+  });
+
+  it("does not let 'indigo' reach Mustard Oil or 'mango' reach Kansa Bala", () => {
+    const indigoSlugs = matchedProducts("indigo").map((product) => product.slug);
+    expect(indigoSlugs).not.toContain("cold-pressed-satkhira-mustard-oil");
+    expect(indigoSlugs).toContain("bengal-indigo-kantha-eid-panjabi");
+
+    const mangoSlugs = matchedProducts("mango").map((product) => product.slug);
+    expect(mangoSlugs).not.toContain("hand-beaten-kansa-bala-bangles");
+    expect(mangoSlugs).toContain("rajshahi-sun-dried-mango-leather");
+  });
+
+  it("keeps 'chat' out of the tea vocabulary entirely", () => {
+    expect(normalizeSearchQuery("chat").normalized).toBe("chat");
+
+    const teaItem = toMatchItem(
+      ALL_DEMO_PRODUCTS.find((product) => product.slug === "sreemangal-orthodox-black-tea")!
+    );
+    expect(scoreProductSearchMatch("chat", teaItem)).toBe(0);
+
+    for (const product of matchedProducts("chat")) {
+      expect(/\btea\b/i.test(`${product.titleEn} ${product.slug}`)).toBe(false);
+    }
+  });
+
+  it("createSearchQueryMatcher normalizes once and matches like scoreProductSearchMatch", () => {
+    const matcher = createSearchQueryMatcher("  Nokshi   Katha ");
+    expect(matcher.normalized).toBe("nakshi kantha");
+
+    for (const product of ALL_DEMO_PRODUCTS.slice(0, 20)) {
+      const item = toMatchItem(product);
+      expect(matcher(item), product.slug).toBe(
+        scoreProductSearchMatch("  Nokshi   Katha ", item)
+      );
+    }
+
+    expect(createSearchQueryMatcher("").normalized).toBe("");
+    const sample = ALL_DEMO_PRODUCTS.find(
+      (product) => product.slug === "kansa-thali-set"
+    );
+    expect(sample).toBeDefined();
+    expect(createSearchQueryMatcher("   & () ")(toMatchItem(sample!))).toBe(0);
   });
 });

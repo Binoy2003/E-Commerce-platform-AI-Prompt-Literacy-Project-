@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+} from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -15,7 +22,7 @@ import {
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
-import { scoreProductSearchMatch } from "@/lib/search-normalize";
+import { createSearchQueryMatcher } from "@/lib/search-normalize";
 import {
   matchesDemoProductQuery,
   type DemoCategory,
@@ -111,19 +118,25 @@ export function ShopCatalog({
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1);
+  // Deep links (`/?q=kansa`) must not pop the typeahead open before the user
+  // has actually focused or typed in the search field (P2 polish).
+  const [hasInteracted, setHasInteracted] = useState(false);
   const flashTimerRef = useRef<number | null>(null);
+  const blurTimerRef = useRef<number | null>(null);
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
+  const searchFocusedRef = useRef(false);
   const suggestRequestIdRef = useRef(0);
 
   useEffect(() => {
     return () => {
       if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+      if (blurTimerRef.current !== null) window.clearTimeout(blurTimerRef.current);
     };
   }, []);
 
   useEffect(() => {
     const trimmedQuery = query.trim();
-    if (!trimmedQuery) {
+    if (!hasInteracted || !trimmedQuery) {
       suggestRequestIdRef.current += 1;
       setSuggestions([]);
       setSuggestionsOpen(false);
@@ -158,7 +171,9 @@ export function ShopCatalog({
           }
           setSuggestions(parsed.suggestions);
           setActiveSuggestionIndex(-1);
-          setSuggestionsOpen(parsed.suggestions.length > 0);
+          setSuggestionsOpen(
+            parsed.suggestions.length > 0 && searchFocusedRef.current
+          );
         } catch (err: unknown) {
           if (err instanceof DOMException && err.name === "AbortError") return;
           if (requestId !== suggestRequestIdRef.current) return;
@@ -172,7 +187,7 @@ export function ShopCatalog({
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [query]);
+  }, [query, hasInteracted]);
 
   useEffect(() => {
     function handlePointerDown(event: MouseEvent | TouchEvent) {
@@ -189,6 +204,32 @@ export function ShopCatalog({
       document.removeEventListener("touchstart", handlePointerDown);
     };
   }, []);
+
+  function handleSearchFocus() {
+    if (blurTimerRef.current !== null) {
+      window.clearTimeout(blurTimerRef.current);
+      blurTimerRef.current = null;
+    }
+    searchFocusedRef.current = true;
+    setHasInteracted(true);
+    // Refocusing after a blur re-opens whatever was already fetched.
+    if (suggestions.length > 0) setSuggestionsOpen(true);
+  }
+
+  function handleSearchBlur(event: FocusEvent<HTMLInputElement>) {
+    const nextTarget = event.relatedTarget;
+    if (blurTimerRef.current !== null) window.clearTimeout(blurTimerRef.current);
+    // Short delay so mousedown on a suggestion still lands before we close.
+    blurTimerRef.current = window.setTimeout(() => {
+      blurTimerRef.current = null;
+      if (nextTarget instanceof Node && searchBoxRef.current?.contains(nextTarget)) {
+        return;
+      }
+      searchFocusedRef.current = false;
+      setSuggestionsOpen(false);
+      setActiveSuggestionIndex(-1);
+    }, 120);
+  }
 
   function selectSuggestion(suggestion: SearchSuggestion) {
     setSuggestionsOpen(false);
@@ -228,20 +269,27 @@ export function ShopCatalog({
     flashTimerRef.current = window.setTimeout(() => setAddedFlashId(null), 1400);
   }
 
+  // The raw query is normalized exactly once per keystroke (P1-2); every
+  // catalog item below is then scored by the pre-prepared matcher.
+  const searchQuery = query.trim();
+  const searchMatcher = useMemo(
+    () => createSearchQueryMatcher(searchQuery),
+    [searchQuery]
+  );
+
   const filtered = useMemo(() => {
     let result = products.filter(
       (product) => categorySlug === "all" || product.categorySlug === categorySlug
     );
 
-    const trimmedQuery = query.trim();
-    if (trimmedQuery) {
+    if (searchQuery) {
       const categoryBySlug = new Map(
         categories.map((category) => [category.slug, category])
       );
       result = result
         .map((product) => {
           const category = categoryBySlug.get(product.categorySlug);
-          const relevance = scoreProductSearchMatch(trimmedQuery, {
+          const relevance = searchMatcher({
             titleEn: product.titleEn,
             titleBn: product.titleBn,
             categoryNameEn: category?.nameEn ?? product.categorySlug.replace(/-/g, " "),
@@ -250,7 +298,7 @@ export function ShopCatalog({
             slug: product.slug,
           });
           const fallbackMatch =
-            relevance === 0 && matchesDemoProductQuery(product, trimmedQuery);
+            relevance === 0 && matchesDemoProductQuery(product, searchQuery);
           return { product, score: relevance > 0 ? relevance : fallbackMatch ? 1 : 0 };
         })
         .filter((entry) => entry.score > 0)
@@ -279,9 +327,13 @@ export function ShopCatalog({
     });
 
     return result;
-  }, [products, categories, categorySlug, makerSlug, sortBy, query]);
+  }, [products, categories, categorySlug, makerSlug, sortBy, searchQuery, searchMatcher]);
 
   const visible = filtered.slice(0, visibleCount);
+  const activeSuggestionId =
+    suggestionsOpen && activeSuggestionIndex >= 0
+      ? suggestions[activeSuggestionIndex]?.id
+      : undefined;
 
   function clearSearch() {
     setQuery("");
@@ -366,15 +418,23 @@ export function ShopCatalog({
                 role="combobox"
                 aria-autocomplete="list"
                 aria-expanded={suggestionsOpen && suggestions.length > 0}
-                aria-controls="shop-search-suggestions"
+                aria-controls={
+                  suggestionsOpen && suggestions.length > 0
+                    ? "shop-search-suggestions"
+                    : undefined
+                }
                 aria-activedescendant={
-                  activeSuggestionIndex >= 0
-                    ? `shop-search-option-${suggestions[activeSuggestionIndex]?.id ?? ""}`
+                  activeSuggestionId
+                    ? `shop-search-option-${activeSuggestionId}`
                     : undefined
                 }
                 autoComplete="off"
+                maxLength={80}
                 value={query}
+                onFocus={handleSearchFocus}
+                onBlur={handleSearchBlur}
                 onChange={(e) => {
+                  setHasInteracted(true);
                   setQuery(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}

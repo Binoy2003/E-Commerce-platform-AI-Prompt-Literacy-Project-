@@ -530,6 +530,18 @@ export function categoryFilterForSlug(slug: string): DemoCategoryFilter {
   return "craft";
 }
 
+const WORD_SPLIT_RE = /[^\p{L}\p{N}\p{M}]+/u;
+
+/**
+ * Short query tokens (< 4 chars) must match a whole word: an unanchored
+ * `includes()` lets "cha" hit inside "Jhikargacha" and "tea" inside "theatre".
+ * Longer tokens keep substring matching for compound forms.
+ */
+function haystackContainsToken(haystack: string, token: string): boolean {
+  if (token.length >= 4) return haystack.includes(token);
+  return haystack.split(WORD_SPLIT_RE).includes(token);
+}
+
 export function matchesDemoProductQuery(product: DemoProduct, query: string): boolean {
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return true;
@@ -547,7 +559,7 @@ export function matchesDemoProductQuery(product: DemoProduct, query: string): bo
   ]
     .join(" ")
     .toLowerCase();
-  return tokens.every((token) => haystack.includes(token));
+  return tokens.every((token) => haystackContainsToken(haystack, token));
 }
 
 export function filterDemoProducts(

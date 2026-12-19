@@ -5107,3 +5107,118 @@
 > - **P3 — Working tree hygiene**: Stray empty untracked file `0` exists at repo root.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-236 · 2026-12-19 08:26 (+06:00) · Harness: `OpenCode CLI (opencode v2.5.1)` · Model: `opencode/mimo-v2.6-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-search-suggest) · Target: `worktree:p2-search-suggest`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P2-03 (Typo-tolerant English + Bangla + Banglish search & typeahead /api/search/suggest) on branch feat/p2-search-suggest:
+>
+> 1. Create pure helper module app/src/lib/search-normalize.ts:
+>    - Export normalizeSearchQuery(raw: string): { normalized: string; expandedTerms: string[] }
+>    - Map common Banglish / transliteration & typo variants to canonical English/Bangla craft terms (e.g., shari/sari/sharee -> saree, jamdani/jamdanee -> jamdani, kansha/kasha/kansa -> kansa, nakshi/nokshi/naksha -> nakshi, kantha/katha -> kantha, teracota/terracota/mati -> terracotta, panjabi/punjabi -> panjabi, tangail/tangile -> tangail, rajshahi -> rajshahi, sylhet/sylheti -> sylhet, cha/tea -> tea, honey/modhu -> honey, pottery/mitti -> pottery, leather/chamra -> leather, brass/pitol -> brass, muslin/moslin -> muslin, jewelry/goyna -> jewelry).
+>    - Export scoreProductSearchMatch(query: string, item: { titleEn: string; titleBn: string; categoryNameEn?: string; categoryNameBn?: string; district?: string; slug?: string }): number for fast ranking + trigram/bigram fuzzy fallback when exact substring misses.
+>
+> 2. Create API route app/src/app/api/search/suggest/route.ts:
+>    - GET ?q=...&limit=8: rate-limited via consumeRateLimit, Zod-validated query (1..80 chars).
+>    - Query active approved products (via public catalog queries in app/src/modules/catalog/queries.ts) + rank with scoreProductSearchMatch, returning { suggestions: Array<{ id, slug, titleEn, titleBn, pricePaisa, heroUrl, categorySlug, sellerName }>, normalizedQuery }.
+>    - Strict TypeScript, zero any, no PII.
+>
+> 3. Wire typeahead + Banglish normalization into app/src/components/ShopCatalog.tsx (without breaking existing SSR/filters):
+>    - Use scoreProductSearchMatch in client filtering so Banglish/typo queries like "shari", "nokshi", "teracota", "kansha" match products cleanly.
+>    - Add an accessible typeahead dropdown on the ShopCatalog search input (keyboard Escape / click-outside closes, clicking suggestion navigates to /products/[slug], debounced fetch to /api/search/suggest?q=..., CSS tokens only, zero raw hex colors).
+>
+> 4. Add unit tests in app/src/lib/__tests__/search-normalize.test.ts covering Banglish synonyms, typos, Bangla queries, and ranking.
+>
+> 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-237 · 2026-12-19 08:26 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Verifier + Bug Finder) on `feat/p2-search-suggest` (`git diff main...HEAD`).
+> Inspect `app/src/lib/search-normalize.ts`, `app/src/app/api/search/suggest/route.ts`, `app/src/components/ShopCatalog.tsx`, and `app/src/lib/__tests__/search-normalize.test.ts`.
+> Verify:
+> 1. `/api/search/suggest/route.ts`: rate limiting (`consumeRateLimit`), Zod validation, no PII/private data leakage, safe error handling, proper cache/response headers, and `getFeaturedStorefrontProducts` behavior (e.g., does it return all 108 products or only 12 featured?).
+> 2. `search-normalize.ts`: ReDoS safety, Unicode/Bangla handling, fuzzy matching performance/accuracy.
+> 3. `ShopCatalog.tsx`: accessibility (`combobox`/`listbox`, keyboard nav, Escape, click-outside), XSS/DOM safety, CSS tokens only (zero raw hex), no broken SSR/hydration.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings with file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+### SA-238 · 2026-12-19 08:28 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 0e4ed240) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: FAIL — 0 P0, 2 P1 (search accuracy pollution + CPU/DB amplification), 7 P2 (a11y/UX/defense-in-depth notes)
+>
+> Clean-session Senior Security & Code Quality Audit on `feat/p2-search-suggest` (`git diff main...HEAD`).
+>
+> ---
+>
+> ### P0 Findings (0)
+> None. Security fundamentals are solid:
+> - `/api/search/suggest/route.ts` enforces `consumeRateLimit("search:suggest:ip:<ip>", 60, 60)` using validated `extractClientIp(request)` (`net.isIP()`, platform-gated headers), returns `429` with `Retry-After` + `Cache-Control: no-store`.
+> - Zod validates `q` (`trim().min(1).max(80)`) and `limit` (`coerce.number().int().min(1).max(20).default(8)`).
+> - Zero PII / private data leakage: `getFeaturedStorefrontProducts()` & `getFeaturedStorefrontCategories()` use the read-only `haat_anon` RLS pool (`asAnon`), enforced by `products_read`, `sellers_read`, `categories_read_all`, `variants_read`, `inventory_read`, `images_read` (`0001_rls.sql`, `0006_rbac_multi_roles_and_staff.sql`). Does **not** select `minNegotiablePricePaisa`, owner IDs, email, phone, or addresses. Response strictly projects `{ id, slug, titleEn, titleBn, pricePaisa, heroUrl, categorySlug, sellerName }` (`makerEn`).
+> - ReDoS-safe: all regexes in `search-normalize.ts` (`lines 211, 212, 241, 247`) are simple character classes with zero nested quantifiers/backtracking.
+> - XSS / DOM-safe: zero `dangerouslySetInnerHTML`/`innerHTML` in `ShopCatalog.tsx`. `product_images.url` is allowlisted to `/assets/products/*.webp` (`seller-product-schema.ts:233-234`) and `slug` is restricted to `[a-z0-9-]` (`slugifyProductTitle`).
+> - Design tokens: zero raw `#hex` colors in `ShopCatalog.tsx` (uses CSS tokens only).
+> - SSR/hydration: safe (`"use client"`, closed dropdown on initial render, `shop/page.tsx` has `export const dynamic = "force-dynamic"`).
+>
+> ---
+>
+> ### P1 Findings (2)
+>
+> #### P1-1 — Severe false-positive search pollution in `scoreProductSearchMatch` & `canonicalizeToken`
+> - **Files:** `app/src/lib/search-normalize.ts:279-290`, `401-411`
+> - **Empirical results** (run via read-only `npx tsx -e` against all `ALL_DEMO_PRODUCTS` = 108 items):
+>   - **`"kansa"` / `"কাঁসা"` / `"কাসা"` → 84 / 108 products (78% of catalog!)**: `similarity >= 0.45` (`line 403`) on bigram/trigram Dice similarity matches unrelated items like *Terracotta Festival Diya Set*, *Dhamrai Hammered Brass Jhumka Earrings*, and *Engraved Pital Bridal Tikka* via `district: "Dhamrai, Dhaka ধামরাই, ঢাকা"` at score `7.56` (`24 * 0.45 * 0.7`).
+>   - **`"tea"` / `"cha"` / `"চা"` → 46 / 108 products (43% of catalog!)**: unanchored substring check `variant.length >= 2 && field.text.includes(variant)` (`line 409`) matches `"cha"` inside `"Jhikargacha"` (`district: "Jhikargacha, Jashore"`), pulling in unrelated Jute Cushion Covers & Nakshi Kantha items (score `18.24`).
+>   - **`"wood"` → 22 / 108 products**: ranks *Traditional Kansa Nath Nose Pin* #1 (score `42`) and pulls in Nakshi Kantha items.
+>   - **`"cane"` → 24 / 108 products**: ranks *Brass Rose Water Sprinkler (Attar)* #2 (score `42`).
+>   - **`"indigo"` → 5 hits incl. *Cold-Pressed Satkhira Mustard Oil (1L)* (score `31.5`)** (Dice similarity of `"nil"` vs `"oil"` = `0.50 >= 0.45`).
+>   - **`"mango"` → 3 hits incl. *Hand-Beaten Kansa Bala Bangles* (score `31.5`)**.
+>   - **Over-aggressive alias Levenshtein (`lines 279-290`, `maxDistance = 1` for len ≥ 4)**: `"chat"` canonicalizes to `"tea"` (46 hits, dist 1 from `"chai"`); `"bath"` canonicalizes to `"wood"` (22 hits, dist 1 from `"kath"`).
+> - **Fix:** Raise Dice threshold (e.g., `>= 0.65` and require token length `>= 4` for fuzzy matching), remove or word-boundary-anchor short substring checks (do not run `.includes()` for `variant.length < 4` Latin or short Bangla stems inside unrelated words), and tighten `canonicalizeToken` edit distance (require `length >= 5` for dist 1 and `length >= 8` for dist 2, excluding generic short aliases like `"chai"`, `"kath"`, `"chal"`, `"aam"` from fuzzy fallback). Add negative precision tests against `ALL_DEMO_PRODUCTS`.
+>
+> #### P1-2 — Redundant per-product query normalization (CPU stall) + heavy per-keystroke DB fetch
+> - **Files:** `app/src/lib/search-normalize.ts:426`, `app/src/app/api/search/suggest/route.ts:77-98`, `113-116`
+> - **Issue:**
+>   1. `scoreProductSearchMatch(query, item)` calls `normalizeSearchQuery(query)` (full tokenization + Levenshtein loop over `FUZZY_ALIAS_ENTRIES`) **once per product** instead of once per query. Benchmarked synchronously via `npx tsx -e` over 250 items with an 80-char query: **192.43 ms CPU** per single request (~11.5 s/min of Node event-loop blocking from one IP at 60 req/min).
+>   2. Every debounced keystroke executes `getFeaturedStorefrontProducts()` (3 Postgres RLS queries fetching descriptions, all `product_images`, all `product_variants`, and `inventory` for up to 250 rows) and responds with `Cache-Control: no-store`, forfeiting caching and discarding most fetched columns.
+> - **Fix:** Pre-normalize query tokens/variants once before `.map(...)` (e.g., `createSearchQueryMatcher(query)` or accept pre-normalized tokens). Add a lightweight catalog search query selecting only `{ id, slug, titleEn, titleBn, basePricePaisa, categorySlug, craftOriginEn, craftOriginBn, makerEn, heroImage }` (or cache the public catalog snapshot briefly in-memory/TTL with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 responses, keeping `no-store` on 400/429).
+>
+> ---
+>
+> ### P2 Findings / Notes (7)
+>
+> 1. **`getFeaturedStorefrontProducts` behavior confirmed (`app/src/modules/catalog/queries.ts:65`):** Returns up to **250** active products from approved sellers (NOT 12 featured). Currently covers all **108** seeded/demo products (`ALL_DEMO_PRODUCTS.length === 108`). However, it will silently truncate once catalog > 250 products, and `getFeaturedStorefrontCategories()` (`queries.ts:436-453`) hardcodes `.limit(8)` and drops any DB category slugs not present in `DEMO_CATEGORIES`.
+> 2. **Dropdown auto-opens on initial `?q=` mount (`app/src/components/ShopCatalog.tsx:124-162`):** Loading `/shop?q=jamdani` triggers the suggest fetch on mount and pops open the listbox before the user focuses the input. Track focus/user-input state.
+> 3. **Missing `onBlur` close (`app/src/components/ShopCatalog.tsx:363-384`):** Keyboard users tabbing out of the search input leave the listbox open (only `Escape` and `mousedown`/`touchstart` outside close it).
+> 4. **Minor ARIA polish (`app/src/components/ShopCatalog.tsx:369-374, 399, 405-417`):**
+>    - `aria-controls="shop-search-suggestions"` references a missing DOM ID when collapsed — set conditionally when open.
+>    - Guard `aria-activedescendant` with `suggestionsOpen && activeSuggestionIndex >= 0 && suggestions[activeSuggestionIndex]`.
+>    - Prefer `<li role="option">` rather than overriding `<button type="button">` with `role="option"`.
+>    - Move inline `aria-label` (`line 399`) into `messages/{en,bn}.json`.
+> 5. **No `maxLength={80}` / slice on suggest fetch (`app/src/components/ShopCatalog.tsx:142, 363`):** Queries > 80 chars trigger HTTP 400s from `/api/search/suggest` on each keystroke (silently closes dropdown).
+> 6. **Bangla locale seller name (`app/src/app/api/search/suggest/route.ts:110`, `ShopCatalog.tsx:431`):** Suggest API returns `makerEn` only, so `bn` locale displays English workshop names.
+> 7. **Minor defensive/error handling:**
+>    - `ShopCatalog.tsx:61-65`: `parseSuggestionsPayload` checks `typeof item.pricePaisa !== "number"` without `Number.isFinite(...)` and does not verify `heroUrl` starts with `/` (low risk while allowlisted server-side).
+>    - `ShopCatalog.tsx:483-488`: empty-state clear button duplicates `clearSearch()` logic partially.
+>    - `route.ts`: no top-level `try/catch` around `new URL(request.url)` / handler; DB failures in non-`SKIP_ENV_VALIDATION` mode return HTTP 200 `{ suggestions: [] }` via `queries.ts:158` instead of 503; `rate-limit.ts:63` fails closed (429) if Postgres is unreachable (safe, affects offline demo mode if DB is down).
+>
+> ### Verification Details
+> - **Bangla Unicode normalization (PASS):** Verified via `npx tsx -e` that precomposed `"শাড়ি"` (`U+09DC`) and decomposed `"শাড়ি"` (`U+09A1 U+09BC`) both normalize to `"saree"` and match the exact same 22 items; `"কাসা"` and `"কাঁসা"` both normalize to `"kansa"`.
+> - **Unit test run note:** `npx vitest run src/lib/__tests__/search-normalize.test.ts` failed to start inside this read-only subagent sandbox with `EROFS` writing `app/node_modules/.vite-temp/...`. Please run `pnpm test:run`, `pnpm typecheck`, and `pnpm lint` in the parent/writable shell after applying fixes.
+> - **No files modified.**
+
+**Dispatch Status:** `dispatched`

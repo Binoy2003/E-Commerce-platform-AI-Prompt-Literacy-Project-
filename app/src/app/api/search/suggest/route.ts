@@ -1,16 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import {
-  getFeaturedStorefrontCategories,
-  getFeaturedStorefrontProducts,
-} from "@/modules/catalog/queries";
-import {
-  normalizeSearchQuery,
-  scoreProductSearchMatch,
-} from "@/lib/search-normalize";
+import { getPublicSearchIndex } from "@/modules/catalog/queries";
+import { createSearchQueryMatcher } from "@/lib/search-normalize";
 import { consumeRateLimit, extractClientIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
+
+/** Shared-cache policy for successful suggestion payloads (P1-2). */
+const SUGGEST_CACHE_CONTROL = "public, s-maxage=30, stale-while-revalidate=60";
+const NO_STORE = "no-store";
 
 const suggestionsQuerySchema = z.object({
   q: z.string().trim().min(1).max(80),
@@ -28,7 +26,7 @@ interface SuggestionItem {
   sellerName: string;
 }
 
-export async function GET(request: Request) {
+async function handleSuggestRequest(request: Request): Promise<NextResponse> {
   const ip = extractClientIp(request);
   const rateLimit = await consumeRateLimit(`search:suggest:ip:${ip}`, 60, 60);
   if (!rateLimit.allowed) {
@@ -42,7 +40,7 @@ export async function GET(request: Request) {
         status: 429,
         headers: {
           "Retry-After": String(retryAfterSeconds),
-          "Cache-Control": "no-store",
+          "Cache-Control": NO_STORE,
         },
       }
     );
@@ -59,39 +57,33 @@ export async function GET(request: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Query must be 1-80 characters and limit between 1 and 20." },
-      { status: 400, headers: { "Cache-Control": "no-store" } }
+      { status: 400, headers: { "Cache-Control": NO_STORE } }
     );
   }
 
   const { q, limit } = parsed.data;
-  const { normalized: normalizedQuery } = normalizeSearchQuery(q);
 
-  if (!normalizedQuery) {
+  // Normalize the raw query exactly once (P1-2) instead of per catalog item.
+  const matcher = createSearchQueryMatcher(q);
+  if (!matcher.normalized) {
     return NextResponse.json(
       { suggestions: [], normalizedQuery: "" },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": SUGGEST_CACHE_CONTROL } }
     );
   }
 
-  // Public storefront catalog (active products from approved sellers, ADR-008 RLS).
-  const [{ products: catalogProducts }, { categories: catalogCategories }] =
-    await Promise.all([
-      getFeaturedStorefrontProducts(),
-      getFeaturedStorefrontCategories(),
-    ]);
+  // Lightweight public catalog projection — no variant/inventory/description
+  // joins and only the hero image (P1-2).
+  const { items: catalogItems } = await getPublicSearchIndex();
 
-  const categoryBySlug = new Map(
-    catalogCategories.map((category) => [category.slug, category])
-  );
-
-  const suggestions: SuggestionItem[] = catalogProducts
+  const suggestions: SuggestionItem[] = catalogItems
     .map((product) => ({
       product,
-      score: scoreProductSearchMatch(q, {
+      score: matcher({
         titleEn: product.titleEn,
         titleBn: product.titleBn,
-        categoryNameEn: categoryBySlug.get(product.categorySlug)?.nameEn,
-        categoryNameBn: categoryBySlug.get(product.categorySlug)?.nameBn,
+        categoryNameEn: product.categoryNameEn,
+        categoryNameBn: product.categoryNameBn,
         district: `${product.craftOriginEn} ${product.craftOriginBn}`,
         slug: product.slug,
       }),
@@ -104,14 +96,26 @@ export async function GET(request: Request) {
       slug: product.slug,
       titleEn: product.titleEn,
       titleBn: product.titleBn,
-      pricePaisa: product.pricePaisa,
-      heroUrl: product.heroImage,
+      pricePaisa: product.basePricePaisa,
+      heroUrl: product.heroUrl,
       categorySlug: product.categorySlug,
       sellerName: product.makerEn,
     }));
 
   return NextResponse.json(
-    { suggestions, normalizedQuery },
-    { headers: { "Cache-Control": "no-store" } }
+    { suggestions, normalizedQuery: matcher.normalized },
+    { headers: { "Cache-Control": SUGGEST_CACHE_CONTROL } }
   );
+}
+
+export async function GET(request: Request) {
+  try {
+    return await handleSuggestRequest(request);
+  } catch (err) {
+    console.error("[search/suggest] Unexpected suggestion failure:", err);
+    return NextResponse.json(
+      { error: "Search suggestions are temporarily unavailable." },
+      { status: 500, headers: { "Cache-Control": NO_STORE } }
+    );
+  }
 }

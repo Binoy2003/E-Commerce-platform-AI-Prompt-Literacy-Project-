@@ -1168,3 +1168,77 @@
 > 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
 
 **Outcome:** P2-03 DONE on `feat/p2-search-suggest` — P-109 (DeepSeek) built `search-normalize.ts`, `/api/search/suggest`, typeahead in `ShopCatalog.tsx` & 10 unit tests; P-110 (mimo) refactored the suggest route onto public `modules/catalog/queries.ts` per spec, then verified `pnpm lint` / `pnpm typecheck` / `pnpm check:no-hex` (0 hex) / `pnpm test:run` (128 passed) / `SKIP_ENV_VALIDATION=1 pnpm build` + live smoke (`shari`→saree, `nokshi`→nakshi, `teracota`→terracotta, `জামদানি শাড়ি`, `goyna`; 400 on empty/81-char/limit=0). Trackers updated (REMAINING/TODO/STATUS/HANDOFF); merge gates (Verifier/Tester/Bug-Finder) still pending.
+
+---
+
+### P-111 · 2026-12-19 08:29 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d73dea4ecffeCZqhldu3fXPPRt`
+
+**Prompt (verbatim):**
+
+> Fix the 2 P1 findings and key P2 polish from the Senior Audit on feat/p2-search-suggest:
+>
+> 1. [P1-1: Search Precision Pollution] in app/src/lib/search-normalize.ts:
+>    - Raise fuzzy Dice similarity threshold from 0.45 to >= 0.68 and require BOTH query variant and candidate word token length >= 4 for fuzzy matching (never fuzzy-match 2-3 char tokens like "oil" vs "nil").
+>    - For short substring matching (`field.text.includes(variant)`): do NOT use unanchored `.includes()` for tokens with length < 4! For length < 4 (like "tea", "cha", "চা"), require exact word-token match (split on non-letter/non-digit boundaries) so "cha" NEVER matches inside "Jhikargacha"!
+>    - Tighten `canonicalizeToken` Levenshtein edit distance: require token length >= 5 for maxDistance=1 and length >= 8 for maxDistance=2, and exclude short aliases (alias.length < 5, e.g. "chai", "kath", "chal", "aam") from fuzzy Levenshtein matching (exact match only for < 5 chars).
+>
+> 2. [P1-2: Pre-normalize Query Once + Lightweight Suggest Query] in app/src/lib/search-normalize.ts and app/src/app/api/search/suggest/route.ts:
+>    - Export `createSearchQueryMatcher(query: string)` (or `prepareSearchQuery(query: string)`) that runs `normalizeSearchQuery(query)` ONCE and returns a fast `(item) => number` matcher function. Use it in both `ShopCatalog.tsx` (`useMemo` over query) and `/api/search/suggest/route.ts`!
+>    - Add a lightweight public catalog search function in `app/src/modules/catalog/queries.ts` (e.g. `getPublicSearchIndex()`) using `asAnon` selecting ONLY `{ id, slug, titleEn, titleBn, basePricePaisa, categorySlug, categoryNameEn, categoryNameBn, craftOriginEn, craftOriginBn, makerEn, heroUrl }` (without joining all variants, inventory, descriptions, or all product_images), and use it in `/api/search/suggest/route.ts`!
+>    - On `/api/search/suggest/route.ts` 200 OK responses, set `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` (keeping `no-store` on 400/429/500). Add a top-level try/catch returning 500 JSON on unexpected errors.
+>
+> 3. [P2 Polish] in app/src/components/ShopCatalog.tsx:
+>    - Track `hasInteracted` / focus state so initial `?q=` mount does not auto-open the typeahead dropdown until the user focuses/types.
+>    - Close suggestions on blur (with a short 120ms blur delay or `onBlur` checking `relatedTarget` inside container so clicking a suggestion still works).
+>    - Set `aria-controls="shop-search-suggestions"` only when `suggestionsOpen` is true, guard `aria-activedescendant`, and add `maxLength={80}` on the search input.
+>
+> 4. [Tests] in app/src/lib/__tests__/search-normalize.test.ts:
+>    - Add negative precision assertions against `ALL_DEMO_PRODUCTS` (from `demo-catalog-expanded.ts`): verify `"kansa"` returns < 25 items (not 84), `"tea"` / `"cha"` does NOT match Nakshi Kantha / Jhikargacha items, `"indigo"` does NOT match Mustard Oil, `"mango"` does NOT match Kansa Bala, `"chat"` does NOT match `"tea"`.
+>
+> 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
+
+**Outcome:** _pending_
+
+---
+
+### P-112 · 2026-12-19 08:50 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> how far has we gone? use gemini helium
+
+**Outcome:** PENDING: reporting current progress and status of P2-03 fixes
+
+---
+
+### P-113 · 2026-12-19 08:51 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> with opencode
+
+**Outcome:** PENDING: summarizing progress and finishing remaining P2-03 P1/P2 fixes via OpenCode
+
+---
+
+### P-114 · 2026-12-19 08:51 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d73c9b44effekl7Qh5SIXO0IRE`
+
+**Prompt (verbatim):**
+
+> app/src/lib/search-normalize.ts is ALREADY fixed with createSearchQueryMatcher and tightened P1-1 thresholds. Do NOT modify search-normalize.ts unless a test fails. Complete only these 4 remaining edits:
+>
+> 1. app/src/modules/catalog/queries.ts: add lightweight `getPublicSearchIndex()` using `asAnon` returning only `{ id, slug, titleEn, titleBn, basePricePaisa, categorySlug, categoryNameEn, categoryNameBn, craftOriginEn, craftOriginBn, makerEn, heroUrl }` for active products of approved sellers (no variants, no inventory, no descriptions, no full images list). Fallback cleanly to demo catalog in isolated demo mode when DB fails or is skipped, matching existing queries.ts style.
+>
+> 2. app/src/app/api/search/suggest/route.ts: switch to `getPublicSearchIndex()` + `createSearchQueryMatcher(parsed.data.q)`. Set `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 OK responses (keep `no-store` on 400/429/500). Wrap handler in top-level try/catch returning 500 JSON on unexpected errors.
+>
+> 3. app/src/components/ShopCatalog.tsx:
+>    - Use `useMemo(() => createSearchQueryMatcher(searchQuery), [searchQuery])` for client filtering instead of calling `scoreProductSearchMatch` per item.
+>    - Track focus/interaction state so initial `?q=` mount does not auto-open the typeahead dropdown until the user focuses/types.
+>    - Close suggestions on blur (check `relatedTarget` inside wrapper so clicking a suggestion still works).
+>    - Set `aria-controls="shop-search-suggestions"` only when open, guard `aria-activedescendant`, and add `maxLength={80}` on the search input.
+>
+> 4. app/src/lib/__tests__/search-normalize.test.ts: add negative precision tests against `ALL_DEMO_PRODUCTS` (from `demo-catalog-expanded.ts`): `"kansa"` returns < 25 items, `"tea"`/`"cha"` does NOT match Nakshi Kantha / Jhikargacha, `"indigo"` does NOT match Mustard Oil, `"mango"` does NOT match Kansa Bala, `"chat"` does NOT match `"tea"`.
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
+
+**Outcome:** _pending_

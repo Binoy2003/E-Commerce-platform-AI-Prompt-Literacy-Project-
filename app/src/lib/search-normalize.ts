@@ -211,9 +211,17 @@ for (const group of TERM_GROUPS) {
 const BANGLA_SCRIPT_RE = /[\u0980-\u09FF]/;
 const WORD_SPLIT_RE = /[^\p{L}\p{N}\p{M}]+/u;
 
+// Fuzzy edit-distance matching is only safe for aliases long enough to be
+// unambiguous: 2-4 char aliases such as "chai", "kath", "chal" or "aam" are
+// matched exactly (via CANONICAL_BY_TOKEN) and never by edit distance.
+const MIN_FUZZY_ALIAS_LENGTH = 5;
+
 const FUZZY_ALIAS_ENTRIES: ReadonlyArray<{ token: string; canonical: string }> =
   Array.from(CANONICAL_BY_TOKEN.entries())
-    .filter(([token]) => token.length >= 4 && !BANGLA_SCRIPT_RE.test(token))
+    .filter(
+      ([token]) =>
+        token.length >= MIN_FUZZY_ALIAS_LENGTH && !BANGLA_SCRIPT_RE.test(token)
+    )
     .map(([token, canonical]) => ({ token, canonical }));
 
 const STOP_WORDS = new Set([
@@ -272,11 +280,16 @@ function canonicalizeToken(token: string): string {
   const direct = CANONICAL_BY_TOKEN.get(token);
   if (direct) return direct;
 
-  if (BANGLA_SCRIPT_RE.test(token) || token.length < 4) {
+  // Bangla script and short tokens (2-4 chars, e.g. "chat", "cha", "oil")
+  // are only canonicalized through the exact alias table above — edit-distance
+  // guessing on short tokens produces false positives like "chat" -> "tea".
+  if (BANGLA_SCRIPT_RE.test(token) || token.length < MIN_FUZZY_ALIAS_LENGTH) {
     return token;
   }
 
-  const maxDistance = token.length >= 7 ? 2 : 1;
+  // One edit is tolerated from 5 chars, two edits only from 8 chars so that
+  // short-ish words ("kansa" vs "kantha") never collapse into each other.
+  const maxDistance = token.length >= 8 ? 2 : 1;
   let bestCanonical: string | null = null;
   let bestDistance = Number.POSITIVE_INFINITY;
 
@@ -372,6 +385,64 @@ function fuzzyTokenSimilarity(a: string, b: string): number {
   return Math.max(bigram * 0.9, trigram);
 }
 
+/**
+ * Optimal string alignment distance: Levenshtein plus a single adjacent
+ * transposition, so the common "kettel" / "kettle" slip still scores while a
+ * full substitution ("kancha" / "kantha") stays a distance that only the
+ * alias-clash guard below has to reason about.
+ */
+function osaDistance(a: string, b: string): number {
+  if (a === b) return 0;
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+
+  const rows: number[][] = Array.from({ length: a.length + 1 }, (_, i) =>
+    Array.from({ length: b.length + 1 }, (_, j) =>
+      i === 0 ? j : j === 0 ? i : 0
+    )
+  );
+
+  for (let i = 1; i <= a.length; i++) {
+    const row = rows[i];
+    const prevRow = rows[i - 1];
+    const prev2Row = rows[i - 2];
+    if (!row || !prevRow) continue;
+
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let best = Math.min(
+        (prevRow[j] ?? 0) + 1,
+        (row[j - 1] ?? 0) + 1,
+        (prevRow[j - 1] ?? 0) + cost
+      );
+      if (
+        i > 1 &&
+        j > 1 &&
+        prev2Row &&
+        a[i - 1] === b[j - 2] &&
+        a[i - 2] === b[j - 1]
+      ) {
+        best = Math.min(best, (prev2Row[j - 2] ?? 0) + 1);
+      }
+      row[j] = best;
+    }
+  }
+
+  return rows[a.length]?.[b.length] ?? Math.max(a.length, b.length);
+}
+
+/**
+ * True when both tokens are known aliases but resolve to two *different*
+ * craft terms — e.g. "kancha" (kansa) vs "kantha". Such pairs must never be
+ * fuzzy-corrected into each other.
+ */
+function isKnownAliasClash(variant: string, fieldToken: string): boolean {
+  const variantCanonical = CANONICAL_BY_TOKEN.get(variant);
+  const fieldCanonical = CANONICAL_BY_TOKEN.get(fieldToken);
+  if (!variantCanonical || !fieldCanonical) return false;
+  return variantCanonical !== fieldCanonical;
+}
+
 function variantsForCanonicalToken(canonicalToken: string): readonly string[] {
   const group = GROUP_BY_CANONICAL.get(canonicalToken);
   if (!group) return [canonicalToken];
@@ -380,6 +451,26 @@ function variantsForCanonicalToken(canonicalToken: string): readonly string[] {
   for (const bangla of group.bangla) variants.add(bangla.normalize("NFKC"));
   return Array.from(variants);
 }
+
+/**
+ * Minimum Dice similarity for a fuzzy (typo) token match. 0.45 was far too
+ * permissive — "kansha" ~ "hand" and "kasha" ~ "dhaka" both cleared it, which
+ * is why a "kansa" query returned 83 of 108 demo products.
+ */
+const FUZZY_DICE_THRESHOLD = 0.68;
+
+/** Tokens shorter than this only ever match as an exact whole word. */
+const MIN_FUZZY_TOKEN_LENGTH = 4;
+
+/**
+ * Unanchored substring matching (`text.includes(variant)`) is only allowed for
+ * tokens at least this long: at 4 chars it still fires inside unrelated words
+ * ("chai" inside "keychain").
+ */
+const MIN_SUBSTRING_TOKEN_LENGTH = 5;
+
+/** Longest tokens that may still be corrected by a single edit distance. */
+const MIN_EDIT_DISTANCE_TOKEN_LENGTH = 5;
 
 function scoreTokenAgainstField(
   variants: readonly string[],
@@ -390,23 +481,57 @@ function scoreTokenAgainstField(
   for (const variant of variants) {
     if (!variant) continue;
 
+    // Short variants ("tea", "cha", "oil", "nil", "চা") must match a whole
+    // word token exactly — no prefix, no fuzzy Dice and above all no
+    // unanchored `text.includes()`, which let "cha" hit inside "Jhikargacha".
+    // Bangla script variants are exact-only too (mirrors FUZZY_ALIAS_ENTRIES).
+    const exactOnly =
+      variant.length < MIN_FUZZY_TOKEN_LENGTH || BANGLA_SCRIPT_RE.test(variant);
+
     for (const fieldToken of field.tokens) {
       if (fieldToken === variant) {
         return 1;
       }
-      if (variant.length >= 3 && fieldToken.startsWith(variant)) {
+      if (exactOnly) continue;
+
+      if (
+        variant.length >= MIN_SUBSTRING_TOKEN_LENGTH &&
+        fieldToken.startsWith(variant)
+      ) {
+        // A query token only counts as a prefix of a longer word when it is
+        // long enough to be unambiguous ("chai" must not prefix "chain").
         best = Math.max(best, 0.9);
       } else if (fieldToken.length >= 3 && variant.startsWith(fieldToken)) {
         best = Math.max(best, 0.84);
-      } else if (variant.length >= 3 && fieldToken.length >= 3) {
+      } else if (
+        fieldToken.length >= MIN_FUZZY_TOKEN_LENGTH &&
+        // A short query that is a prefix of a longer word is decided by the
+        // prefix rule above (rejected below 5 chars) — fuzzy Dice must not
+        // sneak it back in, e.g. "chai" ~ "chain".
+        !fieldToken.startsWith(variant)
+      ) {
         const similarity = fuzzyTokenSimilarity(variant, fieldToken);
-        if (similarity >= 0.45) {
+        if (similarity >= FUZZY_DICE_THRESHOLD) {
           best = Math.max(best, similarity * 0.7);
+        } else if (
+          variant.length >= MIN_EDIT_DISTANCE_TOKEN_LENGTH &&
+          fieldToken.length >= MIN_EDIT_DISTANCE_TOKEN_LENGTH &&
+          Math.abs(variant.length - fieldToken.length) <= 1 &&
+          osaDistance(variant, fieldToken) <= 1 &&
+          !isKnownAliasClash(variant, fieldToken)
+        ) {
+          // Single-edit typo tolerance ("kettel" -> "kettle") only for tokens
+          // long enough that one edit cannot be ambiguous — and never across
+          // two different known craft terms ("kancha" -> "kantha").
+          best = Math.max(best, 0.7);
         }
       }
     }
 
-    if (variant.length >= 2 && field.text.includes(variant)) {
+    if (
+      variant.length >= MIN_SUBSTRING_TOKEN_LENGTH &&
+      field.text.includes(variant)
+    ) {
       best = Math.max(best, 0.76);
     }
   }
@@ -414,20 +539,34 @@ function scoreTokenAgainstField(
   return best;
 }
 
+interface PreparedQuery {
+  normalized: string;
+  tokens: readonly string[];
+  variants: ReadonlyArray<readonly string[]>;
+  phrase: string;
+}
+
 /**
- * Ranks a catalog item against a raw user query (English, Bangla or Banglish).
- * Returns 0 when the item does not match. Exact/prefix title matches rank above
- * slug/category/district matches, with bigram/trigram fuzzy fallback for typos.
+ * Normalizes the raw query exactly once and pre-resolves its canonical token
+ * variants, so callers can score many catalog items without repeating the
+ * alias/Levenshtein work per item (P1-2).
  */
-export function scoreProductSearchMatch(
-  query: string,
+function prepareSearchQuery(raw: string): PreparedQuery {
+  const { normalized } = normalizeSearchQuery(raw);
+  const tokens = normalized ? normalized.split(" ").filter(Boolean) : [];
+  return {
+    normalized,
+    tokens,
+    variants: tokens.map((token) => variantsForCanonicalToken(token)),
+    phrase: tokens.join(" "),
+  };
+}
+
+function scorePreparedQueryAgainstItem(
+  query: PreparedQuery,
   item: SearchMatchItem
 ): number {
-  const { normalized } = normalizeSearchQuery(query);
-  if (!normalized) return 0;
-
-  const queryTokens = normalized.split(" ").filter(Boolean);
-  if (queryTokens.length === 0) return 0;
+  if (query.tokens.length === 0) return 0;
 
   const fields: PreparedField[] = [];
   const addField = (value: string | undefined, weight: number) => {
@@ -445,8 +584,8 @@ export function scoreProductSearchMatch(
   if (fields.length === 0) return 0;
 
   let total = 0;
-  for (const token of queryTokens) {
-    const variants = variantsForCanonicalToken(token);
+  for (let index = 0; index < query.tokens.length; index++) {
+    const variants = query.variants[index] ?? [];
     let bestForToken = 0;
 
     for (const field of fields) {
@@ -460,15 +599,45 @@ export function scoreProductSearchMatch(
     total += bestForToken;
   }
 
-  const phrase = queryTokens.join(" ");
   for (const field of fields) {
     if (field.weight < 96) continue;
-    if (field.text === phrase) {
+    if (field.text === query.phrase) {
       total += 70;
-    } else if (` ${field.text} `.includes(` ${phrase} `)) {
+    } else if (` ${field.text} `.includes(` ${query.phrase} `)) {
       total += 35;
     }
   }
 
   return total;
+}
+
+/**
+ * A pre-normalized query matcher: the raw query is normalized once and each
+ * call only scores a single catalog item. `normalized` exposes the canonical
+ * query string (used by the suggestion API response).
+ */
+export type SearchQueryMatcher = ((item: SearchMatchItem) => number) & {
+  readonly normalized: string;
+};
+
+export function createSearchQueryMatcher(query: string): SearchQueryMatcher {
+  const prepared = prepareSearchQuery(query);
+  const match = (item: SearchMatchItem): number =>
+    scorePreparedQueryAgainstItem(prepared, item);
+  return Object.assign(match, { normalized: prepared.normalized });
+}
+
+/**
+ * Ranks a catalog item against a raw user query (English, Bangla or Banglish).
+ * Returns 0 when the item does not match. Exact/prefix title matches rank above
+ * slug/category/district matches, with bigram/trigram fuzzy fallback for typos.
+ *
+ * Prefer {@link createSearchQueryMatcher} when scoring more than one item with
+ * the same query.
+ */
+export function scoreProductSearchMatch(
+  query: string,
+  item: SearchMatchItem
+): number {
+  return createSearchQueryMatcher(query)(item);
 }

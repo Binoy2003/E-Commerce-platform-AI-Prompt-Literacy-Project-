@@ -6,24 +6,24 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 321
-- **Human prompts (`P-NNN`):** 109
-- **Delegated prompts (`SA-NNN`):** 212
-- **Entry IDs:** P-001 – P-108 (human) · SA-001 – SA-235 (delegated)
-- **Share of all prompts:** 321 / 347
-- **Generated:** 2026-12-19 08:25 (+06:00)
+- **Entries in this file:** 325
+- **Human prompts (`P-NNN`):** 111
+- **Delegated prompts (`SA-NNN`):** 214
+- **Entry IDs:** P-001 – P-113 (human) · SA-001 – SA-238 (delegated)
+- **Share of all prompts:** 325 / 354
+- **Generated:** 2026-12-19 08:51 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 321** — 109 human (`P-NNN`) + 212 delegated (`SA-NNN`)
+**Total entries: 325** — 111 human (`P-NNN`) + 214 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 109 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 212 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 111 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 214 |
 
 ### Counts by model
 
@@ -32,21 +32,23 @@
 | `Gemini 4 Flash / Hydrogen Tiered High` | 72 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 55 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 56 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
+| `gemini-helium` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
 | `gemini-4-neon-medium` | 1 |
+| `gemini-helium-tiered-xhigh` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 321 |
+| `Antigravity` | 325 |
 
 ### Counts by role (delegated prompts)
 
@@ -54,7 +56,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 70 |
+| subagent message | 71 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -114,6 +116,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Loom | 1 |
 | Multi-Variant Catalog Builder | 1 |
 | Nano Banana Quota Probe | 1 |
+| P2-03 Verifier & Bug Finder | 1 |
 | P3-03 Surgical Fixer | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
@@ -153,27 +156,27 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 120 |
+| `Antigravity (send_message)` | 121 |
 | `Antigravity` | 94 |
-| `Antigravity (invoke_subagent)` | 92 |
-| `antigravity` | 15 |
+| `Antigravity (invoke_subagent)` | 93 |
+| `antigravity` | 17 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
 | `High` | 150 |
-| `XHigh` | 81 |
+| `XHigh` | 83 |
 | `Medium` | 73 |
-| `medium` | 15 |
+| `medium` | 17 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 204 |
-| `logged (human prompt)` | 109 |
+| `dispatched` | 206 |
+| `logged (human prompt)` | 111 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -244,6 +247,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Maker Story Photographer - Loom | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Multi-Variant Catalog Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Nano Banana Quota Probe | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
+| P2-03 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P3-03 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -277,11 +281,12 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Product Photographer - Sylhet Tea | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | RLS and API Security Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Smooth Scroll Builder | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| subagent message | `gemini-helium-tiered-xhigh` | 1 |
 | subagent reply | `gemini-3.5-flash-lite` | 1 |
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 109
+## Human Prompts (`P-NNN`) — 111
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1598,7 +1603,31 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** PENDING: fixing run-opencode-deepseek.sh worktree persistence and continuing Phase 2/3 backlog via OpenCode
 
-## Delegated Prompts (`SA-NNN`) — 212
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-112`)
+
+### P-112 · 2026-12-19 08:50 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> how far has we gone? use gemini helium
+
+**Outcome:** PENDING: reporting current progress and status of P2-03 fixes
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-113`)
+
+### P-113 · 2026-12-19 08:51 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> with opencode
+
+**Outcome:** PENDING: summarizing progress and finishing remaining P2-03 P1/P2 fixes via OpenCode
+
+## Delegated Prompts (`SA-NNN`) — 214
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -6644,5 +6673,96 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - **P3 — `app/src/db/__tests__/rls.integration.test.ts:244-317`**: Covers `SELLER_A`, `SELLER_B`, `CUST_A`, and `ADMIN` on `stock_movements`, but lacks explicit cases for `vendor_staff` and mismatched `variant_id` + `seller_id` `INSERT` rejection.
 > - **P3 — Dead/unreachable branches**: `app/src/app/api/seller/inventory/route.ts:367-372` (`result.kind === "no_seller"`) and `app/src/modules/rbac/queries.ts:798-800` (`if (!sellerId)`).
 > - **P3 — Working tree hygiene**: Stray empty untracked file `0` exists at repo root.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-237`)
+
+### SA-237 · 2026-12-19 08:26 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-03 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Verifier + Bug Finder) on `feat/p2-search-suggest` (`git diff main...HEAD`).
+> Inspect `app/src/lib/search-normalize.ts`, `app/src/app/api/search/suggest/route.ts`, `app/src/components/ShopCatalog.tsx`, and `app/src/lib/__tests__/search-normalize.test.ts`.
+> Verify:
+> 1. `/api/search/suggest/route.ts`: rate limiting (`consumeRateLimit`), Zod validation, no PII/private data leakage, safe error handling, proper cache/response headers, and `getFeaturedStorefrontProducts` behavior (e.g., does it return all 108 products or only 12 featured?).
+> 2. `search-normalize.ts`: ReDoS safety, Unicode/Bangla handling, fuzzy matching performance/accuracy.
+> 3. `ShopCatalog.tsx`: accessibility (`combobox`/`listbox`, keyboard nav, Escape, click-outside), XSS/DOM safety, CSS tokens only (zero raw hex), no broken SSR/hydration.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings with file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-238`)
+
+### SA-238 · 2026-12-19 08:28 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 0e4ed240) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: FAIL — 0 P0, 2 P1 (search accuracy pollution + CPU/DB amplification), 7 P2 (a11y/UX/defense-in-depth notes)
+>
+> Clean-session Senior Security & Code Quality Audit on `feat/p2-search-suggest` (`git diff main...HEAD`).
+>
+> ---
+>
+> ### P0 Findings (0)
+> None. Security fundamentals are solid:
+> - `/api/search/suggest/route.ts` enforces `consumeRateLimit("search:suggest:ip:<ip>", 60, 60)` using validated `extractClientIp(request)` (`net.isIP()`, platform-gated headers), returns `429` with `Retry-After` + `Cache-Control: no-store`.
+> - Zod validates `q` (`trim().min(1).max(80)`) and `limit` (`coerce.number().int().min(1).max(20).default(8)`).
+> - Zero PII / private data leakage: `getFeaturedStorefrontProducts()` & `getFeaturedStorefrontCategories()` use the read-only `haat_anon` RLS pool (`asAnon`), enforced by `products_read`, `sellers_read`, `categories_read_all`, `variants_read`, `inventory_read`, `images_read` (`0001_rls.sql`, `0006_rbac_multi_roles_and_staff.sql`). Does **not** select `minNegotiablePricePaisa`, owner IDs, email, phone, or addresses. Response strictly projects `{ id, slug, titleEn, titleBn, pricePaisa, heroUrl, categorySlug, sellerName }` (`makerEn`).
+> - ReDoS-safe: all regexes in `search-normalize.ts` (`lines 211, 212, 241, 247`) are simple character classes with zero nested quantifiers/backtracking.
+> - XSS / DOM-safe: zero `dangerouslySetInnerHTML`/`innerHTML` in `ShopCatalog.tsx`. `product_images.url` is allowlisted to `/assets/products/*.webp` (`seller-product-schema.ts:233-234`) and `slug` is restricted to `[a-z0-9-]` (`slugifyProductTitle`).
+> - Design tokens: zero raw `#hex` colors in `ShopCatalog.tsx` (uses CSS tokens only).
+> - SSR/hydration: safe (`"use client"`, closed dropdown on initial render, `shop/page.tsx` has `export const dynamic = "force-dynamic"`).
+>
+> ---
+>
+> ### P1 Findings (2)
+>
+> #### P1-1 — Severe false-positive search pollution in `scoreProductSearchMatch` & `canonicalizeToken`
+> - **Files:** `app/src/lib/search-normalize.ts:279-290`, `401-411`
+> - **Empirical results** (run via read-only `npx tsx -e` against all `ALL_DEMO_PRODUCTS` = 108 items):
+>   - **`"kansa"` / `"কাঁসা"` / `"কাসা"` → 84 / 108 products (78% of catalog!)**: `similarity >= 0.45` (`line 403`) on bigram/trigram Dice similarity matches unrelated items like *Terracotta Festival Diya Set*, *Dhamrai Hammered Brass Jhumka Earrings*, and *Engraved Pital Bridal Tikka* via `district: "Dhamrai, Dhaka ধামরাই, ঢাকা"` at score `7.56` (`24 * 0.45 * 0.7`).
+>   - **`"tea"` / `"cha"` / `"চা"` → 46 / 108 products (43% of catalog!)**: unanchored substring check `variant.length >= 2 && field.text.includes(variant)` (`line 409`) matches `"cha"` inside `"Jhikargacha"` (`district: "Jhikargacha, Jashore"`), pulling in unrelated Jute Cushion Covers & Nakshi Kantha items (score `18.24`).
+>   - **`"wood"` → 22 / 108 products**: ranks *Traditional Kansa Nath Nose Pin* #1 (score `42`) and pulls in Nakshi Kantha items.
+>   - **`"cane"` → 24 / 108 products**: ranks *Brass Rose Water Sprinkler (Attar)* #2 (score `42`).
+>   - **`"indigo"` → 5 hits incl. *Cold-Pressed Satkhira Mustard Oil (1L)* (score `31.5`)** (Dice similarity of `"nil"` vs `"oil"` = `0.50 >= 0.45`).
+>   - **`"mango"` → 3 hits incl. *Hand-Beaten Kansa Bala Bangles* (score `31.5`)**.
+>   - **Over-aggressive alias Levenshtein (`lines 279-290`, `maxDistance = 1` for len ≥ 4)**: `"chat"` canonicalizes to `"tea"` (46 hits, dist 1 from `"chai"`); `"bath"` canonicalizes to `"wood"` (22 hits, dist 1 from `"kath"`).
+> - **Fix:** Raise Dice threshold (e.g., `>= 0.65` and require token length `>= 4` for fuzzy matching), remove or word-boundary-anchor short substring checks (do not run `.includes()` for `variant.length < 4` Latin or short Bangla stems inside unrelated words), and tighten `canonicalizeToken` edit distance (require `length >= 5` for dist 1 and `length >= 8` for dist 2, excluding generic short aliases like `"chai"`, `"kath"`, `"chal"`, `"aam"` from fuzzy fallback). Add negative precision tests against `ALL_DEMO_PRODUCTS`.
+>
+> #### P1-2 — Redundant per-product query normalization (CPU stall) + heavy per-keystroke DB fetch
+> - **Files:** `app/src/lib/search-normalize.ts:426`, `app/src/app/api/search/suggest/route.ts:77-98`, `113-116`
+> - **Issue:**
+>   1. `scoreProductSearchMatch(query, item)` calls `normalizeSearchQuery(query)` (full tokenization + Levenshtein loop over `FUZZY_ALIAS_ENTRIES`) **once per product** instead of once per query. Benchmarked synchronously via `npx tsx -e` over 250 items with an 80-char query: **192.43 ms CPU** per single request (~11.5 s/min of Node event-loop blocking from one IP at 60 req/min).
+>   2. Every debounced keystroke executes `getFeaturedStorefrontProducts()` (3 Postgres RLS queries fetching descriptions, all `product_images`, all `product_variants`, and `inventory` for up to 250 rows) and responds with `Cache-Control: no-store`, forfeiting caching and discarding most fetched columns.
+> - **Fix:** Pre-normalize query tokens/variants once before `.map(...)` (e.g., `createSearchQueryMatcher(query)` or accept pre-normalized tokens). Add a lightweight catalog search query selecting only `{ id, slug, titleEn, titleBn, basePricePaisa, categorySlug, craftOriginEn, craftOriginBn, makerEn, heroImage }` (or cache the public catalog snapshot briefly in-memory/TTL with `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 responses, keeping `no-store` on 400/429).
+>
+> ---
+>
+> ### P2 Findings / Notes (7)
+>
+> 1. **`getFeaturedStorefrontProducts` behavior confirmed (`app/src/modules/catalog/queries.ts:65`):** Returns up to **250** active products from approved sellers (NOT 12 featured). Currently covers all **108** seeded/demo products (`ALL_DEMO_PRODUCTS.length === 108`). However, it will silently truncate once catalog > 250 products, and `getFeaturedStorefrontCategories()` (`queries.ts:436-453`) hardcodes `.limit(8)` and drops any DB category slugs not present in `DEMO_CATEGORIES`.
+> 2. **Dropdown auto-opens on initial `?q=` mount (`app/src/components/ShopCatalog.tsx:124-162`):** Loading `/shop?q=jamdani` triggers the suggest fetch on mount and pops open the listbox before the user focuses the input. Track focus/user-input state.
+> 3. **Missing `onBlur` close (`app/src/components/ShopCatalog.tsx:363-384`):** Keyboard users tabbing out of the search input leave the listbox open (only `Escape` and `mousedown`/`touchstart` outside close it).
+> 4. **Minor ARIA polish (`app/src/components/ShopCatalog.tsx:369-374, 399, 405-417`):**
+>    - `aria-controls="shop-search-suggestions"` references a missing DOM ID when collapsed — set conditionally when open.
+>    - Guard `aria-activedescendant` with `suggestionsOpen && activeSuggestionIndex >= 0 && suggestions[activeSuggestionIndex]`.
+>    - Prefer `<li role="option">` rather than overriding `<button type="button">` with `role="option"`.
+>    - Move inline `aria-label` (`line 399`) into `messages/{en,bn}.json`.
+> 5. **No `maxLength={80}` / slice on suggest fetch (`app/src/components/ShopCatalog.tsx:142, 363`):** Queries > 80 chars trigger HTTP 400s from `/api/search/suggest` on each keystroke (silently closes dropdown).
+> 6. **Bangla locale seller name (`app/src/app/api/search/suggest/route.ts:110`, `ShopCatalog.tsx:431`):** Suggest API returns `makerEn` only, so `bn` locale displays English workshop names.
+> 7. **Minor defensive/error handling:**
+>    - `ShopCatalog.tsx:61-65`: `parseSuggestionsPayload` checks `typeof item.pricePaisa !== "number"` without `Number.isFinite(...)` and does not verify `heroUrl` starts with `/` (low risk while allowlisted server-side).
+>    - `ShopCatalog.tsx:483-488`: empty-state clear button duplicates `clearSearch()` logic partially.
+>    - `route.ts`: no top-level `try/catch` around `new URL(request.url)` / handler; DB failures in non-`SKIP_ENV_VALIDATION` mode return HTTP 200 `{ suggestions: [] }` via `queries.ts:158` instead of 503; `rate-limit.ts:63` fails closed (429) if Postgres is unreachable (safe, affects offline demo mode if DB is down).
+>
+> ### Verification Details
+> - **Bangla Unicode normalization (PASS):** Verified via `npx tsx -e` that precomposed `"শাড়ি"` (`U+09DC`) and decomposed `"শাড়ি"` (`U+09A1 U+09BC`) both normalize to `"saree"` and match the exact same 22 items; `"কাসা"` and `"কাঁসা"` both normalize to `"kansa"`.
+> - **Unit test run note:** `npx vitest run src/lib/__tests__/search-normalize.test.ts` failed to start inside this read-only subagent sandbox with `EROFS` writing `app/node_modules/.vite-temp/...`. Please run `pnpm test:run`, `pnpm typecheck`, and `pnpm lint` in the parent/writable shell after applying fixes.
+> - **No files modified.**
 
 **Dispatch Status:** `dispatched`
