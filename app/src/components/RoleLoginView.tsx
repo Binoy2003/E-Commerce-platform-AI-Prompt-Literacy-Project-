@@ -9,6 +9,7 @@ import {
   ClipboardList,
   Loader2,
   LockKeyhole,
+  Megaphone,
   MessageSquare,
   Package,
   ShieldCheck,
@@ -20,6 +21,7 @@ import { Link } from "@/i18n/routing";
 type RoleLoginRoleKey =
   | "customer"
   | "seller"
+  | "advertiser"
   | "vendor_staff"
   | "manager"
   | "support"
@@ -32,6 +34,7 @@ const ROLE_PORTALS: ReadonlyArray<{
 }> = [
   { roleKey: "customer", href: "/login", icon: UserRound },
   { roleKey: "seller", href: "/login/seller", icon: Store },
+  { roleKey: "advertiser", href: "/login/advertiser", icon: Megaphone },
   { roleKey: "vendor_staff", href: "/login/vendor-staff", icon: Package },
   { roleKey: "manager", href: "/login/manager", icon: ClipboardList },
   { roleKey: "support", href: "/login/support", icon: MessageSquare },

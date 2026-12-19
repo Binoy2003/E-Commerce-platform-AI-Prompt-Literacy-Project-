@@ -130,6 +130,31 @@
 
 ---
 
+## ⬜ Phase 4.5 — Haat Ad Market & Enriched Role Dashboards
+
+*Spec: [docs/plan/28-role-dashboards-and-ad-market.md](../plan/28-role-dashboards-and-ad-market.md)*
+
+- [x] Write research-backed role dashboard matrix + Haat Ad Market ("Sponsored Listings") architecture (`home_hero`, `shop_top`, `search_sponsored`, `pdp_related`, CPC auction, daily/total caps, moderation, fraud/rate-limit guardrails, BD revenue projections)
+- [x] Build advertiser portal `/ads` (`AdsManagerClient`: KPIs, Launch Campaign form, campaign table statuses, pause/resume, 401/empty-safe) and admin moderation/revenue portal `/ads/admin` (`AdsAdminClient`: pending queue Approve/Reject-with-reason/Pause, revenue KPIs, placement breakdown)
+- [x] Add dedicated `/login/advertiser` portal via `RoleLoginView` redirecting to `/${locale}/ads` with EN/BN copy
+- [ ] Ship Ad Market core API + migration (`ad_campaigns` RLS, `/api/ads/campaigns`, `/api/ads/moderate`, atomic budget guard, click fraud credits) on `feat/ads-market-core`
+- [ ] Add Sponsored placement renderers (`home_hero`, `shop_top`, `search_sponsored`, `pdp_related`) with mandatory "Sponsored / স্পন্সরড" labels and frequency caps
+- [ ] **Phase 4.5 Gates:** lint + typecheck + `check:no-hex` + ad moderation a11y/dark-mode/bilingual review + clean-session Tester/Bug Finder (0 P0/P1)
+
+---
+
+## 🟨 Phase 4.5 — Haat Ad Market & Enriched Role Dashboards
+
+*Spec: [docs/plan/28-role-dashboards-and-ad-market.md](../plan/28-role-dashboards-and-ad-market.md) · Placements: `home_hero`, `shop_top`, `search_sponsored`, `pdp_related`*
+
+- [x] Write role dashboard matrix (Customer, Seller, Vendor Staff, Manager, Support, Super Admin, Advertiser/Ads Manager) and Haat Ad Market architecture (CPC GSP auction with quality score, daily/total budget caps, moderation workflow, fraud/rate-limit guardrails, BD revenue projections)
+- [x] Build Advertiser / Seller Ad Market dashboard UI (`app/src/components/AdsManagerClient.tsx`, `/[locale]/ads`) with KPI row, Launch Campaign form (`POST /api/ads/campaigns`), campaign table & pause/resume, plus dedicated Advertiser login (`/[locale]/login/advertiser`)
+- [x] Build Manager / Admin Ad Moderation & Revenue dashboard UI (`app/src/components/AdsAdminClient.tsx`, `/[locale]/ads/admin`) with pending approval queue (Approve / Reject with reason / Pause via `POST /api/ads/moderate`), revenue KPIs & placement breakdown
+- [ ] Implement Ads backend: migration `0015_ads.sql` (`ad_campaigns`, `ad_events`, `ad_moderation_log` + forced RLS) and API routes `GET/POST /api/ads/campaigns`, `PATCH /api/ads/campaigns/:id`, `POST /api/ads/moderate`, `GET /api/ads/admin/summary`, `GET /api/ads/serve`
+- [ ] Wire `home_hero`, `shop_top`, `search_sponsored`, `pdp_related` placements into storefront with "Sponsored" labels, atomic click billing, click-fraud dedupe & frequency caps
+
+---
+
 ## ⬜ Phase 5 — Autoresearch & Comprehensive Benchmarking (Weeks 5–6)
 
 - [ ] Record all initial baselines in `docs/benchmarks/BASELINES.md` (B1–B11)

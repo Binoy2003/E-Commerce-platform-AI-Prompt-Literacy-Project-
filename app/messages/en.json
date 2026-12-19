@@ -372,6 +372,7 @@
   "roles": {
     "customer": "Customer",
     "seller": "Seller (Workshop Owner)",
+    "advertiser": "Advertiser (Ads Manager)",
     "vendor_staff": "Vendor Staff",
     "manager": "Operations & Catalog Manager",
     "support": "Customer & Order Support",
