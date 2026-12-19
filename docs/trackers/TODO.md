@@ -130,6 +130,19 @@
 
 ---
 
+## 🟨 Phase 4.5 — Haat Ad Market & Enriched Role Dashboards
+
+*Spec: [docs/plan/28-role-dashboards-and-ad-market.md](../plan/28-role-dashboards-and-ad-market.md) · Placements: `home_hero`, `shop_top`, `search_sponsored`, `pdp_related`*
+
+- [x] Write research-backed role dashboard matrix (Customer, Seller, Vendor Staff, Manager, Support, Super Admin, Advertiser/Ads Manager) and Haat Ad Market architecture (CPC auction ranking, daily/total budget caps, moderation workflow, fraud/rate-limit guardrails, BD revenue projections)
+- [x] Build Advertiser / Seller `/ads` portal (`AdsManagerClient`: KPI row, Launch Campaign form calling `POST /api/ads/campaigns`, campaign table with statuses, pause/resume, 401/empty-safe) and dedicated `/login/advertiser` portal via `RoleLoginView` redirecting to `/${locale}/ads`
+- [x] Build Manager / Admin `/ads/admin` moderation & revenue portal (`AdsAdminClient`: pending queue Approve / Reject-with-reason / Pause calling `POST /api/ads/moderate`, revenue KPIs, placement breakdown)
+- [ ] Implement Ads backend: migration `0015_ads.sql` (`ad_campaigns`, `ad_events`, `ad_moderation_log` + forced RLS) and routes `GET/POST /api/ads/campaigns`, `PATCH /api/ads/campaigns/:id`, `POST /api/ads/moderate`, `GET /api/ads/admin/summary`
+- [ ] Wire `home_hero`, `shop_top`, `search_sponsored`, `pdp_related` placement renderers with "Sponsored / স্পনসরড" labels, atomic click billing, click-fraud dedupe & frequency caps
+
+---
+
+
 ## ⬜ Phase 5 — Autoresearch & Comprehensive Benchmarking (Weeks 5–6)
 
 - [ ] Record all initial baselines in `docs/benchmarks/BASELINES.md` (B1–B11)
