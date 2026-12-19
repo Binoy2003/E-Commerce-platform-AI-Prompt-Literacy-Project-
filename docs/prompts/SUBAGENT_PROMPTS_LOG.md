@@ -6199,3 +6199,31 @@
 > 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-smart-fit`.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-273 · 2026-12-19 13:00 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p4-dor-dam) · Target: `worktree:p4-dor-dam`
+
+**Delegated Prompt (verbatim):**
+
+> Implement P4-08 (AI Dor-Dam Bangladeshi Haat Bargain Negotiator — deterministic floor-clamped 3-round negotiation engine + API route + tests) on branch feat/p4-dor-dam (do NOT create tmp files):
+>
+> 1. Create pure module `app/src/lib/dor-dam.ts`:
+>    - Export `bargainRequestSchema` (`{ productId: z.string().uuid(), offerPaisa: z.number().int().min(100).max(500_000_000), round: z.number().int().min(1).max(3).default(1), locale: z.enum(["en", "bn"]).default("en") }.strict()`).
+>    - Export `evaluateDorDamOffer({ basePricePaisa, minNegotiablePricePaisa, offerPaisa, round, locale })` implementing a strict, deterministic 3-round Bangladeshi *Haat* bargaining engine:
+>      - NEVER reveals `minNegotiablePricePaisa` in any field or message!
+>      - Clamps every counter-offer and accepted price to `>= floorPaisa` (where `floorPaisa = Math.max(100, Math.min(basePricePaisa, minNegotiablePricePaisa))`).
+>      - If `offerPaisa >= basePricePaisa`: accept at `basePricePaisa`.
+>      - If `offerPaisa >= floorPaisa`: accept on round 3 or if within 5% of base; otherwise counter gently between offer and base.
+>      - If `offerPaisa < floorPaisa`: polite Bangladeshi refusal/counter in EN or BN without ever exposing the floor price.
+>      - Returns `{ status: "accepted" | "counter" | "declined", counterOfferPaisa: number | null, discountPaisa: number, message: string, finalRound: boolean }`.
+>    - Add unit tests in `app/src/lib/__tests__/dor-dam.test.ts` verifying: floor never leaked, counter/accepted always >= floor, offer >= base accepted at base, round 3 finalization, EN/BN messages, Zod strictness.
+>
+> 2. Create API route `app/src/app/api/bargain/route.ts`:
+>    - `POST`: `assertSameOriginJson`, rate-limited via `consumeRateLimit` (`bargain:ip:${ip}`, 20/60s), Zod-validates `bargainRequestSchema`.
+>    - Fetches authoritative `basePricePaisa` and `minNegotiablePricePaisa` from Postgres via `rawDb` (ONLY for `status = "active"` products of `"approved"` sellers; fallback to `ALL_DEMO_PRODUCTS` with 90% default floor ONLY when `SKIP_ENV_VALIDATION === "1"`).
+>    - Returns `{ status, counterOfferPaisa, discountPaisa, message, finalRound }` (NEVER returning `minNegotiablePricePaisa`!) with `Cache-Control: no-store`. Zero `any`, zero PII.
+>
+> 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-dor-dam`.
+
+**Dispatch Status:** `completed (exit 0)`

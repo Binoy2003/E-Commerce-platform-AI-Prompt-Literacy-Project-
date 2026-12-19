@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 353
-- **Human prompts (`P-NNN`):** 119
+- **Entries in this file:** 354
+- **Human prompts (`P-NNN`):** 120
 - **Delegated prompts (`SA-NNN`):** 234
-- **Entry IDs:** P-001 – P-129 (human) · SA-001 – SA-267 (delegated)
-- **Share of all prompts:** 353 / 408
-- **Generated:** 2026-12-19 12:53 (+06:00)
+- **Entry IDs:** P-001 – P-136 (human) · SA-001 – SA-267 (delegated)
+- **Share of all prompts:** 354 / 411
+- **Generated:** 2026-12-19 13:00 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 353** — 119 human (`P-NNN`) + 234 delegated (`SA-NNN`)
+**Total entries: 354** — 120 human (`P-NNN`) + 234 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 119 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 120 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 234 |
 
 ### Counts by model
@@ -36,8 +36,8 @@
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
+| `gemini-helium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
-| `gemini-helium` | 10 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 353 |
+| `Antigravity` | 354 |
 
 ### Counts by role (delegated prompts)
 
@@ -168,7 +168,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 132 |
 | `Antigravity (invoke_subagent)` | 102 |
 | `Antigravity` | 94 |
-| `antigravity` | 25 |
+| `antigravity` | 26 |
 
 ### Counts by effort
 
@@ -177,7 +177,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 152 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 25 |
+| `medium` | 26 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -185,7 +185,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 226 |
-| `logged (human prompt)` | 119 |
+| `logged (human prompt)` | 120 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -304,7 +304,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 119
+## Human Prompts (`P-NNN`) — 120
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1740,6 +1740,18 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > continue your tasks untill you finish... use the deepseek model that you have been told to save your credits
 
 **Outcome:** PENDING: merging P3-13 to main and continuing remaining tasks via Bifrost DeepSeek
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-136`)
+
+### P-136 · 2026-12-19 12:54 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> You use swarm of agents to do the tasks more faster.
+
+**Outcome:** PENDING: launching parallel Bifrost DeepSeek workers in isolated git worktrees for P4-09/P4-10 and P4-13 alongside P4-08
 
 ## Delegated Prompts (`SA-NNN`) — 234
 
