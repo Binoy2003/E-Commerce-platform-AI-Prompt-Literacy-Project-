@@ -1295,3 +1295,43 @@
 > I have seen that you have not pushed to the GitHub yet for many times. What's going on?
 
 **Outcome:** Verified origin/main is up to date at c549261 (all recent commits and merges auto-pushed via .githooks/post-commit) and reported exact pushed commit history.
+
+---
+
+### P-119 · 2026-12-19 09:25 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, continue doing your task.
+
+**Outcome:** PENDING: implementing P2-05 / P3-11 DB-backed cart sync (/api/cart/sync) & free-shipping progress bar via OpenCode
+
+---
+
+### P-120 · 2026-12-19 09:25 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d73aa7deeffeVIWlMDviYZKg0w`
+
+**Prompt (verbatim):**
+
+> Implement P2-05 / P3-11 (DB-backed cart sync API /api/cart/sync + per-seller ৳2,500 free-shipping progress bar in BagDrawer) on branch feat/p2-cart-sync:
+>
+> 1. Create pure helper + Zod schema in app/src/lib/cart-sync-schema.ts:
+>    - Export `cartSyncItemSchema` (`{ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(50) }`).
+>    - Export `cartSyncRequestSchema` (`{ items: z.array(cartSyncItemSchema).max(50) }.strict()`).
+>    - Export `FREE_SHIPPING_THRESHOLD_PAISA = 250000` (৳2,500).
+>    - Export `computeSellerFreeShippingProgress(subtotalPaisa: number)` returning `{ remainingPaisa, percent, qualified }`.
+>
+> 2. Create API route app/src/app/api/cart/sync/route.ts:
+>    - `GET`: auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, reads caller cart via `asUser(userId, role)` (`carts` + `cartItems` joined with `productVariants`, `products`, `inventory`, `sellers`), returns `{ items: Array<{ variantId, productId, slug, titleEn, titleBn, variantLabelEn, variantLabelBn, sellerId, sellerNameEn, sellerNameBn, unitPricePaisa, quantity, available }> }` (never leaking private columns).
+>    - `POST`: `assertSameOriginJson`, auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, Zod-validates `cartSyncRequestSchema`. Inside `asUser(userId, role)` tx: get-or-create user cart, merge/upsert incoming items clamped to available stock (`Math.max(0, onHand - reserved)` — skip 0-stock items), return the merged cart items in the exact same shape as `GET` plus `{ clampedCount }`.
+>    - Use `Cache-Control: no-store`, strict TypeScript, zero `any`.
+>
+> 3. Wire into `app/src/components/BagContext.tsx` and `app/src/components/BagDrawer.tsx`:
+>    - Inspect `BagContext.tsx` and `BagDrawer.tsx` first; keep guest localStorage cart working seamlessly!
+>    - In `BagDrawer.tsx`, show a clean token-styled per-seller **৳2,500 free-shipping progress bar** (using `computeSellerFreeShippingProgress` and `formatPaisaToBdt`, CSS tokens only, zero raw hex colors, bilingual EN/BN text via `messages/{en,bn}.json` or matching existing BagDrawer localization).
+>    - Optionally provide a `syncWithServer()` helper on `BagContext` that calls `POST /api/cart/sync` safely (ignoring 401 when guest).
+>
+> 4. Add unit tests in `app/src/lib/__tests__/cart-sync-schema.test.ts` covering `cartSyncRequestSchema` bounds/strict mode and `computeSellerFreeShippingProgress` (0, partial, exact ৳2,500, over ৳2,500).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p2-cart-sync`. Do NOT create tmp files in the repo.
+
+**Outcome:** Built `P2-05`/`P3-11` on `feat/p2-cart-sync`: pure `app/src/lib/cart-sync-schema.ts` (strict Zod schemas + `FREE_SHIPPING_THRESHOLD_PAISA` + `computeSellerFreeShippingProgress`), RLS-scoped `GET`/`POST /api/cart/sync` (auth, same-origin, rate-limited, stock-clamped merge, `Cache-Control: no-store`), `BagContext.syncWithServer()` + optional `variantId` plumbing, token-only bilingual per-seller ৳2,500 free-shipping progress bar in `BagDrawer` (4 new `bag.freeShipping*` message keys). 15 new tests; `lint`/`typecheck`/`check:no-hex`/`test:run` (149 passed) all green. Trackers updated; committed with `[push]` — clean-session merge gates still pending.

@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Minus, Plus, Trash2, Truck, X } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { DEMO_BD_DISTRICTS } from "@/lib/bd-delivery";
 import {
-  BD_FREE_SHIPPING_THRESHOLD_PAISA,
-  estimateBdShippingPaisa,
-  formatPaisaToBdt,
-} from "@/lib/format";
+  computeSellerFreeShippingProgress,
+  FREE_SHIPPING_THRESHOLD_PAISA,
+  type SellerFreeShippingProgress,
+} from "@/lib/cart-sync-schema";
+import { estimateBdShippingPaisa, formatPaisaToBdt } from "@/lib/format";
 import { useBag, type BagItem } from "./BagContext";
 
 export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
@@ -26,6 +27,7 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
     setDeliveryIdx,
     updateBagQty,
     removeFromBag,
+    syncWithServer,
   } = useBag();
 
   useEffect(() => {
@@ -36,6 +38,16 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [bagOpen, setBagOpen]);
+
+  // P3-11: push the local bag to `/api/cart/sync` once per drawer open (no-op for guests/static demo items)
+  const lastSyncedOpenRef = useRef(false);
+  useEffect(() => {
+    if (bagOpen === lastSyncedOpenRef.current) return;
+    lastSyncedOpenRef.current = bagOpen;
+    if (!bagOpen) return;
+    if (!bag.some((item) => typeof item.variantId === "string")) return;
+    void syncWithServer();
+  }, [bagOpen, bag, syncWithServer]);
 
   const activeDelivery = DEMO_BD_DISTRICTS[deliveryIdx] ?? DEMO_BD_DISTRICTS[0]!;
   
@@ -53,7 +65,15 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
   }, [bag]);
 
   const sellerShippingInfo = useMemo(() => {
-    const info = new Map<string, { subtotal: number; shipping: number; freeRemaining: number }>();
+    const info = new Map<
+      string,
+      {
+        sellerName: string;
+        subtotal: number;
+        shipping: number;
+        progress: SellerFreeShippingProgress;
+      }
+    >();
     itemsBySeller.forEach((items, sellerSlug) => {
       const subtotal = items.reduce((sum, item) => sum + item.unitPricePaisa * item.qty, 0);
       const deliveryEst = estimateBdShippingPaisa(
@@ -61,9 +81,14 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
         activeDelivery.district,
         activeDelivery.upazila
       );
-      const shipping = subtotal >= BD_FREE_SHIPPING_THRESHOLD_PAISA ? 0 : deliveryEst.feePaisa;
-      const freeRemaining = Math.max(0, BD_FREE_SHIPPING_THRESHOLD_PAISA - subtotal);
-      info.set(sellerSlug, { subtotal, shipping, freeRemaining });
+      const shipping =
+        subtotal >= FREE_SHIPPING_THRESHOLD_PAISA ? 0 : deliveryEst.feePaisa;
+      info.set(sellerSlug, {
+        sellerName: items[0]?.sellerName ?? sellerSlug,
+        subtotal,
+        shipping,
+        progress: computeSellerFreeShippingProgress(subtotal),
+      });
     });
     return info;
   }, [itemsBySeller, activeDelivery]);
@@ -133,30 +158,49 @@ export function BagDrawer({ locale }: { locale: "en" | "bn" }) {
 
         {bag.length > 0 && (
           <div className="border-b border-border bg-surface-warm/70 px-5 py-3 text-xs">
+            <p className="mb-2.5 flex items-center gap-1.5 font-medium text-ink">
+              <Truck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              {tBag("freeShippingHeading", {
+                amount: formatPaisaToBdt(FREE_SHIPPING_THRESHOLD_PAISA, locale),
+              })}
+            </p>
             {Array.from(sellerShippingInfo.entries()).map(([sellerSlug, info]) => (
               <div key={sellerSlug} className="mb-3 last:mb-0">
-                {info.freeRemaining === 0 ? (
-                  <p className="font-medium text-success">
-                    {locale === "bn"
-                      ? `ফ্রি ডেলিভারি unlocked (${sellerSlug})`
-                      : `Free delivery unlocked (${sellerSlug})`}
+                <div className="flex items-baseline justify-between gap-2">
+                  <p
+                    className={
+                      info.progress.qualified
+                        ? "font-medium text-success"
+                        : "text-ink-muted"
+                    }
+                  >
+                    {info.progress.qualified
+                      ? tBag("freeShippingUnlocked", { seller: info.sellerName })
+                      : tBag("freeShippingRemaining", {
+                          amount: formatPaisaToBdt(
+                            info.progress.remainingPaisa,
+                            locale
+                          ),
+                          seller: info.sellerName,
+                        })}
                   </p>
-                ) : (
-                  <p className="text-ink-muted">
-                    {locale === "bn"
-                      ? `${formatPaisaToBdt(info.freeRemaining, "bn")} যোগ করলে ফ্রি ডেলিভারি (${sellerSlug})`
-                      : `Add ${formatPaisaToBdt(info.freeRemaining, "en")} more for free delivery (${sellerSlug})`}
-                  </p>
-                )}
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-border">
+                  <span className="tabular-price shrink-0 text-[11px] text-ink-muted">
+                    {formatPaisaToBdt(info.subtotal, locale)}
+                  </span>
+                </div>
+                <div
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={info.progress.percent}
+                  aria-label={tBag("freeShippingProgressLabel", {
+                    seller: info.sellerName,
+                  })}
+                  className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-border"
+                >
                   <div
                     className="haat-progress h-full rounded-full bg-success"
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.round((info.subtotal / BD_FREE_SHIPPING_THRESHOLD_PAISA) * 100)
-                      )}%`,
-                    }}
+                    style={{ width: `${info.progress.percent}%` }}
                   />
                 </div>
               </div>

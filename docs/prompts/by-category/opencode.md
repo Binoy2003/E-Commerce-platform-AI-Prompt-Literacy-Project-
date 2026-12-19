@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 18
-- **Human prompts (`P-NNN`):** 5
+- **Entries in this file:** 19
+- **Human prompts (`P-NNN`):** 6
 - **Delegated prompts (`SA-NNN`):** 13
-- **Entry IDs:** P-109 – P-117 (human) · SA-128 – SA-242 (delegated)
-- **Share of all prompts:** 18 / 365
-- **Generated:** 2026-12-19 09:24 (+06:00)
+- **Entry IDs:** P-109 – P-120 (human) · SA-128 – SA-242 (delegated)
+- **Share of all prompts:** 19 / 367
+- **Generated:** 2026-12-19 09:42 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 18** — 5 human (`P-NNN`) + 13 delegated (`SA-NNN`)
+**Total entries: 19** — 6 human (`P-NNN`) + 13 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 5 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 6 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 13 |
 
 ### Counts by model
@@ -30,7 +30,7 @@
 | Model | Entries |
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
-| `mimo-v2.6-flash-free` | 4 |
+| `mimo-v2.6-flash-free` | 5 |
 | `opencode/mimo-v2.6-flash-free` | 3 |
 | `deepseek-v4.1-flash-free` | 1 |
 
@@ -38,20 +38,20 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 18 |
+| `OpenCode` | 19 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 13 |
-| `OpenCode` | 5 |
+| `OpenCode` | 6 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 17 |
+| `Default` | 18 |
 | `High` | 1 |
 
 ### Counts by status
@@ -59,10 +59,10 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 11 |
-| `logged (human prompt)` | 5 |
+| `logged (human prompt)` | 6 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 2 |
 
-## Human Prompts (`P-NNN`) — 5
+## Human Prompts (`P-NNN`) — 6
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -208,6 +208,38 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
 
 **Outcome:** Applied all 3 surgical fixes on `feat/p2-search-suggest` in [`app/src/lib/search-normalize.ts`](../../app/src/lib/search-normalize.ts) (P1-1: `uniqueTokens = Array.from(new Set(tokens)).slice(0, 8)` for `tokens`/`variants`, `phrase` keeps original order), [`app/src/modules/catalog/queries.ts`](../../app/src/modules/catalog/queries.ts) (P1-2: first-position hero wins, static index only under `SKIP_ENV_VALIDATION === "1"`, DB errors rethrow → route 500 `no-store`), and [`app/src/lib/__tests__/search-normalize.test.ts`](../../app/src/lib/__tests__/search-normalize.test.ts) (regression test: `"jamdani ".repeat(10)` ≤500ms and <1.3x single-query time — verified failing pre-fix at 1.61x via `git stash`, passing post-fix). Gates: `pnpm lint` ✅, `pnpm typecheck` ✅, `pnpm check:no-hex` ✅, `pnpm test:run` ✅ (134 passed, 8 skipped).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-120`)
+
+### P-120 · 2026-12-19 09:25 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d73aa7deeffeVIWlMDviYZKg0w`
+
+**Prompt (verbatim):**
+
+> Implement P2-05 / P3-11 (DB-backed cart sync API /api/cart/sync + per-seller ৳2,500 free-shipping progress bar in BagDrawer) on branch feat/p2-cart-sync:
+>
+> 1. Create pure helper + Zod schema in app/src/lib/cart-sync-schema.ts:
+>    - Export `cartSyncItemSchema` (`{ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(50) }`).
+>    - Export `cartSyncRequestSchema` (`{ items: z.array(cartSyncItemSchema).max(50) }.strict()`).
+>    - Export `FREE_SHIPPING_THRESHOLD_PAISA = 250000` (৳2,500).
+>    - Export `computeSellerFreeShippingProgress(subtotalPaisa: number)` returning `{ remainingPaisa, percent, qualified }`.
+>
+> 2. Create API route app/src/app/api/cart/sync/route.ts:
+>    - `GET`: auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, reads caller cart via `asUser(userId, role)` (`carts` + `cartItems` joined with `productVariants`, `products`, `inventory`, `sellers`), returns `{ items: Array<{ variantId, productId, slug, titleEn, titleBn, variantLabelEn, variantLabelBn, sellerId, sellerNameEn, sellerNameBn, unitPricePaisa, quantity, available }> }` (never leaking private columns).
+>    - `POST`: `assertSameOriginJson`, auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, Zod-validates `cartSyncRequestSchema`. Inside `asUser(userId, role)` tx: get-or-create user cart, merge/upsert incoming items clamped to available stock (`Math.max(0, onHand - reserved)` — skip 0-stock items), return the merged cart items in the exact same shape as `GET` plus `{ clampedCount }`.
+>    - Use `Cache-Control: no-store`, strict TypeScript, zero `any`.
+>
+> 3. Wire into `app/src/components/BagContext.tsx` and `app/src/components/BagDrawer.tsx`:
+>    - Inspect `BagContext.tsx` and `BagDrawer.tsx` first; keep guest localStorage cart working seamlessly!
+>    - In `BagDrawer.tsx`, show a clean token-styled per-seller **৳2,500 free-shipping progress bar** (using `computeSellerFreeShippingProgress` and `formatPaisaToBdt`, CSS tokens only, zero raw hex colors, bilingual EN/BN text via `messages/{en,bn}.json` or matching existing BagDrawer localization).
+>    - Optionally provide a `syncWithServer()` helper on `BagContext` that calls `POST /api/cart/sync` safely (ignoring 401 when guest).
+>
+> 4. Add unit tests in `app/src/lib/__tests__/cart-sync-schema.test.ts` covering `cartSyncRequestSchema` bounds/strict mode and `computeSellerFreeShippingProgress` (0, partial, exact ৳2,500, over ৳2,500).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p2-cart-sync`. Do NOT create tmp files in the repo.
+
+**Outcome:** Built `P2-05`/`P3-11` on `feat/p2-cart-sync`: pure `app/src/lib/cart-sync-schema.ts` (strict Zod schemas + `FREE_SHIPPING_THRESHOLD_PAISA` + `computeSellerFreeShippingProgress`), RLS-scoped `GET`/`POST /api/cart/sync` (auth, same-origin, rate-limited, stock-clamped merge, `Cache-Control: no-store`), `BagContext.syncWithServer()` + optional `variantId` plumbing, token-only bilingual per-seller ৳2,500 free-shipping progress bar in `BagDrawer` (4 new `bag.freeShipping*` message keys). 15 new tests; `lint`/`typecheck`/`check:no-hex`/`test:run` (149 passed) all green. Trackers updated; committed with `[push]` — clean-session merge gates still pending.
 
 ## Delegated Prompts (`SA-NNN`) — 13
 

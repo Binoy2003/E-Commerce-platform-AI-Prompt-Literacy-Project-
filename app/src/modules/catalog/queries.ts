@@ -76,6 +76,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
 
       const vars = await tx
         .select({
+          variantId: productVariants.id,
           productId: productVariants.productId,
           sku: productVariants.sku,
           labelEn: productVariants.labelEn,
@@ -100,6 +101,7 @@ export async function getFeaturedStorefrontProducts(): Promise<{
         const mappedVariants =
           pVars.length > 0
             ? pVars.map((v) => ({
+                variantId: v.variantId,
                 sku: v.sku,
                 labelEn: v.labelEn,
                 labelBn: v.labelBn,
@@ -228,6 +230,7 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
 
       const vars = await tx
         .select({
+          variantId: productVariants.id,
           sku: productVariants.sku,
           labelEn: productVariants.labelEn,
           labelBn: productVariants.labelBn,
@@ -247,6 +250,7 @@ export async function getStorefrontProductBySlug(slug: string): Promise<{
       const mappedVariants =
         vars.length > 0
           ? vars.map((v) => ({
+              variantId: v.variantId,
               sku: v.sku,
               labelEn: v.labelEn,
               labelBn: v.labelBn,

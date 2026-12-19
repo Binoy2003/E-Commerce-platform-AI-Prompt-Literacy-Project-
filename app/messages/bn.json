@@ -207,7 +207,11 @@
     "total": "সর্বমোট (কোনো গোপন চার্জ নেই)",
     "noSurpriseFees": "চেকআউটে কোনো বাড়তি চার্জ নেই — সিওডি, বিকাশ, নগদ ও কার্ড গ্রহণযোগ্য।",
     "checkoutBtn": "চেকআউটে যান",
-    "remove": "সরান"
+    "remove": "সরান",
+    "freeShippingHeading": "প্রতি সেলারের জন্য {amount} টাকার অর্ডারে ফ্রি ডেলিভারি",
+    "freeShippingRemaining": "{seller} থেকে আরও {amount} যোগ করলে ফ্রি ডেলিভারি",
+    "freeShippingUnlocked": "ফ্রি ডেলিভারি আনলক হয়েছে — {seller}",
+    "freeShippingProgressLabel": "{seller} এর ফ্রি ডেলিভারি অগ্রগতি"
   },
   "account": {
     "title": "অ্যাকাউন্ট ও বাংলাদেশের ঠিকানা",
