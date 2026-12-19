@@ -19,7 +19,7 @@ export default async function VendorStaffPage({
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
 
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  assertSafeRuntimeMode();
   const session = await auth();
   const role = isHaatRole(session?.user?.role) ? session.user.role : null;
   const allowed =
@@ -46,7 +46,6 @@ export default async function VendorStaffPage({
       <RoleRestricted
         locale={safeLocale}
         allowedRoles={PANEL_ACCESS.vendor_staff}
-        isIsolatedDemo={isIsolatedDemo}
       />
       <Footer locale={safeLocale} />
     </>

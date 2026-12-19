@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { assertSafeRuntimeMode } from "@/lib/demo-guard";
+import { auth } from "@/lib/auth";
+import { isHaatRole } from "@/lib/rbac";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RoleLoginView } from "@/components/RoleLoginView";
 import { Footer } from "@/components/Footer";
@@ -29,11 +30,12 @@ export default async function AdvertiserLoginPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  const session = await auth();
+  const role = isHaatRole(session?.user?.role) ? session.user.role : null;
 
   return (
     <>
-      <SiteHeader locale={safeLocale} active="account" />
+      <SiteHeader locale={safeLocale} userRole={role} active="login" />
       <RoleLoginView
         locale={safeLocale}
         roleKey="advertiser"
@@ -42,8 +44,6 @@ export default async function AdvertiserLoginPage({
         subtitleEn="Launch CPC Sponsored Listings across Homepage Hero, Shop Top, Search Sponsored, and Product Page placements from the Haat Ad Market portal."
         subtitleBn="হাট অ্যাড মার্কেট পোর্টাল থেকে হোমপেজ হিরো, শপ টপ, সার্চ স্পনসরড ও প্রোডাক্ট পেজ প্লেসমেন্টে সিপিসি স্পনসরড লিস্টিং চালু করুন।"
         redirectTo={`/${safeLocale}/ads`}
-        demoEmail="karim@haat.demo"
-        isIsolatedDemo={isIsolatedDemo}
       />
       <Footer locale={safeLocale} />
     </>

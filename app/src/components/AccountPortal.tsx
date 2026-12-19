@@ -4,18 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { signIn, signOut } from "next-auth/react";
-import { MapPin, PackagePlus, ShieldCheck, Trash2, UserCheck } from "lucide-react";
+import { MapPin, PackagePlus, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import {
   getDivisions,
   getDistrictsByDivision,
   getUpazilasByDistrict,
 } from "@/lib/bd-geo";
-import {
-  DEMO_PERSONAS,
-  getPanelRouteForRole,
-  isHaatRole,
-} from "@/lib/rbac";
+import { getPanelRouteForRole, isHaatRole } from "@/lib/rbac";
 import { SiteHeader } from "./SiteHeader";
 
 interface AddressRecord {
@@ -35,11 +31,9 @@ interface AddressRecord {
 export function AccountPortal({
   locale,
   user,
-  isIsolatedDemo,
 }: {
   locale: "en" | "bn";
   user: { id: string; email?: string | null; name?: string | null; role: string } | null;
-  isIsolatedDemo: boolean;
 }) {
   const t = useTranslations("account");
   const tRoles = useTranslations("roles");
@@ -146,31 +140,6 @@ export function AccountPortal({
     }
   }
 
-  async function handleDemoPersona(personaEmail: string) {
-    if (busy) return;
-    setBusy(true);
-    setErrorMsg(null);
-    try {
-      const result = await signIn("demo-persona", {
-        email: personaEmail,
-        redirect: false,
-      });
-      if (result?.error) {
-        setErrorMsg(
-          locale === "bn"
-            ? "ডেমো প্রোফাইল চালু করতে সিড করা PostgreSQL প্রয়োজন।"
-            : "Demo persona sign-in requires PostgreSQL seeded in isolated demo mode."
-        );
-        return;
-      }
-      window.location.reload();
-    } catch {
-      setErrorMsg("Demo persona sign-in failed.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function handleAddAddress(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
@@ -260,57 +229,8 @@ export function AccountPortal({
           </div>
         )}
 
-        {isIsolatedDemo && (
-          <section className="haat-anim-fade-up mt-8 rounded-2xl border border-border bg-surface-warm/80 p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
-              <ShieldCheck className="h-4 w-4" />
-              {t("demoSwitchTitle")}
-            </div>
-            <p className="mt-1.5 text-xs text-ink-muted">{t("demoSwitchHint")}</p>
-            <div className="haat-stagger mt-4 grid gap-3 sm:grid-cols-2">
-              {DEMO_PERSONAS.map((persona) => {
-                const isCurrent =
-                  Boolean(user?.email) &&
-                  user?.email?.toLowerCase() === persona.email.toLowerCase();
-                return (
-                  <div
-                    key={persona.email}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3.5"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-ink">
-                        {locale === "bn" ? persona.nameBn : persona.nameEn}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-ink-muted">
-                        {tRoles(persona.role)} · {persona.email}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => handleDemoPersona(persona.email)}
-                        className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-bg px-3 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm disabled:opacity-50"
-                      >
-                        <UserCheck className="h-3.5 w-3.5 text-primary" />
-                        {isCurrent ? t("activePersona") : t("switchPersona")}
-                      </button>
-                      <Link
-                        href={persona.panelRoute}
-                        className="haat-press inline-flex min-h-[44px] items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-fg hover:bg-primary-hover"
-                      >
-                        {t("openPanel")}
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
         {!user ? (
-          <section className="mt-8 max-w-md rounded-2xl border border-border bg-surface p-6 haat-card-shadow">
+          <section className="haat-card-elevated mt-8 max-w-md rounded-2xl p-6">
             <div className="flex gap-2 border-b border-border pb-4">
               <button
                 type="button"
@@ -408,7 +328,7 @@ export function AccountPortal({
           </section>
         ) : (
           <div className="mt-8 grid gap-8 lg:grid-cols-12">
-            <section className="haat-card-shadow rounded-2xl border border-border bg-surface p-6 lg:col-span-5">
+            <section className="haat-card-elevated rounded-2xl p-6 lg:col-span-5">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-success font-semibold">
@@ -495,7 +415,7 @@ export function AccountPortal({
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-border bg-surface p-6 lg:col-span-7">
+            <section className="haat-card-elevated rounded-2xl p-6 lg:col-span-7">
               <h2 className="font-display text-xl font-medium text-ink">
                 {t("addAddress")}
               </h2>

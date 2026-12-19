@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
-import { isHaatRole } from "@/lib/rbac";
+import { isHaatRole, type HaatRole } from "@/lib/rbac";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AdsManagerClient } from "@/components/AdsManagerClient";
 import { Footer } from "@/components/Footer";
+import { RoleRestricted } from "@/components/panels/RoleRestricted";
+
+const ADS_ALLOWED_ROLES: readonly HaatRole[] = ["seller", "manager", "admin"];
 
 export const dynamic = "force-dynamic";
 
@@ -37,11 +40,19 @@ export default async function AdsMarketPage({
 
   const session = await auth();
   const role = isHaatRole(session?.user?.role) ? session.user.role : null;
+  const allowed =
+    Boolean(session?.user?.id) &&
+    role !== null &&
+    ADS_ALLOWED_ROLES.includes(role);
 
   return (
     <>
       <SiteHeader locale={safeLocale} userRole={role} active="panel" />
-      <AdsManagerClient locale={safeLocale} />
+      {allowed ? (
+        <AdsManagerClient locale={safeLocale} />
+      ) : (
+        <RoleRestricted locale={safeLocale} allowedRoles={ADS_ALLOWED_ROLES} />
+      )}
       <Footer locale={safeLocale} />
     </>
   );

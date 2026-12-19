@@ -19,7 +19,7 @@ export default async function SellerPanelPage({
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
 
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  assertSafeRuntimeMode();
   const session = await auth();
   const role = isHaatRole(session?.user?.role) ? session.user.role : null;
   const allowed = Boolean(session?.user?.id) && canAccessPanel(role, "seller");
@@ -47,7 +47,6 @@ export default async function SellerPanelPage({
         <RoleRestricted
           locale={safeLocale}
           allowedRoles={PANEL_ACCESS.seller}
-          isIsolatedDemo={isIsolatedDemo}
         />
       )}
       <Footer locale={safeLocale} />

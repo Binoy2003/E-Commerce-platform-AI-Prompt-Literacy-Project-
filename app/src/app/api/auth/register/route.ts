@@ -26,8 +26,18 @@ const STANDARD_ACCEPTED_PAYLOAD = {
   status: 202,
 } as const;
 
+function standardAcceptedResponse(emailVerified: boolean) {
+  return NextResponse.json(
+    emailVerified
+      ? { ...STANDARD_ACCEPTED_PAYLOAD, emailVerified: true }
+      : STANDARD_ACCEPTED_PAYLOAD,
+    { status: 202 }
+  );
+}
+
 export async function POST(request: Request) {
   const isIsolatedDemo = assertSafeRuntimeMode();
+  const autoVerifyEmail = isIsolatedDemo || !process.env.RESEND_API_KEY;
 
   const originErr = assertSameOriginJson(request);
   if (originErr) {
@@ -100,7 +110,7 @@ export async function POST(request: Request) {
     if (existing) {
       if (!isIsolatedDemo) {
         await bcrypt.hash(parsed.data.password, 12);
-        return NextResponse.json(STANDARD_ACCEPTED_PAYLOAD, { status: 202 });
+        return standardAcceptedResponse(autoVerifyEmail);
       }
       return NextResponse.json(
         {
@@ -120,7 +130,7 @@ export async function POST(request: Request) {
         .values({
           email,
           passwordHash,
-          emailVerifiedAt: isIsolatedDemo ? new Date() : null,
+          emailVerifiedAt: autoVerifyEmail ? new Date() : null,
         })
         .returning({ id: users.id, email: users.email });
 
@@ -148,7 +158,7 @@ export async function POST(request: Request) {
     });
 
     if (!isIsolatedDemo) {
-      return NextResponse.json(STANDARD_ACCEPTED_PAYLOAD, { status: 202 });
+      return standardAcceptedResponse(autoVerifyEmail);
     }
 
     return NextResponse.json(
@@ -164,7 +174,7 @@ export async function POST(request: Request) {
     const code = (err as { code?: string } | null)?.code;
     if (code === "23505") {
       if (!isIsolatedDemo) {
-        return NextResponse.json(STANDARD_ACCEPTED_PAYLOAD, { status: 202 });
+        return standardAcceptedResponse(autoVerifyEmail);
       }
       return NextResponse.json(
         {

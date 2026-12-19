@@ -81,6 +81,7 @@
     "sell": "Sell",
     "developers": "Developers",
     "login": "Login",
+    "dashboard": "Dashboard",
     "rolePanel": "Role Panel"
   },
   "hero": {
@@ -393,7 +394,8 @@
   "panels": {
     "badge": "Role Panel",
     "restrictedTitle": "This panel needs a different role",
-    "restrictedBody": "Sign in with an authorized role to open this workspace. In isolated demo mode you can switch personas in one click.",
+    "restrictedBody": "Sign in with an authorized role to open this workspace.",
+    "signInAs": "Sign in as {role}",
     "switchTo": "Switch to {role}",
     "switching": "Switching…",
     "goAccount": "Open Account & Personas",

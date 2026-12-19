@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { assertSafeRuntimeMode } from "@/lib/demo-guard";
+import { auth } from "@/lib/auth";
+import { isHaatRole } from "@/lib/rbac";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RoleLoginView } from "@/components/RoleLoginView";
 import { Footer } from "@/components/Footer";
@@ -26,11 +27,12 @@ export default async function VendorStaffLoginPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  const session = await auth();
+  const role = isHaatRole(session?.user?.role) ? session.user.role : null;
 
   return (
     <>
-      <SiteHeader locale={safeLocale} active="account" />
+      <SiteHeader locale={safeLocale} userRole={role} active="login" />
       <RoleLoginView
         locale={safeLocale}
         roleKey="vendor_staff"
@@ -39,8 +41,6 @@ export default async function VendorStaffLoginPage({
         subtitleEn="Sign in to update inventory for your assigned seller workshop with scoped access."
         subtitleBn="নির্ধারিত বিক্রেতা কর্মশালার ইনভেন্টরি হালনাগাদ করতে সীমিত অ্যাক্সেসসহ সাইন ইন করুন।"
         redirectTo={`/${safeLocale}/vendor-staff`}
-        demoEmail="rafiq@haat.demo"
-        isIsolatedDemo={isIsolatedDemo}
       />
       <Footer locale={safeLocale} />
     </>

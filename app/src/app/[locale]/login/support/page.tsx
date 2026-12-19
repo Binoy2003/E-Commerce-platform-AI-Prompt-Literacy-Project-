@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { assertSafeRuntimeMode } from "@/lib/demo-guard";
+import { auth } from "@/lib/auth";
+import { isHaatRole } from "@/lib/rbac";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RoleLoginView } from "@/components/RoleLoginView";
 import { Footer } from "@/components/Footer";
@@ -26,11 +27,12 @@ export default async function SupportLoginPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  const session = await auth();
+  const role = isHaatRole(session?.user?.role) ? session.user.role : null;
 
   return (
     <>
-      <SiteHeader locale={safeLocale} active="account" />
+      <SiteHeader locale={safeLocale} userRole={role} active="login" />
       <RoleLoginView
         locale={safeLocale}
         roleKey="support"
@@ -39,8 +41,6 @@ export default async function SupportLoginPage({
         subtitleEn="Access customer conversations and order assistance tools for the Haat support desk."
         subtitleBn="হাট সাপোর্ট ডেস্কের গ্রাহক কথোপকথন এবং অর্ডার সহায়তা টুলস ব্যবহার করুন।"
         redirectTo={`/${safeLocale}/support`}
-        demoEmail="tariq@haat.demo"
-        isIsolatedDemo={isIsolatedDemo}
       />
       <Footer locale={safeLocale} />
     </>

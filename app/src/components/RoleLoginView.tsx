@@ -49,8 +49,6 @@ export function RoleLoginView({
   subtitleEn,
   subtitleBn,
   redirectTo,
-  demoEmail,
-  isIsolatedDemo,
 }: {
   locale: "en" | "bn";
   roleKey: RoleLoginRoleKey;
@@ -59,8 +57,6 @@ export function RoleLoginView({
   subtitleEn: string;
   subtitleBn: string;
   redirectTo: string;
-  demoEmail: string | null;
-  isIsolatedDemo: boolean;
 }) {
   const router = useRouter();
   const t = useTranslations("account");
@@ -74,7 +70,6 @@ export function RoleLoginView({
   const title = locale === "bn" ? titleBn : titleEn;
   const subtitle = locale === "bn" ? subtitleBn : subtitleEn;
   const roleLabel = tRoles(roleKey);
-  const showDemoHelper = isIsolatedDemo && Boolean(demoEmail);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -111,16 +106,6 @@ export function RoleLoginView({
     }
   }
 
-  function fillDemoEmail() {
-    if (!demoEmail) return;
-    setEmail(demoEmail);
-    setErrorMsg(null);
-    const passwordInput = document.getElementById("role-login-password");
-    if (passwordInput instanceof HTMLInputElement) {
-      passwordInput.focus();
-    }
-  }
-
   return (
     <main className="relative min-h-screen overflow-hidden bg-bg px-4 py-10 text-ink sm:px-6 sm:py-14">
       <div
@@ -133,7 +118,7 @@ export function RoleLoginView({
       />
 
       <div className="relative mx-auto w-full max-w-xl">
-        <section className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lg">
+        <section className="haat-card-elevated overflow-hidden rounded-2xl">
           <header className="relative border-b border-border bg-primary px-6 pb-7 pt-8 text-primary-fg sm:px-8">
             <div
               aria-hidden="true"
@@ -226,37 +211,12 @@ export function RoleLoginView({
                 )}
               </button>
             </form>
-
-            {showDemoHelper && demoEmail && (
-              <div className="mt-6 rounded-xl border border-border bg-surface-warm/70 p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
-                  {locale === "bn" ? "ডেমো অ্যাকাউন্ট" : "Demo Account"}
-                </p>
-                <p className="mt-1.5 break-all text-xs text-ink-muted">
-                  {locale === "bn"
-                    ? "আইসোলেটেড ডেমো মোডে এই ভূমিকার সিড করা অ্যাকাউন্ট ব্যবহার করুন:"
-                    : "Use the seeded isolated-demo account for this role:"}
-                </p>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-3 py-2.5">
-                  <code className="break-all text-xs font-medium text-ink">
-                    {demoEmail}
-                  </code>
-                  <button
-                    type="button"
-                    onClick={fillDemoEmail}
-                    className="haat-press inline-flex min-h-[40px] items-center rounded-md border border-border bg-bg px-3 text-xs font-semibold text-primary hover:border-primary hover:bg-surface-warm"
-                  >
-                    {locale === "bn" ? "ডেমো ইমেইল বসান" : "Fill demo email"}
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
         <section
           aria-labelledby="other-role-portals"
-          className="mt-6 rounded-2xl border border-border bg-surface/85 p-5 shadow-sm backdrop-blur-sm sm:p-6"
+          className="haat-card-elevated mt-6 rounded-2xl p-5 sm:p-6"
         >
           <div className="flex items-end justify-between gap-3 border-b border-border pb-3">
             <div>

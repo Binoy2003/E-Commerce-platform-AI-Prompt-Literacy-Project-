@@ -19,7 +19,7 @@ export default async function HomePage({
   setRequestLocale(locale);
   const safeLocale = locale === "bn" ? "bn" : "en";
 
-  const isIsolatedDemo = assertSafeRuntimeMode();
+  assertSafeRuntimeMode();
   const session = await auth();
   const [{ products, source }, { categories }] = await Promise.all([
     getFeaturedStorefrontProducts(),
@@ -33,7 +33,6 @@ export default async function HomePage({
         products={products}
         categories={categories}
         catalogSource={source}
-        isIsolatedDemo={isIsolatedDemo}
         userRole={session?.user?.role ?? null}
       />
       <Footer locale={safeLocale} />
