@@ -1,6 +1,8 @@
 import { EXPANDED_DEMO_PRODUCTS } from "./demo-catalog-expanded";
 
 export interface DemoVariant {
+  /** DB `product_variants.id` when the product was loaded from Postgres (absent in the static demo set). */
+  variantId?: string;
   sku: string;
   labelEn: string;
   labelBn: string;

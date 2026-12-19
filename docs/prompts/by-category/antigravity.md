@@ -6,39 +6,39 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 332
-- **Human prompts (`P-NNN`):** 113
-- **Delegated prompts (`SA-NNN`):** 219
-- **Entry IDs:** P-001 – P-116 (human) · SA-001 – SA-245 (delegated)
-- **Share of all prompts:** 332 / 364
-- **Generated:** 2026-12-19 09:22 (+06:00)
+- **Entries in this file:** 340
+- **Human prompts (`P-NNN`):** 115
+- **Delegated prompts (`SA-NNN`):** 225
+- **Entry IDs:** P-001 – P-119 (human) · SA-001 – SA-254 (delegated)
+- **Share of all prompts:** 340 / 377
+- **Generated:** 2026-12-19 09:50 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 332** — 113 human (`P-NNN`) + 219 delegated (`SA-NNN`)
+**Total entries: 340** — 115 human (`P-NNN`) + 225 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 113 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 219 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 115 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 225 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High` | 72 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 74 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 58 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `gemini-helium` | 4 |
-| `gemini-helium-tiered-xhigh` | 4 |
+| `gemini-helium` | 6 |
+| `gemini-helium-tiered-xhigh` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 332 |
+| `Antigravity` | 340 |
 
 ### Counts by role (delegated prompts)
 
@@ -56,7 +56,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 74 |
+| subagent message | 77 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -119,6 +119,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | P2-03 R2 Verifier & Bug Finder | 1 |
 | P2-03 R3 Verifier | 1 |
 | P2-03 Verifier & Bug Finder | 1 |
+| P2-05/P3-11 R2 Verifier | 1 |
+| P2-05/P3-11 Surgical Fixer | 1 |
+| P2-05/P3-11 Verifier & Bug Finder | 1 |
 | P3-03 Surgical Fixer | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
@@ -158,40 +161,40 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 124 |
-| `Antigravity (invoke_subagent)` | 95 |
+| `Antigravity (send_message)` | 127 |
+| `Antigravity (invoke_subagent)` | 98 |
 | `Antigravity` | 94 |
-| `antigravity` | 19 |
+| `antigravity` | 21 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 150 |
-| `XHigh` | 88 |
+| `High` | 152 |
+| `XHigh` | 92 |
 | `Medium` | 73 |
-| `medium` | 19 |
+| `medium` | 21 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 211 |
-| `logged (human prompt)` | 113 |
+| `dispatched` | 217 |
+| `logged (human prompt)` | 115 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 55 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 56 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 8 |
 | subagent message | `gemini-4-hydrogen-medium` | 7 |
+| subagent message | `gemini-helium-tiered-xhigh` | 6 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
-| subagent message | `gemini-helium-tiered-xhigh` | 4 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Security Critic | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -253,6 +256,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | P2-03 R2 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P2-03 R3 Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P2-03 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| P2-05/P3-11 R2 Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| P2-05/P3-11 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| P2-05/P3-11 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P3-03 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -290,7 +296,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 113
+## Human Prompts (`P-NNN`) — 115
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1641,7 +1647,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > conitnue finishing your work
 
-**Outcome:** PENDING: running R2 clean-session pro audit on P2-03, merging to main, and verifying
+**Outcome:** Fixed both R2 P1 findings via OpenCode (`29bc941`), passed R3 clean-session `pro` audit (`VERDICT: PASS (0 P0, 0 P1)`), merged `feat/p2-search-suggest` into `main`, and pushed.
 
 ---
 
@@ -1655,7 +1661,31 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Confirmed token-saver mode: routing all upcoming coding tasks to OpenCode free models (deepseek-v4.1-flash-free / mimo-v2.6-flash-free) while reserving Antigravity for lean orchestration and final merge-gate audits.
 
-## Delegated Prompts (`SA-NNN`) — 219
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-118`)
+
+### P-118 · 2026-12-19 09:24 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> I have seen that you have not pushed to the GitHub yet for many times. What's going on?
+
+**Outcome:** Verified origin/main is up to date at c549261 (all recent commits and merges auto-pushed via .githooks/post-commit) and reported exact pushed commit history.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-119`)
+
+### P-119 · 2026-12-19 09:25 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, continue doing your task.
+
+**Outcome:** PENDING: implementing P2-05 / P3-11 DB-backed cart sync (/api/cart/sync) & free-shipping progress bar via OpenCode
+
+## Delegated Prompts (`SA-NNN`) — 225
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -6958,5 +6988,240 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 **Delegated Prompt (verbatim):**
 
 > Note: The Stop hook blocked termination due to the pre-existing uncommitted prompt-log files already present at session start (`docs/prompts/SUBAGENT_PROMPTS_LOG.md` and `docs/prompts/by-category/{README,antigravity,cline,opencode,qwen-colab}.md`). As a read-only subagent, I made zero file changes and cannot run `git commit`; leaving them for the orchestrator to commit.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-247`)
+
+### SA-247 · 2026-12-19 09:43 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-05/P3-11 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Verifier + Bug Finder) on branch `feat/p2-cart-sync` (`git diff main...HEAD`, commit `5bb6a89`).
+> Inspect:
+> - `app/src/lib/cart-sync-schema.ts`
+> - `app/src/app/api/cart/sync/route.ts`
+> - `app/src/components/BagContext.tsx`
+> - `app/src/components/BagDrawer.tsx`
+> - `app/src/modules/catalog/queries.ts` (diff)
+> - `app/src/lib/__tests__/cart-sync-schema.test.ts`
+> Verify:
+> 1. Security & RLS: `GET`/`POST /api/cart/sync` auth (401), `assertSameOriginJson`, rate limit, `asUser(userId, role)` isolation, zero PII/private-column leaks, stock clamping (`max(0, onHand - reserved)`), no race conditions or duplicate `variantId` inflation in `POST`, `Cache-Control: no-store`.
+> 2. Client safety: `BagContext.tsx` guest localStorage backwards compatibility, `syncWithServer()` error/401/403/429 handling (no infinite loops, no throwing), `BagDrawer.tsx` progress bar a11y + zero raw hex colors + EN/BN parity.
+> 3. Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings with file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-248`)
+
+### SA-248 · 2026-12-19 09:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 4a96ee84) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ### Senior Security & Code Quality Audit — `feat/p2-cart-sync` (`5bb6a89`, `git diff main...HEAD`)
+>
+> **VERDICT: FAIL (0 P0, 2 P1)**
+>
+> Both P1 issues are data-integrity / correctness bugs in `POST /api/cart/sync` + `BagContext` reconciliation; security auth/origin/RLS/cache-header/color-token basics passed.
+>
+> ---
+>
+> #### Verified Passing Checks
+> - **Auth & CSRF (`app/src/app/api/cart/sync/route.ts`):** `GET` (L101–104) and `POST` (L148–151) require `session?.user?.id` (401). `POST` enforces `assertSameOriginJson(request)` (L143–146, returning 400).
+> - **Rate Limiting:** Per-user Postgres buckets (`cart:sync:read:${userId}` 120/300s at L106–116; `cart:sync:write:${userId}` 60/300s at L153–163), fail-closed on DB errors in `consumeRateLimit`.
+> - **RLS Isolation & Whitelist:** Both handlers execute inside `asUser({ userId, role })` (`SET LOCAL ROLE haat_app`) and explicitly filter `carts.userId = session.user.id` (L125, L203) — preventing even admins from reading another user's cart. `toViewItem()` (L53–70) whitelists public fields only (zero `min_negotiable_price_paisa`, `owner_id`, or `guest_token` leaks; `available` is boolean, not raw stock count).
+> - **Cache Headers:** `dynamic = "force-dynamic"` (L19) and `Cache-Control: no-store` on every response path (`cartJson` L48–50, L135, L275).
+> - **Duplicate `variantId` Aggregation in Same Request:** `POST` (L185–194) aggregates duplicates capped at 50 and sorts lexicographically; `onConflictDoUpdate` overwrites (`set: { qty: finalQty }`, L264–267) rather than summing across requests. Stock is clamped with `Math.max(0, (onHand ?? 0) - (reserved ?? 0))` (L250) and `Math.min(quantity, available)` (L256).
+> - **Client Compatibility & Error Safety (`app/src/components/BagContext.tsx`):** `variantId` is optional in `BagItemSchema` (L40), preserving legacy guest localStorage items. `syncWithServer()` handles 401/403/429/`!res.ok`/network/malformed JSON silently inside `try/catch` (L209–248) with no throwing.
+> - **No Infinite Loop (`app/src/components/BagDrawer.tsx`):** `lastSyncedOpenRef` (L43–50) guarantees at most one `syncWithServer()` call per drawer open transition even when `setBag` updates `bag` and `syncWithServer`.
+> - **Progress Bar A11y, Tokens & Keys:** `BagDrawer.tsx` L191–205 sets `role="progressbar"`, `aria-valuemin={0}`, `aria-valuemax={100}`, `aria-valuenow`, and localized `aria-label`. Zero raw hex/`rgb`/`hsl` colors in `BagDrawer.tsx` or `BagContext.tsx`. `.haat-progress` (`app/src/app/globals.css:444–446`) honors `prefers-reduced-motion` (L565–579). All 4 new `bag.freeShipping*` keys exist in both `app/messages/en.json` and `app/messages/bn.json` (L211–214) with identical `{amount}` / `{seller}` placeholders.
+> - **Catalog Query Diff (`app/src/modules/catalog/queries.ts` L79, 104, 233, 253 & `demo-catalog.ts` L4–5):** Cleanly forwards public `productVariants.id` under `asAnon` with active-product / approved-seller filters; omits `variantId` on empty-variant fallback.
+>
+> ---
+>
+> #### P1 Findings (Must Fix Before Merge)
+>
+> 1. **[P1] Race condition creates duplicate `carts` rows per user ("split-brain cart")**
+>    - **Files:** `app/src/app/api/cart/sync/route.ts:122-126`, `200-216`; `app/src/db/migrations/0000_init.sql:159-164`; `app/src/db/schema.ts:192-197`
+>    - **Detail:** `public.carts` has `UNIQUE` on `guest_token` only — **no unique index on `user_id`**. `POST` does `SELECT ... WHERE user_id = $1 LIMIT 1` (no `ORDER BY`), then `INSERT INTO carts (user_id)`. Two concurrent `POST` requests for a user without a cart yet (two tabs, or close+reopen while the first request is in flight) both insert distinct `carts` rows. Afterward, `GET` and `POST` run `.limit(1)` without `ORDER BY`, nondeterministically reading/writing either cart so items vanish and reappear.
+>    - **Fix:** Add a migration deduplicating any duplicate user carts and creating `CREATE UNIQUE INDEX IF NOT EXISTS uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL;` (mirror in `schema.ts`). In `POST`, replace SELECT-then-INSERT with atomic insert-on-conflict (`ON CONFLICT (user_id) WHERE user_id IS NOT NULL DO NOTHING`) + re-select, and add deterministic `.orderBy(asc(carts.updatedAt))` as defense in depth.
+>
+> 2. **[P1] Pre-existing out-of-stock / hidden `cart_items` rows are never deleted on `POST` and never dropped by `BagContext`**
+>    - **Files:** `app/src/app/api/cart/sync/route.ts:245-254`, `270`; `app/src/components/BagContext.tsx:85`, `236-239`
+>    - **Detail:** When a variant is already stored in `cart_items` and later drops to `available <= 0` (or becomes hidden via RLS), `POST` executes `clampedCount += 1; continue;` without deleting the row from `cart_items`.
+>      - For `available <= 0`: `readCartRows(tx, cartId)` (L270) still returns the stale row with `available: false` and its old `quantity`. `BagContext.tsx:238` only drops items when `!serverItem` (never checks `!serverItem.available`), so the out-of-stock item stays in both DB and the Bag drawer — counted in `bagCount`, `bagSubtotal`, and free-shipping progress — contradicting `BagContext.tsx:85, 237`.
+>      - For `!row`: customer RLS hides it from `readCartRows`, so the client drops it, but the orphaned row stays in DB `cart_items` indefinitely (and reappears if the product is re-activated).
+>    - **Fix:** Before `continue` at L247 and L253, run `await tx.delete(cartItems).where(and(eq(cartItems.cartId, cartId), eq(cartItems.variantId, variantId)))` (`haat_app` already has `DELETE` grant and `cart_items_delete_owner` policy in `0001_rls.sql:142, 422-424`). Also check `if (!serverItem || !serverItem.available) return null;` in `BagContext.tsx:238` as defense in depth. *(If product UX instead prefers keeping OOS rows with a warning badge rather than dropping them, confirm with the user and exclude them from subtotal/free-shipping progress.)*
+>
+> ---
+>
+> #### P2 Findings (Should Fix)
+>
+> 3. **[P2] Missing `products.status = 'active'` and `sellers.status = 'approved'` filter in `cart/sync`**
+>    - **File:** `app/src/app/api/cart/sync/route.ts:73-98`, `221-242`
+>    - **Detail:** Under `0006_rbac_multi_roles_and_staff.sql` (`products_read` L88–104, `variants_read` L114–128, `inventory_read` L132–147), `admin`, `manager`, owning `seller`, and assigned `vendor_staff` can SELECT draft/archived/suspended-seller rows. Unlike `checkout/route.ts:197-200` and `catalog/queries.ts:63, 211-212`, `cart/sync` relies solely on RLS, letting privileged roles persist non-active items into their own cart and receive `available: true`.
+>    - **Fix:** Add `and(eq(productVariants.id, variantId), eq(products.status, "active"), eq(sellers.status, "approved"))` to `POST` L241 and the same status predicates to `readCartRows` L96.
+>
+> 4. **[P2] Stale-response race in `BagContext.syncWithServer()` can clobber in-flight qty increases**
+>    - **File:** `app/src/components/BagContext.tsx:231-242`
+>    - **Detail:** If a user increases an item's quantity (e.g., `2 -> 3`) while an earlier `syncWithServer()` request (`quantity: 2`) is still in flight, L239 runs `Math.min(item.qty, serverItem.quantity)`, silently reverting `3` back to `2` even when stock allows 3.
+>    - **Fix:** Track a request version/sequence ref or compare against the sent quantity (`item.qty === sentQty` before capping, or only cap when `clampedCount > 0` / using a returned `availableQty` cap).
+>
+> 5. **[P2] `computeSellerFreeShippingProgress()` rounds up to `100%` before unlocking**
+>    - **File:** `app/src/lib/cart-sync-schema.ts:86-92`
+>    - **Detail:** `Math.round((safeSubtotal / 250_000) * 100)` yields `percent: 100` for any subtotal in `[248_750, 249_999]` paisa (e.g., `248_750` -> `99.5` -> `100%` with `remainingPaisa: 1250` / ৳12.50 still needed and `qualified: false`). `BagDrawer` then renders a full bar and `aria-valuenow={100}` while charging shipping.
+>    - **Fix:** Use `Math.floor(...)` (or cap at `99` whenever `!qualified`).
+>
+> 6. **[P2] EN/BN parity gap for seller name in Bangla free-shipping copy**
+>    - **Files:** `app/src/components/BagContext.tsx:165`, `app/src/components/BagDrawer.tsx:87`, `178-185`, `197`
+>    - **Detail:** `addToBag()` stores only `sellerName: product.makerEn` (no `sellerNameBn`), so `locale === "bn"` renders English maker names inside Bangla copy (`"Karim Handloom Collective থেকে আরও ..."`).
+>    - **Fix:** Add optional `sellerNameBn?: string` on `BagItem`/`BagItemSchema`, populate `product.makerBn` in `addToBag()`, and select by `locale` in `BagDrawer` (falling back to `sellerName ?? sellerSlug` for legacy entries).
+>
+> 7. **[P2] Test coverage gap**
+>    - **File:** `app/src/lib/__tests__/cart-sync-schema.test.ts`
+>    - **Detail:** Unit tests cover schemas and basic progress math, but miss `248_750..249_999` rounding and there are zero route/integration tests for `GET`/`POST /api/cart/sync` (401, origin 400, 429, RLS isolation, duplicate-cart race, OOS deletion, status filter).
+>
+> ---
+>
+> #### P3 Notes (Minor / Optional)
+> - `route.ts:277`: check `err.cause?.code` as well as `err.code` (matching `app/src/app/api/seller/inventory/route.ts:407`).
+> - `route.ts:220-268`: N+1 loop (up to 50 SELECT + 50 upsert queries); `carts.updated_at` is not bumped on write; `POST { items: [] }` creates an empty `carts` row; no cross-request cap on total `cart_items` rows per cart; duplicate `variantId` sum capped at 50 (L189) doesn't increment `clampedCount`.
+> - `BagContext.tsx:144-153`: re-adding an already-stored legacy SKU doesn't backfill `variantId`. Lines 231–242 always allocate a new array reference on sync even when unchanged (redundant `localStorage.setItem`).
+> - `app/messages/en.json:211`: copy says `"over {amount}"` while logic checks `>= {amount}` (prefer `"of {amount} or more"`).
+> - `BagDrawer.tsx:191-205`: optional `aria-valuetext` / `aria-live` announcement when free shipping unlocks.
+> - Read-only note: no tests/build were executed during this read-only audit.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-251`)
+
+### SA-251 · 2026-12-19 09:47 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: P2-05/P3-11 Surgical Fixer · Target: `type:self workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Apply these exact 3 surgical fixes on branch `feat/p2-cart-sync` (do NOT create tmp files):
+>
+> 1. **[P1-1: Unique user cart partial index + atomic get-or-create]**
+>    - Create idempotent migration `app/src/db/migrations/0010_unique_user_cart.sql` (recorded in `public._haat_migrations`):
+>      - Deduplicate any existing duplicate `public.carts` rows sharing the same non-null `user_id` (keep oldest by `updated_at ASC, id ASC`, merge/reassign `cart_items` safely with `ON CONFLICT DO NOTHING` / `GREATEST(qty)`, then delete duplicate carts).
+>      - Add `CREATE UNIQUE INDEX IF NOT EXISTS uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL;`
+>    - Mirror the partial unique index in `app/src/db/schema.ts` on `carts` table definition (using `uniqueIndex("uq_carts_user_id").on(t.userId).where(sql\`${t.userId} IS NOT NULL\`)`).
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Replace SELECT-then-INSERT with atomic `INSERT ... ON CONFLICT DO NOTHING` (matching the partial index) + deterministic `.orderBy(asc(carts.updatedAt))` on cart lookup.
+>
+> 2. **[P1-2 + P2-3: Delete stale OOS/hidden cart_items + active/approved filter]**
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Add `eq(products.status, "active")` and `eq(sellers.status, "approved")` to both `readCartRows` and the `POST` variant lookup query.
+>      - When `!row` OR `available <= 0` in `POST`, delete any pre-existing `cart_items` row for `(cartId, variantId)` before incrementing `clampedCount` and continuing.
+>      - In `catch`, extract `pgCode = (err as { code?: string } | null)?.code ?? (err instanceof Error ? (err.cause as { code?: string } | null)?.code : undefined)`.
+>    - In `app/src/components/BagContext.tsx`:
+>      - Drop items when `!serverItem || !serverItem.available`.
+>      - Guard against stale-response clobbering: capture `sentQtyByVariantId = new Map<string, number>()` before `fetch`, and only cap `item.qty` with `serverItem.quantity` when `item.qty === sentQtyByVariantId.get(item.variantId)`.
+>
+> 3. **[P2-5: Progress bar rounding cap]**
+>    - In `app/src/lib/cart-sync-schema.ts`: in `computeSellerFreeShippingProgress()`, use `Math.floor((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)` (or cap at `99` whenever `!qualified`) so `248_750` paisa never shows `100%` while `remainingPaisa > 0`.
+>    - Add a unit test in `app/src/lib/__tests__/cart-sync-schema.test.ts` for `248_750` and `249_999` asserting `percent <= 99` and `qualified === false`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Return a concise summary.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-252`)
+
+### SA-252 · 2026-12-19 09:48 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 9cb3f5b3) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Applied all 3 surgical fixes on `feat/p2-cart-sync` (no tmp files created):
+>
+> 1. **P1-1 (Unique user cart partial index + atomic get-or-create)**
+>    - Added idempotent migration `app/src/db/migrations/0010_unique_user_cart.sql`: deduplicates `public.carts` rows with non-null `user_id` (keeps oldest by `updated_at ASC, id ASC`, merges `cart_items` with `ON CONFLICT (cart_id, variant_id) DO UPDATE SET qty = GREATEST(...)`, deletes duplicate carts), creates `uq_carts_user_id` partial unique index (`WHERE user_id IS NOT NULL`), and records itself in `public._haat_migrations`.
+>    - Mirrored `uniqueIndex("uq_carts_user_id").on(t.userId).where(sql`${t.userId} IS NOT NULL`)` on `carts` in `app/src/db/schema.ts`.
+>    - Replaced SELECT-then-INSERT in `POST /api/cart/sync` (`app/src/app/api/cart/sync/route.ts`) with atomic `INSERT ... ON CONFLICT DO NOTHING` targeting `(carts.userId)` where `user_id IS NOT NULL`, followed by deterministic `.orderBy(asc(carts.updatedAt), asc(carts.id))` on cart lookup in both `GET` and `POST`.
+>
+> 2. **P1-2 + P2-3 (Delete stale OOS/hidden `cart_items` + active/approved filter)**
+>    - `app/src/app/api/cart/sync/route.ts`: added `eq(products.status, "active")` and `eq(sellers.status, "approved")` to both `readCartRows` and the `POST` variant lookup query; deleted any pre-existing `cart_items` row for `(cartId, variantId)` when `!row` or `available <= 0` before incrementing `clampedCount`; extracted `pgCode` via `(err as { code?: string } | null)?.code ?? (err instanceof Error ? (err.cause as { code?: string } | null)?.code : undefined)`.
+>    - `app/src/components/BagContext.tsx`: drops items when `!serverItem || !serverItem.available`, and captures `sentQtyByVariantId = new Map<string, number>()` before `fetch` so `item.qty` is only capped by `serverItem.quantity` when `item.qty === sentQtyByVariantId.get(item.variantId)`.
+>
+> 3. **P2-5 (Progress bar rounding cap)**
+>    - `app/src/lib/cart-sync-schema.ts`: updated `computeSellerFreeShippingProgress` to use `Math.floor((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)` capped at `99` when `!qualified`.
+>    - `app/src/lib/__tests__/cart-sync-schema.test.ts`: added unit assertions for `248_750` and `249_999` (`qualified === false`, `percent <= 99`).
+>
+> 4. **Verification (`cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`)**
+>    - `eslint .`: passed (exit 0).
+>    - `tsc --noEmit`: passed (exit 0).
+>    - `check:no-hex`: passed (`0` raw hex colors).
+>    - `vitest run`: 10 test files passed (149 tests passed, including 15/15 in `cart-sync-schema.test.ts`); 1 DB integration file (`rls.integration.test.ts`, 8 tests) skipped in this environment.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-253`)
+
+### SA-253 · 2026-12-19 09:49 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P2-05/P3-11 R2 Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Quick clean-session R2 verification audit on branch `feat/p2-cart-sync` (inspecting the uncommitted surgical fixes for both previous P1s + P2s):
+> 1. `app/src/db/migrations/0010_unique_user_cart.sql` & `app/src/db/schema.ts`: deduplication + partial unique index `uq_carts_user_id` (`WHERE user_id IS NOT NULL`).
+> 2. `app/src/app/api/cart/sync/route.ts`: atomic `ON CONFLICT DO NOTHING` get-or-create with deterministic `ORDER BY`, `products.status = 'active'` & `sellers.status = 'approved'` filters in both `readCartRows` and `POST`, deletion of stale/OOS `cart_items`, and `err.cause?.code` handling.
+> 3. `app/src/components/BagContext.tsx`: drops `!serverItem || !serverItem.available` and guards stale-response clobbering via `sentQtyByVariantId`.
+> 4. `app/src/lib/cart-sync-schema.ts` & `app/src/lib/__tests__/cart-sync-schema.test.ts`: `Math.floor` / max `99` when `!qualified`, regression assertions for `248_750` and `249_999`.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list any remaining P0/P1 findings concisely.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-254`)
+
+### SA-254 · 2026-12-19 09:50 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from a1034a6d) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: PASS (0 P0, 0 P1)
+>
+> Quick R2 clean-session audit of uncommitted fixes on `feat/p2-cart-sync`:
+>
+> 1. **`app/src/db/migrations/0010_unique_user_cart.sql` & `app/src/db/schema.ts`** — PASS
+>    - Transaction-wrapped (`BEGIN`/`COMMIT`), idempotent (`IF NOT EXISTS`, `_haat_migrations` `ON CONFLICT DO NOTHING`), matches `db-bootstrap.mjs` conventions.
+>    - Deduplicates `public.carts` (`WHERE user_id IS NOT NULL`) keeping oldest (`updated_at ASC, id ASC`), aggregates duplicate `cart_items` by `(keep_id, variant_id)` with `MAX(ci.qty)` + `GREATEST` upsert (no self-conflict error, keeps `qty > 0`), deletes duplicate carts (cascading leftover items).
+>    - Creates partial unique index `uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL`, matching `schema.ts` lines 202–204.
+>
+> 2. **`app/src/app/api/cart/sync/route.ts`** — PASS
+>    - `GET` & `POST` both select the user cart with deterministic `ORDER BY updated_at ASC, id ASC LIMIT 1`.
+>    - `POST` uses atomic `onConflictDoNothing({ target: carts.userId, where: sql\`${carts.userId} IS NOT NULL\` })`. Verified via `drizzle-orm` `.toSQL()`:
+>      `insert into "carts" ("id", "user_id", "guest_token", "updated_at") values (default, $1, default, default) on conflict ("user_id") where "carts"."user_id" IS NOT NULL do nothing` (`WHERE` precedes `DO NOTHING`).
+>    - `products.status = 'active'` and `sellers.status = 'approved'` enforced in both `readCartRows` (`GET`/`POST`) and `POST` per-variant validation (protects even admin sessions from seeing draft/archived/unapproved items).
+>    - `POST` deletes stale `cart_items` for `(cartId, variantId)` when `!row` or `available <= 0` and increments `clampedCount`.
+>    - Error handler checks `err.code ?? err.cause?.code` (handles `DrizzleQueryError` wrapping `postgres.js` `PostgresError`) and maps `42501` → HTTP `403`.
+>
+> 3. **`app/src/components/BagContext.tsx`** — PASS
+>    - Tracks `sentQtyByVariantId` (summed per `variantId`), drops local items when `!serverItem || !serverItem.available`, and skips qty reconciliation when `item.qty !== sentQty` to prevent stale-response clobbering.
+>
+> 4. **`app/src/lib/cart-sync-schema.ts` & `app/src/lib/__tests__/cart-sync-schema.test.ts`** — PASS
+>    - `qualified` evaluated first; `Math.floor((safeSubtotal / 250_000) * 100)` capped at `99` when `!qualified`, `100` when `qualified`.
+>    - Regression assertions cover `248_750` (`remainingPaisa: 1_250`, `percent <= 99`, `qualified: false`) and `249_999` (`remainingPaisa: 1`, `percent <= 99`, `qualified: false`), plus `BD_FREE_SHIPPING_THRESHOLD_PAISA` parity.
+>
+> **Checks run (read-only):**
+> - `cd app && npx tsc --noEmit` → exit 0.
+> - `drizzle-orm` `.toSQL()` check → valid SQL (above).
+> - `npx vitest run src/lib/__tests__/cart-sync-schema.test.ts` → could not run in this read-only sandbox (`EROFS` writing `app/node_modules/.vite-temp/...`).
+> - Live Postgres verification of `0010_unique_user_cart.sql` + `ON CONFLICT` partial-index inference was not executed here (read-only audit).
+>
+> **Minor non-blocking notes (P2/nit):**
+> - `POST /api/cart/sync` only deletes stale/OOS `cart_items` for `variantId`s included in `incoming` (expected for merge sync; `readCartRows` still hides inactive/unapproved rows).
+> - `Math.floor((subtotalPaisa / 250_000) * 100)` can yield an off-by-1 float floor on some exact multiples (e.g., `72_500` → `28` instead of `29`); cosmetic only.
+> - In `BagContext.tsx`, if two distinct `sku` rows ever shared a `variantId`, `sentQty` sums them so the `item.qty !== sentQty` guard skips reconciliation rather than clobbering (safe failure mode).
+> - Remember to run `vitest` and apply `0010` + test `POST /api/cart/sync` against live Postgres in the writable tester/merge gate.
 
 **Dispatch Status:** `dispatched`

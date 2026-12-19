@@ -207,7 +207,11 @@
     "total": "Upfront Total",
     "noSurpriseFees": "No surprise fees at checkout — COD, bKash, Nagad & cards accepted.",
     "checkoutBtn": "Continue to Checkout",
-    "remove": "Remove"
+    "remove": "Remove",
+    "freeShippingHeading": "Free delivery on orders over {amount} per seller",
+    "freeShippingRemaining": "Add {amount} more for free delivery — {seller}",
+    "freeShippingUnlocked": "Free delivery unlocked — {seller}",
+    "freeShippingProgressLabel": "Free delivery progress for {seller}"
   },
   "account": {
     "title": "Account & Bangladesh Address Book",

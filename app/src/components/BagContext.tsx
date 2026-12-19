@@ -10,6 +10,11 @@ import {
   type ReactNode,
 } from "react";
 import { z } from "zod";
+import {
+  cartSyncRequestSchema,
+  cartSyncResponseSchema,
+  type CartSyncViewItem,
+} from "@/lib/cart-sync-schema";
 import type { DemoProduct } from "@/modules/catalog/demo-catalog";
 
 const BagItemSchema = z.object({
@@ -32,6 +37,7 @@ const BagItemSchema = z.object({
     ),
   }),
   sku: z.string(),
+  variantId: z.string().uuid().optional(),
   variantLabelEn: z.string(),
   variantLabelBn: z.string(),
   unitPricePaisa: z.number().finite().nonnegative(),
@@ -44,6 +50,8 @@ const BagItemSchema = z.object({
 export interface BagItem {
   product: DemoProduct;
   sku: string;
+  /** DB `product_variants.id` when known — required for `syncWithServer()`. */
+  variantId?: string;
   variantLabelEn: string;
   variantLabelBn: string;
   unitPricePaisa: number;
@@ -51,6 +59,12 @@ export interface BagItem {
   qty: number;
   sellerName?: string;
   sellerSlug?: string;
+}
+
+/** Result of pushing the local bag to `POST /api/cart/sync`. */
+export interface BagSyncResult {
+  items: CartSyncViewItem[];
+  clampedCount: number;
 }
 
 interface BagContextValue {
@@ -65,6 +79,12 @@ interface BagContextValue {
   updateBagQty: (sku: string, delta: number) => void;
   removeFromBag: (sku: string) => void;
   clearBag: () => void;
+  /**
+   * Best-effort push of the local bag to `POST /api/cart/sync` (P3-11).
+   * Never throws: returns `null` for guests (401), offline, or when nothing is synced;
+   * otherwise reconciles quantities with the server (stock-clamped / hidden items drop out).
+   */
+  syncWithServer: () => Promise<BagSyncResult | null>;
 }
 
 const STORAGE_KEY = "haat-bag-v1";
@@ -136,6 +156,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
         {
           product,
           sku: variant.sku,
+          variantId: variant.variantId,
           variantLabelEn: variant.labelEn,
           variantLabelBn: variant.labelBn,
           unitPricePaisa: variant.pricePaisa,
@@ -170,6 +191,73 @@ export function BagProvider({ children }: { children: ReactNode }) {
     setBag([]);
   }, []);
 
+  const syncWithServer = useCallback(async (): Promise<BagSyncResult | null> => {
+    const sendable = bag.filter(
+      (item): item is BagItem & { variantId: string } =>
+        typeof item.variantId === "string" && item.qty > 0
+    );
+    if (sendable.length === 0) return null;
+
+    const sentQtyByVariantId = new Map<string, number>();
+    for (const item of sendable) {
+      sentQtyByVariantId.set(
+        item.variantId,
+        (sentQtyByVariantId.get(item.variantId) ?? 0) + item.qty
+      );
+    }
+
+    const payload = cartSyncRequestSchema.safeParse({
+      items: sendable.map((item) => ({
+        variantId: item.variantId,
+        quantity: Math.min(50, Math.max(1, item.qty)),
+      })),
+    });
+    if (!payload.success) return null;
+
+    try {
+      const res = await fetch("/api/cart/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(payload.data),
+      });
+
+      // Guests are expected to stay on the localStorage cart — ignore silently
+      if (res.status === 401 || res.status === 403 || res.status === 429) {
+        return null;
+      }
+      if (!res.ok) return null;
+
+      const parsed = cartSyncResponseSchema.safeParse(await res.json());
+      if (!parsed.success) return null;
+
+      const serverByVariantId = new Map(
+        parsed.data.items.map((item) => [item.variantId, item])
+      );
+
+      setBag((prev) =>
+        prev
+          .map((item): BagItem | null => {
+            if (typeof item.variantId !== "string") return item;
+            const sentQty = sentQtyByVariantId.get(item.variantId);
+            if (sentQty === undefined) return item;
+            const serverItem = serverByVariantId.get(item.variantId);
+            // Server dropped it (hidden/unapproved) or marked it out-of-stock: mirror locally
+            if (!serverItem || !serverItem.available) return null;
+            // Guard against stale-response clobbering if qty was changed while in-flight
+            if (item.qty !== sentQty) return item;
+            return { ...item, qty: Math.min(item.qty, serverItem.quantity) };
+          })
+          .filter((item): item is BagItem => item !== null)
+      );
+
+      return parsed.data;
+    } catch {
+      // Offline or unreachable API: keep the guest localStorage cart untouched
+      return null;
+    }
+  }, [bag]);
+
   const bagCount = useMemo(
     () => bag.reduce((sum, item) => sum + item.qty, 0),
     [bag]
@@ -192,8 +280,9 @@ export function BagProvider({ children }: { children: ReactNode }) {
       updateBagQty,
       removeFromBag,
       clearBag,
+      syncWithServer,
     }),
-    [bag, bagCount, bagSubtotal, bagOpen, deliveryIdx, addToBag, updateBagQty, removeFromBag, clearBag]
+    [bag, bagCount, bagSubtotal, bagOpen, deliveryIdx, addToBag, updateBagQty, removeFromBag, clearBag, syncWithServer]
   );
 
   return <BagContext.Provider value={value}>{children}</BagContext.Provider>;

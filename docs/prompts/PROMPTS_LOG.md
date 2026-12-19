@@ -1285,3 +1285,86 @@
 > 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
 
 **Outcome:** Applied all 3 surgical fixes on `feat/p2-search-suggest` in [`app/src/lib/search-normalize.ts`](../../app/src/lib/search-normalize.ts) (P1-1: `uniqueTokens = Array.from(new Set(tokens)).slice(0, 8)` for `tokens`/`variants`, `phrase` keeps original order), [`app/src/modules/catalog/queries.ts`](../../app/src/modules/catalog/queries.ts) (P1-2: first-position hero wins, static index only under `SKIP_ENV_VALIDATION === "1"`, DB errors rethrow → route 500 `no-store`), and [`app/src/lib/__tests__/search-normalize.test.ts`](../../app/src/lib/__tests__/search-normalize.test.ts) (regression test: `"jamdani ".repeat(10)` ≤500ms and <1.3x single-query time — verified failing pre-fix at 1.61x via `git stash`, passing post-fix). Gates: `pnpm lint` ✅, `pnpm typecheck` ✅, `pnpm check:no-hex` ✅, `pnpm test:run` ✅ (134 passed, 8 skipped).
+
+---
+
+### P-118 · 2026-12-19 09:24 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> I have seen that you have not pushed to the GitHub yet for many times. What's going on?
+
+**Outcome:** Verified origin/main is up to date at c549261 (all recent commits and merges auto-pushed via .githooks/post-commit) and reported exact pushed commit history.
+
+---
+
+### P-119 · 2026-12-19 09:25 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Okay, continue doing your task.
+
+**Outcome:** Implemented P2-05 / P3-11 DB-backed cart sync (`GET`/`POST /api/cart/sync`, `0010_unique_user_cart.sql`, `BagContext` `syncWithServer()`, `BagDrawer` per-seller `৳2,500` free-shipping progress bar, 15 unit tests), fixed both R1 P1s, applied `0010` to Postgres 16, passed **149 unit tests + 8/8 live RLS tests** and R2 `pro` audit (`VERDICT: PASS (0 P0, 0 P1)`), and merged into `origin/main`.
+
+---
+
+### P-120 · 2026-12-19 09:25 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d73aa7deeffeVIWlMDviYZKg0w`
+
+**Prompt (verbatim):**
+
+> Implement P2-05 / P3-11 (DB-backed cart sync API /api/cart/sync + per-seller ৳2,500 free-shipping progress bar in BagDrawer) on branch feat/p2-cart-sync:
+>
+> 1. Create pure helper + Zod schema in app/src/lib/cart-sync-schema.ts:
+>    - Export `cartSyncItemSchema` (`{ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(50) }`).
+>    - Export `cartSyncRequestSchema` (`{ items: z.array(cartSyncItemSchema).max(50) }.strict()`).
+>    - Export `FREE_SHIPPING_THRESHOLD_PAISA = 250000` (৳2,500).
+>    - Export `computeSellerFreeShippingProgress(subtotalPaisa: number)` returning `{ remainingPaisa, percent, qualified }`.
+>
+> 2. Create API route app/src/app/api/cart/sync/route.ts:
+>    - `GET`: auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, reads caller cart via `asUser(userId, role)` (`carts` + `cartItems` joined with `productVariants`, `products`, `inventory`, `sellers`), returns `{ items: Array<{ variantId, productId, slug, titleEn, titleBn, variantLabelEn, variantLabelBn, sellerId, sellerNameEn, sellerNameBn, unitPricePaisa, quantity, available }> }` (never leaking private columns).
+>    - `POST`: `assertSameOriginJson`, auth() required (401 if unauthenticated), rate-limited via `consumeRateLimit`, Zod-validates `cartSyncRequestSchema`. Inside `asUser(userId, role)` tx: get-or-create user cart, merge/upsert incoming items clamped to available stock (`Math.max(0, onHand - reserved)` — skip 0-stock items), return the merged cart items in the exact same shape as `GET` plus `{ clampedCount }`.
+>    - Use `Cache-Control: no-store`, strict TypeScript, zero `any`.
+>
+> 3. Wire into `app/src/components/BagContext.tsx` and `app/src/components/BagDrawer.tsx`:
+>    - Inspect `BagContext.tsx` and `BagDrawer.tsx` first; keep guest localStorage cart working seamlessly!
+>    - In `BagDrawer.tsx`, show a clean token-styled per-seller **৳2,500 free-shipping progress bar** (using `computeSellerFreeShippingProgress` and `formatPaisaToBdt`, CSS tokens only, zero raw hex colors, bilingual EN/BN text via `messages/{en,bn}.json` or matching existing BagDrawer localization).
+>    - Optionally provide a `syncWithServer()` helper on `BagContext` that calls `POST /api/cart/sync` safely (ignoring 401 when guest).
+>
+> 4. Add unit tests in `app/src/lib/__tests__/cart-sync-schema.test.ts` covering `cartSyncRequestSchema` bounds/strict mode and `computeSellerFreeShippingProgress` (0, partial, exact ৳2,500, over ৳2,500).
+>
+> 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p2-cart-sync`. Do NOT create tmp files in the repo.
+
+**Outcome:** Built `P2-05`/`P3-11` on `feat/p2-cart-sync`: pure `app/src/lib/cart-sync-schema.ts` (strict Zod schemas + `FREE_SHIPPING_THRESHOLD_PAISA` + `computeSellerFreeShippingProgress`), RLS-scoped `GET`/`POST /api/cart/sync` (auth, same-origin, rate-limited, stock-clamped merge, `Cache-Control: no-store`), `BagContext.syncWithServer()` + optional `variantId` plumbing, token-only bilingual per-seller ৳2,500 free-shipping progress bar in `BagDrawer` (4 new `bag.freeShipping*` message keys). 15 new tests; `lint`/`typecheck`/`check:no-hex`/`test:run` (149 passed) all green. Trackers updated; committed with `[push]` — clean-session merge gates still pending.
+
+---
+
+### P-121 · 2026-12-19 09:46 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d7397dbf9ffewpaAYSYKbfWAw3`
+
+**Prompt (verbatim):**
+
+> Fix BOTH P1 findings and the key P2 findings from the Senior Audit on branch feat/p2-cart-sync (do NOT create tmp files):
+>
+> 1. [P1-1: Unique user cart partial index + atomic get-or-create]
+>    - Create idempotent migration `app/src/db/migrations/0010_unique_user_cart.sql` (recorded in `_haat_migrations`):
+>      - Deduplicate any existing duplicate `carts` rows sharing the same non-null `user_id` (keep oldest/first, reassign/merge `cart_items` if needed, delete extras).
+>      - Add `CREATE UNIQUE INDEX IF NOT EXISTS uq_carts_user_id ON public.carts (user_id) WHERE user_id IS NOT NULL;`
+>    - Mirror the partial unique index in `app/src/db/schema.ts` on `carts` table definition.
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Replace SELECT-then-INSERT with atomic `INSERT ... ON CONFLICT DO NOTHING` (or catch/re-select) and add deterministic `.orderBy(asc(carts.updatedAt))` on cart lookup.
+>
+> 2. [P1-2 + P2-3: Delete stale OOS/hidden cart_items + active/approved filter]
+>    - In `app/src/app/api/cart/sync/route.ts`:
+>      - Add `eq(products.status, "active")` and `eq(sellers.status, "approved")` to both `readCartRows` and the `POST` variant lookup query so privileged roles cannot persist draft/suspended items.
+>      - When `!row` OR `available <= 0` in `POST`, delete any pre-existing `cart_items` row for `(cartId, variantId)` before incrementing `clampedCount` and continuing!
+>      - In `catch`, check `err.cause?.code` as well as `err.code`.
+>    - In `app/src/components/BagContext.tsx`:
+>      - Drop items when `!serverItem || !serverItem.available`.
+>      - Guard against stale-response clobbering: only apply `serverItem.quantity` cap when `item.qty === sentQty` (track sent quantities in a Map captured before `fetch`).
+>
+> 3. [P2-5: Progress bar rounding cap]
+>    - In `app/src/lib/cart-sync-schema.ts`: in `computeSellerFreeShippingProgress()`, use `Math.floor((safeSubtotal / FREE_SHIPPING_THRESHOLD_PAISA) * 100)` (or cap at `99` whenever `!qualified`) so `248_750` paisa never shows `100%` while `remainingPaisa > 0`.
+>    - Add a unit test in `app/src/lib/__tests__/cart-sync-schema.test.ts` for `248_750` and `249_999` asserting `percent <= 99` and `qualified === false`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p2-cart-sync`.
+
+**Outcome:** pending
