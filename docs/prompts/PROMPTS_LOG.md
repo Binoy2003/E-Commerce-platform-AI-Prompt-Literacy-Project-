@@ -1377,7 +1377,7 @@
 
 > ok now do one thing... you will use opencodes deepseek v4.1 flash 1214 (bifrost) for the jobs. use it where possible for saving your tokes as much possible
 
-**Outcome:** PENDING: locating exact OpenCode Bifrost DeepSeek v4.1 flash 1214 model ID and launching P3-06 Coupons & Seller Earnings
+**Outcome:** Updated `run-opencode-deepseek.sh` default to `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, built & hardened P3-06 (`a41550a` + `5d2a4ab`), passed 160 unit tests + 8/8 live Postgres RLS tests + R2 `pro` audit (`VERDICT: PASS (0 P0, 0 P1)`), and merged into `origin/main`.
 
 ---
 
@@ -1409,3 +1409,30 @@
 > 6. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and fix any issues. Commit with `[push]` on `feat/p3-coupons-earnings`.
 
 **Outcome:** Implemented P3-06 on `feat/p3-coupons-earnings`: `coupon-schema.ts` (Zod request schema, exact integer `computeCouponDiscountPaisa`, `DEMO_COUPONS`), idempotent `0011_coupons_seed_and_earnings.sql` (coupons table + EID15/BOISHAKH10 seeds + RLS/grants + secure `haat_seller_earnings_rows()`), `POST /api/coupons/validate` (same-origin, 30/60s IP rate limit, Zod, no-store, asAnon lookup with SKIP_ENV_VALIDATION demo fallback), `getSellerEarningsSummary` + token-styled cards in `SellerPanel.tsx` with en/bn keys, and 11 unit tests in `coupon-schema.test.ts`. Passed lint, typecheck, check:no-hex, 160 unit tests, and 8 RLS integration tests; `public.coupons` did not exist in 0000_init/schema so 0011 creates it matching schema.ts.
+
+---
+
+### P-124 · 2026-12-19 11:42 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d732dac14ffe2ojskEjSjSNXJ0`
+
+**Prompt (verbatim):**
+
+> Fix ALL 3 P1 findings (plus quick SQL hardening) in `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` on branch feat/p3-coupons-earnings (do NOT create tmp files):
+>
+> 1. [P1-1: Cross-tenant revenue leak & double-counting in `haat_seller_earnings_rows()`]
+>    - In the `ELSE o.subtotal_paisa` fallback branch (when `itemsJson` is absent/non-array): ONLY fall back to `o.subtotal_paisa` when `(SELECT count(*) FROM public.shipments s2 WHERE s2.order_id = o.id) = 1`; otherwise return `0`!
+>
+> 2. [P1-2: Blanket `haat_app` read policy on `public.coupons`]
+>    - Restrict `coupons_read_app` (`FOR SELECT TO haat_app`) so only `admin`/`manager` can see inactive/future/expired/exhausted coupons; all other `haat_app` principals only see active-window rows (`(starts_at IS NULL OR starts_at <= now()) AND (expires_at IS NULL OR expires_at >= now()) AND (usage_limit IS NULL OR used_count < usage_limit)`), matching `coupons_read_active_anon`.
+>
+> 3. [P1-3: Suspended-seller / RBAC gap in `vendor_staff` branch of `haat_seller_earnings_rows()`]
+>    - Remove `vendor_staff` from `haat_seller_earnings_rows()` (since `ROLE_PERMISSIONS.vendor_staff` omits `seller:orders:read` and `PANEL_ACCESS.seller` excludes `vendor_staff`). Only allow `admin`, `manager`, `support`, and approved `seller` owners (`s.owner_id = public.haat_uid() AND s.status = 'approved'`).
+>
+> 4. [Quick SQL P2 hardening in the same file]
+>    - Use `bigint` arithmetic when summing `itemsJson` (`::bigint * ::bigint` / `SUM(...)::bigint`) to prevent `int4` overflow.
+>    - Add `SET search_path = public, pg_temp` on `haat_seller_earnings_rows()`.
+>    - Add `REVOKE ALL ON public.coupons FROM PUBLIC;` before `GRANT SELECT`.
+>    - Exclude `o.status IN ('cancelled', 'refunded')` from earnings rows (or return `0` for `sales_paisa`).
+>
+> 5. Re-apply `0011_coupons_seed_and_earnings.sql` twice against local Postgres (`docker exec -i ecommerceproject-postgres-1 psql -v ON_ERROR_STOP=1 -U haat -d haat < app/src/db/migrations/0011_coupons_seed_and_earnings.sql`), run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run && RUN_RLS_TESTS=1 DATABASE_URL=postgresql://haat:haat_local_dev@127.0.0.1:5433/haat pnpm test:rls`, and commit with `[push]` on `feat/p3-coupons-earnings`.
+
+**Outcome:** Fixed P1-1 (subtotal fallback only for single-shipment orders), P1-2 (role-gated active-window `coupons_read_app`), P1-3 (removed `vendor_staff`), and P2 hardening (bigint sums, `search_path`, `REVOKE ALL ... FROM PUBLIC`, exclude cancelled/refunded). Re-applied 0011 twice; lint/typecheck/no-hex/unit/Rls tests all pass; committed on `feat/p3-coupons-earnings`.

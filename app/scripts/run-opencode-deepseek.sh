@@ -22,7 +22,7 @@ fi
 WORKTREE_NAME="$1"
 TASK_PROMPT="$2"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-MODEL="${HAAT_OPENCODE_MODEL:-opencode/deepseek-v4.1-flash-free}"
+MODEL="${HAAT_OPENCODE_MODEL:-bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free}"
 OPENCODE_BIN="${OPENCODE_BIN:-$(command -v opencode || echo "$HOME/.opencode/bin/opencode")}"
 
 if [ ! -x "$OPENCODE_BIN" ]; then

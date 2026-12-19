@@ -6,24 +6,24 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 341
+- **Entries in this file:** 346
 - **Human prompts (`P-NNN`):** 116
-- **Delegated prompts (`SA-NNN`):** 225
-- **Entry IDs:** P-001 – P-122 (human) · SA-001 – SA-254 (delegated)
-- **Share of all prompts:** 341 / 379
-- **Generated:** 2026-12-19 11:38 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 230
+- **Entry IDs:** P-001 – P-122 (human) · SA-001 – SA-261 (delegated)
+- **Share of all prompts:** 346 / 387
+- **Generated:** 2026-12-19 11:45 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 341** — 116 human (`P-NNN`) + 225 delegated (`SA-NNN`)
+**Total entries: 346** — 116 human (`P-NNN`) + 230 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 116 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 225 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 230 |
 
 ### Counts by model
 
@@ -31,14 +31,14 @@
 |---|---:|
 | `Gemini 4 Flash / Hydrogen Tiered High` | 74 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
+| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 62 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
-| `Gemini 4 Pro / Hydrogen Tiered XHigh` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
+| `gemini-helium-tiered-xhigh` | 9 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-helium` | 7 |
-| `gemini-helium-tiered-xhigh` | 6 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 341 |
+| `Antigravity` | 346 |
 
 ### Counts by role (delegated prompts)
 
@@ -56,7 +56,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 77 |
+| subagent message | 80 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -123,6 +123,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | P2-05/P3-11 Surgical Fixer | 1 |
 | P2-05/P3-11 Verifier & Bug Finder | 1 |
 | P3-03 Surgical Fixer | 1 |
+| P3-06 R2 Verifier | 1 |
+| P3-06 Verifier & Bug Finder | 1 |
 | Pottery Category Generator | 1 |
 | Product 1 Generator | 1 |
 | Product 2 Generator | 1 |
@@ -161,8 +163,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 127 |
-| `Antigravity (invoke_subagent)` | 98 |
+| `Antigravity (send_message)` | 130 |
+| `Antigravity (invoke_subagent)` | 100 |
 | `Antigravity` | 94 |
 | `antigravity` | 22 |
 
@@ -171,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Effort | Entries |
 |---|---:|
 | `High` | 152 |
-| `XHigh` | 92 |
+| `XHigh` | 97 |
 | `Medium` | 73 |
 | `medium` | 22 |
 | `Default` | 2 |
@@ -180,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 217 |
+| `dispatched` | 222 |
 | `logged (human prompt)` | 116 |
 | `completed` | 8 |
 
@@ -191,9 +193,9 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 56 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
+| subagent message | `gemini-helium-tiered-xhigh` | 9 |
 | subagent message | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 8 |
 | subagent message | `gemini-4-hydrogen-medium` | 7 |
-| subagent message | `gemini-helium-tiered-xhigh` | 6 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High` | 5 |
 | Council - Devil's Advocate | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
 | Council - Pragmatist | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 2 |
@@ -260,6 +262,8 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | P2-05/P3-11 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | P2-05/P3-11 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | P3-03 Surgical Fixer | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| P3-06 R2 Verifier | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
+| P3-06 Verifier & Bug Finder | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 1 |
 | Pottery Category Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 1 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
 | Product 2 Generator | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 1 |
@@ -1697,7 +1701,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** PENDING: locating exact OpenCode Bifrost DeepSeek v4.1 flash 1214 model ID and launching P3-06 Coupons & Seller Earnings
 
-## Delegated Prompts (`SA-NNN`) — 225
+## Delegated Prompts (`SA-NNN`) — 230
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -7235,5 +7239,146 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - `Math.floor((subtotalPaisa / 250_000) * 100)` can yield an off-by-1 float floor on some exact multiples (e.g., `72_500` → `28` instead of `29`); cosmetic only.
 > - In `BagContext.tsx`, if two distinct `sku` rows ever shared a `variantId`, `sentQty` sums them so the `item.qty !== sentQty` guard skips reconciliation rather than clobbering (safe failure mode).
 > - Remember to run `vitest` and apply `0010` + test `POST /api/cart/sync` against live Postgres in the writable tester/merge gate.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-256`)
+
+### SA-256 · 2026-12-19 11:39 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P3-06 Verifier & Bug Finder · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Perform a clean-session Senior Security & Code Quality Audit (Verifier + Bug Finder) on branch `feat/p3-coupons-earnings` (`git diff main...HEAD`, commit `a41550a`).
+> Inspect:
+> - `app/src/lib/coupon-schema.ts`
+> - `app/src/db/migrations/0011_coupons_seed_and_earnings.sql`
+> - `app/src/db/schema.ts`
+> - `app/src/app/api/coupons/validate/route.ts`
+> - `app/src/modules/rbac/queries.ts` (`getSellerEarningsSummary`)
+> - `app/src/components/panels/SellerPanel.tsx` & `app/src/app/[locale]/seller/page.tsx`
+> - `app/src/lib/__tests__/coupon-schema.test.ts`
+> Verify:
+> 1. `0011_coupons_seed_and_earnings.sql`: `public.coupons` ENABLE+FORCE RLS, least-privilege grants, `haat_seller_earnings_rows()` `SECURITY DEFINER` safety (`search_path`, role/owner isolation, zero buyer PII, no cross-tenant leak).
+> 2. `POST /api/coupons/validate`: `assertSameOriginJson`, rate limit, Zod validation, `asAnon()`, active window / usage limit / min subtotal, `Cache-Control: no-store`, zero PII, no DB error caching.
+> 3. `computeCouponDiscountPaisa`: integer math, clamping, no floating-point drift or negative discount.
+> 4. `SellerPanel.tsx`: zero raw hex colors, matching `en.json` / `bn.json` keys, accurate earnings display.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact P0/P1 findings with file paths and line numbers.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-257`)
+
+### SA-257 · 2026-12-19 11:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from c6a2f45d) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: FAIL (0 P0, 3 P1, 6 P2) — audit of `feat/p3-coupons-earnings` (`git diff main...HEAD`, commit `a41550a`).
+>
+> ### Verification Checks Run (read-only)
+> - `pnpm typecheck` (`tsc --noEmit`): **PASS** (exit 0)
+> - `pnpm exec eslint` on all 7 modified/added TS/TSX files: **PASS** (exit 0, 0 warnings/errors)
+> - `pnpm check:no-hex` (`check-design-tokens.mjs`): **PASS** (`0 raw hex colors found across app/src/**/*.{ts,tsx}`)
+> - Python i18n parity check on `SellerPanel.tsx`: **PASS** (54/54 `t()` keys present in both `app/messages/en.json` and `app/messages/bn.json`; all 9 new `sellerEarnings*` keys match)
+> - `pnpm test:run src/lib/__tests__/coupon-schema.test.ts`: **BLOCKED by sandbox** (`EROFS` creating `app/node_modules/.vite-temp/...`; run on host before merge)
+> - Live DB RLS integration check: not run (read-only research subagent, no writable DB session)
+>
+> ### P1 Findings (Must Fix Before Merge)
+> 1. **Cross-tenant revenue leak & double-counting in `haat_seller_earnings_rows()`** — `app/src/db/migrations/0011_coupons_seed_and_earnings.sql:127-141`
+>    - When `o.address_snapshot ->> 'itemsJson'` is absent/non-array (already true in seeded order `0002_demo_seed.sql:250`), `ELSE o.subtotal_paisa` (line 140) returns the **entire order's subtotal** for every shipment row.
+>    - Impact: On any multi-seller order without `itemsJson`, seller A sees seller B's revenue included in `sales_paisa` (cross-tenant financial leak), and admin/manager/support totals multiply `subtotal_paisa` by the shipment count.
+>    - Fix: Only fall back to `o.subtotal_paisa` when `(SELECT count(*) FROM public.shipments s2 WHERE s2.order_id = o.id) = 1`, otherwise return `0`.
+>
+> 2. **Blanket `haat_app` read policy on `public.coupons`** — `app/src/db/migrations/0011_coupons_seed_and_earnings.sql:99-102`
+>    - `coupons_read_app` uses `FOR SELECT TO haat_app USING (true)`, allowing any authenticated `customer`/`seller`/`vendor_staff` session to read unpublished future (`starts_at > now()`), expired, and exhausted coupons (and will expose single-use bargain coupons when `P4-08` lands).
+>    - Fix: Restrict `haat_app` to active window rows unless `public.haat_role() IN ('admin', 'manager')` (mirroring `coupons_read_active_anon` for everyone else).
+>
+> 3. **Suspended-seller / RBAC gap in `vendor_staff` branch of `haat_seller_earnings_rows()`** — `app/src/db/migrations/0011_coupons_seed_and_earnings.sql:165-168`
+>    - Unlike the `seller` branch (lines 155–164) and `0009_stock_movements_audit.sql:71`, the `vendor_staff` branch does not require `EXISTS (SELECT 1 FROM public.sellers s WHERE s.id = sh.seller_id AND s.status = 'approved')`. Also note `ROLE_PERMISSIONS.vendor_staff` (`app/src/lib/rbac.ts:130-134`) omits `seller:orders:read` and `PANEL_ACCESS.seller` excludes `vendor_staff` — decide whether `vendor_staff` should receive earnings rows at all, and if kept, require `s.status = 'approved'`.
+>
+> ### P2 Findings (Hardening / Follow-Up)
+> 1. **32-bit `int4` overflow risk** — `0011_coupons_seed_and_earnings.sql:132-134`: `(item ->> 'unitPricePaisa')::int * (item ->> 'quantity')::int` and `SUM(...)::int` overflow above 2,147,483,647 paisa (`22003`). Cast operands and `SUM` to `bigint` (and return `BIGINT` or guard bounds).
+> 2. **Unsafe `::jsonb` cast after weak regex** — `0011_coupons_seed_and_earnings.sql:128,135`: `~ '^\s*\['` accepts malformed strings like `[invalid` and raises `22P02`, breaking `/seller`. Validate JSON safely (e.g., PL/pgSQL helper catching `invalid_text_representation`) or ensure structured storage.
+> 3. **Cancelled/refunded orders & discounts ignored in earnings** — `0011_coupons_seed_and_earnings.sql:127-141` & `app/src/modules/rbac/queries.ts:214-226`: `orders.status IN ('cancelled', 'refunded')` is not excluded if `shipments.status` lags behind, and `orders.discount_paisa` is not accounted for. Also `shipping_paisa` is queried (`queries.ts:203`) but never used.
+> 4. **DB constraint / schema drift / least-privilege polish**:
+>    - `0011_coupons_seed_and_earnings.sql:20`: no `CHECK (type <> 'percent' OR value <= 100)` (TS clamps to 100 at `coupon-schema.ts:104`).
+>    - `0011_coupons_seed_and_earnings.sql:88`: no explicit `REVOKE ALL ON public.coupons FROM PUBLIC, anon, authenticated` before `GRANT SELECT` (still default-denied by `FORCE RLS`, but explicit revoke matches `0001_rls.sql`).
+>    - `0011_coupons_seed_and_earnings.sql:120`: `SET search_path = public` (all tables/functions are properly schema-qualified and `EXECUTE` is revoked from `PUBLIC, haat_anon`; adding `, pg_temp` hardens further).
+>    - `app/src/db/schema.ts:265`: declares `code: text("code")` rather than `citext` (runtime lookup in `route.ts:81` works via `${code}::citext`, but `drizzle-kit` would drift).
+>    - `0011_coupons_seed_and_earnings.sql:95` vs `app/src/app/api/coupons/validate/route.ts:147`: `expires_at >= now()` (SQL, inclusive) vs `<= now` (TS, exclusive); route is stricter, and `haat_anon` RLS hides inactive coupons so lines 144–152 of `route.ts` only run in `SKIP_ENV_VALIDATION === "1"` demo mode (good: avoids leaking existence of upcoming/expired coupons).
+> 5. **Fractional `percent` guard in helper** — `app/src/lib/coupon-schema.ts:104-107`: `computeCouponDiscountPaisa` handles finite/negative/NaN/cap/clamp safely for integer DB values, though a non-integer `percent` passed directly in JS could introduce minor float drift before `Math.floor`.
+> 6. **UI / locale polish in `SellerPanel.tsx`** — `app/src/components/panels/SellerPanel.tsx:520` renders `earningsData.shipmentCount` with ASCII digits in `bn` locale (unlike `formatPaisaToBdt`); for `admin` viewing `/seller`, the earnings card shows platform-wide totals without labeling scope vs single workshop.
+>
+> ### Passed Checklist Items
+> - `public.coupons`: `ENABLE` + `FORCE ROW LEVEL SECURITY` enabled (`0011:84-85`), read-only `SELECT` grant to `haat_anon, haat_app` (`0011:88`), idempotent `ON CONFLICT (code) DO NOTHING` seed matching `DEMO_COUPONS`.
+> - `haat_seller_earnings_rows()`: `SECURITY DEFINER`, `SET search_path = public`, `REVOKE ALL FROM PUBLIC, haat_anon`, `GRANT EXECUTE TO haat_app`, schema-qualified references, **zero buyer PII** projected (`shipment_id`, `seller_id`, `shipment_status`, `shipping_paisa`, `sales_paisa`, `payment_provider` only).
+> - `POST /api/coupons/validate`: `assertSameOriginJson`, IP rate limit (30/60s, fail-closed), strict Zod schema, `asAnon()` with parameterized `::citext`, active-window/usage/min-subtotal checks, `Cache-Control: no-store` on all responses (including 400/429/500), zero PII, generic 500 error body with no DB error caching/leak.
+> - `computeCouponDiscountPaisa`: safe integer math for DB integer values, clamps percent to `[0, 100]`, enforces `maxDiscountPaisa` and `subtotalPaisa` bounds, never negative or non-integer.
+> - `SellerPanel.tsx`: 0 raw hex colors, 54/54 matching `en.json`/`bn.json` keys, accurate earnings card breakdown.
+>
+> *(Note: working tree has unrelated unstaged changes in `app/scripts/run-opencode-deepseek.sh`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`, and `docs/prompts/by-category/*` outside commit `a41550a`.)*
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-258`)
+
+### SA-258 · 2026-12-19 11:41 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from c6a2f45d) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: The Stop hook flagged pre-existing uncommitted files on `feat/p3-coupons-earnings` (`app/scripts/run-opencode-deepseek.sh`, `docs/prompts/SUBAGENT_PROMPTS_LOG.md`, `docs/prompts/by-category/*`). As a read-only research subagent I cannot modify files or commit them; please handle committing/updating trackers on your side before ending the session. My audit report (VERDICT: FAIL — 0 P0, 3 P1, 6 P2) was already sent in the previous message.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-260`)
+
+### SA-260 · 2026-12-19 11:44 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Pro / Hydrogen Tiered XHigh (gemini-4-hydrogen-tiered-xhigh)` · Effort: `XHigh` · Role: P3-06 R2 Verifier · Target: `type:research workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Quick clean-session R2 verification audit on branch `feat/p3-coupons-earnings` (`git show 5d2a4ab` — specifically `app/src/db/migrations/0011_coupons_seed_and_earnings.sql`):
+> Verify all 3 R1 P1s are cleanly resolved:
+> 1. P1-1: `ELSE` subtotal fallback applies ONLY when `(SELECT count(*) FROM public.shipments s2 WHERE s2.order_id = o.id) = 1`; otherwise returns `0`.
+> 2. P1-2: `coupons_read_app` restricts inactive/future/expired/exhausted coupons to `admin`/`manager`; all other `haat_app` roles only see active-window rows.
+> 3. P1-3: `vendor_staff` removed from `haat_seller_earnings_rows()`; only `admin`, `manager`, `support`, and approved `seller` owners allowed.
+> 4. P2 hardening: `bigint` intermediate math, `SET search_path = public, pg_temp`, `REVOKE ALL ON public.coupons FROM PUBLIC`, cancelled/refunded orders excluded.
+> Return `VERDICT: PASS (0 P0, 0 P1)` or list exact remaining P0/P1 findings concisely.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-261`)
+
+### SA-261 · 2026-12-19 11:45 (+06:00) · Harness: `Antigravity (send_message)` · Model: `gemini-helium-tiered-xhigh` · Effort: `XHigh` · Role: subagent message (from 97a09bfd) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> VERDICT: PASS (0 P0, 0 P1)
+>
+> Audited `git show 5d2a4ab` and full `app/src/db/migrations/0011_coupons_seed_and_earnings.sql` (plus caller checks in `app/src/modules/rbac/queries.ts`, `app/src/app/api/coupons/validate/route.ts`, `app/src/app/api/checkout/route.ts`, and `0000_init.sql`/`0001_rls.sql`).
+>
+> Checklist:
+> 1. P1-1 — PASS (lines 134–150): `o.subtotal_paisa` fallback runs ONLY when `(SELECT count(*) FROM public.shipments s2 WHERE s2.order_id = o.id) = 1`; otherwise returns `0`.
+> 2. P1-2 — PASS (lines 100–110): `coupons_read_app` (`FOR SELECT TO haat_app`) allows inactive/future/expired/exhausted rows only for `public.haat_role() IN ('admin', 'manager')`; all other `haat_app` roles only see `(starts_at IS NULL OR starts_at <= now()) AND (expires_at IS NULL OR expires_at >= now()) AND (usage_limit IS NULL OR used_count < usage_limit)`. No write grants/policies exist for `haat_anon`/`haat_app`.
+> 3. P1-3 — PASS (lines 161–180): `vendor_staff` removed from `haat_seller_earnings_rows()`. Only `admin`, `manager`, `support`, and `seller` owners with `s.owner_id = public.haat_uid() AND s.status = 'approved'` receive rows. `REVOKE ALL ... FROM PUBLIC, haat_anon; GRANT EXECUTE ... TO haat_app;` intact; `haat_role()` reads `public.profiles` via `SECURITY DEFINER`.
+> 4. P2 hardening — PASS:
+>    - `bigint` intermediate math: lines 139–141 cast `unitPricePaisa`/`quantity` and `GREATEST(0::bigint, ...)`/`SUM(...)::bigint` before final `::integer` matching `sales_paisa INTEGER`.
+>    - `SET search_path = public, pg_temp`: line 127.
+>    - `REVOKE ALL ON public.coupons FROM PUBLIC;`: line 88 (with `FORCE ROW LEVEL SECURITY` line 85, `GRANT SELECT` line 89).
+>    - Cancelled/refunded orders excluded: line 163 `WHERE o.status NOT IN ('cancelled', 'refunded')` (properly parenthesized around the `OR` role predicate).
+>
+> Non-blocking info notes (no action required):
+> - `expires_at >= now()` in RLS vs `expiresAt.getTime() <= now` in `route.ts:147` (exact-instant boundary still rejected by API).
+> - Individual cancelled shipments (`sh.status = 'cancelled'`) are filtered in `queries.ts:215`, not inside the SQL helper.
+> - `::jsonb`/`::bigint` casts rely on server-written `itemsJson` (`checkout/route.ts:304`), and final `::integer` assumes per-shipment sales <= 2,147,483,647 paisa.
+> - Static audit only (did not execute migration against a live DB).
 
 **Dispatch Status:** `dispatched`
