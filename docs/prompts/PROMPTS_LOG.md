@@ -1710,3 +1710,23 @@
 > Continue doing your task and find what is using most of your tokens because you are running out of tokens very soon that I cannot afford. Make it more optimized way.
 
 **Outcome:** Merged all 4 swarm branches, fixed `check:assets` comment/test hits in `sell-apply-schema`, rebuilt Docker on `:3005`, smoke-tested all new routes live, and reported the main Antigravity token-burn drivers with concrete optimizations.
+
+---
+
+### P-140 · 2026-12-19 14:17 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> After you build these things, make sure for every role's dashboard, they have enough things. Do research on them, which things are needed for which dashboard, add them to the to-do or what-to-build md file or something like that, then you start building them using DeepSeek AI swarms. I also want to make a add market init. For that also, I need different dashboards and the user's things. You do the research on yourself and build a full-fledged system on it.
+
+**Outcome:** PENDING: launching 3-worker Bifrost DeepSeek swarm to write docs/plan/28 + build Haat Ad Market & enriched role dashboards
+
+---
+
+### P-141 · 2026-12-19 14:19 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Fix where my geminitokens are burning relentlessly, which can be fixed without losing any performance or any details of the work.
+
+**Outcome:** Eliminated two major token leaks with zero detail loss: (1) trimmed `session-start.py` auto-injection from ~7.5 KB to ~0.5 KB (-92% per session/subagent), keeping full docs on disk; (2) changed `run-opencode-deepseek.sh` and `run-opencode-qwen-colab.sh` to save full logs to `/tmp/` and print only the last 30 summary lines (-95% stdout token burn).

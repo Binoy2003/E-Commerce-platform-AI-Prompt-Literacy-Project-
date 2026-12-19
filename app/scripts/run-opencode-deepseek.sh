@@ -41,7 +41,14 @@ echo "[opencode-deepseek] Launching Tier-0A free worker ($MODEL) via $OPENCODE_V
   "$TASK_PROMPT") >"$LOG_FILE" 2>&1
 STATUS=$?
 
-cat "$LOG_FILE"
+SAVED_LOG="/tmp/haat-opencode-${WORKTREE_NAME}.log"
+cp "$LOG_FILE" "$SAVED_LOG" 2>/dev/null || true
+if [ "${HAAT_VERBOSE_LOG:-0}" = "1" ]; then
+  cat "$LOG_FILE"
+else
+  echo "[opencode-deepseek] Full log saved to $SAVED_LOG ($(wc -l < "$LOG_FILE") lines). Summary tail:"
+  tail -n 30 "$LOG_FILE"
+fi
 
 DISPATCH_STATE="completed (exit $STATUS)"
 if [ "$STATUS" -ne 0 ] && grep -qiE '(429|rate[ _-]?limit|quota|limit exceeded|too many requests|credit|usage limit)' "$LOG_FILE"; then

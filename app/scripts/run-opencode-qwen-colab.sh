@@ -107,7 +107,14 @@ echo "[qwen-colab] Launching Tier-0 Colab worker ($MODEL, ctx=$QWEN_COLAB_CONTEX
   "$TASK_PROMPT") >"$LOG_FILE" 2>&1
 STATUS=$?
 
-cat "$LOG_FILE"
+SAVED_LOG="/tmp/haat-opencode-qwen-${WORKTREE_NAME}.log"
+cp "$LOG_FILE" "$SAVED_LOG" 2>/dev/null || true
+if [ "${HAAT_VERBOSE_LOG:-0}" = "1" ]; then
+  cat "$LOG_FILE"
+else
+  echo "[qwen-colab] Full log saved to $SAVED_LOG ($(wc -l < "$LOG_FILE") lines). Summary tail:"
+  tail -n 30 "$LOG_FILE"
+fi
 
 DISPATCH_STATE="completed (exit $STATUS)"
 if [ "$STATUS" -ne 0 ] && grep -qiE '(502|503|504|530|bad gateway|tunnel|connection (refused|reset)|ECONNREFUSED|timed? ?out|429|overloaded)' "$LOG_FILE"; then
