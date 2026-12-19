@@ -559,9 +559,14 @@ export async function getPublicSearchIndex(): Promise<{
         )
         .orderBy(asc(productImages.position));
 
-      const heroUrlByProductId = new Map(
-        heroRows.map((row) => [row.productId, row.url])
-      );
+      const heroUrlByProductId = new Map<string, string>();
+      for (const row of heroRows) {
+        // heroRows is ordered by ascending `position`, so the first row wins:
+        // the lowest-position hero image must not be overwritten by a later one.
+        if (!heroUrlByProductId.has(row.productId)) {
+          heroUrlByProductId.set(row.productId, row.url);
+        }
+      }
 
       return rows.map(
         (row): PublicSearchIndexEntry => ({
@@ -571,16 +576,20 @@ export async function getPublicSearchIndex(): Promise<{
       );
     });
 
-    if (items.length === 0) {
+    // Only SKIP_ENV_VALIDATION === "1" may serve the static demo index — an
+    // empty live DB must stay an empty live result instead of silently
+    // serving demo products that route.ts would cache for 90s (P1-2).
+    if (items.length === 0 && process.env.SKIP_ENV_VALIDATION === "1") {
       return { items: staticPublicSearchIndex(), source: "static_fallback" };
     }
 
     return { items, source: "postgres_rls" };
   } catch (err) {
     console.error("[catalog/queries] Failed to query public search index:", err);
-    if (process.env.SKIP_ENV_VALIDATION === "1") {
-      return { items: staticPublicSearchIndex(), source: "static_fallback" };
-    }
-    return { items: [], source: "postgres_rls" };
+    // A live DB failure must propagate so /api/search/suggest answers
+    // HTTP 500 Cache-Control: no-store instead of caching empty 200 OK
+    // suggestions for 90s (30s fresh + 60s stale-while-revalidate).
+    if (process.env.SKIP_ENV_VALIDATION !== "1") throw err;
+    return { items: staticPublicSearchIndex(), source: "static_fallback" };
   }
 }

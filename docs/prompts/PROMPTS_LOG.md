@@ -1262,3 +1262,26 @@
 > use opencode deepseek or other things... make sure you save your tokens where possible
 
 **Outcome:** Confirmed token-saver mode: routing all upcoming coding tasks to OpenCode free models (deepseek-v4.1-flash-free / mimo-v2.6-flash-free) while reserving Antigravity for lean orchestration and final merge-gate audits.
+
+---
+
+### P-117 · 2026-12-19 09:06 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d73bc35e0ffeEWGvlfkfu8TShv`
+
+**Prompt (verbatim):**
+
+> Apply these 3 exact surgical fixes on branch feat/p2-search-suggest (do NOT touch unrelated files or create tmp files):
+>
+> 1. [P1-1: Token deduplication & cap] in app/src/lib/search-normalize.ts:
+>    - Inside `prepareSearchQuery(raw: string)`: keep `phrase` from the original token order, but deduplicate and cap the scoring tokens: `const uniqueTokens = Array.from(new Set(tokens)).slice(0, 8);` and use `uniqueTokens` for both `tokens` and `variants` (preventing repeated-word CPU amplification like `"jamdani ".repeat(10)`).
+>
+> 2. [P1-2: Rethrow DB errors + first hero position] in app/src/modules/catalog/queries.ts (inside `getPublicSearchIndex()`):
+>    - In `heroUrlByProductId`: populate with `if (!heroUrlByProductId.has(row.productId)) heroUrlByProductId.set(row.productId, row.url);` so the lowest `position` hero image wins instead of the last.
+>    - Only return `staticPublicSearchIndex()` when `process.env.SKIP_ENV_VALIDATION === "1"` (do NOT silently serve demo products on an empty live DB outside `SKIP_ENV_VALIDATION === "1"`).
+>    - In the `catch (err)` block: rethrow `err` when `process.env.SKIP_ENV_VALIDATION !== "1"` so `/api/search/suggest` returns HTTP 500 `Cache-Control: no-store` instead of caching empty 200 OK results for 90s!
+>
+> 3. [Regression test] in app/src/lib/__tests__/search-normalize.test.ts:
+>    - Add a quick test verifying `"jamdani ".repeat(10)` completes fast and produces the same match score/result as `"jamdani"`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
+
+**Outcome:** Applied all 3 surgical fixes on `feat/p2-search-suggest` in [`app/src/lib/search-normalize.ts`](../../app/src/lib/search-normalize.ts) (P1-1: `uniqueTokens = Array.from(new Set(tokens)).slice(0, 8)` for `tokens`/`variants`, `phrase` keeps original order), [`app/src/modules/catalog/queries.ts`](../../app/src/modules/catalog/queries.ts) (P1-2: first-position hero wins, static index only under `SKIP_ENV_VALIDATION === "1"`, DB errors rethrow → route 500 `no-store`), and [`app/src/lib/__tests__/search-normalize.test.ts`](../../app/src/lib/__tests__/search-normalize.test.ts) (regression test: `"jamdani ".repeat(10)` ≤500ms and <1.3x single-query time — verified failing pre-fix at 1.61x via `git stash`, passing post-fix). Gates: `pnpm lint` ✅, `pnpm typecheck` ✅, `pnpm check:no-hex` ✅, `pnpm test:run` ✅ (134 passed, 8 skipped).

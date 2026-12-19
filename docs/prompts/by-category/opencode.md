@@ -6,23 +6,23 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 16
-- **Human prompts (`P-NNN`):** 4
+- **Entries in this file:** 17
+- **Human prompts (`P-NNN`):** 5
 - **Delegated prompts (`SA-NNN`):** 12
-- **Entry IDs:** P-109 – P-114 (human) · SA-128 – SA-239 (delegated)
-- **Share of all prompts:** 16 / 358
-- **Generated:** 2026-12-19 09:04 (+06:00)
+- **Entry IDs:** P-109 – P-117 (human) · SA-128 – SA-239 (delegated)
+- **Share of all prompts:** 17 / 360
+- **Generated:** 2026-12-19 09:21 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 16** — 4 human (`P-NNN`) + 12 delegated (`SA-NNN`)
+**Total entries: 17** — 5 human (`P-NNN`) + 12 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 4 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 5 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 12 |
 
 ### Counts by model
@@ -30,7 +30,7 @@
 | Model | Entries |
 |---|---:|
 | `opencode/deepseek-v4.1-flash-free` | 10 |
-| `mimo-v2.6-flash-free` | 3 |
+| `mimo-v2.6-flash-free` | 4 |
 | `opencode/mimo-v2.6-flash-free` | 2 |
 | `deepseek-v4.1-flash-free` | 1 |
 
@@ -38,20 +38,20 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 16 |
+| `OpenCode` | 17 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
 | `OpenCode CLI (opencode v2.5.1)` | 12 |
-| `OpenCode` | 4 |
+| `OpenCode` | 5 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 15 |
+| `Default` | 16 |
 | `High` | 1 |
 
 ### Counts by status
@@ -59,10 +59,10 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 10 |
-| `logged (human prompt)` | 4 |
+| `logged (human prompt)` | 5 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 2 |
 
-## Human Prompts (`P-NNN`) — 4
+## Human Prompts (`P-NNN`) — 5
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -156,7 +156,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 >
 > 5. Run cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run and fix any issues.
 
-**Outcome:** _pending_
+**Outcome:** DONE — all 5 items landed and gates green. (1) `app/src/lib/search-normalize.ts`: `FUZZY_DICE_THRESHOLD` 0.45 → 0.68, `MIN_FUZZY_TOKEN_LENGTH = 4`, `MIN_SUBSTRING_TOKEN_LENGTH = 5`, `MIN_FUZZY_ALIAS_LENGTH = 5`, `MIN_EDIT_DISTANCE_TOKEN_LENGTH = 5`, `isKnownAliasClash()` guard, `canonicalizeToken` exact-only for < 5 chars. (2) `createSearchQueryMatcher()` / `prepareSearchQuery()` normalize once; wired into `ShopCatalog.tsx` (`useMemo`), `app/src/app/api/search/suggest/route.ts`, plus new `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts` and `Cache-Control: public, s-maxage=30, stale-while-revalidate=60` on 200 / `no-store` on 400/429/500 with top-level try→500. (3) `ShopCatalog.tsx` typeahead: `hasInteracted` gate, 120ms blur close, conditional `aria-controls`, guarded `aria-activedescendant`, `maxLength={80}`. (4) `app/src/lib/__tests__/search-normalize.test.ts`: 5 new precision tests vs `ALL_DEMO_PRODUCTS` (kansa < 25, tea/cha/চা zero inside Kantha/Jhikargacha, indigo↛mustard oil, mango↛kansa bala, chat↛tea). Baseline → now: kansa 83→19, tea 46→9, chat 46→0, indigo/mango cross-hits 0. Also tightened `matchesDemoProductQuery` short-token fallback in `demo-catalog.ts`. (5) `pnpm lint` / `pnpm typecheck` / `pnpm check:no-hex` / `pnpm test:run` all pass (15/15 search-normalize tests). Committed as `6dcb020` (hook auto-commit) + `748b664`.
 
 ---
 
@@ -183,6 +183,31 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > 5. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`. Do NOT create tmp diagnostic files.
 
 **Outcome:** Finished the 4 remaining P1-2 search edits — `getPublicSearchIndex()` in `app/src/modules/catalog/queries.ts`, cached `createSearchQueryMatcher` suggest route, `useMemo` matcher + typeahead focus/blur/ARIA guards in `app/src/components/ShopCatalog.tsx`, and negative precision tests in `app/src/lib/__tests__/search-normalize.test.ts` (items 1, 2, 4 were already in the tree). `pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` all pass (133 tests, 15 in search-normalize). `search-normalize.ts` untouched. Committed `6dcb020` on `feat/p2-search-suggest`.
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-117`)
+
+### P-117 · 2026-12-19 09:06 (+06:00) · Harness: `OpenCode` · Model: `mimo-v2.6-flash-free` · Effort: `Default` · Session `ses_d73bc35e0ffeEWGvlfkfu8TShv`
+
+**Prompt (verbatim):**
+
+> Apply these 3 exact surgical fixes on branch feat/p2-search-suggest (do NOT touch unrelated files or create tmp files):
+>
+> 1. [P1-1: Token deduplication & cap] in app/src/lib/search-normalize.ts:
+>    - Inside `prepareSearchQuery(raw: string)`: keep `phrase` from the original token order, but deduplicate and cap the scoring tokens: `const uniqueTokens = Array.from(new Set(tokens)).slice(0, 8);` and use `uniqueTokens` for both `tokens` and `variants` (preventing repeated-word CPU amplification like `"jamdani ".repeat(10)`).
+>
+> 2. [P1-2: Rethrow DB errors + first hero position] in app/src/modules/catalog/queries.ts (inside `getPublicSearchIndex()`):
+>    - In `heroUrlByProductId`: populate with `if (!heroUrlByProductId.has(row.productId)) heroUrlByProductId.set(row.productId, row.url);` so the lowest `position` hero image wins instead of the last.
+>    - Only return `staticPublicSearchIndex()` when `process.env.SKIP_ENV_VALIDATION === "1"` (do NOT silently serve demo products on an empty live DB outside `SKIP_ENV_VALIDATION === "1"`).
+>    - In the `catch (err)` block: rethrow `err` when `process.env.SKIP_ENV_VALIDATION !== "1"` so `/api/search/suggest` returns HTTP 500 `Cache-Control: no-store` instead of caching empty 200 OK results for 90s!
+>
+> 3. [Regression test] in app/src/lib/__tests__/search-normalize.test.ts:
+>    - Add a quick test verifying `"jamdani ".repeat(10)` completes fast and produces the same match score/result as `"jamdani"`.
+>
+> 4. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run` and report results.
+
+**Outcome:** Applied all 3 surgical fixes on `feat/p2-search-suggest` in [`app/src/lib/search-normalize.ts`](../../app/src/lib/search-normalize.ts) (P1-1: `uniqueTokens = Array.from(new Set(tokens)).slice(0, 8)` for `tokens`/`variants`, `phrase` keeps original order), [`app/src/modules/catalog/queries.ts`](../../app/src/modules/catalog/queries.ts) (P1-2: first-position hero wins, static index only under `SKIP_ENV_VALIDATION === "1"`, DB errors rethrow → route 500 `no-store`), and [`app/src/lib/__tests__/search-normalize.test.ts`](../../app/src/lib/__tests__/search-normalize.test.ts) (regression test: `"jamdani ".repeat(10)` ≤500ms and <1.3x single-query time — verified failing pre-fix at 1.61x via `git stash`, passing post-fix). Gates: `pnpm lint` ✅, `pnpm typecheck` ✅, `pnpm check:no-hex` ✅, `pnpm test:run` ✅ (134 passed, 8 skipped).
 
 ## Delegated Prompts (`SA-NNN`) — 12
 

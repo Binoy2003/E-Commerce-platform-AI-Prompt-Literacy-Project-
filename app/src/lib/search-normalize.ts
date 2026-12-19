@@ -554,10 +554,15 @@ interface PreparedQuery {
 function prepareSearchQuery(raw: string): PreparedQuery {
   const { normalized } = normalizeSearchQuery(raw);
   const tokens = normalized ? normalized.split(" ").filter(Boolean) : [];
+  // Deduplicate and cap the scoring tokens so a repeated word cannot amplify
+  // CPU per item (P1-1: `"jamdani ".repeat(10)` ran ~10x variants x 6 fields
+  // per catalog row). `phrase` keeps the original token order for the
+  // exact-phrase bonus below.
+  const uniqueTokens = Array.from(new Set(tokens)).slice(0, 8);
   return {
     normalized,
-    tokens,
-    variants: tokens.map((token) => variantsForCanonicalToken(token)),
+    tokens: uniqueTokens,
+    variants: uniqueTokens.map((token) => variantsForCanonicalToken(token)),
     phrase: tokens.join(" "),
   };
 }

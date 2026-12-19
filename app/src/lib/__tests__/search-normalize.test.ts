@@ -223,6 +223,64 @@ describe("scoreProductSearchMatch", () => {
     );
     expect(scoreProductSearchMatch("jamdani saree", scattered)).toBeGreaterThan(0);
   });
+
+  it("caps repeated query words: 'jamdani ' x10 scores fast like 'jamdani'", () => {
+    const repeatedQuery = "jamdani ".repeat(10);
+
+    // P1-1 regression: every duplicate token used to re-run ~15 variants x 6
+    // fields per catalog item (459ms of blocking CPU per uncached request on a
+    // 250-item DB page). Measure both queries the same way so the repeated
+    // query must stay in the same ballpark as the single-word query.
+    const measureScores = (query: string): number => {
+      const startedAt = performance.now();
+      for (const product of ALL_DEMO_PRODUCTS) {
+        scoreProductSearchMatch(query, toMatchItem(product));
+      }
+      return performance.now() - startedAt;
+    };
+
+    // Warm up the JIT, then keep the best of two rounds to cut timing noise.
+    measureScores(repeatedQuery);
+    measureScores("jamdani");
+    const repeatedMs = Math.min(
+      measureScores(repeatedQuery),
+      measureScores(repeatedQuery)
+    );
+    const singleMs = Math.min(
+      measureScores("jamdani"),
+      measureScores("jamdani")
+    );
+
+    // Fast in absolute terms, and only a fraction of the single-word query —
+    // pre-fix this was ~1.55x, with deduplicated tokens it is ~1.05x.
+    expect(repeatedMs).toBeLessThan(500);
+    expect(repeatedMs).toBeLessThan(singleMs * 1.3);
+
+    const repeatedScores = ALL_DEMO_PRODUCTS.map((product) =>
+      scoreProductSearchMatch(repeatedQuery, toMatchItem(product))
+    );
+    const singleScores = ALL_DEMO_PRODUCTS.map((product) =>
+      scoreProductSearchMatch("jamdani", toMatchItem(product))
+    );
+
+    // Same result set: exactly the products matched by "jamdani" are matched
+    // by the repeated query (score > 0 requires every unique token to match).
+    expect(repeatedScores.map((score) => score > 0)).toEqual(
+      singleScores.map((score) => score > 0)
+    );
+    expect(singleScores.some((score) => score > 0)).toBe(true);
+
+    // Same match score where the exact-phrase bonus (which keeps the original
+    // token order) cannot apply: a slug-only match has no title phrase.
+    const slugOnly: SearchMatchItem = {
+      titleEn: "Handloom Cotton Throw",
+      titleBn: "হ্যান্ডলুম সুতি থ্রো",
+      slug: "jamdani-inspired-throw",
+    };
+    const repeatedSlugScore = scoreProductSearchMatch(repeatedQuery, slugOnly);
+    expect(repeatedSlugScore).toBeGreaterThan(0);
+    expect(repeatedSlugScore).toBe(scoreProductSearchMatch("jamdani", slugOnly));
+  });
 });
 
 const CATEGORY_BY_SLUG = new Map(DEMO_CATEGORIES.map((category) => [category.slug, category]));
