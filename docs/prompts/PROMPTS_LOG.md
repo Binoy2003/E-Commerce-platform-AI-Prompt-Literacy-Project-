@@ -1780,3 +1780,23 @@
 > And on the chat button thing, I think there is a hardcoded thing. Anything I text, it gives me same results. Why is that?
 
 **Outcome:** Found root cause in `app/src/components/VisualDemoStorefront.tsx` (`handleConciergeAsk`, lines 242–307): it is hardcoded client-side `if/else if/else` keyword matching with no backend/LLM call, so any message outside 4 preset keyword groups always hits the `else` branch and recommends the terracotta tea set. Explained clearly and offered to upgrade it to a real `/api/concierge` endpoint.
+
+---
+
+### P-147 · 2026-12-19 16:21 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> In dashboards, there should be enough amount of graphs so that they can view the metrics of their ads.
+
+**Outcome:** Merged `feat/dashboard-ad-charts` (`ac413be`, 2,289 lines) into `origin/main`: zero-dependency CSS-token-only SVG chart library (`TrendAreaChart`, `ComparisonBarChart`, `PlacementDonutChart`, `ConversionFunnelChart` in `AdMetricsCharts.tsx`), pure `buildCampaignTrendSeries` helper + unit tests in `ad-charts.ts`, and dashboard wiring into `AdsManagerClient`, `AdsAdminClient`, and `SellerPanel` with EN/BN labels. Verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 311 unit tests, Docker `:3005` rebuild, and `200` on `/en/ads`, `/en/ads/admin`, `/en/seller`.
+
+---
+
+### P-148 · 2026-12-20 07:16 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> fix everything you recommended
+
+**Outcome:** Merged `feat/real-concierge-api` (`42e38e0`, 1,478 lines) into `origin/main`: replaced hardcoded `handleConciergeAsk` with real catalog-aware `POST /api/concierge` (`concierge-engine.ts` + 18 unit tests, EN/BN/Banglish typo-tolerant search, budget parsing, BD district delivery, `EID15`/`BOISHAKH10` coupons, Dor-Dam tips, PII scrubbing, honest unmatched fallbacks, `30/60s` rate limit). Verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 324 unit tests, Docker `:3005` rebuild, and 4 distinct live `POST /api/concierge` smoke responses.

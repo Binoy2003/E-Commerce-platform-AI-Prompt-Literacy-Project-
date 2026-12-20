@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 368
-- **Human prompts (`P-NNN`):** 130
+- **Entries in this file:** 370
+- **Human prompts (`P-NNN`):** 132
 - **Delegated prompts (`SA-NNN`):** 238
-- **Entry IDs:** P-001 – P-146 (human) · SA-001 – SA-277 (delegated)
-- **Share of all prompts:** 368 / 425
-- **Generated:** 2026-12-19 16:20 (+06:00)
+- **Entry IDs:** P-001 – P-148 (human) · SA-001 – SA-277 (delegated)
+- **Share of all prompts:** 370 / 427
+- **Generated:** 2026-12-20 07:16 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 368** — 130 human (`P-NNN`) + 238 delegated (`SA-NNN`)
+**Total entries: 370** — 132 human (`P-NNN`) + 238 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 130 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 132 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 238 |
 
 ### Counts by model
@@ -34,7 +34,7 @@
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-helium` | 21 |
+| `gemini-helium` | 23 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 368 |
+| `Antigravity` | 370 |
 
 ### Counts by role (delegated prompts)
 
@@ -170,7 +170,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 134 |
 | `Antigravity (invoke_subagent)` | 104 |
 | `Antigravity` | 94 |
-| `antigravity` | 36 |
+| `antigravity` | 38 |
 
 ### Counts by effort
 
@@ -179,7 +179,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 156 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 36 |
+| `medium` | 38 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -187,7 +187,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 230 |
-| `logged (human prompt)` | 130 |
+| `logged (human prompt)` | 132 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -308,7 +308,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
 
-## Human Prompts (`P-NNN`) — 130
+## Human Prompts (`P-NNN`) — 132
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1875,7 +1875,31 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > And on the chat button thing, I think there is a hardcoded thing. Anything I text, it gives me same results. Why is that?
 
-**Outcome:** PENDING: inspecting Concierge chat widget and API route
+**Outcome:** Found root cause in `app/src/components/VisualDemoStorefront.tsx` (`handleConciergeAsk`, lines 242–307): it is hardcoded client-side `if/else if/else` keyword matching with no backend/LLM call, so any message outside 4 preset keyword groups always hits the `else` branch and recommends the terracotta tea set. Explained clearly and offered to upgrade it to a real `/api/concierge` endpoint.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-147`)
+
+### P-147 · 2026-12-19 16:21 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> In dashboards, there should be enough amount of graphs so that they can view the metrics of their ads.
+
+**Outcome:** PENDING: building reusable token-styled SVG/CSS charts (trend area, bar, donut, funnel) across AdsManagerClient, AdsAdminClient, and role panels via Bifrost DeepSeek
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-148`)
+
+### P-148 · 2026-12-20 07:16 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> fix everything you recommended
+
+**Outcome:** PENDING: checking feat/dashboard-ad-charts and building real catalog-aware POST /api/concierge endpoint + wiring chat drawer
 
 ## Delegated Prompts (`SA-NNN`) — 238
 
