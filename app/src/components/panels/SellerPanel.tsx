@@ -25,6 +25,10 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
+import {
+  ComparisonBarChart,
+  ConversionFunnelChart,
+} from "@/components/charts/AdMetricsCharts";
 import { BD_COURIERS, type BdCourier } from "@/lib/seller-order-schema";
 import type {
   SellerDashboardData,
@@ -37,6 +41,34 @@ import type {
 interface TempValues {
   onHand: number;
   threshold: number;
+}
+
+interface SellerAdSnapshot {
+  campaignCount: number;
+  impressions: number;
+  clicks: number;
+  conversions: number;
+  spendPaisa: number;
+}
+
+const EMPTY_AD_SNAPSHOT: SellerAdSnapshot = {
+  campaignCount: 0,
+  impressions: 0,
+  clicks: 0,
+  conversions: 0,
+  spendPaisa: 0,
+};
+
+function readNonNegative(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0
+    ? value
+    : 0;
+}
+
+function formatSnapshotCount(value: number, locale: "en" | "bn"): string {
+  return new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-US").format(
+    Math.max(0, Math.round(value))
+  );
 }
 
 interface SellerInventoryTableProps {
@@ -738,11 +770,65 @@ export function SellerPanel({
   const [updateMessage, setUpdateMessage] = useState<string | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [recentMovements, setRecentMovements] = useState(inventoryData.recentMovements);
+  const [adSnapshot, setAdSnapshot] = useState<SellerAdSnapshot>(EMPTY_AD_SNAPSHOT);
 
   // Sync variants and movements when props change
   useEffect(() => {
     setRecentMovements(inventoryData.recentMovements);
   }, [inventoryData.recentMovements]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadAdSnapshot() {
+      try {
+        const res = await fetch("/api/ads/campaigns", {
+          method: "GET",
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data: unknown = await res.json().catch(() => null);
+        const rawList =
+          typeof data === "object" &&
+          data !== null &&
+          Array.isArray((data as { campaigns?: unknown }).campaigns)
+            ? (data as { campaigns: unknown[] }).campaigns
+            : [];
+
+        let impressions = 0;
+        let clicks = 0;
+        let conversions = 0;
+        let spendPaisa = 0;
+        for (const raw of rawList) {
+          if (typeof raw !== "object" || raw === null) continue;
+          const record = raw as Record<string, unknown>;
+          impressions += readNonNegative(record.impressions);
+          clicks += readNonNegative(record.clicks);
+          conversions += readNonNegative(record.conversions);
+          spendPaisa += readNonNegative(
+            record.spentPaisa ?? record.spendPaisa
+          );
+        }
+
+        if (!cancelled) {
+          setAdSnapshot({
+            campaignCount: rawList.length,
+            impressions,
+            clicks,
+            conversions,
+            spendPaisa,
+          });
+        }
+      } catch {
+        // Keep the zero snapshot when the ad API is unavailable.
+      }
+    }
+
+    void loadAdSnapshot();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleUpdateInventory = async (variantId: string, onHand: number, lowStockThreshold?: number): Promise<boolean> => {
     try {
@@ -873,6 +959,43 @@ export function SellerPanel({
     },
   ];
 
+  const sellerSnapshotFunnelSteps = [
+    {
+      key: "impressions",
+      label: t("sellerAdSnapshotImpressions"),
+      value: adSnapshot.impressions,
+    },
+    {
+      key: "clicks",
+      label: t("sellerAdSnapshotClicks"),
+      value: adSnapshot.clicks,
+    },
+    {
+      key: "conversions",
+      label: t("sellerAdSnapshotConversions"),
+      value: adSnapshot.conversions,
+    },
+  ];
+
+  const sellerStorefrontSnapshotItems = [
+    {
+      label: t("sellerAdSnapshotActiveProducts"),
+      values: [dashboardData.activeCount],
+    },
+    {
+      label: t("sellerAdSnapshotTotalStock"),
+      values: [dashboardData.totalStock],
+    },
+    {
+      label: t("sellerAdSnapshotPendingShipments"),
+      values: [pendingShipments],
+    },
+    {
+      label: t("sellerAdSnapshotDeliveredShipments"),
+      values: [shipmentStatusCounts.delivered],
+    },
+  ];
+
   return (
     <main className="haat-stagger mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
@@ -993,6 +1116,93 @@ export function SellerPanel({
               </span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-5 sm:p-6"
+        aria-labelledby="seller-ad-snapshot-title"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+              <Megaphone className="h-4 w-4" aria-hidden="true" />
+              {t("sellerAdSnapshotEyebrow")}
+            </p>
+            <h2
+              id="seller-ad-snapshot-title"
+              className="mt-1.5 font-display text-xl font-medium text-ink"
+            >
+              {t("sellerAdSnapshotTitle")}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              {t("sellerAdSnapshotSubtitle")}
+            </p>
+          </div>
+          <Link
+            href="/ads"
+            className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-3.5 text-xs font-semibold text-primary-fg hover:bg-primary-hover"
+          >
+            <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
+            {t("sellerAdSnapshotOpenAnalytics")}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <article className="haat-card-elevated rounded-xl p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-ink">
+                {t("sellerAdSnapshotFunnelTitle")}
+              </h3>
+              <span className="rounded-full border border-border bg-surface-warm px-2.5 py-0.5 text-[11px] text-ink-muted">
+                {t("sellerAdSnapshotFunnelSubtitle", {
+                  count: adSnapshot.campaignCount,
+                })}
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] text-ink-muted">
+              {t("sellerAdSnapshotSpendLabel")}:{" "}
+              <span className="tabular-price font-medium text-ink">
+                {formatPaisaToBdt(adSnapshot.spendPaisa, locale)}
+              </span>
+            </p>
+            <ConversionFunnelChart
+              className="mt-3"
+              steps={sellerSnapshotFunnelSteps}
+              locale={locale}
+              compact
+              formatValue={(value) => formatSnapshotCount(value, locale)}
+              ariaLabel={t("sellerAdSnapshotFunnelAria")}
+              emptyMessage={t("sellerAdSnapshotEmpty")}
+            />
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-4">
+            <h3 className="text-sm font-semibold text-ink">
+              {t("sellerAdSnapshotStorefrontTitle")}
+            </h3>
+            <p className="mt-1 text-[11px] text-ink-muted">
+              {t("sellerAdSnapshotStorefrontSubtitle")}
+            </p>
+            <ComparisonBarChart
+              className="mt-3"
+              items={sellerStorefrontSnapshotItems}
+              series={[
+                {
+                  key: "count",
+                  label: t("sellerAdSnapshotCountLabel"),
+                  tone: "primary",
+                },
+              ]}
+              locale={locale}
+              orientation="horizontal"
+              compact
+              formatValue={(value) => formatSnapshotCount(value, locale)}
+              ariaLabel={t("sellerAdSnapshotStorefrontAria")}
+              emptyMessage={t("sellerAdSnapshotStorefrontEmpty")}
+            />
+          </article>
         </div>
       </section>
 
