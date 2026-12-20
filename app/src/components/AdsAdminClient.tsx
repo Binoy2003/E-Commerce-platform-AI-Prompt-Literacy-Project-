@@ -19,6 +19,13 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
+import {
+  ComparisonBarChart,
+  ConversionFunnelChart,
+  PlacementDonutChart,
+  TrendAreaChart,
+  buildCampaignTrendSeries,
+} from "@/components/charts/AdMetricsCharts";
 
 const PLACEMENTS = [
   "home_hero",
@@ -64,6 +71,7 @@ interface AdminAdCampaign {
   spentPaisa: number;
   impressions: number;
   clicks: number;
+  conversions: number;
   rejectionReason: string | null;
 }
 
@@ -154,6 +162,7 @@ function normalizeAdminCampaign(raw: unknown): AdminAdCampaign | null {
     spentPaisa: asFiniteNumber(record.spentPaisa ?? record.spendPaisa),
     impressions: asFiniteNumber(record.impressions),
     clicks: asFiniteNumber(record.clicks),
+    conversions: asFiniteNumber(record.conversions),
     rejectionReason: asOptionalString(record.rejectionReason),
   };
 }
@@ -190,6 +199,9 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
   const [actionId, setActionId] = useState<string | null>(null);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [rejectReason, setRejectReason] = useState("");
+  const [trendMetric, setTrendMetric] = useState<"revenue" | "clicks">(
+    "revenue"
+  );
 
   const loadSummary = useCallback(async () => {
     setLoading(true);
@@ -274,6 +286,10 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
       (sum, campaign) => sum + campaign.clicks,
       0
     );
+    const conversions = campaigns.reduce(
+      (sum, campaign) => sum + campaign.conversions,
+      0
+    );
     const ctr = impressions > 0 ? (clicks / impressions) * 100 : 0;
     return {
       revenuePaisa,
@@ -281,6 +297,7 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
       pendingCount: pendingCampaigns.length,
       impressions,
       clicks,
+      conversions,
       ctr,
     };
   }, [campaigns, pendingCampaigns.length]);
@@ -315,6 +332,75 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
       };
     });
   }, [campaigns, kpis.revenuePaisa]);
+
+  const trendSeries = useMemo(
+    () => buildCampaignTrendSeries(campaigns, locale),
+    [campaigns, locale]
+  );
+
+  const trendChartData = useMemo(
+    () =>
+      trendSeries.map((point) => ({
+        label: point.label,
+        value: trendMetric === "revenue" ? point.spendPaisa : point.clicks,
+      })),
+    [trendSeries, trendMetric]
+  );
+
+  const trendMetricLabel =
+    trendMetric === "revenue"
+      ? tx("Platform revenue", "প্ল্যাটফর্ম আয়")
+      : tx("Ad clicks", "বিজ্ঞাপন ক্লিক");
+
+  const trendValueFormatter = (value: number): string =>
+    trendMetric === "revenue"
+      ? formatPaisaToBdt(value, locale)
+      : formatCount(value, locale);
+
+  const placementRevenueSlices = useMemo(() => {
+    const tones = ["primary", "accent", "success", "warning"] as const;
+    return placementBreakdown.map((item, index) => ({
+      key: item.placement,
+      label: PLACEMENT_LABELS[locale][item.placement],
+      value: item.spentPaisa,
+      tone: tones[index] ?? "primary",
+    }));
+  }, [placementBreakdown, locale]);
+
+  const statusBreakdownItems = useMemo(() => {
+    const rows = [
+      { status: "pending" as const, tone: "warning" as const },
+      { status: "active" as const, tone: "success" as const },
+      { status: "paused" as const, tone: "accent" as const },
+      { status: "rejected" as const, tone: "danger" as const },
+      { status: "completed" as const, tone: "primary" as const },
+    ];
+    return rows.map((row) => ({
+      label: STATUS_LABELS[locale][row.status],
+      tone: row.tone,
+      values: [
+        campaigns.filter((campaign) => campaign.status === row.status).length,
+      ],
+    }));
+  }, [campaigns, locale]);
+
+  const platformFunnelSteps = [
+    {
+      key: "impressions",
+      label: tx("Impressions", "ইমপ্রেশন"),
+      value: kpis.impressions,
+    },
+    {
+      key: "clicks",
+      label: tx("Clicks", "ক্লিক"),
+      value: kpis.clicks,
+    },
+    {
+      key: "conversions",
+      label: tx("Conversions", "কনভার্সন"),
+      value: kpis.conversions,
+    },
+  ];
 
   const kpiCards = [
     {
@@ -625,6 +711,194 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="platform-ad-analytics-heading"
+        className="haat-section-band mt-8 rounded-2xl border border-border-strong p-5 sm:p-6"
+      >
+        <div className="haat-section-header">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+            <TrendingUp className="h-4 w-4" aria-hidden="true" />
+            {tx(
+              "Platform Ad Revenue & Moderation Analytics",
+              "প্ল্যাটফর্ম বিজ্ঞাপন আয় ও মডারেশন অ্যানালিটিক্স"
+            )}
+          </p>
+          <h2
+            id="platform-ad-analytics-heading"
+            className="mt-2 font-display text-2xl font-medium text-ink"
+          >
+            {tx(
+              "Revenue, delivery, and moderation health",
+              "আয়, ডেলিভারি ও মডারেশনের স্বাস্থ্য"
+            )}
+          </h2>
+          <p className="mt-1 max-w-2xl text-xs text-ink-muted">
+            {tx(
+              "Track platform revenue and click trends, placement revenue share, moderation status mix, and the end-to-end ad funnel.",
+              "প্ল্যাটফর্ম আয় ও ক্লিকের ট্রেন্ড, প্লেসমেন্ট আয়ের অংশ, মডারেশন অবস্থার মিশ্রণ এবং সম্পূর্ণ বিজ্ঞাপন ফানেল দেখুন।"
+            )}
+          </p>
+        </div>
+
+        <div className="mt-5 grid gap-4 lg:grid-cols-12">
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-7">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg font-medium text-ink">
+                  {tx(
+                    "Revenue & Clicks Trend",
+                    "আয় ও ক্লিকের ট্রেন্ড"
+                  )}
+                </h3>
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  {tx(
+                    "Daily distribution derived from aggregate platform campaign metrics.",
+                    "প্ল্যাটফর্মের সামগ্রিক ক্যাম্পেইন মেট্রিক থেকে নির্ণীত দৈনিক বণ্টন।"
+                  )}
+                </p>
+              </div>
+              <div
+                role="group"
+                aria-label={tx(
+                  "Select trend metric",
+                  "ট্রেন্ড মেট্রিক নির্বাচন করুন"
+                )}
+                className="inline-flex rounded-full border border-border bg-surface p-0.5"
+              >
+                {(
+                  [
+                    {
+                      key: "revenue",
+                      label: tx("Revenue", "আয়"),
+                    },
+                    {
+                      key: "clicks",
+                      label: tx("Clicks", "ক্লিক"),
+                    },
+                  ] as const
+                ).map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    aria-pressed={trendMetric === option.key}
+                    onClick={() => setTrendMetric(option.key)}
+                    className={`haat-press rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      trendMetric === option.key
+                        ? "bg-primary text-primary-fg"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <TrendAreaChart
+              className="mt-4"
+              data={trendChartData}
+              metricLabel={trendMetricLabel}
+              locale={locale}
+              formatValue={trendValueFormatter}
+              ariaLabel={tx(
+                `7-day ${trendMetricLabel} trend`,
+                `৭ দিনের ${trendMetricLabel} ট্রেন্ড`
+              )}
+              emptyMessage={tx(
+                "No platform ad activity to chart yet.",
+                "চার্ট করার মতো প্ল্যাটফর্ম বিজ্ঞাপন কার্যক্রম এখনো নেই।"
+              )}
+            />
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-5">
+            <h3 className="font-display text-lg font-medium text-ink">
+              {tx("Placement Revenue Share", "প্লেসমেন্ট আয়ের অংশ")}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              {tx(
+                "Platform revenue split across the four sponsored placements.",
+                "চারটি স্পনসরড প্লেসমেন্টজুড়ে প্ল্যাটফর্ম আয়ের বণ্টন।"
+              )}
+            </p>
+            <PlacementDonutChart
+              className="mt-4"
+              slices={placementRevenueSlices}
+              locale={locale}
+              formatValue={(value) => formatPaisaToBdt(value, locale)}
+              centerCaption={tx("Platform revenue", "প্ল্যাটফর্ম আয়")}
+              ariaLabel={tx(
+                "Placement revenue share donut chart",
+                "প্লেসমেন্ট আয়ের অংশ ডোনাট চার্ট"
+              )}
+              emptyMessage={tx(
+                "No placement revenue yet.",
+                "এখনো কোনো প্লেসমেন্ট আয় নেই।"
+              )}
+            />
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-5">
+            <h3 className="font-display text-lg font-medium text-ink">
+              {tx("Campaign Status Breakdown", "ক্যাম্পেইন অবস্থার বিভাজন")}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              {tx(
+                "Moderation and delivery state of all submitted campaigns.",
+                "জমা দেওয়া সব ক্যাম্পেইনের মডারেশন ও ডেলিভারি অবস্থা।"
+              )}
+            </p>
+            <ComparisonBarChart
+              className="mt-4"
+              items={statusBreakdownItems}
+              series={[
+                {
+                  key: "campaigns",
+                  label: tx("Campaigns", "ক্যাম্পেইন"),
+                  tone: "primary",
+                },
+              ]}
+              locale={locale}
+              orientation="vertical"
+              formatValue={(value) => formatCount(value, locale)}
+              ariaLabel={tx(
+                "Campaign status breakdown: pending, active, paused, rejected, completed",
+                "ক্যাম্পেইন অবস্থার বিভাজন: অপেক্ষমাণ, সক্রিয়, স্থগিত, প্রত্যাখ্যাত, সম্পন্ন"
+              )}
+              emptyMessage={tx(
+                "No campaigns submitted yet.",
+                "এখনো কোনো ক্যাম্পেইন জমা পড়েনি।"
+              )}
+            />
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-7">
+            <h3 className="font-display text-lg font-medium text-ink">
+              {tx("Platform Ad Funnel", "প্ল্যাটফর্ম বিজ্ঞাপন ফানেল")}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              {tx(
+                "Impression-to-click-to-conversion health across all live campaigns.",
+                "সব লাইভ ক্যাম্পেইনজুড়ে ইমপ্রেশন থেকে ক্লিক থেকে কনভার্সনের অবস্থা।"
+              )}
+            </p>
+            <ConversionFunnelChart
+              className="mt-4"
+              steps={platformFunnelSteps}
+              locale={locale}
+              formatValue={(value) => formatCount(value, locale)}
+              ariaLabel={tx(
+                "Platform ad funnel: impressions, clicks, conversions",
+                "প্ল্যাটফর্ম বিজ্ঞাপন ফানেল: ইমপ্রেশন, ক্লিক, কনভার্সন"
+              )}
+              emptyMessage={tx(
+                "No platform funnel activity yet.",
+                "এখনো কোনো প্ল্যাটফর্ম ফানেল কার্যক্রম নেই।"
+              )}
+            />
+          </article>
         </div>
       </section>
 
