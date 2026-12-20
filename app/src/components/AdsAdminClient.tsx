@@ -9,6 +9,7 @@ import {
   CircleDollarSign,
   Eye,
   Layers,
+  LayoutDashboard,
   Loader2,
   Megaphone,
   MousePointerClick,
@@ -614,6 +615,41 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
         </div>
       </section>
 
+      <nav
+        aria-label={tx("Dashboard navigation", "ড্যাশবোর্ড নেভিগেশন")}
+        className="haat-card-elevated mt-4 flex flex-wrap items-center gap-1 rounded-xl p-1.5"
+      >
+        <Link
+          href="/admin"
+          className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-ink-muted transition-colors hover:bg-surface-warm hover:text-ink"
+        >
+          <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+          {tx("Admin", "অ্যাডমিন")}
+        </Link>
+        <Link
+          href="/manager"
+          className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-ink-muted transition-colors hover:bg-surface-warm hover:text-ink"
+        >
+          <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+          {tx("Manager", "ম্যানেজার")}
+        </Link>
+        <Link
+          href="/ads"
+          className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-ink-muted transition-colors hover:bg-surface-warm hover:text-ink"
+        >
+          <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
+          {tx("Run Ads", "বিজ্ঞাপন চালান")}
+        </Link>
+        <Link
+          href="/ads/admin"
+          aria-current="page"
+          className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-fg"
+        >
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          {tx("Ad Moderation", "বিজ্ঞাপন মডারেশন")}
+        </Link>
+      </nav>
+
       {authRequired && (
         <div
           role="status"
@@ -691,214 +727,26 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
       )}
 
       <section aria-label={tx("Platform ad revenue KPIs", "প্ল্যাটফর্ম বিজ্ঞাপন আয় কেপিআই")} className="mt-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {kpiCards.map((card) => {
             const Icon = card.icon;
             return (
-              <article key={card.label} className="haat-card-elevated rounded-xl p-4">
+              <article key={card.label} className="haat-card-elevated rounded-xl p-3">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                     {card.label}
                   </p>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-warm text-primary">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface-warm text-primary">
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="tabular-price mt-3 font-display text-2xl font-medium text-ink">
+                <p className="tabular-price mt-2 font-display text-xl font-medium text-ink">
                   {card.value}
                 </p>
-                <p className="mt-1 text-[11px] text-ink-muted">{card.hint}</p>
+                <p className="mt-0.5 text-[11px] text-ink-muted">{card.hint}</p>
               </article>
             );
           })}
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="platform-ad-analytics-heading"
-        className="haat-section-band mt-8 rounded-2xl border border-border-strong p-5 sm:p-6"
-      >
-        <div className="haat-section-header">
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
-            <TrendingUp className="h-4 w-4" aria-hidden="true" />
-            {tx(
-              "Platform Ad Revenue & Moderation Analytics",
-              "প্ল্যাটফর্ম বিজ্ঞাপন আয় ও মডারেশন অ্যানালিটিক্স"
-            )}
-          </p>
-          <h2
-            id="platform-ad-analytics-heading"
-            className="mt-2 font-display text-2xl font-medium text-ink"
-          >
-            {tx(
-              "Revenue, delivery, and moderation health",
-              "আয়, ডেলিভারি ও মডারেশনের স্বাস্থ্য"
-            )}
-          </h2>
-          <p className="mt-1 max-w-2xl text-xs text-ink-muted">
-            {tx(
-              "Track platform revenue and click trends, placement revenue share, moderation status mix, and the end-to-end ad funnel.",
-              "প্ল্যাটফর্ম আয় ও ক্লিকের ট্রেন্ড, প্লেসমেন্ট আয়ের অংশ, মডারেশন অবস্থার মিশ্রণ এবং সম্পূর্ণ বিজ্ঞাপন ফানেল দেখুন।"
-            )}
-          </p>
-        </div>
-
-        <div className="mt-5 grid gap-4 lg:grid-cols-12">
-          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-7">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="font-display text-lg font-medium text-ink">
-                  {tx(
-                    "Revenue & Clicks Trend",
-                    "আয় ও ক্লিকের ট্রেন্ড"
-                  )}
-                </h3>
-                <p className="mt-0.5 text-xs text-ink-muted">
-                  {tx(
-                    "Daily distribution derived from aggregate platform campaign metrics.",
-                    "প্ল্যাটফর্মের সামগ্রিক ক্যাম্পেইন মেট্রিক থেকে নির্ণীত দৈনিক বণ্টন।"
-                  )}
-                </p>
-              </div>
-              <div
-                role="group"
-                aria-label={tx(
-                  "Select trend metric",
-                  "ট্রেন্ড মেট্রিক নির্বাচন করুন"
-                )}
-                className="inline-flex rounded-full border border-border bg-surface p-0.5"
-              >
-                {(
-                  [
-                    {
-                      key: "revenue",
-                      label: tx("Revenue", "আয়"),
-                    },
-                    {
-                      key: "clicks",
-                      label: tx("Clicks", "ক্লিক"),
-                    },
-                  ] as const
-                ).map((option) => (
-                  <button
-                    key={option.key}
-                    type="button"
-                    aria-pressed={trendMetric === option.key}
-                    onClick={() => setTrendMetric(option.key)}
-                    className={`haat-press rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                      trendMetric === option.key
-                        ? "bg-primary text-primary-fg"
-                        : "text-ink-muted hover:text-ink"
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <TrendAreaChart
-              className="mt-4"
-              data={trendChartData}
-              metricLabel={trendMetricLabel}
-              locale={locale}
-              formatValue={trendValueFormatter}
-              ariaLabel={tx(
-                `7-day ${trendMetricLabel} trend`,
-                `৭ দিনের ${trendMetricLabel} ট্রেন্ড`
-              )}
-              emptyMessage={tx(
-                "No platform ad activity to chart yet.",
-                "চার্ট করার মতো প্ল্যাটফর্ম বিজ্ঞাপন কার্যক্রম এখনো নেই।"
-              )}
-            />
-          </article>
-
-          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-5">
-            <h3 className="font-display text-lg font-medium text-ink">
-              {tx("Placement Revenue Share", "প্লেসমেন্ট আয়ের অংশ")}
-            </h3>
-            <p className="mt-0.5 text-xs text-ink-muted">
-              {tx(
-                "Platform revenue split across the four sponsored placements.",
-                "চারটি স্পনসরড প্লেসমেন্টজুড়ে প্ল্যাটফর্ম আয়ের বণ্টন।"
-              )}
-            </p>
-            <PlacementDonutChart
-              className="mt-4"
-              slices={placementRevenueSlices}
-              locale={locale}
-              formatValue={(value) => formatPaisaToBdt(value, locale)}
-              centerCaption={tx("Platform revenue", "প্ল্যাটফর্ম আয়")}
-              ariaLabel={tx(
-                "Placement revenue share donut chart",
-                "প্লেসমেন্ট আয়ের অংশ ডোনাট চার্ট"
-              )}
-              emptyMessage={tx(
-                "No placement revenue yet.",
-                "এখনো কোনো প্লেসমেন্ট আয় নেই।"
-              )}
-            />
-          </article>
-
-          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-5">
-            <h3 className="font-display text-lg font-medium text-ink">
-              {tx("Campaign Status Breakdown", "ক্যাম্পেইন অবস্থার বিভাজন")}
-            </h3>
-            <p className="mt-0.5 text-xs text-ink-muted">
-              {tx(
-                "Moderation and delivery state of all submitted campaigns.",
-                "জমা দেওয়া সব ক্যাম্পেইনের মডারেশন ও ডেলিভারি অবস্থা।"
-              )}
-            </p>
-            <ComparisonBarChart
-              className="mt-4"
-              items={statusBreakdownItems}
-              series={[
-                {
-                  key: "campaigns",
-                  label: tx("Campaigns", "ক্যাম্পেইন"),
-                  tone: "primary",
-                },
-              ]}
-              locale={locale}
-              orientation="vertical"
-              formatValue={(value) => formatCount(value, locale)}
-              ariaLabel={tx(
-                "Campaign status breakdown: pending, active, paused, rejected, completed",
-                "ক্যাম্পেইন অবস্থার বিভাজন: অপেক্ষমাণ, সক্রিয়, স্থগিত, প্রত্যাখ্যাত, সম্পন্ন"
-              )}
-              emptyMessage={tx(
-                "No campaigns submitted yet.",
-                "এখনো কোনো ক্যাম্পেইন জমা পড়েনি।"
-              )}
-            />
-          </article>
-
-          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-7">
-            <h3 className="font-display text-lg font-medium text-ink">
-              {tx("Platform Ad Funnel", "প্ল্যাটফর্ম বিজ্ঞাপন ফানেল")}
-            </h3>
-            <p className="mt-0.5 text-xs text-ink-muted">
-              {tx(
-                "Impression-to-click-to-conversion health across all live campaigns.",
-                "সব লাইভ ক্যাম্পেইনজুড়ে ইমপ্রেশন থেকে ক্লিক থেকে কনভার্সনের অবস্থা।"
-              )}
-            </p>
-            <ConversionFunnelChart
-              className="mt-4"
-              steps={platformFunnelSteps}
-              locale={locale}
-              formatValue={(value) => formatCount(value, locale)}
-              ariaLabel={tx(
-                "Platform ad funnel: impressions, clicks, conversions",
-                "প্ল্যাটফর্ম বিজ্ঞাপন ফানেল: ইমপ্রেশন, ক্লিক, কনভার্সন"
-              )}
-              emptyMessage={tx(
-                "No platform funnel activity yet.",
-                "এখনো কোনো প্ল্যাটফর্ম ফানেল কার্যক্রম নেই।"
-              )}
-            />
-          </article>
         </div>
       </section>
 
@@ -1100,90 +948,6 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
       </section>
 
       <section
-        aria-labelledby="placement-breakdown-heading"
-        className="mt-8"
-      >
-        <div className="haat-section-header">
-          <h2
-            id="placement-breakdown-heading"
-            className="font-display text-2xl font-medium text-ink"
-          >
-            {tx("Placement Breakdown", "প্লেসমেন্ট ব্রেকডাউন")}
-          </h2>
-          <p className="mt-1 text-xs text-ink-muted">
-            {tx(
-              "Revenue share, delivery volume, and click quality for each Sponsored Listings surface.",
-              "প্রতিটি স্পনসরড লিস্টিং সারফেসের আয়ের অংশ, ডেলিভারি ভলিউম ও ক্লিকের গুণমান।"
-            )}
-          </p>
-        </div>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {placementBreakdown.map((item) => (
-            <article
-              key={item.placement}
-              className="haat-card-elevated rounded-xl p-5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-base font-medium text-ink">
-                  {PLACEMENT_LABELS[locale][item.placement]}
-                </h3>
-                <span className="rounded-full border border-border bg-surface-warm px-2 py-0.5 text-[10px] font-medium text-ink-muted">
-                  {item.placement}
-                </span>
-              </div>
-              <p className="tabular-price mt-3 font-display text-2xl font-medium text-ink">
-                {formatPaisaToBdt(item.spentPaisa, locale)}
-              </p>
-              <p className="mt-1 text-[11px] text-ink-muted">
-                {formatCount(item.campaignCount, locale)}{" "}
-                {tx("campaigns", "ক্যাম্পেইন")} ·{" "}
-                {formatCount(item.activeCount, locale)} {tx("active", "সক্রিয়")}
-              </p>
-              <div
-                className="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface-warm"
-                role="progressbar"
-                aria-label={tx("Revenue share", "আয়ের অংশ")}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.round(item.sharePct)}
-              >
-                <div
-                  className="haat-progress h-2 rounded-full bg-primary"
-                  style={{ width: `${Math.min(100, Math.max(0, item.sharePct))}%` }}
-                />
-              </div>
-              <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-3 text-xs">
-                <div>
-                  <dt className="text-[10px] uppercase tracking-wider text-ink-muted">
-                    {tx("Impr.", "ইমপ্রে.")}
-                  </dt>
-                  <dd className="tabular-price mt-0.5 font-medium text-ink">
-                    {formatCount(item.impressions, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] uppercase tracking-wider text-ink-muted">
-                    {tx("Clicks", "ক্লিক")}
-                  </dt>
-                  <dd className="tabular-price mt-0.5 font-medium text-ink">
-                    {formatCount(item.clicks, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] uppercase tracking-wider text-ink-muted">
-                    {tx("CTR", "সিটিআর")}
-                  </dt>
-                  <dd className="tabular-price mt-0.5 font-medium text-ink">
-                    {item.ctr.toFixed(2)}%
-                  </dd>
-                </div>
-              </dl>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
         aria-labelledby="all-campaigns-heading"
         className="haat-card-elevated mt-8 rounded-2xl p-6"
       >
@@ -1304,6 +1068,282 @@ export function AdsAdminClient({ locale }: { locale: "en" | "bn" }) {
           </div>
         ) : null}
       </section>
+
+      <section
+        aria-labelledby="placement-breakdown-heading"
+        className="mt-8"
+      >
+        <div className="haat-section-header">
+          <h2
+            id="placement-breakdown-heading"
+            className="font-display text-2xl font-medium text-ink"
+          >
+            {tx("Placement Breakdown", "প্লেসমেন্ট ব্রেকডাউন")}
+          </h2>
+          <p className="mt-1 text-xs text-ink-muted">
+            {tx(
+              "Revenue share, delivery volume, and click quality for each Sponsored Listings surface.",
+              "প্রতিটি স্পনসরড লিস্টিং সারফেসের আয়ের অংশ, ডেলিভারি ভলিউম ও ক্লিকের গুণমান।"
+            )}
+          </p>
+        </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {placementBreakdown.map((item) => (
+            <article
+              key={item.placement}
+              className="haat-card-elevated rounded-xl p-5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-base font-medium text-ink">
+                  {PLACEMENT_LABELS[locale][item.placement]}
+                </h3>
+                <span className="rounded-full border border-border bg-surface-warm px-2 py-0.5 text-[10px] font-medium text-ink-muted">
+                  {item.placement}
+                </span>
+              </div>
+              <p className="tabular-price mt-3 font-display text-2xl font-medium text-ink">
+                {formatPaisaToBdt(item.spentPaisa, locale)}
+              </p>
+              <p className="mt-1 text-[11px] text-ink-muted">
+                {formatCount(item.campaignCount, locale)}{" "}
+                {tx("campaigns", "ক্যাম্পেইন")} ·{" "}
+                {formatCount(item.activeCount, locale)} {tx("active", "সক্রিয়")}
+              </p>
+              <div
+                className="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface-warm"
+                role="progressbar"
+                aria-label={tx("Revenue share", "আয়ের অংশ")}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(item.sharePct)}
+              >
+                <div
+                  className="haat-progress h-2 rounded-full bg-primary"
+                  style={{ width: `${Math.min(100, Math.max(0, item.sharePct))}%` }}
+                />
+              </div>
+              <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-3 text-xs">
+                <div>
+                  <dt className="text-[10px] uppercase tracking-wider text-ink-muted">
+                    {tx("Impr.", "ইমপ্রে.")}
+                  </dt>
+                  <dd className="tabular-price mt-0.5 font-medium text-ink">
+                    {formatCount(item.impressions, locale)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] uppercase tracking-wider text-ink-muted">
+                    {tx("Clicks", "ক্লিক")}
+                  </dt>
+                  <dd className="tabular-price mt-0.5 font-medium text-ink">
+                    {formatCount(item.clicks, locale)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] uppercase tracking-wider text-ink-muted">
+                    {tx("CTR", "সিটিআর")}
+                  </dt>
+                  <dd className="tabular-price mt-0.5 font-medium text-ink">
+                    {item.ctr.toFixed(2)}%
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="platform-ad-analytics-heading"
+        className="haat-section-band mt-8 rounded-2xl border border-border-strong p-5 sm:p-6"
+      >
+        <div className="haat-section-header">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+            <TrendingUp className="h-4 w-4" aria-hidden="true" />
+            {tx(
+              "Platform Ad Revenue & Moderation Analytics",
+              "প্ল্যাটফর্ম বিজ্ঞাপন আয় ও মডারেশন অ্যানালিটিক্স"
+            )}
+          </p>
+          <h2
+            id="platform-ad-analytics-heading"
+            className="mt-2 font-display text-2xl font-medium text-ink"
+          >
+            {tx(
+              "Revenue, delivery, and moderation health",
+              "আয়, ডেলিভারি ও মডারেশনের স্বাস্থ্য"
+            )}
+          </h2>
+          <p className="mt-1 max-w-2xl text-xs text-ink-muted">
+            {tx(
+              "Track platform revenue and click trends, placement revenue share, moderation status mix, and the end-to-end ad funnel.",
+              "প্ল্যাটফর্ম আয় ও ক্লিকের ট্রেন্ড, প্লেসমেন্ট আয়ের অংশ, মডারেশন অবস্থার মিশ্রণ এবং সম্পূর্ণ বিজ্ঞাপন ফানেল দেখুন।"
+            )}
+          </p>
+        </div>
+
+        <div className="mt-5 grid gap-4 lg:grid-cols-12">
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-7">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg font-medium text-ink">
+                  {tx(
+                    "Revenue & Clicks Trend",
+                    "আয় ও ক্লিকের ট্রেন্ড"
+                  )}
+                </h3>
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  {tx(
+                    "Daily distribution derived from aggregate platform campaign metrics.",
+                    "প্ল্যাটফর্মের সামগ্রিক ক্যাম্পেইন মেট্রিক থেকে নির্ণীত দৈনিক বণ্টন।"
+                  )}
+                </p>
+              </div>
+              <div
+                role="group"
+                aria-label={tx(
+                  "Select trend metric",
+                  "ট্রেন্ড মেট্রিক নির্বাচন করুন"
+                )}
+                className="inline-flex rounded-full border border-border bg-surface p-0.5"
+              >
+                {(
+                  [
+                    {
+                      key: "revenue",
+                      label: tx("Revenue", "আয়"),
+                    },
+                    {
+                      key: "clicks",
+                      label: tx("Clicks", "ক্লিক"),
+                    },
+                  ] as const
+                ).map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    aria-pressed={trendMetric === option.key}
+                    onClick={() => setTrendMetric(option.key)}
+                    className={`haat-press rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      trendMetric === option.key
+                        ? "bg-primary text-primary-fg"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <TrendAreaChart
+              className="mt-4"
+              data={trendChartData}
+              metricLabel={trendMetricLabel}
+              locale={locale}
+              formatValue={trendValueFormatter}
+              ariaLabel={tx(
+                `7-day ${trendMetricLabel} trend`,
+                `৭ দিনের ${trendMetricLabel} ট্রেন্ড`
+              )}
+              emptyMessage={tx(
+                "No platform ad activity to chart yet.",
+                "চার্ট করার মতো প্ল্যাটফর্ম বিজ্ঞাপন কার্যক্রম এখনো নেই।"
+              )}
+            />
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-5">
+            <h3 className="font-display text-lg font-medium text-ink">
+              {tx("Placement Revenue Share", "প্লেসমেন্ট আয়ের অংশ")}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              {tx(
+                "Platform revenue split across the four sponsored placements.",
+                "চারটি স্পনসরড প্লেসমেন্টজুড়ে প্ল্যাটফর্ম আয়ের বণ্টন।"
+              )}
+            </p>
+            <PlacementDonutChart
+              className="mt-4"
+              slices={placementRevenueSlices}
+              locale={locale}
+              formatValue={(value) => formatPaisaToBdt(value, locale)}
+              centerCaption={tx("Platform revenue", "প্ল্যাটফর্ম আয়")}
+              ariaLabel={tx(
+                "Placement revenue share donut chart",
+                "প্লেসমেন্ট আয়ের অংশ ডোনাট চার্ট"
+              )}
+              emptyMessage={tx(
+                "No placement revenue yet.",
+                "এখনো কোনো প্লেসমেন্ট আয় নেই।"
+              )}
+            />
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-5">
+            <h3 className="font-display text-lg font-medium text-ink">
+              {tx("Campaign Status Breakdown", "ক্যাম্পেইন অবস্থার বিভাজন")}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              {tx(
+                "Moderation and delivery state of all submitted campaigns.",
+                "জমা দেওয়া সব ক্যাম্পেইনের মডারেশন ও ডেলিভারি অবস্থা।"
+              )}
+            </p>
+            <ComparisonBarChart
+              className="mt-4"
+              items={statusBreakdownItems}
+              series={[
+                {
+                  key: "campaigns",
+                  label: tx("Campaigns", "ক্যাম্পেইন"),
+                  tone: "primary",
+                },
+              ]}
+              locale={locale}
+              orientation="vertical"
+              formatValue={(value) => formatCount(value, locale)}
+              ariaLabel={tx(
+                "Campaign status breakdown: pending, active, paused, rejected, completed",
+                "ক্যাম্পেইন অবস্থার বিভাজন: অপেক্ষমাণ, সক্রিয়, স্থগিত, প্রত্যাখ্যাত, সম্পন্ন"
+              )}
+              emptyMessage={tx(
+                "No campaigns submitted yet.",
+                "এখনো কোনো ক্যাম্পেইন জমা পড়েনি।"
+              )}
+            />
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-5 lg:col-span-7">
+            <h3 className="font-display text-lg font-medium text-ink">
+              {tx("Platform Ad Funnel", "প্ল্যাটফর্ম বিজ্ঞাপন ফানেল")}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              {tx(
+                "Impression-to-click-to-conversion health across all live campaigns.",
+                "সব লাইভ ক্যাম্পেইনজুড়ে ইমপ্রেশন থেকে ক্লিক থেকে কনভার্সনের অবস্থা।"
+              )}
+            </p>
+            <ConversionFunnelChart
+              className="mt-4"
+              steps={platformFunnelSteps}
+              locale={locale}
+              formatValue={(value) => formatCount(value, locale)}
+              ariaLabel={tx(
+                "Platform ad funnel: impressions, clicks, conversions",
+                "প্ল্যাটফর্ম বিজ্ঞাপন ফানেল: ইমপ্রেশন, ক্লিক, কনভার্সন"
+              )}
+              emptyMessage={tx(
+                "No platform funnel activity yet.",
+                "এখনো কোনো প্ল্যাটফর্ম ফানেল কার্যক্রম নেই।"
+              )}
+            />
+          </article>
+        </div>
+      </section>
+
+
+
+
     </main>
   );
 }
