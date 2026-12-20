@@ -31,6 +31,7 @@ import {
   type DemoProduct,
 } from "@/modules/catalog/demo-catalog";
 import { formatPaisaToBdt } from "@/lib/format";
+import type { ConciergeMatch } from "@/lib/concierge-engine";
 import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
 import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
@@ -46,8 +47,15 @@ interface ConciergeMessage {
   id: string;
   role: "user" | "assistant";
   text: string;
-  suggestedProduct?: DemoProduct;
+  suggestedMatch?: ConciergeMatch;
   approved?: boolean;
+}
+
+interface ConciergeApiResponse {
+  reply: string;
+  intent: string;
+  source: "catalog" | "knowledge";
+  matches: ConciergeMatch[];
 }
 
 const PRODUCT_PAGE_SIZE = 12;
@@ -57,6 +65,41 @@ function makeId(prefix: string): string {
     return `${prefix}-${crypto.randomUUID()}`;
   }
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function isConciergeMatch(value: unknown): value is ConciergeMatch {
+  if (typeof value !== "object" || value === null) return false;
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.id === "string" &&
+    typeof record.slug === "string" &&
+    typeof record.titleEn === "string" &&
+    typeof record.titleBn === "string" &&
+    typeof record.pricePaisa === "number" &&
+    Number.isFinite(record.pricePaisa) &&
+    typeof record.sellerName === "string" &&
+    typeof record.categorySlug === "string" &&
+    typeof record.imageUrl === "string"
+  );
+}
+
+function parseConciergeResponse(data: unknown): ConciergeApiResponse | null {
+  if (typeof data !== "object" || data === null) return null;
+  const record = data as Record<string, unknown>;
+  if (typeof record.reply !== "string" || typeof record.intent !== "string") {
+    return null;
+  }
+  if (record.source !== "catalog" && record.source !== "knowledge") {
+    return null;
+  }
+  const rawMatches = Array.isArray(record.matches) ? record.matches : [];
+  const matches = rawMatches.filter(isConciergeMatch);
+  return {
+    reply: record.reply,
+    intent: record.intent,
+    source: record.source,
+    matches,
+  };
 }
 
 export function VisualDemoStorefront({
@@ -88,6 +131,8 @@ export function VisualDemoStorefront({
   const [visibleCount, setVisibleCount] = useState(PRODUCT_PAGE_SIZE);
   const [conciergeOpen, setConciergeOpen] = useState(false);
   const [conciergeInput, setConciergeInput] = useState("");
+  const [conciergeLoading, setConciergeLoading] = useState(false);
+  const conciergeInFlightRef = useRef(false);
   const [heroPrompt, setHeroPrompt] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<DemoProduct | null>(null);
   const [addedFlashId, setAddedFlashId] = useState<string | null>(null);
@@ -239,84 +284,62 @@ export function VisualDemoStorefront({
     flashTimerRef.current = window.setTimeout(() => setAddedFlashId(null), 1400);
   }
 
-  function handleConciergeAsk(rawQuery: string) {
+  async function handleConciergeAsk(rawQuery: string) {
     const query = rawQuery.trim();
-    if (!query) return;
+    if (!query || conciergeInFlightRef.current) return;
 
-    const q = query.toLowerCase();
-    let reply = "";
-    let match: DemoProduct | undefined;
-
-    if (q.includes("panjabi") || q.includes("পাঞ্জাবি") || q.includes("summer") || q.includes("গরম")) {
-      match = products.find((p) => p.slug.includes("panjabi")) ?? products[1];
-      reply =
-        locale === "bn"
-          ? `ঢাকার গরমের জন্য "${match?.titleBn}" দারুণ মানাবে — প্রাকৃতিক নীল রঙে হাতে বোনা সুতি, দাম ${formatPaisaToBdt(match?.pricePaisa ?? 245_000, "bn")}। নিচে অনুমোদন দিলে আপনার ব্যাগে যোগ করে দিচ্ছি।`
-          : `For humid Dhaka weather, "${match?.titleEn}" is woven in breathable natural-dyed indigo cotton at ${formatPaisaToBdt(match?.pricePaisa ?? 245_000, "en")} (open-box COD eligible). Approve below to add it to your bag.`;
-    } else if (
-      q.includes("padma") ||
-      q.includes("jessore") ||
-      q.includes("jashore") ||
-      q.includes("kantha") ||
-      q.includes("পদ্মা") ||
-      q.includes("কাঁথা")
-    ) {
-      match = products.find((p) => p.slug.includes("kantha-cotton-throw")) ?? products[2];
-      reply =
-        locale === "bn"
-          ? `পদ্মা নকশী কাঁথা সংঘের ১৪ জন নারী শিল্পীর হাতে তৈরি "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "bn")}) এখন স্টকে আছে এবং এতে ফ্রি ডেলিভারি প্রযোজ্য।`
-          : `Crafted by 14 women artisans at Padma Kantha Guild in Jhikargacha, "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 360_000, "en")}) ships with free maker delivery and open-box COD.`;
-    } else if (
-      q.includes("banik") ||
-      q.includes("brass") ||
-      q.includes("lamp") ||
-      q.includes("dhamrai") ||
-      q.includes("পিতল") ||
-      q.includes("প্রদীপ") ||
-      q.includes("ধামরাই")
-    ) {
-      match = products.find((p) => p.slug.includes("brass-lamp")) ?? products[4];
-      reply =
-        locale === "bn"
-          ? `ধামরাইয়ের বণিক কাঁসা-পিতল কর্মশালার "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 285_000, "bn")}) হাতে পেটানো ঐতিহ্যবাহী পিতলের তৈরি এবং ফ্রি ডেলিভারি প্রযোজ্য।`
-          : `Cast and hand-hammered by Banik Brass Workshop in Dhamrai, "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 285_000, "en")}) ships with free delivery and open-box COD.`;
-    } else if (
-      q.includes("karim") ||
-      q.includes("tangail") ||
-      q.includes("jamdani") ||
-      q.includes("করিম") ||
-      q.includes("টাঙ্গাইল") ||
-      q.includes("sylhet") ||
-      q.includes("সিলেট") ||
-      q.includes("delivery") ||
-      q.includes("koto din") ||
-      q.includes("কত দিন")
-    ) {
-      match = products.find((p) => p.slug.includes("jamdani")) ?? products[0];
-      reply =
-        locale === "bn"
-          ? `করিম হ্যান্ডলুম কালেক্টিভের "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 420_000, "bn")}) সিলেটে পৌঁছাতে ৩–৫ কর্মদিবস লাগে। যেহেতু মূল্য ৳২,৫০০-এর বেশি, ডেলিভারি সম্পূর্ণ ফ্রি!`
-          : `Karim Handloom Collective's "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 420_000, "en")}) arrives in Sylhet in 3–5 working days (1–2 days in Dhaka) with free maker shipping and open-box COD.`;
-    } else {
-      match = products.find((p) => p.slug.includes("tea")) ?? products[3];
-      reply =
-        locale === "bn"
-          ? `৳২,৫০০ টাকার মধ্যে উপহারের জন্য "${match?.titleBn}" (${formatPaisaToBdt(match?.pricePaisa ?? 165_000, "bn")}) সবচেয়ে পছন্দের — ধামরাইয়ের পোড়ামাটির কেটলি ও শ্রীমঙ্গলের খাঁটি চা পাতা একসাথে।`
-          : `Under ৳2,500, our top gift pick is "${match?.titleEn}" (${formatPaisaToBdt(match?.pricePaisa ?? 165_000, "en")}) — kiln-fired Dhamrai terracotta teapot + 2 cups paired with single-estate Sreemangal tea.`;
-    }
-
+    conciergeInFlightRef.current = true;
+    setConciergeLoading(true);
     setMessages((prev) => [
       ...prev,
       { id: makeId("u"), role: "user", text: query },
-      {
-        id: makeId("a"),
-        role: "assistant",
-        text: reply,
-        suggestedProduct: match,
-        approved: false,
-      },
     ]);
     setConciergeInput("");
+
+    try {
+      const response = await fetch("/api/concierge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, locale }),
+      });
+      if (!response.ok) {
+        throw new Error(`Concierge request failed (${response.status})`);
+      }
+
+      const payload: unknown = await response.json();
+      const parsed = parseConciergeResponse(payload);
+      if (!parsed) {
+        throw new Error("Invalid Concierge response");
+      }
+
+      const [primaryMatch] = parsed.matches;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: makeId("a"),
+          role: "assistant",
+          text: parsed.reply,
+          suggestedMatch: primaryMatch,
+          approved: false,
+        },
+      ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: makeId("a"),
+          role: "assistant",
+          text:
+            locale === "bn"
+              ? "কনসিয়ার্জ সার্ভিসে এখন পৌঁছানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন, অথবা শপ পৃষ্ঠায় লাইভ ক্যাটালগ দেখুন।"
+              : "I couldn't reach the Concierge service just now. Please try again in a moment, or browse the live catalog on the shop page.",
+          approved: false,
+        },
+      ]);
+    } finally {
+      conciergeInFlightRef.current = false;
+      setConciergeLoading(false);
+    }
   }
 
   function approveConciergeProposal(msgId: string, product: DemoProduct) {
@@ -513,9 +536,9 @@ export function VisualDemoStorefront({
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (heroPrompt.trim()) {
+                    if (heroPrompt.trim() && !conciergeLoading) {
                       setConciergeOpen(true);
-                      handleConciergeAsk(heroPrompt);
+                      void handleConciergeAsk(heroPrompt);
                       setHeroPrompt("");
                     }
                   }}
@@ -531,7 +554,8 @@ export function VisualDemoStorefront({
                   />
                   <button
                     type="submit"
-                    className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-surface-warm px-4 text-xs font-medium text-ink hover:bg-border/60"
+                    disabled={conciergeLoading}
+                    className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-surface-warm px-4 text-xs font-medium text-ink hover:bg-border/60 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <Send className="h-3.5 w-3.5 text-primary" />
                     {tCon("send")}
@@ -1036,11 +1060,12 @@ export function VisualDemoStorefront({
 
                     <button
                       type="button"
+                      disabled={conciergeLoading}
                       onClick={() => {
                         setConciergeOpen(true);
-                        handleConciergeAsk(maker.prompt);
+                        void handleConciergeAsk(maker.prompt);
                       }}
-                      className="haat-press mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-md border border-border px-4 text-xs font-medium text-ink hover:bg-surface-warm"
+                      className="haat-press mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-md border border-border px-4 text-xs font-medium text-ink hover:bg-surface-warm disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <MessageSquare className="h-4 w-4 text-primary" />
                       {tMakers("viewWorkshop")}
@@ -1101,8 +1126,9 @@ export function VisualDemoStorefront({
                 <button
                   key={chip}
                   type="button"
-                  onClick={() => handleConciergeAsk(chip)}
-                  className="haat-press min-h-[44px] rounded-full border border-border bg-surface-warm/70 px-3.5 py-2 text-[11px] font-medium text-ink hover:border-primary"
+                  disabled={conciergeLoading}
+                  onClick={() => void handleConciergeAsk(chip)}
+                  className="haat-press min-h-[44px] rounded-full border border-border bg-surface-warm/70 px-3.5 py-2 text-[11px] font-medium text-ink hover:border-primary disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {chip}
                 </button>
@@ -1122,79 +1148,133 @@ export function VisualDemoStorefront({
                   />
                 </div>
               )}
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`haat-anim-reveal flex flex-col ${
-                    msg.role === "user" ? "items-end" : "items-start"
-                  }`}
-                >
+              {messages.map((msg) => {
+                const match = msg.suggestedMatch;
+                const localProduct = match
+                  ? products.find(
+                      (product) =>
+                        product.id === match.id || product.slug === match.slug
+                    )
+                  : undefined;
+                const matchTitle = match
+                  ? locale === "bn"
+                    ? match.titleBn || match.titleEn
+                    : match.titleEn
+                  : "";
+                const matchImage = localProduct?.heroImage ?? match?.imageUrl ?? "";
+                const matchAlt = localProduct
+                  ? locale === "bn"
+                    ? localProduct.altBn
+                    : localProduct.altEn
+                  : matchTitle;
+
+                return (
                   <div
-                    className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                      msg.role === "user"
-                        ? "bg-primary text-primary-fg"
-                        : "border border-border bg-surface text-ink"
+                    key={msg.id}
+                    className={`haat-anim-reveal flex flex-col ${
+                      msg.role === "user" ? "items-end" : "items-start"
                     }`}
                   >
-                    {msg.text}
-                  </div>
-
-                  {msg.suggestedProduct && (
-                    <div className="mt-2.5 w-full max-w-[92%] rounded-xl border border-border bg-surface p-3.5 shadow-sm">
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-accent">
-                        {tCon("approveTitle")}
-                      </p>
-                      <div className="mt-2 flex items-center gap-3">
-                        <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
-                          <Image
-                            src={msg.suggestedProduct.heroImage}
-                            alt={
-                              locale === "bn"
-                                ? msg.suggestedProduct.altBn
-                                : msg.suggestedProduct.altEn
-                            }
-                            fill
-                            loading="lazy"
-                            sizes="56px"
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-ink">
-                            {locale === "bn"
-                              ? msg.suggestedProduct.titleBn
-                              : msg.suggestedProduct.titleEn}
-                          </p>
-                          <p className="tabular-price mt-0.5 text-sm font-semibold text-primary">
-                            {formatPaisaToBdt(msg.suggestedProduct.pricePaisa, locale)}
-                          </p>
-                        </div>
-                      </div>
-                      <p className="mt-2 text-[11px] text-ink-muted">{tCon("approveNote")}</p>
-                      <button
-                        type="button"
-                        disabled={msg.approved}
-                        onClick={() =>
-                          approveConciergeProposal(msg.id, msg.suggestedProduct!)
-                        }
-                        className={`haat-press mt-3 min-h-[44px] w-full rounded-md px-4 text-xs font-medium ${
-                          msg.approved
-                            ? "bg-success/15 text-success cursor-default"
-                            : "bg-primary text-primary-fg hover:bg-primary-hover"
-                        }`}
-                      >
-                        {msg.approved ? tCon("approvedBtn") : tCon("approveBtn")}
-                      </button>
+                    <div
+                      className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                        msg.role === "user"
+                          ? "bg-primary text-primary-fg"
+                          : "border border-border bg-surface text-ink"
+                      }`}
+                    >
+                      {msg.text}
                     </div>
-                  )}
+
+                    {match && (
+                      <div className="mt-2.5 w-full max-w-[92%] rounded-xl border border-border bg-surface p-3.5 shadow-sm">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-accent">
+                          {tCon("approveTitle")}
+                        </p>
+                        <div className="mt-2 flex items-center gap-3">
+                          <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
+                            <Image
+                              src={matchImage}
+                              alt={matchAlt}
+                              fill
+                              loading="lazy"
+                              sizes="56px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-medium text-ink">
+                              {matchTitle}
+                            </p>
+                            <p className="tabular-price mt-0.5 text-sm font-semibold text-primary">
+                              {formatPaisaToBdt(match.pricePaisa, locale)}
+                            </p>
+                            <p className="mt-0.5 truncate text-[11px] text-ink-muted">
+                              {match.sellerName}
+                            </p>
+                          </div>
+                        </div>
+                        {localProduct ? (
+                          <>
+                            <p className="mt-2 text-[11px] text-ink-muted">
+                              {tCon("approveNote")}
+                            </p>
+                            <button
+                              type="button"
+                              disabled={msg.approved}
+                              onClick={() =>
+                                approveConciergeProposal(msg.id, localProduct)
+                              }
+                              className={`haat-press mt-3 min-h-[44px] w-full rounded-md px-4 text-xs font-medium ${
+                                msg.approved
+                                  ? "bg-success/15 text-success cursor-default"
+                                  : "bg-primary text-primary-fg hover:bg-primary-hover"
+                              }`}
+                            >
+                              {msg.approved
+                                ? tCon("approvedBtn")
+                                : tCon("approveBtn")}
+                            </button>
+                          </>
+                        ) : (
+                          <Link
+                            href={`/products/${match.slug}`}
+                            className="haat-press mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-border bg-surface-warm px-4 text-xs font-medium text-ink hover:border-primary"
+                          >
+                            {locale === "bn"
+                              ? "পণ্যটি দেখুন"
+                              : "View product page"}
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              {conciergeLoading && (
+                <div
+                  className="haat-anim-reveal flex items-start"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div className="inline-flex items-center gap-2 rounded-2xl border border-border bg-surface px-4 py-3 text-xs text-ink-muted">
+                    <span
+                      className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-border border-t-primary"
+                      aria-hidden="true"
+                    />
+                    {locale === "bn"
+                      ? "লাইভ ক্যাটালগ খোঁজা হচ্ছে…"
+                      : "Checking the live catalog…"}
+                  </div>
                 </div>
-              ))}
+              )}
             </div>
 
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                handleConciergeAsk(conciergeInput);
+                if (!conciergeLoading) {
+                  void handleConciergeAsk(conciergeInput);
+                }
               }}
               className="flex items-center gap-2 border-t border-border bg-surface p-4"
             >
@@ -1208,7 +1288,8 @@ export function VisualDemoStorefront({
               />
               <button
                 type="submit"
-                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover"
+                disabled={conciergeLoading || !conciergeInput.trim()}
+                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Send className="h-3.5 w-3.5" />
                 {tCon("send")}
