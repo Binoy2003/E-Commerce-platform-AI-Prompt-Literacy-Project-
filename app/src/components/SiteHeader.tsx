@@ -10,6 +10,7 @@ import {
   ShoppingBag,
   Store,
   Tag,
+  Truck,
   UserRound,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
@@ -24,6 +25,7 @@ type HeaderSection =
   | "shop"
   | "makers"
   | "sell"
+  | "track"
   | "developers"
   | "account"
   | "login"
@@ -37,6 +39,7 @@ const linkIcons: Record<HeaderLinkKey, typeof Home> = {
   shop: LayoutGrid,
   makers: Store,
   sell: Tag,
+  track: Truck,
   developers: Code2,
   account: UserRound,
   login: LogIn,
@@ -67,7 +70,7 @@ export function SiteHeader({
     { key: "shop", href: "/shop", label: tNav("shop") },
     { key: "makers", href: "/makers", label: tNav("makers") },
     { key: "sell", href: "/sell", label: tNav("sell") },
-    { key: "developers", href: "/developers", label: tNav("developers") },
+    { key: "track", href: "/track", label: tNav("track") },
     ...(role
       ? [
           { key: "panel" as const, href: panelRoute, label: tNav("dashboard") },

@@ -106,16 +106,14 @@ export function VisualDemoStorefront({
   locale,
   products,
   categories = DEMO_CATEGORIES,
-  catalogSource,
   userRole = null,
 }: {
   locale: "en" | "bn";
   products: DemoProduct[];
   categories?: DemoCategory[];
-  catalogSource: "postgres_rls" | "static_fallback";
+  catalogSource?: "postgres_rls" | "static_fallback";
   userRole?: HaatRole | null;
 }) {
-  const tBrand = useTranslations("brand");
   const tNav = useTranslations("nav");
   const tRoles = useTranslations("roles");
   const tHero = useTranslations("hero");
@@ -133,7 +131,6 @@ export function VisualDemoStorefront({
   const [conciergeInput, setConciergeInput] = useState("");
   const [conciergeLoading, setConciergeLoading] = useState(false);
   const conciergeInFlightRef = useRef(false);
-  const [heroPrompt, setHeroPrompt] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<DemoProduct | null>(null);
   const [addedFlashId, setAddedFlashId] = useState<string | null>(null);
   // Lazy-mount macro weave images ONLY when hovered/focused (docs/plan/26)
@@ -351,29 +348,6 @@ export function VisualDemoStorefront({
 
   return (
     <div className="min-h-screen bg-bg text-ink pb-20 md:pb-0">
-      {/* Subtle Top Phase 1.5 Visual Demo Bar */}
-      <div className="border-b border-border bg-surface-warm text-xs text-ink-muted">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-success" />
-            <span className="font-medium text-ink">{tBrand("demoBadge")}</span>
-            <span className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline">{tBrand("demoNote")}</span>
-          </div>
-          <div className="flex items-center gap-3 text-[11px]">
-            <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-medium text-ink">
-              {catalogSource === "postgres_rls"
-                ? locale === "bn"
-                  ? "PostgreSQL 16 RLS লাইভ"
-                  : "Postgres 16 RLS Live"
-                : locale === "bn"
-                  ? "স্ট্যাটিক প্রিভিউ"
-                  : "Static Preview"}
-            </span>
-          </div>
-        </div>
-      </div>
-
       {/* Calm Editorial Sticky Glass Header */}
       <header className="haat-glass sticky top-0 z-40 border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -389,14 +363,6 @@ export function VisualDemoStorefront({
               <Link href="/makers" className="hover:text-ink transition-colors">
                 {tNav("makers")}
               </Link>
-              <button
-                type="button"
-                onClick={() => setConciergeOpen(true)}
-                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 hover:text-ink"
-              >
-                <span className="h-2 w-2 rounded-full bg-marigold concierge-dot" />
-                {tNav("concierge")}
-              </button>
               <Link href="/account" className="hover:text-ink transition-colors">
                 {tNav("account")}
               </Link>
@@ -516,51 +482,21 @@ export function VisualDemoStorefront({
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  <a
-                    href="#collections"
+                  <Link
+                    href="/shop"
                     className="haat-press inline-flex min-h-[48px] items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-fg hover:bg-primary-hover"
                   >
                     {tHero("primaryCta")}
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setConciergeOpen(true)}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/track"
                     className="haat-press inline-flex min-h-[48px] items-center gap-2 rounded-md border border-border bg-surface/95 px-5 py-3 text-sm font-medium text-ink hover:bg-surface-warm"
                   >
-                    <span className="h-2 w-2 rounded-full bg-marigold concierge-dot" />
+                    <Truck className="h-4 w-4 text-primary" aria-hidden="true" />
                     {tHero("secondaryCta")}
-                  </button>
+                  </Link>
                 </div>
-
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (heroPrompt.trim() && !conciergeLoading) {
-                      setConciergeOpen(true);
-                      void handleConciergeAsk(heroPrompt);
-                      setHeroPrompt("");
-                    }
-                  }}
-                  className="mt-7 flex items-center gap-2 rounded-lg border border-border bg-surface/95 p-1.5 shadow-sm"
-                >
-                  <input
-                    type="text"
-                    value={heroPrompt}
-                    onChange={(e) => setHeroPrompt(e.target.value)}
-                    placeholder={tHero("conciergePrompt")}
-                    aria-label={tNav("openConcierge")}
-                    className="haat-field min-h-[44px] flex-1 bg-transparent px-3 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={conciergeLoading}
-                    className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-surface-warm px-4 text-xs font-medium text-ink hover:bg-border/60 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <Send className="h-3.5 w-3.5 text-primary" />
-                    {tCon("send")}
-                  </button>
-                </form>
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
                   <span className="inline-flex items-center gap-1.5">
@@ -770,10 +706,9 @@ export function VisualDemoStorefront({
                   }}
                   className="haat-card-elevated group flex flex-col overflow-hidden rounded-2xl"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(product)}
-                    className="relative aspect-[4/5] w-full overflow-hidden border-b border-border-strong/60 bg-surface-warm text-left"
+                  <Link
+                    href={`/products/${product.slug}`}
+                    className="relative block aspect-[4/5] w-full overflow-hidden border-b border-border-strong/60 bg-surface-warm text-left"
                   >
                     <Image
                       src={product.heroImage}
@@ -818,7 +753,7 @@ export function VisualDemoStorefront({
                         {tCatalog("macroHint")}
                       </span>
                     )}
-                  </button>
+                  </Link>
 
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
@@ -831,13 +766,12 @@ export function VisualDemoStorefront({
                     </div>
 
                     <h3 className="mt-2 font-display text-lg font-medium leading-snug text-ink">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProduct(product)}
+                      <Link
+                        href={`/products/${product.slug}`}
                         className="text-left hover:text-primary transition-colors"
                       >
                         {title}
-                      </button>
+                      </Link>
                     </h3>
 
                     <div className="mt-3 flex items-baseline gap-2.5">

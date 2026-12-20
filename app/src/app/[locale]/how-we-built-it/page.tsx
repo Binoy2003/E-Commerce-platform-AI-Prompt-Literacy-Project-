@@ -233,7 +233,7 @@ const COPY: Record<Locale, ShowcaseCopy> = {
       shop: "Enter the storefront",
       login: "Sign in",
       disclosure:
-        "Editorial imagery in this academic prototype is AI-generated.",
+        "Editorial imagery is used for presentation; handmade pieces may vary slightly in weave and finish.",
     },
   },
   bn: {
