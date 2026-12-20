@@ -61,9 +61,7 @@
   },
   "brand": {
     "name": "haat",
-    "tagline": "Handpicked from Bangladesh's finest makers.",
-    "demoBadge": "Pre-Frontend Visual Demo · Phase 1.5",
-    "demoNote": "AI-crafted editorial photography for academic prototype"
+    "tagline": "Handpicked from Bangladesh's finest makers."
   },
   "nav": {
     "collections": "Collections",
@@ -88,9 +86,8 @@
     "eyebrow": "Dhaka Heritage Edit · 2026",
     "title": "Woven by hand, delivered to your doorstep.",
     "subtitle": "Direct from weavers in Tangail, stitchers in Jessore, potters in Dhamrai, and tea gardens in Sylhet — with upfront BDT delivery and open-box cash on delivery.",
-    "primaryCta": "Explore the Edit",
-    "secondaryCta": "Ask Haat Concierge",
-    "conciergePrompt": "Try: \"Breathable Tangail saree under ৳4,500 for Dhaka summer\"",
+    "primaryCta": "Shop Collection",
+    "secondaryCta": "Track Order",
     "pauseFilm": "Pause ambient hero film",
     "playFilm": "Play ambient hero film",
     "trustCod": "Open-Box COD",
@@ -184,6 +181,7 @@
     "outOfStock": "Out of stock",
     "makerLabel": "Made by",
     "deliveryNote": "Open-box cash on delivery available across Bangladesh. Dhaka & nationwide estimates shown in BDT.",
+    "easyReturns": "Easy returns within 7 days for damaged or incorrect items.",
     "viewFullPage": "Open full product page",
     "browseAll": "Browse all pieces",
     "wishlistSave": "Save to Wishlist",
@@ -351,17 +349,18 @@
     "previewMacroAlt": "Selected macro preview"
   },
   "footer": {
-    "about": "A multi-vendor marketplace crafted for Bangladeshi makers and buyers — built with zero generic AI templates, transparent BDT pricing, and verifiable performance.",
-    "colShop": "Shop",
+    "about": "A trusted multi-vendor marketplace for Bangladeshi makers and buyers — transparent BDT pricing, verified workshops, and delivery to all 64 districts.",
+    "colShop": "Shop & Support",
     "colPlatform": "Platform",
     "colTrust": "Buyer Protection",
-    "openBox": "Open-Box COD Check",
+    "customerSupport": "Customer Support",
+    "easyReturns": "Easy Returns",
+    "openBox": "Open-Box COD",
     "sslcommerz": "bKash · Nagad · Rocket · Cards",
-    "privacy": "Privacy & RLS Protection",
-    "demoDisclosure": "Academic prototype (Fall 2026 AI Prompt Literacy). Demo catalog imagery generated with Gemini for visual presentation.",
+    "privacy": "Secure Payments & Buyer Privacy",
+    "supportNote": "Need help with an order? Our Dhaka support team is here every day from 9am to 9pm for delivery, returns, and product questions.",
     "shopAll": "Shop all pieces",
-    "becomeSeller": "Become a seller",
-    "sellerPortal": "Seller portal"
+    "becomeSeller": "Become a seller"
   },
   "errors": {
     "notFoundTitle": "This stall has packed up for the evening",
@@ -389,7 +388,12 @@
     "resultsCount": "Showing {shown} of {total} pieces",
     "empty": "No pieces match your search yet.",
     "clearFilters": "Clear filters",
-    "viewPiece": "View full details"
+    "viewPiece": "View full details",
+    "sortBy": "Sort by",
+    "sortFeatured": "Featured",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low",
+    "sortTopRated": "Top Rated"
   },
   "panels": {
     "badge": "Role Panel",

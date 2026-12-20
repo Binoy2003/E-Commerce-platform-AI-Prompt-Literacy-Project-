@@ -11,6 +11,7 @@ import {
   HandCoins,
   Heart,
   MapPin,
+  RotateCcw,
   ShieldCheck,
   ShoppingBag,
   Star,
@@ -454,52 +455,6 @@ export function ProductDetailView({
               </p>
             </div>
 
-            {product.categoryKey === "fashion" && (
-              <div className="mt-5">
-                <SmartFitWidget locale={locale} />
-              </div>
-            )}
-
-            <div className="mt-5 rounded-xl border border-border bg-surface-warm/70 p-4">
-              <label
-                htmlFor="pdp-bd-delivery-zone"
-                className="flex items-center gap-1.5 text-xs font-medium text-ink"
-              >
-                <Truck className="h-4 w-4 text-primary" aria-hidden="true" />
-                {t("deliveryTo")}
-              </label>
-              <select
-                id="pdp-bd-delivery-zone"
-                value={deliveryIdx}
-                onChange={(e) => setDeliveryIdx(Number(e.target.value))}
-                className="haat-field mt-2 min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-xs text-ink"
-              >
-                {DEMO_BD_DISTRICTS.map((d, i) => (
-                  <option
-                    key={`${d.district}-${d.upazila ?? "all"}`}
-                    value={i}
-                  >
-                    {locale === "bn" ? d.labelBn : d.labelEn}
-                  </option>
-                ))}
-              </select>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-ink-muted">
-                  {t("eta", { days: deliveryEstimate.etaDays })}
-                </span>
-                {activePrice >= BD_FREE_SHIPPING_THRESHOLD_PAISA ? (
-                  <span className="font-medium text-success">
-                    {t("freeShippingUnlocked")}
-                  </span>
-                ) : (
-                  <span className="tabular-price font-medium text-ink">
-                    {t("shippingFee")}:{" "}
-                    {formatPaisaToBdt(deliveryEstimate.feePaisa, locale)}
-                  </span>
-                )}
-              </div>
-            </div>
-
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
@@ -547,25 +502,19 @@ export function ProductDetailView({
               </Link>
             </div>
 
-            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => setDorDamOpen(true)}
-                className="haat-press haat-card-shadow inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-accent/40 bg-surface px-4 text-xs font-medium text-accent hover:border-accent hover:bg-surface-warm"
-              >
-                <HandCoins className="h-4 w-4" aria-hidden="true" />
-                {locale === "bn" ? "দরদাম করুন · AI Dor-Dam" : "Dor-Dam · Bargain"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setRoomOpen(true)}
-                className="haat-press haat-card-shadow inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-primary/40 bg-surface px-4 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
-              >
-                <Armchair className="h-4 w-4" aria-hidden="true" />
-                {locale === "bn"
-                  ? "ঢাকার ঘরে দেখুন"
-                  : "See in your Dhaka room"}
-              </button>
+            <div className="mt-3 grid gap-2.5 rounded-xl border border-border bg-surface-warm/60 p-4 text-xs text-ink-muted sm:grid-cols-2">
+              <p className="inline-flex items-start gap-2">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                {tCatalog("openBoxCod")}
+              </p>
+              <p className="inline-flex items-start gap-2">
+                <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                {t("easyReturns")}
+              </p>
+              <p className="inline-flex items-start gap-2 sm:col-span-2">
+                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                {t("deliveryNote")}
+              </p>
             </div>
 
             {wishlistNotice && (
@@ -594,15 +543,71 @@ export function ProductDetailView({
               </p>
             )}
 
-            <div className="mt-6 space-y-2.5 rounded-xl border border-border bg-surface-warm/60 p-4 text-xs text-ink-muted">
-              <p className="inline-flex items-start gap-2">
-                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
-                {t("deliveryNote")}
-              </p>
-              <p className="inline-flex items-start gap-2">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                {tCatalog("openBoxCod")}
-              </p>
+            {product.categoryKey === "fashion" && (
+              <div className="mt-5">
+                <SmartFitWidget locale={locale} />
+              </div>
+            )}
+
+            <div className="mt-5 rounded-xl border border-border bg-surface-warm/70 p-4">
+              <label
+                htmlFor="pdp-bd-delivery-zone"
+                className="flex items-center gap-1.5 text-xs font-medium text-ink"
+              >
+                <Truck className="h-4 w-4 text-primary" aria-hidden="true" />
+                {t("deliveryTo")}
+              </label>
+              <select
+                id="pdp-bd-delivery-zone"
+                value={deliveryIdx}
+                onChange={(e) => setDeliveryIdx(Number(e.target.value))}
+                className="haat-field mt-2 min-h-[44px] w-full rounded-md border border-border bg-surface px-3 text-xs text-ink"
+              >
+                {DEMO_BD_DISTRICTS.map((d, i) => (
+                  <option
+                    key={`${d.district}-${d.upazila ?? "all"}`}
+                    value={i}
+                  >
+                    {locale === "bn" ? d.labelBn : d.labelEn}
+                  </option>
+                ))}
+              </select>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-ink-muted">
+                  {t("eta", { days: deliveryEstimate.etaDays })}
+                </span>
+                {activePrice >= BD_FREE_SHIPPING_THRESHOLD_PAISA ? (
+                  <span className="font-medium text-success">
+                    {t("freeShippingUnlocked")}
+                  </span>
+                ) : (
+                  <span className="tabular-price font-medium text-ink">
+                    {t("shippingFee")}:{" "}
+                    {formatPaisaToBdt(deliveryEstimate.feePaisa, locale)}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setDorDamOpen(true)}
+                className="haat-press haat-card-shadow inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-accent/40 bg-surface px-4 text-xs font-medium text-accent hover:border-accent hover:bg-surface-warm"
+              >
+                <HandCoins className="h-4 w-4" aria-hidden="true" />
+                {locale === "bn" ? "দরদাম করুন" : "Dor-Dam · Bargain"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setRoomOpen(true)}
+                className="haat-press haat-card-shadow inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-primary/40 bg-surface px-4 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
+              >
+                <Armchair className="h-4 w-4" aria-hidden="true" />
+                {locale === "bn"
+                  ? "ঢাকার ঘরে দেখুন"
+                  : "See in your Dhaka room"}
+              </button>
             </div>
           </div>
 

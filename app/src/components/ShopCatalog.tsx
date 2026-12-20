@@ -347,27 +347,27 @@ export function ShopCatalog({
   return (
     <main className="pb-16">
       <section className="haat-section-band">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="haat-section-header max-w-2xl">
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h1 className="mt-2 max-w-2xl font-display text-3xl font-medium leading-tight text-ink sm:text-5xl">
+            <h1 className="mt-1.5 max-w-2xl font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
               {t("title")}
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
               {t("subtitle")}
             </p>
           </div>
-          <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border-strong/70 bg-surface px-3 py-1 text-xs font-medium text-ink-muted">
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-border-strong/70 bg-surface px-3 py-1 text-xs font-medium text-ink-muted">
             <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden="true" />
             {products.length} · {tCatalog("openBoxCod")}
           </p>
         </div>
       </section>
 
-      <section className="bg-bg py-8">
+      <section className="bg-bg py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
@@ -535,12 +535,12 @@ export function ShopCatalog({
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as "featured" | "price_asc" | "price_desc" | "rating")}
                 className="haat-field min-h-[44px] rounded-full border border-border bg-surface px-3 text-xs text-ink"
-                aria-label="Sort by"
+                aria-label={t("sortBy")}
               >
-                <option value="featured">Featured</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
+                <option value="featured">{t("sortFeatured")}</option>
+                <option value="price_asc">{t("sortPriceAsc")}</option>
+                <option value="price_desc">{t("sortPriceDesc")}</option>
+                <option value="rating">{t("sortTopRated")}</option>
               </select>
             </div>
           </div>
