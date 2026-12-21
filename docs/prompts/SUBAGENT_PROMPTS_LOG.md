@@ -6477,3 +6477,53 @@
 > Note: Workspace Stop hook (`[HAAT HANDOFF GUARD]`) blocked my subagent termination because `docs/prompts/*` have uncommitted changes on `main`. As a strictly read-only Goldfish subagent, I cannot modify files or run `git commit`; the orchestrator will need to commit those prompt logs on `main`.
 
 **Dispatch Status:** `dispatched`
+
+---
+
+### SA-284 · 2026-12-21 10:27 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (header-portals-concierge) · Target: `worktree:header-portals-concierge`
+
+**Delegated Prompt (verbatim):**
+
+> Implement the following exact changes in this repo (zero raw hex colors — use only Tailwind CSS design tokens like bg-bg, bg-surface, bg-surface-warm, bg-primary, text-primary-fg, text-ink, text-ink-muted, border-border, bg-marigold, text-danger, bg-danger/10):
+>
+> 1. CREATE app/src/components/PortalAccountMenu.tsx ("use client"):
+> - Props: { locale: "en" | "bn"; userRole?: HaatRole | null }
+> - Uses useTranslations("nav"), useTranslations("roles"), signOut from "next-auth/react", Link from "@/i18n/routing", getPanelRouteForRole & isHaatRole from "@/lib/rbac", PORTAL_LOGIN_ROUTES & STAFF_PORTAL_KEYS from "@/lib/portals", and lucide-react icons (ChevronDown, LogIn, LogOut, LayoutDashboard, UserRound, ShieldCheck, Store, Megaphone, Package, ClipboardList, MessageSquare).
+> - Manages open state with click-outside (useRef + mousedown) and Escape key close.
+> - When SIGNED OUT (role is null):
+>   - Compact rounded-full pill button: icon LogIn + label tNav("login") + ChevronDown.
+>   - Dropdown panel (absolute right-0 mt-2 w-64 rounded-2xl border border-border bg-surface p-2 shadow-lg z-50):
+>     - Link to /login: Customer Sign In (bilingual label: "ক্রেতা সাইন ইন" / "Customer Sign In").
+>     - Divider (border-t border-border my-1.5).
+>     - Header label: "পার্টনার ও স্টাফ পোর্টাল" / "Partner & Staff Portals" with link to /portals ("সব দেখুন" / "View Hub").
+>     - Links for all 6 STAFF_PORTAL_KEYS using PORTAL_LOGIN_ROUTES[key] and tRoles(key) with matching icons.
+> - When SIGNED IN (role is a valid HaatRole):
+>   - Compact rounded-full pill button: icon UserRound (or role icon) + tRoles(role) + ChevronDown (styled cleanly with border-primary/40 bg-surface text-primary).
+>   - Dropdown panel:
+>     - Shows active role label ("সক্রিয় ভূমিকা" / "Signed in as").
+>     - Link to getPanelRouteForRole(role): "আমার পোর্টাল" / "My Portal" with LayoutDashboard icon.
+>     - Link to /account: tNav("account") with UserRound icon.
+>     - Divider.
+>     - Button calling signOut({ callbackUrl: role === "customer" ? `/${locale}/login` : `/${locale}/portals` }): "লগ আউট" / "Log out" with LogOut icon, styled in text-danger hover:bg-danger/10.
+>
+> 2. UPDATE app/src/components/SiteHeader.tsx:
+> - Streamline the nav links to EXACTLY 4 links: shop, makers, sell, track (remove home, dashboard, account, login from the nav array so the header is clean and uncluttered; BrandWordmark already links home).
+> - Import and render <PortalAccountMenu locale={locale} userRole={role} /> inside the right-hand controls div (before LocaleSwitcher, ThemeToggle, and Bag button).
+> - Keep the mobile nav bar with the same 4 links.
+>
+> 3. UPDATE app/src/components/VisualDemoStorefront.tsx:
+> - Import PortalAccountMenu from "./PortalAccountMenu".
+> - In the top header right-hand controls div: replace the existing isHaatRole(userRole) ? <Link ...> : <Link href="/login" ...> block with <PortalAccountMenu locale={locale} userRole={userRole} />.
+> - REMOVE the inline "Ask Haat" / tNav("openConcierge") button from the header right-hand controls div.
+> - Add a sticky/fixed floating button on the RIGHT side of the viewport (right before the Concierge side drawer `{conciergeOpen && (`):
+>   - className="haat-press fixed right-4 bottom-24 z-40 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-primary/30 bg-primary px-4 text-xs font-semibold text-primary-fg shadow-lg hover:bg-primary-hover md:right-6 md:bottom-6"
+>   - Contains <span className="h-2 w-2 rounded-full bg-marigold haat-badge-float" /> and {tNav("openConcierge")}.
+>   - Calls onClick={() => setConciergeOpen(true)}.
+>
+> 4. UPDATE app/src/components/panels/PortalOptionsNav.tsx:
+> - Import signOut from "next-auth/react" and LogOut from "lucide-react".
+> - Add a compact "Log out" / "লগ আউট" button on the right side of the option pills bar calling signOut({ callbackUrl: role === "customer" ? `/${locale}/login` : `/${locale}/portals` }), styled cleanly with border-danger/30 bg-bg text-danger hover:bg-danger/10.
+>
+> After editing, run `cd app && npm run typecheck && npm run lint` to verify 0 errors. Do NOT commit or push.
+
+**Dispatch Status:** `completed (exit 1)`

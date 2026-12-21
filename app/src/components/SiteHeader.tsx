@@ -2,22 +2,18 @@
 
 import { useTranslations } from "next-intl";
 import {
-  Code2,
-  Home,
-  LayoutDashboard,
   LayoutGrid,
-  LogIn,
   ShoppingBag,
   Store,
   Tag,
   Truck,
-  UserRound,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
+import { isHaatRole, type HaatRole } from "@/lib/rbac";
 import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { PortalAccountMenu } from "./PortalAccountMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 type HeaderSection =
@@ -32,18 +28,13 @@ type HeaderSection =
   | "panel"
   | "none";
 
-type HeaderLinkKey = Exclude<HeaderSection, "none">;
+type HeaderLinkKey = "shop" | "makers" | "sell" | "track";
 
-const linkIcons: Record<HeaderLinkKey, typeof Home> = {
-  home: Home,
+const linkIcons: Record<HeaderLinkKey, typeof LayoutGrid> = {
   shop: LayoutGrid,
   makers: Store,
   sell: Tag,
   track: Truck,
-  developers: Code2,
-  account: UserRound,
-  login: LogIn,
-  panel: LayoutDashboard,
 };
 
 export function SiteHeader({
@@ -59,24 +50,16 @@ export function SiteHeader({
   const { bagCount, setBagOpen } = useBag();
 
   const role = isHaatRole(userRole) ? userRole : null;
-  const panelRoute = role ? getPanelRouteForRole(role) : "/account";
 
   const links: Array<{
     key: HeaderLinkKey;
     href: string;
     label: string;
   }> = [
-    { key: "home", href: "/", label: tNav("home") },
     { key: "shop", href: "/shop", label: tNav("shop") },
     { key: "makers", href: "/makers", label: tNav("makers") },
     { key: "sell", href: "/sell", label: tNav("sell") },
     { key: "track", href: "/track", label: tNav("track") },
-    ...(role
-      ? [
-          { key: "panel" as const, href: panelRoute, label: tNav("dashboard") },
-          { key: "account" as const, href: "/account", label: tNav("account") },
-        ]
-      : [{ key: "login" as const, href: "/login", label: tNav("login") }]),
   ];
 
   return (
@@ -102,7 +85,8 @@ export function SiteHeader({
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <PortalAccountMenu locale={locale} userRole={role} />
           <LocaleSwitcher />
           <ThemeToggle />
           <button

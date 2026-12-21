@@ -10,7 +10,6 @@ import {
   LayoutGrid,
   MapPin,
   MessageSquare,
-  PackagePlus,
   Pause,
   Play,
   Search,
@@ -32,7 +31,8 @@ import {
 } from "@/modules/catalog/demo-catalog";
 import { formatPaisaToBdt } from "@/lib/format";
 import type { ConciergeMatch } from "@/lib/concierge-engine";
-import { getPanelRouteForRole, isHaatRole, type HaatRole } from "@/lib/rbac";
+import type { HaatRole } from "@/lib/rbac";
+import { PortalAccountMenu } from "./PortalAccountMenu";
 import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -115,7 +115,6 @@ export function VisualDemoStorefront({
   userRole?: HaatRole | null;
 }) {
   const tNav = useTranslations("nav");
-  const tRoles = useTranslations("roles");
   const tHero = useTranslations("hero");
   const tCat = useTranslations("categories");
   const tCatalog = useTranslations("catalog");
@@ -372,36 +371,10 @@ export function VisualDemoStorefront({
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            {isHaatRole(userRole) ? (
-              <Link
-                href={getPanelRouteForRole(userRole)}
-                aria-label={`${tNav("rolePanel")}: ${tRoles(userRole)}`}
-                className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-primary/40 bg-surface px-3 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
-              >
-                <PackagePlus className="h-4 w-4" />
-                <span className="hidden lg:inline">
-                  {tNav("rolePanel")} · {tRoles(userRole)}
-                </span>
-              </Link>
-            ) : (
-              <Link
-                href="/login"
-                className="haat-press inline-flex min-h-[44px] items-center rounded-full border border-primary/40 bg-surface px-3.5 text-xs font-medium text-primary hover:border-primary hover:bg-surface-warm"
-              >
-                {tNav("login")}
-              </Link>
-            )}
+          <div className="flex items-center gap-2">
+            <PortalAccountMenu locale={locale} userRole={userRole} />
             <LocaleSwitcher />
             <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setConciergeOpen(true)}
-              className="haat-press hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink hover:bg-surface-warm"
-            >
-              <span className="h-2 w-2 rounded-full bg-marigold haat-badge-float" />
-              {tNav("openConcierge")}
-            </button>
             <button
               type="button"
               onClick={() => setBagOpen(true)}
@@ -1023,6 +996,17 @@ export function VisualDemoStorefront({
           onClose={() => setSelectedProduct(null)}
         />
       )}
+
+      {/* Sticky Right-Side Ask Haat Button */}
+      <button
+        type="button"
+        onClick={() => setConciergeOpen(true)}
+        aria-label={tNav("openConcierge")}
+        className="haat-press fixed right-4 bottom-24 z-40 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-primary/30 bg-primary px-4 text-xs font-semibold text-primary-fg shadow-lg hover:bg-primary-hover md:right-6 md:bottom-6"
+      >
+        <span className="h-2 w-2 rounded-full bg-marigold haat-badge-float" />
+        <span>{tNav("openConcierge")}</span>
+      </button>
 
       {/* Calm Editorial Haat Concierge Side Drawer */}
       {conciergeOpen && (

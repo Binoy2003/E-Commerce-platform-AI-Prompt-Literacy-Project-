@@ -1,8 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { signOut } from "next-auth/react";
 import {
   ClipboardList,
+  LogOut,
   Megaphone,
   MessageSquare,
   Package,
@@ -75,6 +77,20 @@ export function PortalOptionsNav({
             </Link>
           );
         })}
+
+        <button
+          type="button"
+          onClick={() =>
+            void signOut({
+              callbackUrl:
+                role === "customer" ? `/${locale}/login` : `/${locale}/portals`,
+            })
+          }
+          className="haat-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-danger/30 bg-bg px-3.5 text-xs font-semibold text-danger transition-colors hover:bg-danger/10"
+        >
+          <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{locale === "bn" ? "লগ আউট" : "Log out"}</span>
+        </button>
       </div>
     </nav>
   );

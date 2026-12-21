@@ -6,30 +6,30 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 43
+- **Entries in this file:** 44
 - **Human prompts (`P-NNN`):** 17
-- **Delegated prompts (`SA-NNN`):** 26
-- **Entry IDs:** P-109 – P-135 (human) · SA-128 – SA-273 (delegated)
-- **Share of all prompts:** 43 / 442
-- **Generated:** 2026-12-21 10:13 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 27
+- **Entry IDs:** P-109 – P-135 (human) · SA-128 – SA-284 (delegated)
+- **Share of all prompts:** 44 / 444
+- **Generated:** 2026-12-21 10:27 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 43** — 17 human (`P-NNN`) + 26 delegated (`SA-NNN`)
+**Total entries: 44** — 17 human (`P-NNN`) + 27 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 17 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 26 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 27 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 10 |
+| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 11 |
 | `opencode/deepseek-v4.1-flash-free` | 10 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 43 |
+| `OpenCode` | 44 |
 
 ### Counts by harness
 
@@ -53,13 +53,13 @@
 |---|---:|
 | `OpenCode` | 17 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode CLI (opencode v2.6.4)` | 10 |
+| `OpenCode CLI (opencode v2.6.4)` | 11 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 42 |
+| `Default` | 43 |
 | `High` | 1 |
 
 ### Counts by status
@@ -69,6 +69,7 @@
 | `completed (exit 0)` | 22 |
 | `logged (human prompt)` | 17 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
+| `completed (exit 1)` | 1 |
 
 ## Human Prompts (`P-NNN`) — 17
 
@@ -566,7 +567,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Implemented P4-08 AI Dor-Dam: pure floor-clamped deterministic 3-round bilingual engine in [dor-dam.ts](../../app/src/lib/dor-dam.ts), 15 unit tests in [dor-dam.test.ts](../../app/src/lib/__tests__/dor-dam.test.ts), and POST [route.ts](../../app/src/app/api/bargain/route.ts) with same-origin guard, `bargain:ip` 20/60s rate limit, rawDb active/approved pricing, SKIP_ENV_VALIDATION-only demo fallback, and `Cache-Control: no-store`. `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and dor-dam tests pass; full `pnpm test:run` had one pre-existing timing flake in `search-normalize.test.ts` (236 passed, 1 failed, 8 skipped).
 
-## Delegated Prompts (`SA-NNN`) — 26
+## Delegated Prompts (`SA-NNN`) — 27
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -1214,3 +1215,55 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 3. Run `cd app && pnpm lint && pnpm typecheck && pnpm check:no-hex && pnpm test:run`, commit with `[push]` on `feat/p4-dor-dam`.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-284`)
+
+### SA-284 · 2026-12-21 10:27 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (header-portals-concierge) · Target: `worktree:header-portals-concierge`
+
+**Delegated Prompt (verbatim):**
+
+> Implement the following exact changes in this repo (zero raw hex colors — use only Tailwind CSS design tokens like bg-bg, bg-surface, bg-surface-warm, bg-primary, text-primary-fg, text-ink, text-ink-muted, border-border, bg-marigold, text-danger, bg-danger/10):
+>
+> 1. CREATE app/src/components/PortalAccountMenu.tsx ("use client"):
+> - Props: { locale: "en" | "bn"; userRole?: HaatRole | null }
+> - Uses useTranslations("nav"), useTranslations("roles"), signOut from "next-auth/react", Link from "@/i18n/routing", getPanelRouteForRole & isHaatRole from "@/lib/rbac", PORTAL_LOGIN_ROUTES & STAFF_PORTAL_KEYS from "@/lib/portals", and lucide-react icons (ChevronDown, LogIn, LogOut, LayoutDashboard, UserRound, ShieldCheck, Store, Megaphone, Package, ClipboardList, MessageSquare).
+> - Manages open state with click-outside (useRef + mousedown) and Escape key close.
+> - When SIGNED OUT (role is null):
+>   - Compact rounded-full pill button: icon LogIn + label tNav("login") + ChevronDown.
+>   - Dropdown panel (absolute right-0 mt-2 w-64 rounded-2xl border border-border bg-surface p-2 shadow-lg z-50):
+>     - Link to /login: Customer Sign In (bilingual label: "ক্রেতা সাইন ইন" / "Customer Sign In").
+>     - Divider (border-t border-border my-1.5).
+>     - Header label: "পার্টনার ও স্টাফ পোর্টাল" / "Partner & Staff Portals" with link to /portals ("সব দেখুন" / "View Hub").
+>     - Links for all 6 STAFF_PORTAL_KEYS using PORTAL_LOGIN_ROUTES[key] and tRoles(key) with matching icons.
+> - When SIGNED IN (role is a valid HaatRole):
+>   - Compact rounded-full pill button: icon UserRound (or role icon) + tRoles(role) + ChevronDown (styled cleanly with border-primary/40 bg-surface text-primary).
+>   - Dropdown panel:
+>     - Shows active role label ("সক্রিয় ভূমিকা" / "Signed in as").
+>     - Link to getPanelRouteForRole(role): "আমার পোর্টাল" / "My Portal" with LayoutDashboard icon.
+>     - Link to /account: tNav("account") with UserRound icon.
+>     - Divider.
+>     - Button calling signOut({ callbackUrl: role === "customer" ? `/${locale}/login` : `/${locale}/portals` }): "লগ আউট" / "Log out" with LogOut icon, styled in text-danger hover:bg-danger/10.
+>
+> 2. UPDATE app/src/components/SiteHeader.tsx:
+> - Streamline the nav links to EXACTLY 4 links: shop, makers, sell, track (remove home, dashboard, account, login from the nav array so the header is clean and uncluttered; BrandWordmark already links home).
+> - Import and render <PortalAccountMenu locale={locale} userRole={role} /> inside the right-hand controls div (before LocaleSwitcher, ThemeToggle, and Bag button).
+> - Keep the mobile nav bar with the same 4 links.
+>
+> 3. UPDATE app/src/components/VisualDemoStorefront.tsx:
+> - Import PortalAccountMenu from "./PortalAccountMenu".
+> - In the top header right-hand controls div: replace the existing isHaatRole(userRole) ? <Link ...> : <Link href="/login" ...> block with <PortalAccountMenu locale={locale} userRole={userRole} />.
+> - REMOVE the inline "Ask Haat" / tNav("openConcierge") button from the header right-hand controls div.
+> - Add a sticky/fixed floating button on the RIGHT side of the viewport (right before the Concierge side drawer `{conciergeOpen && (`):
+>   - className="haat-press fixed right-4 bottom-24 z-40 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-primary/30 bg-primary px-4 text-xs font-semibold text-primary-fg shadow-lg hover:bg-primary-hover md:right-6 md:bottom-6"
+>   - Contains <span className="h-2 w-2 rounded-full bg-marigold haat-badge-float" /> and {tNav("openConcierge")}.
+>   - Calls onClick={() => setConciergeOpen(true)}.
+>
+> 4. UPDATE app/src/components/panels/PortalOptionsNav.tsx:
+> - Import signOut from "next-auth/react" and LogOut from "lucide-react".
+> - Add a compact "Log out" / "লগ আউট" button on the right side of the option pills bar calling signOut({ callbackUrl: role === "customer" ? `/${locale}/login` : `/${locale}/portals` }), styled cleanly with border-danger/30 bg-bg text-danger hover:bg-danger/10.
+>
+> After editing, run `cd app && npm run typecheck && npm run lint` to verify 0 errors. Do NOT commit or push.
+
+**Dispatch Status:** `completed (exit 1)`

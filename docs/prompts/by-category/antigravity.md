@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 385
-- **Human prompts (`P-NNN`):** 141
+- **Entries in this file:** 386
+- **Human prompts (`P-NNN`):** 142
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-157 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 385 / 442
-- **Generated:** 2026-12-21 10:13 (+06:00)
+- **Entry IDs:** P-001 – P-158 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 386 / 444
+- **Generated:** 2026-12-21 10:27 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 385** — 141 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 386** — 142 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 141 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 142 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -39,7 +39,7 @@
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium` | 4 |
+| `Gemini Helium` | 5 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 385 |
+| `Antigravity` | 386 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 47 |
+| `antigravity` | 48 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 47 |
+| `medium` | 48 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 141 |
+| `logged (human prompt)` | 142 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 141
+## Human Prompts (`P-NNN`) — 142
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2012,7 +2012,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > i want to see the updated website on my browser. i think the old one is still running
 
-**Outcome:** PENDING — checking live server deployment and updating running container.
+**Outcome:** Built Next.js standalone bundle cleanly, updated local `ecommerceproject-app:latest` offline (bypassing `registry-1.docker.io` timeout), restarted `ecommerceproject-app-1` on `PORT=3005` (`http://localhost:3005`), and verified HTTP 200 on `/api/health`, `/en/login`, `/en/portals`, and `/bn/portals`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-158`)
+
+### P-158 · 2026-12-21 10:23 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> i dont see the login and logout option for each roles. and also want this system on the header. and the header has too many options i think. the ask the hat should be a button on the right side of the page. it should be sticky.
+
+**Outcome:** PENDING — inspecting SiteHeader, Concierge/Ask Haat button, and role login/logout flows.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

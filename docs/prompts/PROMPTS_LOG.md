@@ -1890,3 +1890,13 @@
 > i want to see the updated website on my browser. i think the old one is still running
 
 **Outcome:** Built Next.js standalone bundle cleanly, updated local `ecommerceproject-app:latest` offline (bypassing `registry-1.docker.io` timeout), restarted `ecommerceproject-app-1` on `PORT=3005` (`http://localhost:3005`), and verified HTTP 200 on `/api/health`, `/en/login`, `/en/portals`, and `/bn/portals`.
+
+---
+
+### P-158 · 2026-12-21 10:23 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> i dont see the login and logout option for each roles. and also want this system on the header. and the header has too many options i think. the ask the hat should be a button on the right side of the page. it should be sticky.
+
+**Outcome:** Added `PortalAccountMenu.tsx` (compact header dropdown with Customer Sign In + 6 Partner & Staff Portals when signed out, and My Portal + Account + Log out when signed in), streamlined `SiteHeader.tsx` to 4 nav links (`Shop`, `Makers`, `Sell`, `Track`), added Log out inside `PortalOptionsNav.tsx`, moved Ask Haat to a sticky fixed right-side button in `VisualDemoStorefront.tsx`, rebuilt Next.js + local Docker on `PORT=3005`, and verified live HTTP 200. (Bifrost DeepSeek `SA-284` timed out upstream, so applied edits directly.)
