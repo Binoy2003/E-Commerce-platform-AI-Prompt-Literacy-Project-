@@ -98,9 +98,7 @@ export default async function AdsMarketPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?:
-    | Promise<{ productId?: string | string[] }>
-    | { productId?: string | string[] };
+  searchParams?: Promise<{ productId?: string | string[] }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);

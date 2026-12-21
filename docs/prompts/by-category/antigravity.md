@@ -6,35 +6,35 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 370
-- **Human prompts (`P-NNN`):** 132
-- **Delegated prompts (`SA-NNN`):** 238
-- **Entry IDs:** P-001 – P-148 (human) · SA-001 – SA-277 (delegated)
-- **Share of all prompts:** 370 / 427
-- **Generated:** 2026-12-20 07:16 (+06:00)
+- **Entries in this file:** 378
+- **Human prompts (`P-NNN`):** 134
+- **Delegated prompts (`SA-NNN`):** 244
+- **Entry IDs:** P-001 – P-150 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 378 / 435
+- **Generated:** 2026-12-21 09:10 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 370** — 132 human (`P-NNN`) + 238 delegated (`SA-NNN`)
+**Total entries: 378** — 134 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 132 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 238 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 134 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `Gemini 4 Flash / Hydrogen Tiered High` | 78 |
+| `Gemini 4 Flash / Hydrogen Tiered High` | 84 |
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-helium` | 23 |
+| `gemini-helium` | 25 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 370 |
+| `Antigravity` | 378 |
 
 ### Counts by role (delegated prompts)
 
@@ -56,7 +56,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 
 | Role | Entries |
 |---|---:|
-| subagent message | 84 |
+| subagent message | 88 |
 | subagent reply | 46 |
 | Council - Devil's Advocate | 2 |
 | Council - Pragmatist | 2 |
@@ -162,39 +162,41 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | RLS and API Security Fixer | 1 |
 | Smooth Scroll Builder | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | 1 |
+| UX Goldfish Ads & Dashboards Auditor | 1 |
+| UX Goldfish Storefront Auditor | 1 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `Antigravity (send_message)` | 134 |
-| `Antigravity (invoke_subagent)` | 104 |
+| `Antigravity (send_message)` | 138 |
+| `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 38 |
+| `antigravity` | 40 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `High` | 156 |
+| `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 38 |
+| `medium` | 40 |
 | `Default` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `dispatched` | 230 |
-| `logged (human prompt)` | 132 |
+| `dispatched` | 236 |
+| `logged (human prompt)` | 134 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
 
 | Role | Model | Entries |
 |---|---|---:|
-| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 58 |
+| subagent message | `Gemini 4 Flash / Hydrogen Tiered High` | 62 |
 | subagent reply | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 22 |
 | subagent reply | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 17 |
 | subagent message | `gemini-helium-tiered-xhigh` | 11 |
@@ -307,8 +309,10 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | subagent reply | `gemini-3.5-flash-lite` | 1 |
 | subagent reply | `gemini-4-neon-xhigh` | 1 |
 | Tier-1 Builder Lite (BD Geo & Tests) | `gemini-3.5-flash-lite` | 1 |
+| UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
+| UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 132
+## Human Prompts (`P-NNN`) — 134
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1887,7 +1891,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > In dashboards, there should be enough amount of graphs so that they can view the metrics of their ads.
 
-**Outcome:** PENDING: building reusable token-styled SVG/CSS charts (trend area, bar, donut, funnel) across AdsManagerClient, AdsAdminClient, and role panels via Bifrost DeepSeek
+**Outcome:** Merged `feat/dashboard-ad-charts` (`ac413be`, 2,289 lines) into `origin/main`: zero-dependency CSS-token-only SVG chart library (`TrendAreaChart`, `ComparisonBarChart`, `PlacementDonutChart`, `ConversionFunnelChart` in `AdMetricsCharts.tsx`), pure `buildCampaignTrendSeries` helper + unit tests in `ad-charts.ts`, and dashboard wiring into `AdsManagerClient`, `AdsAdminClient`, and `SellerPanel` with EN/BN labels. Verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 311 unit tests, Docker `:3005` rebuild, and `200` on `/en/ads`, `/en/ads/admin`, `/en/seller`.
 
 ---
 
@@ -1899,9 +1903,33 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > fix everything you recommended
 
-**Outcome:** PENDING: checking feat/dashboard-ad-charts and building real catalog-aware POST /api/concierge endpoint + wiring chat drawer
+**Outcome:** Merged `feat/real-concierge-api` (`42e38e0`, 1,478 lines) into `origin/main`: replaced hardcoded `handleConciergeAsk` with real catalog-aware `POST /api/concierge` (`concierge-engine.ts` + 18 unit tests, EN/BN/Banglish typo-tolerant search, budget parsing, BD district delivery, `EID15`/`BOISHAKH10` coupons, Dor-Dam tips, PII scrubbing, honest unmatched fallbacks, `30/60s` rate limit). Verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 324 unit tests, Docker `:3005` rebuild, and 4 distinct live `POST /api/concierge` smoke responses.
 
-## Delegated Prompts (`SA-NNN`) — 238
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-149`)
+
+### P-149 · 2026-12-20 07:37 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Fix the UI where you think the user will be confused about what to do or how it works. Because I'm also confused how can I run the ads, I don't see the buttons or something like that. The panels are on the wrong positions I think. Not sure though. You do the full audit on the website. List the things and tell me. This total thing looks like AI has made it and it has no purpose to serve. I don't need it like that. I need it for real world works.
+
+**Outcome:** PENDING: running full EGM Goldfish UX & Ad Market usability audit across storefront, nav, dashboards, and ads
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-150`)
+
+### P-150 · 2026-12-21 09:10 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> conitnue doing your tass
+
+**Outcome:** PENDING: checking feat/ux-dashboards-reorder, merging, rebuilding Docker, and smoke-testing all UX fixes
+
+## Delegated Prompts (`SA-NNN`) — 244
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -7795,5 +7823,158 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - `app/src/components/VisualDemoStorefront.tsx:353-425`: Duplicates `<header>` separately from `SiteHeader.tsx`, omitting `Login`, `Sell`, `Developers`, and mobile nav links.
 > - `app/src/components/panels/RoleRestricted.tsx:77-96`: Links restricted users to `/account` instead of the role's `/login/*` page.
 > - `app/src/app/[locale]/ads/page.tsx:39-44`: Missing server-side `RoleRestricted` check (unlike `ads/admin/page.tsx:41-56`).
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-278`)
+
+### SA-278 · 2026-12-20 07:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: UX Goldfish Storefront Auditor · Target: `type:egm-comprehension workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Honest, brutal Goldfish UX & Comprehension Audit (read-only, zero fluff): The user says: "Fix the UI where you think the user will be confused about what to do or how it works... This total thing looks like AI has made it and it has no purpose to serve. I don't need it like that. I need it for real world works."
+>
+> Inspect the customer-facing site:
+> - `app/src/components/SiteHeader.tsx`
+> - `app/src/components/VisualDemoStorefront.tsx`
+> - `app/src/components/ShopCatalog.tsx`
+> - `app/src/components/ProductDetailView.tsx`
+> - `app/src/components/Footer.tsx`
+>
+> List ONLY real, concrete problems with exact `file:line` citations:
+> 1. Where does the site feel like "AI-generated template fluff" instead of a real Bangladesh e-commerce store?
+> 2. Where is navigation/header/CTA confusing, missing, duplicated, or inconsistent between pages?
+> 3. What panel/section ordering is backwards or buried?
+> 4. What concrete fixes turn it into a crisp, practical, real-world storefront (prioritized P0/P1/P2, under 450 words). Do NOT edit files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-279`)
+
+### SA-279 · 2026-12-20 07:37 (+06:00) · Harness: `Antigravity (invoke_subagent)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: UX Goldfish Ads & Dashboards Auditor · Target: `type:egm-codebase-details workspace:inherit`
+
+**Delegated Prompt (verbatim):**
+
+> Honest, brutal Goldfish Usability & Layout Audit (read-only, zero fluff): The user says: "I'm also confused how can I run the ads, I don't see the buttons or something like that. The panels are on the wrong positions I think."
+>
+> Inspect:
+> - `app/src/components/AdsManagerClient.tsx`
+> - `app/src/components/AdsAdminClient.tsx`
+> - `app/src/app/[locale]/ads/page.tsx`
+> - `app/src/app/[locale]/ads/admin/page.tsx`
+> - `app/src/components/panels/SellerPanel.tsx`
+> - `app/src/components/panels/AdminPanel.tsx`
+> - `app/src/components/panels/ManagerPanel.tsx`
+> - `app/src/components/panels/SupportPanel.tsx`
+> - `app/src/components/panels/VendorStaffPanel.tsx`
+>
+> Find EVERY exact reason a real user cannot figure out how to run an ad or use the dashboards:
+> 1. Exact line numbers showing why "Launch Campaign" / CTA buttons are buried below the fold, hidden, or confusing (e.g., raw UUID `productId` input instead of a product dropdown!).
+> 2. Missing navigation links/tabs/sidebars between dashboards and `/ads` / `/ads/admin`.
+> 3. Wrong panel ordering (e.g., charts/analytics pushed above primary actions, or tables/queues buried below giant headers).
+> 4. Give a concrete, prioritized fix list (P0/P1/P2, exact files, under 450 words). Do NOT edit files.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-280`)
+
+### SA-280 · 2026-12-20 07:38 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from 6dff43ca) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ### 1. Where It Feels Like "AI-Generated Template Fluff"
+> - **Academic/AI prototype disclosures in buyer UI:** `VisualDemoStorefront.tsx:274-292` (with `en.json:77-78`) displays *"Pre-Frontend Visual Demo · Phase 1.5"*, *"AI-crafted editorial photography for academic prototype"*, and a *"Postgres 16 RLS Live"* badge. `Footer.tsx:16,58-61` (`en.json:375,382`) admits *"built with zero generic AI templates"* and *"Academic prototype... imagery generated with Gemini"*. Real shoppers will immediately distrust and bounce.
+> - **AI gimmicks pretending to be store features:** `VisualDemoStorefront.tsx:419-443` embeds an AI prompt bar inside the hero. All 3 Maker cards (`VisualDemoStorefront.tsx:1056-1067`) have a *"Message Maker"* button that actually opens the **AI Concierge**, not the artisan. `ProductDetailView.tsx:516-539` puts *"Dor-Dam · Bargain"* (`AI Dor-Dam`) and *"See in your Dhaka room"* on every product (even tea/honey/clothing).
+> - **Editorial museum copy over shopping utility:** `ShopCatalog.tsx:283-305` wastes the top fold on an editorial hero; `VisualDemoStorefront.tsx:557-600` hides search far down the page; `ShopCatalog.tsx:449-457` hardcodes English-only `"Sort by"` options (`Featured`, `Price: Low to High`, `Top Rated`).
+>
+> ### 2. Confusing, Missing, or Inconsistent Navigation & CTAs
+> - **Two incompatible headers:** `VisualDemoStorefront.tsx:295-368` builds a custom header instead of using `SiteHeader.tsx`.
+>   - `SiteHeader.tsx:66-78` puts **`Developers`** (`line 71`) in the main shopper nav—bizarre for retail—while omitting **Search** and **Track Order** (`/track`).
+>   - `VisualDemoStorefront.tsx:316-356` duplicates **Concierge** twice in the header (`Concierge` link + `Ask Haat` button), drops `Sell`, and shows `Account` even to logged-out guests alongside `Login`.
+>   - **Mobile nav mismatch:** `SiteHeader.tsx:119-139` renders a top horizontal scrollable strip (`<lg`), whereas `VisualDemoStorefront.tsx:1291-1324` renders a fixed bottom 4-tab bar (`<md`) with no Home or Search.
+> - **Broken card click mental model:** Clicking a product image/title on Home (`VisualDemoStorefront.tsx:764,845`) opens a QuickView modal with no link to `/products/[slug]`, whereas on `/shop` (`ShopCatalog.tsx:491,546`) it navigates to `/products/[slug]`.
+> - **Fake "Message Maker" CTA:** `ProductDetailView.tsx:507-513` links *"Message Maker"* to `/makers` (general directory) instead of that workshop.
+>
+> ### 3. Backwards or Buried Ordering
+> - **Home (`VisualDemoStorefront.tsx`):** Shoppers scroll past the demo bar (`274`), a `560-640px` hero (`372`) with an AI prompt box (`419`), and 8 category cards (`468-513`) that duplicate the 9 filter pills immediately below (`531-553`) before seeing a single price or search box.
+> - **PDP (`ProductDetailView.tsx`):** `SmartFitWidget` (`439`) and the Delivery District selector (`445-481`) sit *above* `"Add to Bag"` (`483-501`), pushing the primary buy button down, while COD/trust guarantees (`566-575`) sit below the AI bargain/room buttons (`516-539`).
+>
+> ### 4. Concrete Fixes (Prioritized)
+> - **P0 (Real-Store Credibility & Nav):**
+>   1. Delete the Phase 1.5/Postgres top bar (`VisualDemoStorefront.tsx:274-292`) and academic/Gemini footer copy (`Footer.tsx:16,58-61`).
+>   2. Unify on `SiteHeader.tsx` everywhere: remove `Developers`, add a compact header **Search** input + **Track Order** link, keep 1 Concierge/Help trigger (or floating button), and unify mobile nav.
+> - **P1 (Conversion & Consistency):**
+>   3. Make product card images/titles link directly to `/products/[slug]` on Home too (`VisualDemoStorefront.tsx:764,845`), keeping QuickView secondary.
+>   4. On `ProductDetailView.tsx`, move `"Add to Bag"` + `"Buy Now"` + `"Open-Box COD"` trust strip *above* Delivery estimator, SmartFit, and optional Room/Bargain tools (show Room/Bargain only on eligible categories).
+>   5. Remove the duplicate hero AI prompt (`VisualDemoStorefront.tsx:419-443`) and shrink the `/shop` banner (`ShopCatalog.tsx:283-305`) so products appear above the fold.
+> - **P2 (Practical Polish):**
+>   6. Localize `ShopCatalog.tsx:449-457` sort options to Bangla, add `In stock` + price filters, and add Support/Return Policy/Track Order columns to `Footer.tsx:30-65`.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-281`)
+
+### SA-281 · 2026-12-20 07:38 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from d0f74401) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> ### 1. Why Users Can't Run Ads (Hidden/Confusing CTAs)
+> - **Raw UUID Blocker (`AdsManagerClient.tsx:996-1011`, `:387-399`):** "Launch Campaign" demands a raw UUID in `<input id="ad-product-id">` (`91111111-...`). Users cannot find product UUIDs anywhere—`SellerPanel.tsx:1393-1467` product cards never display `product.id`.
+> - **CTA Buried Below the Fold (`AdsManagerClient.tsx:960-1140`):** The Launch form and Campaigns table (`:1142-1289`) sit below a hero (`:635-672`), 6 KPI cards (`:729-755`), and 4 full-width charts (`:757-958`).
+> - **Misleading Header CTA (`AdsManagerClient.tsx:661-668`):** Top-right primary button says **"Advertiser sign in"** (`/login/advertiser`) instead of **"Launch Campaign"**, even when already authenticated (`ads/page.tsx:43-51`).
+> - **Wrong CTA Label (`SellerPanel.tsx:1136-1144`):** The `/ads` button says **"Open Analytics"** (`sellerAdSnapshotOpenAnalytics`), not **"Launch / Run Ad"**.
+>
+> ### 2. Missing Navigation & Context Switching
+> - **Zero Dashboard Tabs/Sidebar (`SiteHeader.tsx:63-77`, `ads/page.tsx`, `ads/admin/page.tsx`):** `SiteHeader` renders one `"Dashboard"` link (`panelRoute`). `/ads` and `/ads/admin` have no sidebar, breadcrumb, or back-link to `/seller`, `/manager`, or `/admin`, and `/ads/admin` has no link to `/ads`.
+> - **Admin Portal Gap (`AdminPanel.tsx:154-200`):** `portals` links to `/ads/admin` (`:181`) and `/manager`, but **omits `/ads`** even though `ads/page.tsx:10` grants `admin` access.
+> - **Manager Gap (`ManagerPanel.tsx:293-322`):** Quick Links only exposes `/ads/admin`, omitting `/ads`.
+>
+> ### 3. Inverted Panel Ordering (Charts/Headers Above Primary Work)
+> - **`AdsManagerClient.tsx`:** Hero (`:635`) → 6 KPIs (`:729`) → **4 Charts (`:757-958`)** → Launch Form (`:960`) & Table (`:1142`).
+> - **`AdsAdminClient.tsx`:** Hero (`:631`) → 6 KPIs (`:730`) → **4 Charts (`:760-906`)** → **Pending Approval Queue (`:908-1110`)** → Breakdown (`:1112`) → All Campaigns (`:1203`). Moderators scroll past 4 charts to approve/reject one ad.
+> - **`SellerPanel.tsx`:** Hero (`:994`) → KPIs + Fulfillment bar (`:1009`) → **Ad Charts (`:1115`)** → Quick Actions (`:1202`) → Earnings (`:1233`) → **Orders Queue (`:1309`)** → Catalog (`:1393`) → **Inventory (`:1479`)**. Primary daily ops sit at the bottom.
+> - **`AdminPanel.tsx`:** Overview + Role bar (`:319-410`) push Portals (`:412`? no, `:341`? actually Portals `:412` is wrong—Portals are at `:412`? Wait: Portals at `:412`? Let's verify: `:412-450` is Portals, Users Table at `:452`).
+> - **`SupportPanel.tsx` & `VendorStaffPanel.tsx`:** Orders (`SupportPanel.tsx:294`) and Stock Editor (`VendorStaffPanel.tsx:329`) sit below SLA/Health bars and Quick Action cards.
+>
+> ### 4. Prioritized Fix List
+> - **P0 (`AdsManagerClient.tsx`, `ads/page.tsx`, `SellerPanel.tsx`):** Replace raw UUID `productId` input with a seller-owned **Product `<select>` dropdown** (showing title + thumbnail/SKU, passing `product.id`); add **"Promote"** button directly on `SellerPanel.tsx` product cards (`/ads?productId=...`); move Launch Campaign + Active Campaigns above the 4 charts; replace `"Advertiser sign in"` header button (when logged in) with `#launch-campaign-heading` CTA.
+> - **P0 (`AdsAdminClient.tsx`):** Move **Pending Approval Queue** immediately below compact KPIs, pushing the 4 analytics charts below the action queues.
+> - **P1 (`SellerPanel.tsx`, `ManagerPanel.tsx`, `AdminPanel.tsx`):** Reorder `SellerPanel` to: **Quick Actions (`+ New Product`, `Run Ad`, `Orders`) → Order Queue → Inventory/Catalog → Earnings → Ad Analytics**. Rename `sellerAdSnapshotOpenAnalytics` to **"Run & Manage Ads"**. Add `/ads` to `AdminPanel.tsx` `portals` and `ManagerPanel.tsx` Quick Links.
+> - **P2 (Shared Panel Shell + `SupportPanel.tsx`, `VendorStaffPanel.tsx`):** Add a unified role-aware **Dashboard Sub-Nav/Tabs** across `/seller`, `/ads`, `/ads/admin`, `/manager`, `/admin`, `/support`, `/vendor-staff`, and move `SupportPanel` Orders and `VendorStaffPanel` Stock list above secondary summary bars.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-282`)
+
+### SA-282 · 2026-12-20 07:38 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from d0f74401) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Correction/clean version of Section 3 (`AdminPanel.tsx` exact lines verified):
+> - **`AdminPanel.tsx`:** Overview KPIs & Role Breakdown (`:321-411`) push Portal Links (`:413-451`, missing `/ads`) and the Users/Role Assignment table (`:453-552`) down the page.
+>
+> Everything else in the audit stands as reported.
+
+**Dispatch Status:** `dispatched`
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Delegated prompt (`SA-283`)
+
+### SA-283 · 2026-12-20 07:38 (+06:00) · Harness: `Antigravity (send_message)` · Model: `Gemini 4 Flash / Hydrogen Tiered High (gemini-4-hydrogen-tiered-high)` · Effort: `High` · Role: subagent message (from d0f74401) · Target: `recipient:4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Delegated Prompt (verbatim):**
+
+> Note: Workspace Stop hook (`[HAAT HANDOFF GUARD]`) blocked my subagent termination because `docs/prompts/*` have uncommitted changes on `main`. As a strictly read-only Goldfish subagent, I cannot modify files or run `git commit`; the orchestrator will need to commit those prompt logs on `main`.
 
 **Dispatch Status:** `dispatched`

@@ -1800,3 +1800,23 @@
 > fix everything you recommended
 
 **Outcome:** Merged `feat/real-concierge-api` (`42e38e0`, 1,478 lines) into `origin/main`: replaced hardcoded `handleConciergeAsk` with real catalog-aware `POST /api/concierge` (`concierge-engine.ts` + 18 unit tests, EN/BN/Banglish typo-tolerant search, budget parsing, BD district delivery, `EID15`/`BOISHAKH10` coupons, Dor-Dam tips, PII scrubbing, honest unmatched fallbacks, `30/60s` rate limit). Verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 324 unit tests, Docker `:3005` rebuild, and 4 distinct live `POST /api/concierge` smoke responses.
+
+---
+
+### P-149 · 2026-12-20 07:37 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Fix the UI where you think the user will be confused about what to do or how it works. Because I'm also confused how can I run the ads, I don't see the buttons or something like that. The panels are on the wrong positions I think. Not sure though. You do the full audit on the website. List the things and tell me. This total thing looks like AI has made it and it has no purpose to serve. I don't need it like that. I need it for real world works.
+
+**Outcome:** Ran 2 EGM Goldfish UX/usability audits across storefront, nav, Ad Market, and all 5 role dashboards; delivered the full honest audit list and merged all 3 parallel Bifrost DeepSeek overhaul branches into `main`: (1) `feat/ux-storefront-real` (`763d447` — stripped Phase 1.5/Postgres/Gemini/academic fluff, removed `Developers` from shopper nav, added `Track Order`, replaced hero AI prompt with retail CTAs, linked Home cards to `/products/[slug]`, moved `Add to Bag` + COD strip above secondary PDP widgets, localized `/shop` sort); (2) `feat/ux-ads-manager-fix` (`e7e6676` — replaced raw UUID input with real product `<select>`, added dashboard sub-nav, replaced `"Advertiser sign in"` with **Launch New Ad**, put Launch Form & Approval Queue above charts); (3) `feat/ux-dashboards-reorder` (`31f8b49` — reordered all 5 role panels action-first, added `"Promote / Run Ad"` buttons on seller product cards, renamed CTA to `"Run & Manage Ads"`, linked `/ads` in Admin & Manager).
+
+---
+
+### P-150 · 2026-12-21 09:10 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> conitnue doing your tass
+
+**Outcome:** Finished & merged `feat/ux-dashboards-reorder` (`31f8b49`) into `main`, fixed Next.js 15 `PageProps` `searchParams` typing in `app/src/app/[locale]/ads/page.tsx`, verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 329 unit tests, and `next build` compile + typecheck pass. Note: `registry-1.docker.io` timed out on this machine so Docker container rebuild awaits connectivity.
