@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 378
-- **Human prompts (`P-NNN`):** 134
+- **Entries in this file:** 379
+- **Human prompts (`P-NNN`):** 135
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-150 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 378 / 435
-- **Generated:** 2026-12-21 09:10 (+06:00)
+- **Entry IDs:** P-001 – P-151 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 379 / 436
+- **Generated:** 2026-12-21 09:17 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 378** — 134 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 379** — 135 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 134 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 135 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -34,7 +34,7 @@
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-helium` | 25 |
+| `gemini-helium` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 378 |
+| `Antigravity` | 379 |
 
 ### Counts by role (delegated prompts)
 
@@ -172,7 +172,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 40 |
+| `antigravity` | 41 |
 
 ### Counts by effort
 
@@ -181,7 +181,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 40 |
+| `medium` | 41 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -189,7 +189,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 134 |
+| `logged (human prompt)` | 135 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -312,7 +312,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 134
+## Human Prompts (`P-NNN`) — 135
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1915,7 +1915,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Fix the UI where you think the user will be confused about what to do or how it works. Because I'm also confused how can I run the ads, I don't see the buttons or something like that. The panels are on the wrong positions I think. Not sure though. You do the full audit on the website. List the things and tell me. This total thing looks like AI has made it and it has no purpose to serve. I don't need it like that. I need it for real world works.
 
-**Outcome:** PENDING: running full EGM Goldfish UX & Ad Market usability audit across storefront, nav, dashboards, and ads
+**Outcome:** Ran 2 EGM Goldfish UX/usability audits across storefront, nav, Ad Market, and all 5 role dashboards; delivered the full honest audit list and merged all 3 parallel Bifrost DeepSeek overhaul branches into `main`: (1) `feat/ux-storefront-real` (`763d447` — stripped Phase 1.5/Postgres/Gemini/academic fluff, removed `Developers` from shopper nav, added `Track Order`, replaced hero AI prompt with retail CTAs, linked Home cards to `/products/[slug]`, moved `Add to Bag` + COD strip above secondary PDP widgets, localized `/shop` sort); (2) `feat/ux-ads-manager-fix` (`e7e6676` — replaced raw UUID input with real product `<select>`, added dashboard sub-nav, replaced `"Advertiser sign in"` with **Launch New Ad**, put Launch Form & Approval Queue above charts); (3) `feat/ux-dashboards-reorder` (`31f8b49` — reordered all 5 role panels action-first, added `"Promote / Run Ad"` buttons on seller product cards, renamed CTA to `"Run & Manage Ads"`, linked `/ads` in Admin & Manager).
 
 ---
 
@@ -1927,7 +1927,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > conitnue doing your tass
 
-**Outcome:** PENDING: checking feat/ux-dashboards-reorder, merging, rebuilding Docker, and smoke-testing all UX fixes
+**Outcome:** Finished & merged `feat/ux-dashboards-reorder` (`31f8b49`) into `main`, fixed Next.js 15 `PageProps` `searchParams` typing in `app/src/app/[locale]/ads/page.tsx`, verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 329 unit tests, and `next build` compile + typecheck pass. Note: `registry-1.docker.io` timed out on this machine so Docker container rebuild awaits connectivity.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-151`)
+
+### P-151 · 2026-12-21 09:17 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Fix the scrolling animation, it feels too much slow.
+
+**Outcome:** PENDING: inspecting and speeding up SmoothScroll.tsx and scroll-reveal animations
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

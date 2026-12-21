@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-const WHEEL_SPEED_MULTIPLIER = 0.7;
-const DAMPING_RATE = 6.0;
+const WHEEL_SPEED_MULTIPLIER = 1.15;
+const DAMPING_RATE = 14.0;
 const MAX_DT_SECONDS = 0.05;
 const STOP_EPSILON_PX = 0.5;
 const EXTERNAL_SCROLL_THRESHOLD_PX = 2;

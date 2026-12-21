@@ -1820,3 +1820,13 @@
 > conitnue doing your tass
 
 **Outcome:** Finished & merged `feat/ux-dashboards-reorder` (`31f8b49`) into `main`, fixed Next.js 15 `PageProps` `searchParams` typing in `app/src/app/[locale]/ads/page.tsx`, verified `lint`, `typecheck`, `check:no-hex`, `check:assets`, 329 unit tests, and `next build` compile + typecheck pass. Note: `registry-1.docker.io` timed out on this machine so Docker container rebuild awaits connectivity.
+
+---
+
+### P-151 · 2026-12-21 09:17 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Fix the scrolling animation, it feels too much slow.
+
+**Outcome:** Sped up `SmoothScroll.tsx` from sluggish `WHEEL_SPEED_MULTIPLIER = 0.7` / `DAMPING_RATE = 6.0` to snappy `1.15` / `14.0` (~180ms settle instead of ~600ms drag). Verified `lint` & `typecheck` pass; committed and pushed `[push]` to `origin/main`.
