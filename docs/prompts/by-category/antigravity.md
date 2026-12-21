@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 393
-- **Human prompts (`P-NNN`):** 149
+- **Entries in this file:** 394
+- **Human prompts (`P-NNN`):** 150
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-165 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 393 / 451
-- **Generated:** 2026-12-21 10:56 (+06:00)
+- **Entry IDs:** P-001 – P-166 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 394 / 452
+- **Generated:** 2026-12-21 11:00 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 393** — 149 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 394** — 150 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 149 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 150 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -36,7 +36,7 @@
 | `gemini-helium` | 28 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
-| `Gemini Helium` | 12 |
+| `Gemini Helium` | 13 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 393 |
+| `Antigravity` | 394 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 55 |
+| `antigravity` | 56 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 55 |
+| `medium` | 56 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 149 |
+| `logged (human prompt)` | 150 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 149
+## Human Prompts (`P-NNN`) — 150
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2108,7 +2108,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > and make videos for the sections where they really need.. make a story there. add sound on of button there and they all should be auto play by deafult..no turn off options
 
-**Outcome:** PENDING — inspecting existing videos under app/public/assets/videos/ and updating hero/story video sections to autoplay with sound on/off toggles.
+**Outcome:** Updated Hero & all 3 Maker documentary videos in `VisualDemoStorefront.tsx` to autoplay continuously by default with NO pause/turn-off buttons, added individual Sound On/Off toggles (muting sibling videos), added bilingual editorial story overlays (`01`, `02`, `03`), noted that existing `.mp4`/`.webm` assets currently have no embedded audio track, and rebuilt Docker on `PORT=3005`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-166`)
+
+### P-166 · 2026-12-21 11:00 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> make the story and videos using google flow and add them to the website
+
+**Outcome:** PENDING — documenting Google Flow storyboards & prompts and checking browser automation options for labs.google/fx/tools/flow.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

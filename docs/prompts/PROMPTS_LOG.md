@@ -1970,3 +1970,13 @@
 > and make videos for the sections where they really need.. make a story there. add sound on of button there and they all should be auto play by deafult..no turn off options
 
 **Outcome:** Updated Hero & all 3 Maker documentary videos in `VisualDemoStorefront.tsx` to autoplay continuously by default with NO pause/turn-off buttons, added individual Sound On/Off toggles (muting sibling videos), added bilingual editorial story overlays (`01`, `02`, `03`), noted that existing `.mp4`/`.webm` assets currently have no embedded audio track, and rebuilt Docker on `PORT=3005`.
+
+---
+
+### P-166 · 2026-12-21 11:00 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> make the story and videos using google flow and add them to the website
+
+**Outcome:** Created `docs/trackers/GOOGLE_FLOW_VIDEO_PROMPTS.md` with ready-to-paste prompts, story lines, ambient audio cues, and exact file mappings for all 4 Google Flow videos. Explained that Google Flow requires the user's Google account session in Chrome (or downloaded `.mp4` files dropped into `app/public/assets/videos/`) before replacing the existing silent loops.
