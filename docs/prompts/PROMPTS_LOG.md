@@ -1880,3 +1880,13 @@
 > did you updated the docker?
 
 **Outcome:** Confirmed Docker has not been rebuilt yet; local daemon is unreachable at `/var/run/docker.sock`. Offered to rebuild/redeploy on the VPS or locally.
+
+---
+
+### P-157 · 2026-12-21 10:13 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> i want to see the updated website on my browser. i think the old one is still running
+
+**Outcome:** Built Next.js standalone bundle cleanly, updated local `ecommerceproject-app:latest` offline (bypassing `registry-1.docker.io` timeout), restarted `ecommerceproject-app-1` on `PORT=3005` (`http://localhost:3005`), and verified HTTP 200 on `/api/health`, `/en/login`, `/en/portals`, and `/bn/portals`.

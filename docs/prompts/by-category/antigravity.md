@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 384
-- **Human prompts (`P-NNN`):** 140
+- **Entries in this file:** 385
+- **Human prompts (`P-NNN`):** 141
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-156 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 384 / 441
-- **Generated:** 2026-12-21 10:12 (+06:00)
+- **Entry IDs:** P-001 – P-157 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 385 / 442
+- **Generated:** 2026-12-21 10:13 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 384** — 140 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 385** — 141 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 140 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 141 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -39,7 +39,7 @@
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium` | 3 |
+| `Gemini Helium` | 4 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 384 |
+| `Antigravity` | 385 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 46 |
+| `antigravity` | 47 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 46 |
+| `medium` | 47 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 140 |
+| `logged (human prompt)` | 141 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 140
+## Human Prompts (`P-NNN`) — 141
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2000,7 +2000,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > did you updated the docker?
 
-**Outcome:** PENDING — checking local Docker status and deployment setup.
+**Outcome:** Confirmed Docker has not been rebuilt yet; local daemon is unreachable at `/var/run/docker.sock`. Offered to rebuild/redeploy on the VPS or locally.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-157`)
+
+### P-157 · 2026-12-21 10:13 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> i want to see the updated website on my browser. i think the old one is still running
+
+**Outcome:** PENDING — checking live server deployment and updating running container.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 
