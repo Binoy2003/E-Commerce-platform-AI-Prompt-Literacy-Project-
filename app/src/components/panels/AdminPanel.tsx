@@ -166,6 +166,12 @@ export function AdminPanel({
       icon: PackageSearch,
     },
     {
+      key: "ads",
+      href: "/ads",
+      label: t("adminPortalAdCampaigns"),
+      icon: Megaphone,
+    },
+    {
       key: "ads-admin",
       href: "/ads/admin",
       label: t("adminPortalAds"),
@@ -395,51 +401,6 @@ export function AdminPanel({
           })}
         </div>
 
-        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              {t("adminRoleBreakdownTitle")}
-            </h3>
-            <span className="text-[11px] text-ink-muted">{totalUsers}</span>
-          </div>
-          <div
-            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
-            role="img"
-            aria-label={t("adminRoleBreakdownTitle")}
-          >
-            {HAAT_ROLES.map((role) =>
-              roleCounts[role] > 0 ? (
-                <div
-                  key={role}
-                  className={`haat-progress h-full ${ROLE_BAR_COLORS[role]}`}
-                  style={{ width: `${rolePct(roleCounts[role])}%` }}
-                  title={`${tRoles(role)}: ${roleCounts[role]}`}
-                />
-              ) : null
-            )}
-          </div>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {HAAT_ROLES.map((role) => (
-              <div
-                key={role}
-                className="rounded-lg border border-border-strong bg-bg p-3"
-              >
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${ROLE_BAR_COLORS[role]}`}
-                    aria-hidden="true"
-                  />
-                  <p className="truncate text-[11px] font-medium text-ink-muted">
-                    {tRoles(role)}
-                  </p>
-                </div>
-                <p className="tabular-price mt-1 text-lg font-semibold text-ink">
-                  {roleCounts[role]}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section className="mt-6" aria-labelledby="admin-portals-title">
@@ -481,9 +442,9 @@ export function AdminPanel({
         </div>
       </section>
 
-      <section className="haat-card-elevated mt-8 rounded-2xl p-6">
+      <section className="haat-card-elevated mt-6 rounded-2xl p-6" aria-labelledby="admin-users-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
+          <h2 id="admin-users-title" className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
             <Users className="h-5 w-5 text-primary" aria-hidden="true" />
             {t("adminUsersTitle")}
           </h2>
@@ -576,6 +537,57 @@ export function AdminPanel({
               })}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-4 sm:p-5"
+        aria-label={t("adminRoleBreakdownTitle")}
+      >
+        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              {t("adminRoleBreakdownTitle")}
+            </h3>
+            <span className="text-[11px] text-ink-muted">{totalUsers}</span>
+          </div>
+          <div
+            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
+            role="img"
+            aria-label={t("adminRoleBreakdownTitle")}
+          >
+            {HAAT_ROLES.map((role) =>
+              roleCounts[role] > 0 ? (
+                <div
+                  key={role}
+                  className={`haat-progress h-full ${ROLE_BAR_COLORS[role]}`}
+                  style={{ width: `${rolePct(roleCounts[role])}%` }}
+                  title={`${tRoles(role)}: ${roleCounts[role]}`}
+                />
+              ) : null
+            )}
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {HAAT_ROLES.map((role) => (
+              <div
+                key={role}
+                className="rounded-lg border border-border-strong bg-bg p-3"
+              >
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${ROLE_BAR_COLORS[role]}`}
+                    aria-hidden="true"
+                  />
+                  <p className="truncate text-[11px] font-medium text-ink-muted">
+                    {tRoles(role)}
+                  </p>
+                </div>
+                <p className="tabular-price mt-1 text-lg font-semibold text-ink">
+                  {roleCounts[role]}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
