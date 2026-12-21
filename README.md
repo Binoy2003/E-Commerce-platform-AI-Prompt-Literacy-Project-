@@ -81,3 +81,15 @@ Then open **`http://localhost:3000/en`** (English) or **`http://localhost:3000/b
 | 24 | [Mind-Bending 2026 Features](./docs/plan/24-mind-bending-features-research.md) | Zero-GPU / \$0 free-cloud AI Dress Trial, *Dor-Dam*, Voice, Dhaka Room Visualizer, Smart Fit |
 | 25 | [Commercial API Platform & Monetization](./docs/plan/25-api-monetization-platform.md) | Sellable BD Commerce & AI APIs (`/api/v1/*`), BDT/USD plans, Scalar OpenAPI docs, `/developers/dashboard`, Postgres metering & anti-SSRF signed webhooks |
 | 26 | [Production Performance & Visual Craft](./docs/plan/26-production-performance-and-visual-craft.md) | CI-enforced Lighthouse budgets (`app/lighthouserc.json`), ≤ 120 KB JS, GPU-only 60fps micro-interactions, View Transitions, zero-FOUC dark mode, museum-grade BD editorial craft |
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+If you find any bugs, documentation issues, or have
+ideas for improvements, feel free to open an issue
+or submit a pull request.
+
+Please make sure your changes are clear and useful
+to the project.
