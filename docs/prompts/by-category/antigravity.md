@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 390
-- **Human prompts (`P-NNN`):** 146
+- **Entries in this file:** 391
+- **Human prompts (`P-NNN`):** 147
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-162 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 390 / 448
-- **Generated:** 2026-12-21 10:43 (+06:00)
+- **Entry IDs:** P-001 – P-163 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 391 / 449
+- **Generated:** 2026-12-21 10:48 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 390** — 146 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 391** — 147 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 146 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 147 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -38,7 +38,7 @@
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
-| `Gemini Helium` | 9 |
+| `Gemini Helium` | 10 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 390 |
+| `Antigravity` | 391 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 52 |
+| `antigravity` | 53 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 52 |
+| `medium` | 53 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 146 |
+| `logged (human prompt)` | 147 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 146
+## Human Prompts (`P-NNN`) — 147
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2072,7 +2072,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > build this things... do the stuffs that dont need me. after you done tell me whats left. make sure they should be in the demo mode any more
 
-**Outcome:** PENDING — building global FloatingConcierge, live /api/ads/sponsored strip on /shop, and live /api/admin/dev-inbox viewer in AdminPanel.
+**Outcome:** Built global `FloatingConcierge.tsx` (mounted in `[locale]/layout.tsx`, hidden on role portals/logins), live `SponsoredAdsStrip.tsx` wired to `/api/ads/sponsored` inside `/shop`, and live `AdminDevInboxCard.tsx` wired to `/api/admin/dev-inbox` inside `AdminPanel`. Verified `typecheck`, `lint`, `next build` (0 errors/warnings), and live Docker on `PORT=3005`. Remaining items require human API keys (bKash/SSLCommerz, SMTP/Resend, production demo-mode flag).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-163`)
+
+### P-163 · 2026-12-21 10:48 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> keep the task for me on the todo. add some brands moving carousel which will be included trusted by use. and make sure the ask haat should be realtime workable...
+
+**Outcome:** PENDING — tagging human-blocked tasks in TODO.md, adding Trusted By brand marquee carousel, and verifying live Ask Haat API.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

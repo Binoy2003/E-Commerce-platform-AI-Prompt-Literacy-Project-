@@ -33,6 +33,7 @@ import { formatPaisaToBdt } from "@/lib/format";
 import type { ConciergeMatch } from "@/lib/concierge-engine";
 import type { HaatRole } from "@/lib/rbac";
 import { PortalAccountMenu } from "./PortalAccountMenu";
+import { TrustedBrandsMarquee } from "./TrustedBrandsMarquee";
 import { useBag } from "./BagContext";
 import { BrandWordmark } from "./BrandWordmark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -503,6 +504,9 @@ export function VisualDemoStorefront({
             )}
           </div>
         </section>
+
+        {/* Trusted By Moving Brand Marquee */}
+        <TrustedBrandsMarquee locale={locale} />
 
         {/* Quiet 5-Pillar Category Strip */}
         <section className="haat-section-band py-14">

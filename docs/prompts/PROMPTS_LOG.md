@@ -1940,3 +1940,13 @@
 > build this things... do the stuffs that dont need me. after you done tell me whats left. make sure they should be in the demo mode any more
 
 **Outcome:** Built global `FloatingConcierge.tsx` (mounted in `[locale]/layout.tsx`, hidden on role portals/logins), live `SponsoredAdsStrip.tsx` wired to `/api/ads/sponsored` inside `/shop`, and live `AdminDevInboxCard.tsx` wired to `/api/admin/dev-inbox` inside `AdminPanel`. Verified `typecheck`, `lint`, `next build` (0 errors/warnings), and live Docker on `PORT=3005`. Remaining items require human API keys (bKash/SSLCommerz, SMTP/Resend, production demo-mode flag).
+
+---
+
+### P-163 · 2026-12-21 10:48 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> keep the task for me on the todo. add some brands moving carousel which will be included trusted by use. and make sure the ask haat should be realtime workable...
+
+**Outcome:** Tagged 3 `[USER ACTION]` credential/env tasks in `docs/trackers/TODO.md`, added smooth infinite `TrustedBrandsMarquee.tsx` carousel below homepage hero (`haat-marquee-track` in `globals.css`, pause-on-hover + reduced-motion), upgraded `FloatingConcierge.tsx` with product thumbnails, EN/BN quick-prompt chips, and auto-scroll, and verified live EN & BN `POST /api/concierge` against Postgres on Docker `PORT=3005`.

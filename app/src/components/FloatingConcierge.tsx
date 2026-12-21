@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Send, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/routing";
@@ -49,6 +50,20 @@ function parseConciergeResponse(data: unknown): ConciergeApiResponse | null {
   return { reply: r.reply, matches: r.matches.filter(isConciergeMatch) };
 }
 
+const QUICK_PROMPTS_EN = [
+  "Jamdani saree gift",
+  "Sylhet tea set",
+  "Delivery to Chattogram",
+  "Brass home decor",
+] as const;
+
+const QUICK_PROMPTS_BN = [
+  "জামদানি শাড়ি গিফট",
+  "নকশী কাঁথা",
+  "সিলেট চা",
+  "চট্টগ্রাম ডেলিভারি",
+] as const;
+
 export function FloatingConcierge({ locale }: { locale: "en" | "bn" }) {
   const pathname = usePathname();
   const tNav = useTranslations("nav");
@@ -58,6 +73,7 @@ export function FloatingConcierge({ locale }: { locale: "en" | "bn" }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const inFlightRef = useRef(false);
+  const bottomRef = useRef<HTMLDivElement>(null);
 
   const [messages, setMessages] = useState<ConciergeMessage[]>([
     {
@@ -69,6 +85,10 @@ export function FloatingConcierge({ locale }: { locale: "en" | "bn" }) {
           : "Assalamu Alaikum! I am Haat Store Concierge. Ask me in English, বাংলা, or Banglish for Eid gifts, Tangail weaves, or district delivery times.",
     },
   ]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, loading]);
 
   useEffect(() => {
     if (!open) return;
@@ -199,11 +219,29 @@ export function FloatingConcierge({ locale }: { locale: "en" | "bn" }) {
                           key={match.id}
                           href={`/products/${match.slug}`}
                           onClick={() => setOpen(false)}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-xs hover:border-primary/40"
+                          className="flex items-center justify-between gap-2.5 rounded-xl border border-border bg-surface p-2 text-xs hover:border-primary/40"
                         >
-                          <span className="truncate font-medium text-ink">
-                            {locale === "bn" ? match.titleBn : match.titleEn}
-                          </span>
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            {typeof match.imageUrl === "string" &&
+                              match.imageUrl.length > 0 && (
+                                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-surface-warm">
+                                  <Image
+                                    src={match.imageUrl}
+                                    alt={
+                                      locale === "bn"
+                                        ? match.titleBn
+                                        : match.titleEn
+                                    }
+                                    fill
+                                    sizes="40px"
+                                    className="object-cover"
+                                  />
+                                </div>
+                              )}
+                            <span className="truncate font-medium text-ink">
+                              {locale === "bn" ? match.titleBn : match.titleEn}
+                            </span>
+                          </div>
                           <span className="tabular-price shrink-0 font-semibold text-primary">
                             {formatPaisaToBdt(match.pricePaisa, locale)}
                           </span>
@@ -213,11 +251,28 @@ export function FloatingConcierge({ locale }: { locale: "en" | "bn" }) {
                   )}
                 </div>
               ))}
+              {messages.length === 1 && !loading && (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {(locale === "bn" ? QUICK_PROMPTS_BN : QUICK_PROMPTS_EN).map(
+                    (prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => void handleAsk(prompt)}
+                        className="haat-press rounded-full border border-border bg-bg px-3 py-1.5 text-xs font-medium text-ink-muted hover:border-primary/40 hover:bg-surface-warm hover:text-ink"
+                      >
+                        {prompt}
+                      </button>
+                    )
+                  )}
+                </div>
+              )}
               {loading && (
                 <p className="text-xs text-ink-muted">
                   {locale === "bn" ? "খুঁজছি…" : "Thinking…"}
                 </p>
               )}
+              <div ref={bottomRef} />
             </div>
 
             <form

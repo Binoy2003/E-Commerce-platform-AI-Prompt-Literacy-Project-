@@ -307,6 +307,23 @@
   }
 }
 
+@keyframes haat-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.haat-marquee-track {
+  animation: haat-marquee 34s linear infinite;
+}
+
+.haat-marquee-track:hover {
+  animation-play-state: paused;
+}
+
 @keyframes haat-toast-in {
   from {
     opacity: 0;
@@ -685,6 +702,10 @@
 
   .haat-shimmer::after {
     display: none !important;
+  }
+
+  .haat-marquee-track {
+    animation: none !important;
   }
 
   .haat-card-shadow,

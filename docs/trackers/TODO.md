@@ -152,8 +152,11 @@
 - [ ] Unify homepage header (`VisualDemoStorefront.tsx`) with `SiteHeader.tsx` (remove duplicate header implementation)
 - [x] Fix missing `<SiteHeader />` & `<Footer />` on `/track` (order track page had zero navigation options)
 - [x] Document local demo credentials for all 9 seeded role accounts in `docs/trackers/DEMO_CREDENTIALS.md`
-- [ ] Replace simulated bKash/SSLCommerz checkout records with real sandbox gateway redirect + webhook verification
-- [ ] Wire real SMTP/Resend email delivery for standard mode (currently `isolated_demo` writes to `dev_emails` table)
+- [x] Add "Trusted By" moving brand marquee carousel on homepage (`TrustedBrandsMarquee.tsx`)
+- [x] Verify real-time `POST /api/concierge` against live Postgres catalog + add thumbnails, quick prompts & auto-scroll in `FloatingConcierge.tsx`
+- [ ] **[USER ACTION]** Replace simulated bKash/SSLCommerz checkout records with real merchant API keys + webhook secret
+- [ ] **[USER ACTION]** Provide SMTP host/credentials or Resend API key + verified sender domain for real email delivery
+- [ ] **[USER ACTION]** Set `HAAT_ISOLATED_DEMO=false` in production env and remove demo seed accounts once keys above are active
 - [x] Wire `/api/ads/sponsored` into `/shop` storefront so advertiser campaigns render live
 - [x] Add admin/support UI trigger for `/api/admin/dev-inbox`
 
