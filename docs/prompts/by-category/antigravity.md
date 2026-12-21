@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 383
-- **Human prompts (`P-NNN`):** 139
+- **Entries in this file:** 384
+- **Human prompts (`P-NNN`):** 140
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-155 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 383 / 440
-- **Generated:** 2026-12-21 10:10 (+06:00)
+- **Entry IDs:** P-001 – P-156 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 384 / 441
+- **Generated:** 2026-12-21 10:12 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 383** — 139 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 384** — 140 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 139 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 140 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -39,7 +39,7 @@
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium` | 2 |
+| `Gemini Helium` | 3 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 383 |
+| `Antigravity` | 384 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 45 |
+| `antigravity` | 46 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 45 |
+| `medium` | 46 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 139 |
+| `logged (human prompt)` | 140 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 139
+## Human Prompts (`P-NNN`) — 140
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1976,7 +1976,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > on this website i need role based portals.. i dont see any login portal for roles... i want the user login portal seperated from others. and for each type of roles there should be options available for in there portal. the options should be mixed up
 
-**Outcome:** PENDING — inspecting existing auth routes, roles, and portals.
+**Outcome:** Added shared portal isolation module (`app/src/lib/portals.ts`), separated customer `/login` from the 6 staff/partner portals via new `/portals` hub linked from `Footer.tsx`, enforced strict `expectedRole` login checks in `auth.ts` + `RoleLoginView.tsx` (rejecting mismatched roles with a link to their own portal), and added isolated `PortalOptionsNav` across all 8 portal views. Verified with `tsc --noEmit`, `eslint .`, and 18/18 Vitest tests.
 
 ---
 
@@ -1989,6 +1989,18 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > make sure use use bifrost deepseek as much as possilbe
 
 **Outcome:** Acknowledged — routing future coding, test, and doc tasks to Bifrost DeepSeek (app/scripts/run-opencode-deepseek.sh) first.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-156`)
+
+### P-156 · 2026-12-21 10:12 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> did you updated the docker?
+
+**Outcome:** PENDING — checking local Docker status and deployment setup.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

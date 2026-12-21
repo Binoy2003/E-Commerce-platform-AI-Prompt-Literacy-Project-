@@ -1870,3 +1870,13 @@
 > make sure use use bifrost deepseek as much as possilbe
 
 **Outcome:** Acknowledged — routing future coding, test, and doc tasks to Bifrost DeepSeek (app/scripts/run-opencode-deepseek.sh) first.
+
+---
+
+### P-156 · 2026-12-21 10:12 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> did you updated the docker?
+
+**Outcome:** Confirmed Docker has not been rebuilt yet; local daemon is unreachable at `/var/run/docker.sock`. Offered to rebuild/redeploy on the VPS or locally.
