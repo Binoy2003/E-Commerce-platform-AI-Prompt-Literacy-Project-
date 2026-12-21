@@ -415,7 +415,10 @@ export function SupportPanel({
         </div>
       </section>
 
-      <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
+      <section
+        id="inbox"
+        className="haat-section-band mt-8 scroll-mt-24 rounded-2xl border border-border-strong p-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
             <Inbox className="h-5 w-5 text-primary" aria-hidden="true" />

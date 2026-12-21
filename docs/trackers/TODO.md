@@ -142,6 +142,19 @@
 
 ---
 
+## 🟡 Audit Follow-Ups (`P-159` / `P-160` — Live Site & UX Connections)
+
+- [x] Fix 9 missing `#hash` anchor IDs referenced by `PortalOptionsNav` (`/admin#audit`, `/admin#staff`, `/ads#analytics`, `/ads#new-campaign`, `/manager#orders`, `/seller#inventory`, `/seller#shipments`, `/support#inbox`, `/vendor-staff#low-stock`)
+- [x] Add active `#hash` tab highlighting inside `PortalOptionsNav.tsx`
+- [x] Connect `/how-we-built-it` and `/developers` from `Footer.tsx` (keeps header clean)
+- [x] Add subtle staff/partner portal hint on `/account` when signed out (keep `/login` customer-only)
+- [ ] Extract sticky right-side **Ask Haat** button + Concierge drawer into a shared `<FloatingConcierge />` mounted across storefront pages (currently homepage-only)
+- [ ] Unify homepage header (`VisualDemoStorefront.tsx`) with `SiteHeader.tsx` (remove duplicate header implementation)
+- [ ] Wire `/api/ads/sponsored` into `/shop` storefront so advertiser campaigns render live
+- [ ] Add admin/support UI trigger for `/api/admin/dev-inbox`
+
+---
+
 
 ## ⬜ Phase 5 — Autoresearch & Comprehensive Benchmarking (Weeks 5–6)
 

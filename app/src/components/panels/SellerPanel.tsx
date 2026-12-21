@@ -1156,6 +1156,7 @@ export function SellerPanel({
         </div>
       </section>
 
+      <div id="shipments" className="scroll-mt-24" />
       <section id="seller-orders" className="mt-6 scroll-mt-24" aria-labelledby="seller-orders-title">
         <div className="haat-section-band rounded-2xl border border-border-strong p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-2">
@@ -1276,7 +1277,10 @@ export function SellerPanel({
       )}
 
       {(dashboardData.seller || inventoryData.variants.length > 0) && (
-        <section className="haat-section-band mt-6 rounded-2xl border border-border-strong p-6">
+        <section
+          id="inventory"
+          className="haat-section-band mt-6 scroll-mt-24 rounded-2xl border border-border-strong p-6"
+        >
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-display text-2xl font-medium text-ink">

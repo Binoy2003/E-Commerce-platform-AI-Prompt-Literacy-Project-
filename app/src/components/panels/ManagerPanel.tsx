@@ -502,7 +502,10 @@ export function ManagerPanel({
         </div>
       </section>
 
-      <section className="haat-section-band mt-6 rounded-2xl border border-border-strong p-6">
+      <section
+        id="orders"
+        className="haat-section-band mt-6 scroll-mt-24 rounded-2xl border border-border-strong p-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
             <Store className="h-5 w-5 text-primary" aria-hidden="true" />

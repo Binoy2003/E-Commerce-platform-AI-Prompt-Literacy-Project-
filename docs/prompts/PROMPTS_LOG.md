@@ -1910,3 +1910,13 @@
 > look for the full project and find broken page or no connting pages... issues on the pages.... things can be added for more better experice etc thing
 
 **Outcome:** Completed full project audit: 37/37 live routes return HTTP 200 (and 404 works properly), 0 broken page routes, 0 TODO/FIXME/console.log hits; found 9 broken `#hash` anchor links in `PortalOptionsNav`, Ask Haat floating button only on homepage (missing on inner pages), duplicate headers between `VisualDemoStorefront` and `SiteHeader`, `/developers` & `/how-we-built-it` only linked from AdminPanel, and unreferenced `/api/ads/sponsored` + `/api/admin/dev-inbox`.
+
+---
+
+### P-160 · 2026-12-21 10:35 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> okk add them to the to do and start working on them
+
+**Outcome:** Added 8 audit follow-ups to `docs/trackers/TODO.md` and completed the first 4: fixed all 9 missing `#hash` anchor IDs across the 6 portal panels (9/9 verified), added active `#hash` tab highlighting to `PortalOptionsNav.tsx`, connected `/how-we-built-it` and `/developers` in `Footer.tsx`, and added a subtle `/portals` hint on signed-out `/account`. `tsc --noEmit` and `eslint .` passed with 0 errors/0 warnings.

@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 387
-- **Human prompts (`P-NNN`):** 143
+- **Entries in this file:** 388
+- **Human prompts (`P-NNN`):** 144
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-159 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 387 / 445
-- **Generated:** 2026-12-21 10:33 (+06:00)
+- **Entry IDs:** P-001 – P-160 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 388 / 446
+- **Generated:** 2026-12-21 10:35 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 387** — 143 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 388** — 144 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 143 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 144 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -39,7 +39,7 @@
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium` | 6 |
+| `Gemini Helium` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 387 |
+| `Antigravity` | 388 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 49 |
+| `antigravity` | 50 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 49 |
+| `medium` | 50 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 143 |
+| `logged (human prompt)` | 144 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 143
+## Human Prompts (`P-NNN`) — 144
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2036,7 +2036,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > look for the full project and find broken page or no connting pages... issues on the pages.... things can be added for more better experice etc thing
 
-**Outcome:** PENDING — running full route, link, anchor, and live HTTP audit across the app.
+**Outcome:** Completed full project audit: 37/37 live routes return HTTP 200 (and 404 works properly), 0 broken page routes, 0 TODO/FIXME/console.log hits; found 9 broken `#hash` anchor links in `PortalOptionsNav`, Ask Haat floating button only on homepage (missing on inner pages), duplicate headers between `VisualDemoStorefront` and `SiteHeader`, `/developers` & `/how-we-built-it` only linked from AdminPanel, and unreferenced `/api/ads/sponsored` + `/api/admin/dev-inbox`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-160`)
+
+### P-160 · 2026-12-21 10:35 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> okk add them to the to do and start working on them
+
+**Outcome:** PENDING — adding audit items to docs/trackers/TODO.md and fixing missing anchors, Footer links, active portal tabs, and unified header.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

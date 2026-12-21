@@ -92,6 +92,14 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
             <p className="mt-3 text-xs text-ink-muted">
               Dhaka, Bangladesh · BDT (৳) · Asia/Dhaka (+06:00)
             </p>
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-muted">
+              <Link href="/how-we-built-it" className="hover:text-ink hover:underline">
+                {locale === "bn" ? "কিভাবে তৈরি করেছি" : "How We Built It"}
+              </Link>
+              <Link href="/developers" className="hover:text-ink hover:underline">
+                {locale === "bn" ? "ডেভেলপার ডক্স" : "Developers"}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

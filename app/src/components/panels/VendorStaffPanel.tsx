@@ -247,7 +247,11 @@ export function VendorStaffPanel({
 
       </section>
 
-      <section className="haat-section-band mt-6 rounded-2xl border border-border-strong p-6" aria-labelledby="vendor-inventory-title">
+      <section
+        id="low-stock"
+        className="haat-section-band mt-6 scroll-mt-24 rounded-2xl border border-border-strong p-6"
+        aria-labelledby="vendor-inventory-title"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="vendor-inventory-title" className="font-display text-2xl font-medium text-ink">
             {t("vendorInventoryTitle")}

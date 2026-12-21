@@ -327,6 +327,20 @@ export function AccountPortal({
                 {mode === "signin" ? t("signInBtn") : t("registerBtn")}
               </button>
             </form>
+
+            <p className="mt-5 border-t border-border pt-4 text-center text-xs text-ink-muted">
+              {locale === "bn"
+                ? "বিক্রেতা, বিজ্ঞাপনদাতা বা স্টাফ হিসেবে সাইন ইন করতে চান? "
+                : "Signing in as a seller, advertiser, or staff member? "}
+              <Link
+                href="/portals"
+                className="font-semibold text-primary hover:underline"
+              >
+                {locale === "bn"
+                  ? "পার্টনার ও স্টাফ পোর্টালে যান"
+                  : "Open Partner & Staff Portals"}
+              </Link>
+            </p>
           </section>
         ) : (
           <div className="mt-8 grid gap-8 lg:grid-cols-12">

@@ -810,6 +810,7 @@ export function AdsManagerClient({
 
       <div className="mt-8 grid gap-6 lg:grid-cols-12">
         <section
+          id="new-campaign"
           ref={launchSectionRef}
           aria-labelledby="launch-campaign-heading"
           className="haat-card-elevated scroll-mt-24 rounded-2xl p-6 lg:col-span-5"
@@ -1215,6 +1216,7 @@ export function AdsManagerClient({
       </section>
 
       <section
+        id="analytics"
         aria-labelledby="ad-performance-analytics-heading"
         className="haat-section-band mt-8 rounded-2xl border border-border-strong p-5 sm:p-6"
       >
