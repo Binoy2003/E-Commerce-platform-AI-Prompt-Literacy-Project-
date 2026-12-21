@@ -932,33 +932,6 @@ export function SellerPanel({
     },
   ];
 
-  const sellerQuickLinks = [
-    {
-      key: "add-product",
-      href: "/seller/products/new",
-      label: t("sellerQuickAddProduct"),
-      icon: PackagePlus,
-    },
-    {
-      key: "ads",
-      href: "/ads",
-      label: t("sellerQuickAdCampaigns"),
-      icon: Megaphone,
-    },
-    {
-      key: "storefront",
-      href: "/shop",
-      label: t("sellerQuickStorefront"),
-      icon: Store,
-    },
-    {
-      key: "makers",
-      href: "/makers",
-      label: t("sellerQuickMakerProfile"),
-      icon: MapPin,
-    },
-  ];
-
   const sellerSnapshotFunnelSteps = [
     {
       key: "impressions",
@@ -996,9 +969,13 @@ export function SellerPanel({
     },
   ];
 
+  const sellerShopHref = dashboardData.seller
+    ? `/shop?maker=${dashboardData.seller.slug}`
+    : "/shop";
+
   return (
     <main className="haat-stagger mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
+      <section className="haat-card-elevated rounded-2xl p-5 sm:p-6">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           {t("badge")}
@@ -1009,6 +986,64 @@ export function SellerPanel({
         <p className="mt-2 max-w-2xl text-sm text-ink-muted">
           {t("sellerSubtitle")}
         </p>
+
+        <nav
+          aria-label={t("sellerQuickActionsTitle")}
+          className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <Link
+            href="/seller/products/new"
+            className="haat-press inline-flex min-h-[44px] items-center justify-between gap-3 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-fg hover:bg-primary-hover"
+          >
+            <span className="flex min-w-0 items-center gap-2.5">
+              <PackagePlus className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{t("sellerPrimaryAddProduct")}</span>
+            </span>
+            <ArrowUpRight
+              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+          <Link
+            href="/ads"
+            className="haat-press inline-flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary hover:border-primary"
+          >
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Megaphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{t("sellerPrimaryRunAds")}</span>
+            </span>
+            <ArrowUpRight
+              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+          <a
+            href="#seller-orders"
+            className="haat-press inline-flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm font-medium text-ink hover:border-primary hover:bg-surface-warm"
+          >
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Truck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span className="truncate">{t("sellerPrimaryOrdersQueue")}</span>
+            </span>
+            <ArrowUpRight
+              className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+          <Link
+            href={sellerShopHref}
+            className="haat-press inline-flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm font-medium text-ink hover:border-primary hover:bg-surface-warm"
+          >
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Store className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span className="truncate">{t("sellerPrimaryViewShop")}</span>
+            </span>
+            <ArrowUpRight
+              className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </nav>
       </section>
 
       <section
@@ -1119,126 +1154,197 @@ export function SellerPanel({
         </div>
       </section>
 
-      <section
-        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-5 sm:p-6"
-        aria-labelledby="seller-ad-snapshot-title"
-      >
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
-              <Megaphone className="h-4 w-4" aria-hidden="true" />
-              {t("sellerAdSnapshotEyebrow")}
-            </p>
-            <h2
-              id="seller-ad-snapshot-title"
-              className="mt-1.5 font-display text-xl font-medium text-ink"
-            >
-              {t("sellerAdSnapshotTitle")}
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-              {t("sellerAdSnapshotSubtitle")}
-            </p>
-          </div>
-          <Link
-            href="/ads"
-            className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-3.5 text-xs font-semibold text-primary-fg hover:bg-primary-hover"
-          >
-            <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
-            {t("sellerAdSnapshotOpenAnalytics")}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          <article className="haat-card-elevated rounded-xl p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-ink">
-                {t("sellerAdSnapshotFunnelTitle")}
-              </h3>
-              <span className="rounded-full border border-border bg-surface-warm px-2.5 py-0.5 text-[11px] text-ink-muted">
-                {t("sellerAdSnapshotFunnelSubtitle", {
-                  count: adSnapshot.campaignCount,
-                })}
-              </span>
-            </div>
-            <p className="mt-1 text-[11px] text-ink-muted">
-              {t("sellerAdSnapshotSpendLabel")}:{" "}
-              <span className="tabular-price font-medium text-ink">
-                {formatPaisaToBdt(adSnapshot.spendPaisa, locale)}
-              </span>
-            </p>
-            <ConversionFunnelChart
-              className="mt-3"
-              steps={sellerSnapshotFunnelSteps}
-              locale={locale}
-              compact
-              formatValue={(value) => formatSnapshotCount(value, locale)}
-              ariaLabel={t("sellerAdSnapshotFunnelAria")}
-              emptyMessage={t("sellerAdSnapshotEmpty")}
-            />
-          </article>
-
-          <article className="haat-card-elevated rounded-xl p-4">
-            <h3 className="text-sm font-semibold text-ink">
-              {t("sellerAdSnapshotStorefrontTitle")}
-            </h3>
-            <p className="mt-1 text-[11px] text-ink-muted">
-              {t("sellerAdSnapshotStorefrontSubtitle")}
-            </p>
-            <ComparisonBarChart
-              className="mt-3"
-              items={sellerStorefrontSnapshotItems}
-              series={[
-                {
-                  key: "count",
-                  label: t("sellerAdSnapshotCountLabel"),
-                  tone: "primary",
-                },
-              ]}
-              locale={locale}
-              orientation="horizontal"
-              compact
-              formatValue={(value) => formatSnapshotCount(value, locale)}
-              ariaLabel={t("sellerAdSnapshotStorefrontAria")}
-              emptyMessage={t("sellerAdSnapshotStorefrontEmpty")}
-            />
-          </article>
-        </div>
-      </section>
-
-      <section className="mt-6" aria-labelledby="seller-quick-actions-title">
-        <h2
-          id="seller-quick-actions-title"
-          className="font-display text-xl font-medium text-ink"
-        >
-          {t("sellerQuickActionsTitle")}
-        </h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {sellerQuickLinks.map((link) => {
-            const Icon = link.icon;
-            return (
-              <Link
-                key={link.key}
-                href={link.href}
-                className="haat-card-elevated group flex items-center justify-between gap-3 rounded-xl p-4"
+      <section id="seller-orders" className="mt-6 scroll-mt-24" aria-labelledby="seller-orders-title">
+        <div className="haat-section-band rounded-2xl border border-border-strong p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2
+                id="seller-orders-title"
+                className="inline-flex items-center gap-2 font-display text-xl font-medium text-ink"
               >
-                <span className="flex min-w-0 items-center gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="truncate text-sm font-medium text-ink">
-                    {link.label}
-                  </span>
-                </span>
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            );
-          })}
+                <Truck className="h-5 w-5 text-primary" aria-hidden="true" />
+                {t("sellerOrdersTitle")}
+              </h2>
+              <p className="mt-1 max-w-2xl text-xs text-ink-muted">
+                {t("sellerOrdersSubtitle")}
+              </p>
+            </div>
+            <span className="rounded-full border border-border bg-surface-warm px-2.5 py-1 text-[11px] text-ink-muted">
+              {dashboardData.shipments.length}
+            </span>
+          </div>
+          <div className="mt-4">
+            <SellerOrderQueue
+              locale={locale}
+              shipments={dashboardData.shipments}
+            />
+          </div>
         </div>
       </section>
+
+
+      {dashboardData.seller && (
+        <section className="haat-section-band mt-6 rounded-2xl border border-border-strong p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-2xl font-medium text-ink">
+            {t("sellerCatalogTitle")}
+          </h2>
+          <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
+            {dashboardData.products.length}
+          </span>
+        </div>
+
+        {dashboardData.products.length === 0 ? (
+          <p className="mt-4 rounded-xl border border-border-strong bg-surface-warm/60 p-5 text-sm text-ink-muted">
+            {t("sellerCatalogEmpty")}
+          </p>
+        ) : (
+          <div className="haat-stagger mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {dashboardData.products.map((product) => (
+              <article
+                key={product.id}
+                className="haat-card-elevated flex flex-col justify-between rounded-xl p-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium ${
+                        product.status === "active"
+                          ? "bg-success/10 text-success"
+                          : product.status === "archived"
+                            ? "bg-surface-warm text-ink-muted"
+                            : "bg-warning/10 text-warning"
+                      }`}
+                    >
+                      {product.status === "active" && (
+                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                      )}
+                      {product.status === "active"
+                        ? t("sellerStatusActive")
+                        : product.status === "archived"
+                          ? t("sellerStatusArchived")
+                          : t("sellerStatusDraft")}
+                    </span>
+                    <span className="text-ink-muted">
+                      {product.categorySlug ?? "—"}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 font-display text-lg font-medium leading-snug text-ink">
+                    {locale === "bn" ? product.titleBn : product.titleEn}
+                  </h3>
+                </div>
+                <div className="mt-4 border-t border-border pt-3 text-xs">
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-ink-muted">{t("sellerPriceLabel")}</p>
+                      <p className="tabular-price mt-0.5 text-sm font-semibold text-ink">
+                        {formatPaisaToBdt(product.basePricePaisa, locale)}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-ink-muted">{t("sellerStockLabel")}</p>
+                      <p className="tabular-price mt-0.5 text-sm font-semibold text-ink">
+                        {product.stockCount}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <a
+                      href={`/${locale}/ads?productId=${encodeURIComponent(product.id)}`}
+                      className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-semibold text-primary-fg hover:bg-primary-hover"
+                    >
+                      <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t("sellerPromoteProduct")}
+                    </a>
+                    {product.status === "active" && dashboardData.seller?.slug && (
+                      <Link
+                        href={`/shop?maker=${dashboardData.seller.slug}`}
+                        className="haat-press inline-flex min-h-[44px] items-center rounded-md border border-border bg-surface px-3 text-xs font-medium text-ink hover:border-primary"
+                      >
+                        {t("sellerViewShop")}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+      )}
+
+      {(dashboardData.seller || inventoryData.variants.length > 0) && (
+        <section className="haat-section-band mt-6 rounded-2xl border border-border-strong p-6">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-display text-2xl font-medium text-ink">
+                {t("inventoryTitle")}
+              </h2>
+              <p className="mt-1 text-sm text-ink-muted">
+                {t("inventorySubtitle")}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-2 text-sm text-ink">
+                <input
+                  type="checkbox"
+                  checked={lowStockFilter}
+                  onChange={(e) => setLowStockFilter(e.target.checked)}
+                  className="h-4 w-4 rounded border-border bg-surface text-primary focus:ring-primary"
+                />
+                {t("inventoryLowStockAlert")}
+              </label>
+            </div>
+          </div>
+
+          {updateMessage && (
+            <div className="mb-4 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success">
+              {updateMessage}
+            </div>
+          )}
+          {errorBanner && (
+            <div
+              className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+              role="alert"
+              aria-live="assertive"
+            >
+              {errorBanner}
+            </div>
+          )}
+
+          {inventoryData.variants.length === 0 ? (
+            <div className="rounded-xl border border-border-strong bg-surface-warm/60 p-8 text-center">
+              <p className="text-sm text-ink-muted">
+                {t("vendorInventoryEmpty")}
+              </p>
+            </div>
+          ) : (
+            <>
+              <SellerInventoryTable
+                locale={locale}
+                variants={inventoryData.variants}
+                lowStockFilter={lowStockFilter}
+                onUpdateInventory={handleUpdateInventory}
+              />
+
+              <div className="mt-8">
+                <h3 className="font-display text-xl font-medium text-ink">
+                  {t("inventoryStockMovements")}
+                </h3>
+                <p className="mt-1 text-sm text-ink-muted">
+                  {t("inventoryMovementSubtitle")}
+                </p>
+                <div className="mt-4">
+                  <StockMovementsTable
+                    locale={locale}
+                    movements={recentMovements}
+                  />
+                </div>
+              </div>
+            </>
+          )}
+        </section>
+      )}
 
       <section className="mt-6" aria-labelledby="seller-earnings-title">
         <div className="haat-card-elevated rounded-2xl p-5 sm:p-6">
@@ -1330,33 +1436,94 @@ export function SellerPanel({
         </div>
       </section>
 
-      <section className="mt-6" aria-labelledby="seller-orders-title">
-        <div className="haat-section-band rounded-2xl border border-border-strong p-5 sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h2
-                id="seller-orders-title"
-                className="inline-flex items-center gap-2 font-display text-xl font-medium text-ink"
-              >
-                <Truck className="h-5 w-5 text-primary" aria-hidden="true" />
-                {t("sellerOrdersTitle")}
-              </h2>
-              <p className="mt-1 max-w-2xl text-xs text-ink-muted">
-                {t("sellerOrdersSubtitle")}
-              </p>
+
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-5 sm:p-6"
+        aria-labelledby="seller-ad-snapshot-title"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+              <Megaphone className="h-4 w-4" aria-hidden="true" />
+              {t("sellerAdSnapshotEyebrow")}
+            </p>
+            <h2
+              id="seller-ad-snapshot-title"
+              className="mt-1.5 font-display text-xl font-medium text-ink"
+            >
+              {t("sellerAdSnapshotTitle")}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              {t("sellerAdSnapshotSubtitle")}
+            </p>
+          </div>
+          <Link
+            href="/ads"
+            className="haat-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-3.5 text-xs font-semibold text-primary-fg hover:bg-primary-hover"
+          >
+            <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
+            {t("sellerAdSnapshotOpenAnalytics")}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <article className="haat-card-elevated rounded-xl p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-ink">
+                {t("sellerAdSnapshotFunnelTitle")}
+              </h3>
+              <span className="rounded-full border border-border bg-surface-warm px-2.5 py-0.5 text-[11px] text-ink-muted">
+                {t("sellerAdSnapshotFunnelSubtitle", {
+                  count: adSnapshot.campaignCount,
+                })}
+              </span>
             </div>
-            <span className="rounded-full border border-border bg-surface-warm px-2.5 py-1 text-[11px] text-ink-muted">
-              {dashboardData.shipments.length}
-            </span>
-          </div>
-          <div className="mt-4">
-            <SellerOrderQueue
+            <p className="mt-1 text-[11px] text-ink-muted">
+              {t("sellerAdSnapshotSpendLabel")}:{" "}
+              <span className="tabular-price font-medium text-ink">
+                {formatPaisaToBdt(adSnapshot.spendPaisa, locale)}
+              </span>
+            </p>
+            <ConversionFunnelChart
+              className="mt-3"
+              steps={sellerSnapshotFunnelSteps}
               locale={locale}
-              shipments={dashboardData.shipments}
+              compact
+              formatValue={(value) => formatSnapshotCount(value, locale)}
+              ariaLabel={t("sellerAdSnapshotFunnelAria")}
+              emptyMessage={t("sellerAdSnapshotEmpty")}
             />
-          </div>
+          </article>
+
+          <article className="haat-card-elevated rounded-xl p-4">
+            <h3 className="text-sm font-semibold text-ink">
+              {t("sellerAdSnapshotStorefrontTitle")}
+            </h3>
+            <p className="mt-1 text-[11px] text-ink-muted">
+              {t("sellerAdSnapshotStorefrontSubtitle")}
+            </p>
+            <ComparisonBarChart
+              className="mt-3"
+              items={sellerStorefrontSnapshotItems}
+              series={[
+                {
+                  key: "count",
+                  label: t("sellerAdSnapshotCountLabel"),
+                  tone: "primary",
+                },
+              ]}
+              locale={locale}
+              orientation="horizontal"
+              compact
+              formatValue={(value) => formatSnapshotCount(value, locale)}
+              ariaLabel={t("sellerAdSnapshotStorefrontAria")}
+              emptyMessage={t("sellerAdSnapshotStorefrontEmpty")}
+            />
+          </article>
         </div>
       </section>
+
 
       {dashboardData.seller ? (
         <>
@@ -1417,83 +1584,6 @@ export function SellerPanel({
               </span>
             </Link>
           </section>
-
-          <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-2xl font-medium text-ink">
-                {t("sellerCatalogTitle")}
-              </h2>
-              <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
-                {dashboardData.products.length}
-              </span>
-            </div>
-
-            {dashboardData.products.length === 0 ? (
-              <p className="mt-4 rounded-xl border border-border-strong bg-surface-warm/60 p-5 text-sm text-ink-muted">
-                {t("sellerCatalogEmpty")}
-              </p>
-            ) : (
-              <div className="haat-stagger mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {dashboardData.products.map((product) => (
-                  <article
-                    key={product.id}
-                    className="haat-card-elevated flex flex-col justify-between rounded-xl p-4"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium ${
-                            product.status === "active"
-                              ? "bg-success/10 text-success"
-                              : product.status === "archived"
-                                ? "bg-surface-warm text-ink-muted"
-                                : "bg-warning/10 text-warning"
-                          }`}
-                        >
-                          {product.status === "active" && (
-                            <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                          )}
-                          {product.status === "active"
-                            ? t("sellerStatusActive")
-                            : product.status === "archived"
-                              ? t("sellerStatusArchived")
-                              : t("sellerStatusDraft")}
-                        </span>
-                        <span className="text-ink-muted">
-                          {product.categorySlug ?? "—"}
-                        </span>
-                      </div>
-                      <h3 className="mt-2.5 font-display text-lg font-medium leading-snug text-ink">
-                        {locale === "bn" ? product.titleBn : product.titleEn}
-                      </h3>
-                    </div>
-                    <div className="mt-4 flex items-end justify-between gap-3 border-t border-border pt-3 text-xs">
-                      <div>
-                        <p className="text-ink-muted">{t("sellerPriceLabel")}</p>
-                        <p className="tabular-price mt-0.5 text-sm font-semibold text-ink">
-                          {formatPaisaToBdt(product.basePricePaisa, locale)}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-ink-muted">{t("sellerStockLabel")}</p>
-                        <p className="tabular-price mt-0.5 text-sm font-semibold text-ink">
-                          {product.stockCount}
-                        </p>
-                      </div>
-                      {product.status === "active" && dashboardData.seller?.slug && (
-                        <Link
-                          href={`/shop?maker=${dashboardData.seller.slug}`}
-                          className="haat-press inline-flex min-h-[40px] items-center rounded-md border border-border bg-surface px-3 text-[11px] font-medium text-ink hover:border-primary"
-                        >
-                          {t("sellerViewShop")}
-                        </Link>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
         </>
       ) : (
         <section className="haat-card-elevated mt-6 rounded-2xl p-6 sm:p-8">
@@ -1508,78 +1598,6 @@ export function SellerPanel({
         </section>
       )}
 
-      {(dashboardData.seller || inventoryData.variants.length > 0) && (
-        <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-display text-2xl font-medium text-ink">
-                {t("inventoryTitle")}
-              </h2>
-              <p className="mt-1 text-sm text-ink-muted">
-                {t("inventorySubtitle")}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <label className="flex items-center gap-2 text-sm text-ink">
-                <input
-                  type="checkbox"
-                  checked={lowStockFilter}
-                  onChange={(e) => setLowStockFilter(e.target.checked)}
-                  className="h-4 w-4 rounded border-border bg-surface text-primary focus:ring-primary"
-                />
-                {t("inventoryLowStockAlert")}
-              </label>
-            </div>
-          </div>
-
-          {updateMessage && (
-            <div className="mb-4 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success">
-              {updateMessage}
-            </div>
-          )}
-          {errorBanner && (
-            <div
-              className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
-              role="alert"
-              aria-live="assertive"
-            >
-              {errorBanner}
-            </div>
-          )}
-
-          {inventoryData.variants.length === 0 ? (
-            <div className="rounded-xl border border-border-strong bg-surface-warm/60 p-8 text-center">
-              <p className="text-sm text-ink-muted">
-                {t("vendorInventoryEmpty")}
-              </p>
-            </div>
-          ) : (
-            <>
-              <SellerInventoryTable
-                locale={locale}
-                variants={inventoryData.variants}
-                lowStockFilter={lowStockFilter}
-                onUpdateInventory={handleUpdateInventory}
-              />
-
-              <div className="mt-8">
-                <h3 className="font-display text-xl font-medium text-ink">
-                  {t("inventoryStockMovements")}
-                </h3>
-                <p className="mt-1 text-sm text-ink-muted">
-                  {t("inventoryMovementSubtitle")}
-                </p>
-                <div className="mt-4">
-                  <StockMovementsTable
-                    locale={locale}
-                    movements={recentMovements}
-                  />
-                </div>
-              </div>
-            </>
-          )}
-        </section>
-      )}
     </main>
   );
 }

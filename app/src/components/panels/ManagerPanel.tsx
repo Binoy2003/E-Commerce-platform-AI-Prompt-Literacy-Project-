@@ -207,6 +207,59 @@ export function ManagerPanel({
         </p>
       )}
 
+      <section className="mt-6" aria-labelledby="manager-quick-links-title">
+        <h2
+          id="manager-quick-links-title"
+          className="font-display text-xl font-medium text-ink"
+        >
+          {t("managerQuickLinksTitle")}
+        </h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/ads"
+            className="haat-card-elevated group flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center"
+          >
+            <span className="flex items-start gap-3">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Megaphone className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-display text-lg font-medium text-ink">
+                  {t("managerRunAds")}
+                </span>
+                <span className="mt-1 block text-sm text-ink-muted">
+                  {t("managerRunAdsBody")}
+                </span>
+              </span>
+            </span>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+          <Link
+            href="/ads/admin"
+            className="haat-card-elevated group flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center"
+          >
+            <span className="flex items-start gap-3">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-display text-lg font-medium text-ink">
+                  {t("managerAdModeration")}
+                </span>
+                <span className="mt-1 block text-sm text-ink-muted">
+                  {t("managerAdModerationBody")}
+                </span>
+              </span>
+            </span>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
       <section
         className="haat-section-band mt-6 rounded-2xl border border-border-strong p-5 sm:p-6"
         aria-labelledby="manager-kpis-title"
@@ -251,81 +304,14 @@ export function ManagerPanel({
           })}
         </div>
 
-        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-              {t("sellerStatusActive")} ({activeProductsCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
-              {t("sellerStatusDraft")} ({pendingReviewCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-ink-muted" aria-hidden="true" />
-              {t("sellerStatusArchived")} ({archivedProductsCount})
-            </span>
-          </div>
-          <div
-            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
-            role="img"
-            aria-label={t("managerStatusSummaryTitle")}
-          >
-            {activeProductsCount > 0 && (
-              <div
-                className="haat-progress h-full bg-success"
-                style={{ width: `${pct(activeProductsCount)}%` }}
-              />
-            )}
-            {pendingReviewCount > 0 && (
-              <div
-                className="haat-progress h-full bg-warning"
-                style={{ width: `${pct(pendingReviewCount)}%` }}
-              />
-            )}
-            {archivedProductsCount > 0 && (
-              <div
-                className="haat-progress h-full bg-ink-muted"
-                style={{ width: `${pct(archivedProductsCount)}%` }}
-              />
-            )}
-          </div>
-        </div>
       </section>
 
-      <section className="mt-6" aria-labelledby="manager-quick-links-title">
-        <h2
-          id="manager-quick-links-title"
-          className="font-display text-xl font-medium text-ink"
-        >
-          {t("managerQuickLinksTitle")}
-        </h2>
-        <Link
-          href="/ads/admin"
-          className="haat-card-elevated group mt-3 flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center"
-        >
-          <span className="flex items-start gap-3">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Megaphone className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block font-display text-lg font-medium text-ink">
-                {t("managerAdModeration")}
-              </span>
-              <span className="mt-1 block text-sm text-ink-muted">
-                {t("managerAdModerationBody")}
-              </span>
-            </span>
-          </span>
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </Link>
-      </section>
-
-      <section className="haat-card-elevated mt-8 rounded-2xl p-6">
+      <section
+        className="haat-card-elevated mt-6 rounded-2xl p-6"
+        aria-labelledby="manager-products-title"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-medium text-ink">
+          <h2 id="manager-products-title" className="font-display text-2xl font-medium text-ink">
             {t("managerProductsTitle")}
           </h2>
           <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
@@ -468,7 +454,53 @@ export function ManagerPanel({
         )}
       </section>
 
-      <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-4 sm:p-5"
+        aria-label={t("managerStatusSummaryTitle")}
+      >
+        <div className="rounded-xl border border-border-strong bg-surface p-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-ink-muted">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+              {t("sellerStatusActive")} ({activeProductsCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
+              {t("sellerStatusDraft")} ({pendingReviewCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-ink-muted" aria-hidden="true" />
+              {t("sellerStatusArchived")} ({archivedProductsCount})
+            </span>
+          </div>
+          <div
+            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
+            role="img"
+            aria-label={t("managerStatusSummaryTitle")}
+          >
+            {activeProductsCount > 0 && (
+              <div
+                className="haat-progress h-full bg-success"
+                style={{ width: `${pct(activeProductsCount)}%` }}
+              />
+            )}
+            {pendingReviewCount > 0 && (
+              <div
+                className="haat-progress h-full bg-warning"
+                style={{ width: `${pct(pendingReviewCount)}%` }}
+              />
+            )}
+            {archivedProductsCount > 0 && (
+              <div
+                className="haat-progress h-full bg-ink-muted"
+                style={{ width: `${pct(archivedProductsCount)}%` }}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="haat-section-band mt-6 rounded-2xl border border-border-strong p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
             <Store className="h-5 w-5 text-primary" aria-hidden="true" />

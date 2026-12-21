@@ -173,6 +173,36 @@ export function SupportPanel({
         </p>
       </section>
 
+      <section className="mt-6" aria-labelledby="support-quick-links-title">
+        <h2
+          id="support-quick-links-title"
+          className="font-display text-xl font-medium text-ink"
+        >
+          {t("supportQuickActionsTitle")}
+        </h2>
+        <Link
+          href="/track"
+          className="haat-card-elevated group mt-3 flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center"
+        >
+          <span className="flex items-start gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Truck className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block font-display text-lg font-medium text-ink">
+                {t("supportQuickTrack")}
+              </span>
+              <span className="mt-1 block text-sm text-ink-muted">
+                {t("supportQuickTrackBody")}
+              </span>
+            </span>
+          </span>
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
+      </section>
+
       <section
         className="haat-section-band mt-6 rounded-2xl border border-border-strong p-5 sm:p-6"
         aria-labelledby="support-kpis-title"
@@ -217,101 +247,11 @@ export function SupportPanel({
           })}
         </div>
 
-        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
-              {t("supportFilterCodPending")} ({codPendingCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-              {t("supportFilterInTransit")} ({inTransitCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-              {t("supportFilterDelivered")} ({deliveredCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-danger" aria-hidden="true" />
-              {t("supportFilterCancelled")} ({cancelledCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-ink-muted" aria-hidden="true" />
-              {t("supportSlaOther")} ({otherCount})
-            </span>
-          </div>
-          <div
-            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
-            role="img"
-            aria-label={t("supportSlaTitle")}
-          >
-            {codPendingCount > 0 && (
-              <div
-                className="haat-progress h-full bg-warning"
-                style={{ width: `${pct(codPendingCount)}%` }}
-              />
-            )}
-            {inTransitCount > 0 && (
-              <div
-                className="haat-progress h-full bg-primary"
-                style={{ width: `${pct(inTransitCount)}%` }}
-              />
-            )}
-            {deliveredCount > 0 && (
-              <div
-                className="haat-progress h-full bg-success"
-                style={{ width: `${pct(deliveredCount)}%` }}
-              />
-            )}
-            {cancelledCount > 0 && (
-              <div
-                className="haat-progress h-full bg-danger"
-                style={{ width: `${pct(cancelledCount)}%` }}
-              />
-            )}
-            {otherCount > 0 && (
-              <div
-                className="haat-progress h-full bg-ink-muted"
-                style={{ width: `${pct(otherCount)}%` }}
-              />
-            )}
-          </div>
-        </div>
       </section>
 
-      <section className="mt-6" aria-labelledby="support-quick-links-title">
-        <h2
-          id="support-quick-links-title"
-          className="font-display text-xl font-medium text-ink"
-        >
-          {t("supportQuickActionsTitle")}
-        </h2>
-        <Link
-          href="/track"
-          className="haat-card-elevated group mt-3 flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center"
-        >
-          <span className="flex items-start gap-3">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Truck className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block font-display text-lg font-medium text-ink">
-                {t("supportQuickTrack")}
-              </span>
-              <span className="mt-1 block text-sm text-ink-muted">
-                {t("supportQuickTrackBody")}
-              </span>
-            </span>
-          </span>
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </Link>
-      </section>
-
-      <section className="haat-card-elevated mt-8 rounded-2xl p-6">
+      <section className="haat-card-elevated mt-6 rounded-2xl p-6" aria-labelledby="support-orders-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
+          <h2 id="support-orders-title" className="inline-flex items-center gap-2 font-display text-2xl font-medium text-ink">
             <Ticket className="h-5 w-5 text-primary" aria-hidden="true" />
             {t("supportOrdersTitle")}
           </h2>
@@ -405,6 +345,72 @@ export function SupportPanel({
             </table>
           </div>
         )}
+      </section>
+
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-4 sm:p-5"
+        aria-label={t("supportSlaTitle")}
+      >
+        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-ink-muted">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
+              {t("supportFilterCodPending")} ({codPendingCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+              {t("supportFilterInTransit")} ({inTransitCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+              {t("supportFilterDelivered")} ({deliveredCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-danger" aria-hidden="true" />
+              {t("supportFilterCancelled")} ({cancelledCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-ink-muted" aria-hidden="true" />
+              {t("supportSlaOther")} ({otherCount})
+            </span>
+          </div>
+          <div
+            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
+            role="img"
+            aria-label={t("supportSlaTitle")}
+          >
+            {codPendingCount > 0 && (
+              <div
+                className="haat-progress h-full bg-warning"
+                style={{ width: `${pct(codPendingCount)}%` }}
+              />
+            )}
+            {inTransitCount > 0 && (
+              <div
+                className="haat-progress h-full bg-primary"
+                style={{ width: `${pct(inTransitCount)}%` }}
+              />
+            )}
+            {deliveredCount > 0 && (
+              <div
+                className="haat-progress h-full bg-success"
+                style={{ width: `${pct(deliveredCount)}%` }}
+              />
+            )}
+            {cancelledCount > 0 && (
+              <div
+                className="haat-progress h-full bg-danger"
+                style={{ width: `${pct(cancelledCount)}%` }}
+              />
+            )}
+            {otherCount > 0 && (
+              <div
+                className="haat-progress h-full bg-ink-muted"
+                style={{ width: `${pct(otherCount)}%` }}
+              />
+            )}
+          </div>
+        </div>
       </section>
 
       <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">

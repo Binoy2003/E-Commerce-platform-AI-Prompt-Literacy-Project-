@@ -243,94 +243,11 @@ export function VendorStaffPanel({
           })}
         </div>
 
-        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-              {t("vendorHealthHealthy")} ({healthyCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
-              {t("vendorFilterLowStock")} ({lowStockCount})
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-2 w-2 rounded-full bg-danger" aria-hidden="true" />
-              {t("vendorFilterOutOfStock")} ({outOfStockCount})
-            </span>
-          </div>
-          <div
-            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
-            role="img"
-            aria-label={t("vendorHealthTitle")}
-          >
-            {healthyCount > 0 && (
-              <div
-                className="haat-progress h-full bg-success"
-                style={{ width: `${pct(healthyCount)}%` }}
-              />
-            )}
-            {lowStockCount > 0 && (
-              <div
-                className="haat-progress h-full bg-warning"
-                style={{ width: `${pct(lowStockCount)}%` }}
-              />
-            )}
-            {outOfStockCount > 0 && (
-              <div
-                className="haat-progress h-full bg-danger"
-                style={{ width: `${pct(outOfStockCount)}%` }}
-              />
-            )}
-          </div>
-        </div>
       </section>
 
-      <section className="mt-6 grid gap-4 md:grid-cols-2">
-        {activeAssignments.length === 0 ? (
-          <div className="haat-card-elevated rounded-2xl p-6 text-sm text-ink-muted md:col-span-2">
-            {t("vendorNoAssignment")}
-          </div>
-        ) : (
-          activeAssignments.map((assignment) => (
-            <div
-              key={assignment.id}
-              className="haat-card-elevated rounded-2xl p-5"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                {t("vendorAssignedTo")}
-              </p>
-              <h2 className="mt-1 font-display text-xl font-medium text-ink">
-                {locale === "bn" ? assignment.sellerNameBn : assignment.sellerName}
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-medium text-success">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("adminStaffStatusActive")}
-                </span>
-                {assignment.title && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface-warm px-3 py-1 text-ink-muted">
-                    <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    {assignment.title}
-                  </span>
-                )}
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-                {t("vendorScopeNote")}
-              </p>
-              <Link
-                href="/shop"
-                className="haat-press mt-4 inline-flex min-h-[44px] items-center rounded-md border border-border-strong bg-bg px-4 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm"
-              >
-                {t("backToShop")}
-              </Link>
-            </div>
-          ))
-        )}
-      </section>
-
-      <section className="haat-section-band mt-8 rounded-2xl border border-border-strong p-6">
+      <section className="haat-section-band mt-6 rounded-2xl border border-border-strong p-6" aria-labelledby="vendor-inventory-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-medium text-ink">
+          <h2 id="vendor-inventory-title" className="font-display text-2xl font-medium text-ink">
             {t("vendorInventoryTitle")}
           </h2>
           <span className="rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted">
@@ -487,6 +404,95 @@ export function VendorStaffPanel({
               );
             })}
           </div>
+        )}
+      </section>
+
+      <section
+        className="haat-section-band mt-6 rounded-2xl border border-border-strong p-4 sm:p-5"
+        aria-label={t("vendorHealthTitle")}
+      >
+        <div className="mt-4 rounded-xl border border-border-strong bg-surface p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+              {t("vendorHealthHealthy")} ({healthyCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
+              {t("vendorFilterLowStock")} ({lowStockCount})
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-danger" aria-hidden="true" />
+              {t("vendorFilterOutOfStock")} ({outOfStockCount})
+            </span>
+          </div>
+          <div
+            className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"
+            role="img"
+            aria-label={t("vendorHealthTitle")}
+          >
+            {healthyCount > 0 && (
+              <div
+                className="haat-progress h-full bg-success"
+                style={{ width: `${pct(healthyCount)}%` }}
+              />
+            )}
+            {lowStockCount > 0 && (
+              <div
+                className="haat-progress h-full bg-warning"
+                style={{ width: `${pct(lowStockCount)}%` }}
+              />
+            )}
+            {outOfStockCount > 0 && (
+              <div
+                className="haat-progress h-full bg-danger"
+                style={{ width: `${pct(outOfStockCount)}%` }}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-6 grid gap-4 md:grid-cols-2" aria-label={t("vendorAssignedTo")}>
+        {activeAssignments.length === 0 ? (
+          <div className="haat-card-elevated rounded-2xl p-6 text-sm text-ink-muted md:col-span-2">
+            {t("vendorNoAssignment")}
+          </div>
+        ) : (
+          activeAssignments.map((assignment) => (
+            <div
+              key={assignment.id}
+              className="haat-card-elevated rounded-2xl p-5"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                {t("vendorAssignedTo")}
+              </p>
+              <h2 className="mt-1 font-display text-xl font-medium text-ink">
+                {locale === "bn" ? assignment.sellerNameBn : assignment.sellerName}
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-medium text-success">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("adminStaffStatusActive")}
+                </span>
+                {assignment.title && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface-warm px-3 py-1 text-ink-muted">
+                    <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    {assignment.title}
+                  </span>
+                )}
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                {t("vendorScopeNote")}
+              </p>
+              <Link
+                href="/shop"
+                className="haat-press mt-4 inline-flex min-h-[44px] items-center rounded-md border border-border-strong bg-bg px-4 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm"
+              >
+                {t("backToShop")}
+              </Link>
+            </div>
+          ))
         )}
       </section>
 
