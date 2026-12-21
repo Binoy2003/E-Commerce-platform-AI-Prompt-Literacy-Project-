@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { PortalOptionsNav } from "@/components/panels/PortalOptionsNav";
 import { formatPaisaToBdt } from "@/lib/format";
 import type {
   VendorInventoryRow,
@@ -173,6 +174,7 @@ export function VendorStaffPanel({
 
   return (
     <main className="haat-stagger mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <PortalOptionsNav role="vendor_staff" locale={locale} activeKey="assigned-stock" />
       <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />

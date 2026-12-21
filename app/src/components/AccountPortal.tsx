@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { signIn, signOut } from "next-auth/react";
 import { MapPin, PackagePlus, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { PortalOptionsNav } from "@/components/panels/PortalOptionsNav";
 import {
   getDivisions,
   getDistrictsByDivision,
@@ -209,6 +210,7 @@ export function AccountPortal({
       <SiteHeader locale={locale} userRole={isHaatRole(user?.role) ? user.role : null} active="account" />
 
       <main className="haat-stagger mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <PortalOptionsNav role="customer" locale={locale} activeKey="account" />
         <h1 className="font-display text-3xl font-medium text-ink">{t("title")}</h1>
         <p className="mt-1.5 text-sm text-ink-muted">{t("subtitle")}</p>
 

@@ -1,0 +1,81 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import {
+  ClipboardList,
+  Megaphone,
+  MessageSquare,
+  Package,
+  ShieldCheck,
+  Store,
+  UserRound,
+} from "lucide-react";
+import { Link } from "@/i18n/routing";
+import { PORTAL_OPTIONS, type PortalKey } from "@/lib/portals";
+
+const PORTAL_ICONS: Record<PortalKey, typeof UserRound> = {
+  customer: UserRound,
+  seller: Store,
+  advertiser: Megaphone,
+  vendor_staff: Package,
+  manager: ClipboardList,
+  support: MessageSquare,
+  admin: ShieldCheck,
+};
+
+export function PortalOptionsNav({
+  role,
+  locale,
+  activeKey,
+}: {
+  role: PortalKey;
+  locale: "en" | "bn";
+  activeKey: string;
+}) {
+  const tRoles = useTranslations("roles");
+  const Icon = PORTAL_ICONS[role];
+  const options = PORTAL_OPTIONS[role];
+
+  return (
+    <nav
+      aria-label={
+        locale === "bn"
+          ? `${tRoles(role)} পোর্টাল অপশন`
+          : `${tRoles(role)} portal options`
+      }
+      className="haat-card-elevated mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 sm:px-5"
+    >
+      <div className="flex items-center gap-2">
+        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <Icon className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+            {locale === "bn" ? "সক্রিয় পোর্টাল" : "Active Portal"}
+          </p>
+          <p className="text-xs font-semibold text-ink">{tRoles(role)}</p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        {options.map((opt) => {
+          const isActive = opt.key === activeKey;
+          return (
+            <Link
+              key={opt.key}
+              href={opt.href}
+              aria-current={isActive ? "page" : undefined}
+              className={`haat-press inline-flex min-h-[36px] items-center rounded-full border px-3.5 text-xs font-medium transition-colors ${
+                isActive
+                  ? "border-primary bg-primary text-primary-fg"
+                  : "border-border bg-bg text-ink-muted hover:border-primary/40 hover:bg-surface-warm hover:text-ink"
+              }`}
+            >
+              {locale === "bn" ? opt.labelBn : opt.labelEn}
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}

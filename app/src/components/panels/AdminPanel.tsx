@@ -20,6 +20,7 @@ import {
   Users,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { PortalOptionsNav } from "@/components/panels/PortalOptionsNav";
 import {
   HAAT_ROLES,
   ROLE_PERMISSIONS,
@@ -324,6 +325,7 @@ export function AdminPanel({
 
   return (
     <main className="haat-stagger mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <PortalOptionsNav role="admin" locale={locale} activeKey="users" />
       <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />

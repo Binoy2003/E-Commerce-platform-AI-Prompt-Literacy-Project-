@@ -16,6 +16,7 @@ import {
   Store,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { PortalOptionsNav } from "@/components/panels/PortalOptionsNav";
 import { formatPaisaToBdt } from "@/lib/format";
 import type {
   ManagerProductRow,
@@ -171,6 +172,7 @@ export function ManagerPanel({
 
   return (
     <main className="haat-stagger mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <PortalOptionsNav role="manager" locale={locale} activeKey="moderation" />
       <section className="haat-card-elevated rounded-2xl p-6 sm:p-8">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Sparkles className="h-4 w-4" aria-hidden="true" />

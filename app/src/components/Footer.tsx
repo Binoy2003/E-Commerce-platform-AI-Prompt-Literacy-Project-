@@ -74,6 +74,11 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
                   {nav("login")}
                 </Link>
               </li>
+              <li>
+                <Link href="/portals" className="inline-block transition-colors hover:text-ink">
+                  {locale === "bn" ? "পার্টনার ও স্টাফ পোর্টাল" : "Portals"}
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -17,29 +17,29 @@ import {
   UserRound,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { isHaatRole } from "@/lib/rbac";
+import {
+  PORTAL_LOGIN_ROUTES,
+  ROLE_TO_LOGIN_ROUTE,
+  STAFF_PORTAL_KEYS,
+  type PortalKey,
+} from "@/lib/portals";
 
-type RoleLoginRoleKey =
-  | "customer"
-  | "seller"
-  | "advertiser"
-  | "vendor_staff"
-  | "manager"
-  | "support"
-  | "admin";
+const PORTAL_ICONS: Record<PortalKey, typeof UserRound> = {
+  customer: UserRound,
+  seller: Store,
+  advertiser: Megaphone,
+  vendor_staff: Package,
+  manager: ClipboardList,
+  support: MessageSquare,
+  admin: ShieldCheck,
+};
 
-const ROLE_PORTALS: ReadonlyArray<{
-  roleKey: RoleLoginRoleKey;
-  href: string;
-  icon: typeof UserRound;
-}> = [
-  { roleKey: "customer", href: "/login", icon: UserRound },
-  { roleKey: "seller", href: "/login/seller", icon: Store },
-  { roleKey: "advertiser", href: "/login/advertiser", icon: Megaphone },
-  { roleKey: "vendor_staff", href: "/login/vendor-staff", icon: Package },
-  { roleKey: "manager", href: "/login/manager", icon: ClipboardList },
-  { roleKey: "support", href: "/login/support", icon: MessageSquare },
-  { roleKey: "admin", href: "/login/admin", icon: ShieldCheck },
-];
+const STAFF_PORTALS = STAFF_PORTAL_KEYS.map((key) => ({
+  roleKey: key,
+  href: PORTAL_LOGIN_ROUTES[key],
+  icon: PORTAL_ICONS[key],
+}));
 
 export function RoleLoginView({
   locale,
@@ -51,7 +51,7 @@ export function RoleLoginView({
   redirectTo,
 }: {
   locale: "en" | "bn";
-  roleKey: RoleLoginRoleKey;
+  roleKey: PortalKey;
   titleEn: string;
   titleBn: string;
   subtitleEn: string;
@@ -65,8 +65,13 @@ export function RoleLoginView({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [wrongRoleTarget, setWrongRoleTarget] = useState<{
+    href: string;
+    label: string;
+  } | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const isCustomerPortal = roleKey === "customer";
   const title = locale === "bn" ? titleBn : titleEn;
   const subtitle = locale === "bn" ? subtitleBn : subtitleEn;
   const roleLabel = tRoles(roleKey);
@@ -76,13 +81,38 @@ export function RoleLoginView({
     if (busy) return;
     setBusy(true);
     setErrorMsg(null);
+    setWrongRoleTarget(null);
 
     try {
       const result = await signIn("credentials", {
         email,
         password,
+        expectedRole: roleKey,
         redirect: false,
       });
+
+      if (result?.code?.startsWith("wrong_role:")) {
+        const actualRoleRaw = result.code.slice("wrong_role:".length);
+        if (isHaatRole(actualRoleRaw)) {
+          const actualLabel = tRoles(actualRoleRaw);
+          setWrongRoleTarget({
+            href: ROLE_TO_LOGIN_ROUTE[actualRoleRaw],
+            label: actualLabel,
+          });
+          setErrorMsg(
+            locale === "bn"
+              ? `এই অ্যাকাউন্টটি একটি "${actualLabel}" অ্যাকাউন্ট। অনুগ্রহ করে আপনার নিজস্ব পোর্টাল থেকে সাইন ইন করুন।`
+              : `This account belongs to the ${actualLabel} role. Please sign in through your own portal.`
+          );
+        } else {
+          setErrorMsg(
+            locale === "bn"
+              ? "এই অ্যাকাউন্টের এই পোর্টালে প্রবেশের অনুমতি নেই।"
+              : "This account is not permitted to sign in through this portal."
+          );
+        }
+        return;
+      }
 
       if (result?.error) {
         setErrorMsg(
@@ -147,7 +177,18 @@ export function RoleLoginView({
                 role="alert"
                 className="haat-toast mb-5 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
               >
-                {errorMsg}
+                <p>{errorMsg}</p>
+                {wrongRoleTarget && (
+                  <Link
+                    href={wrongRoleTarget.href}
+                    className="mt-2 inline-flex items-center gap-1.5 font-semibold underline underline-offset-2 hover:opacity-80"
+                  >
+                    {locale === "bn"
+                      ? `${wrongRoleTarget.label} পোর্টালে যান`
+                      : `Go to ${wrongRoleTarget.label} Portal`}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             )}
 
@@ -214,67 +255,90 @@ export function RoleLoginView({
           </div>
         </section>
 
-        <section
-          aria-labelledby="other-role-portals"
-          className="haat-card-elevated mt-6 rounded-2xl p-5 sm:p-6"
-        >
-          <div className="flex items-end justify-between gap-3 border-b border-border pb-3">
-            <div>
-              <h2
-                id="other-role-portals"
-                className="font-display text-base font-medium text-ink"
-              >
-                {locale === "bn"
-                  ? "অন্যান্য ভূমিকা পোর্টাল"
-                  : "Other Role Portals"}
-              </h2>
-              <p className="mt-0.5 text-xs text-ink-muted">
-                {locale === "bn"
-                  ? "প্রতিটি ভূমিকার জন্য আলাদা নিরাপদ সাইন-ইন পৃষ্ঠা।"
-                  : "Each role has its own dedicated secure sign-in page."}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-            {ROLE_PORTALS.map((portal) => {
-              const Icon = portal.icon;
-              const isCurrent = portal.roleKey === roleKey;
-              return (
-                <Link
-                  key={portal.roleKey}
-                  href={portal.href}
-                  aria-current={isCurrent ? "page" : undefined}
-                  className={`haat-press group flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-xs font-medium ${
-                    isCurrent
-                      ? "border-primary/40 bg-surface-warm text-ink"
-                      : "border-border bg-bg text-ink-muted hover:border-primary/30 hover:bg-surface-warm hover:text-ink"
-                  }`}
+        {isCustomerPortal ? (
+          <p className="mt-6 text-center text-xs text-ink-muted">
+            {locale === "bn"
+              ? "নতুন ক্রেতা? "
+              : "New to Haat? "}
+            <Link
+              href="/account"
+              className="font-semibold text-primary hover:underline"
+            >
+              {locale === "bn"
+                ? "ক্রেতা অ্যাকাউন্ট তৈরি করুন"
+                : "Create a customer account"}
+            </Link>
+          </p>
+        ) : (
+          <section
+            aria-labelledby="other-role-portals"
+            className="haat-card-elevated mt-6 rounded-2xl p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-3">
+              <div>
+                <h2
+                  id="other-role-portals"
+                  className="font-display text-base font-medium text-ink"
                 >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <Icon
-                      className={`h-3.5 w-3.5 shrink-0 ${
-                        isCurrent ? "text-primary" : "text-ink-muted"
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{tRoles(portal.roleKey)}</span>
-                  </span>
-                  {isCurrent ? (
-                    <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
-                      {locale === "bn" ? "বর্তমান" : "Current"}
+                  {locale === "bn"
+                    ? "পার্টনার ও স্টাফ পোর্টালসমূহ"
+                    : "Partner & Staff Portals"}
+                </h2>
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  {locale === "bn"
+                    ? "প্রতিটি ভূমিকার জন্য আলাদা নিরাপদ সাইন-ইন পৃষ্ঠা।"
+                    : "Each role has its own dedicated secure sign-in page."}
+                </p>
+              </div>
+              <Link
+                href="/portals"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              >
+                {locale === "bn" ? "সব পোর্টাল" : "All Portals"}
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {STAFF_PORTALS.map((portal) => {
+                const Icon = portal.icon;
+                const isCurrent = portal.roleKey === roleKey;
+                return (
+                  <Link
+                    key={portal.roleKey}
+                    href={portal.href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`haat-press group flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-xs font-medium ${
+                      isCurrent
+                        ? "border-primary/40 bg-surface-warm text-ink"
+                        : "border-border bg-bg text-ink-muted hover:border-primary/30 hover:bg-surface-warm hover:text-ink"
+                    }`}
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <Icon
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          isCurrent ? "text-primary" : "text-ink-muted"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{tRoles(portal.roleKey)}</span>
                     </span>
-                  ) : (
-                    <ArrowRight
-                      className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+                    {isCurrent ? (
+                      <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                        {locale === "bn" ? "বর্তমান" : "Current"}
+                      </span>
+                    ) : (
+                      <ArrowRight
+                        className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );

@@ -1850,3 +1850,23 @@
 > Can you rebuild the Dockerfile with the new updates? I don't see different user portals.I can still see the accounts on the header, which I don't need. Make it fully production-ready.
 
 **Outcome:** Found and removed the remaining unconditional `Account` link from `VisualDemoStorefront.tsx` header (replaced with `Sell` + `Track Order` matching `SiteHeader.tsx`). Since `registry-1.docker.io` timed out, built the fresh production Next.js standalone bundle offline (`55/55` static pages) and hot-deployed it directly into `ecommerceproject-app-1` on `:3005`. Verified all 16 live routes return `200`, zero prototype/demo banners on `/en`, and guest `<header>` shows only `Shop`, `Makers`, `Sell`, `Track Order`, and `Login` (zero `Account` or `Developers`).
+
+---
+
+### P-154 · 2026-12-21 10:07 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> on this website i need role based portals.. i dont see any login portal for roles... i want the user login portal seperated from others. and for each type of roles there should be options available for in there portal. the options should be mixed up
+
+**Outcome:** Added shared portal isolation module (`app/src/lib/portals.ts`), separated customer `/login` from the 6 staff/partner portals via new `/portals` hub linked from `Footer.tsx`, enforced strict `expectedRole` login checks in `auth.ts` + `RoleLoginView.tsx` (rejecting mismatched roles with a link to their own portal), and added isolated `PortalOptionsNav` across all 8 portal views. Verified with `tsc --noEmit`, `eslint .`, and 18/18 Vitest tests.
+
+---
+
+### P-155 · 2026-12-21 10:10 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> make sure use use bifrost deepseek as much as possilbe
+
+**Outcome:** Acknowledged — routing future coding, test, and doc tasks to Bifrost DeepSeek (app/scripts/run-opencode-deepseek.sh) first.

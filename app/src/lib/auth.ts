@@ -1,5 +1,5 @@
 import "server-only";
-import NextAuth, { type DefaultSession } from "next-auth";
+import NextAuth, { CredentialsSignin, type DefaultSession } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
@@ -11,7 +11,18 @@ import { profiles, users } from "@/db/schema";
 import { assertSafeRuntimeMode, getValidatedAuthSecret } from "@/lib/demo-guard";
 import { consumeRateLimit, extractClientIp } from "@/lib/rate-limit";
 import { DEMO_PERSONA_EMAILS, isHaatRole } from "@/lib/rbac";
+import {
+  PORTAL_KEYS,
+  isRoleAllowedForPortal,
+} from "@/lib/portals";
 import type { HaatRole } from "@/db";
+
+class WrongRoleCredentialsError extends CredentialsSignin {
+  constructor(actualRole: string) {
+    super();
+    this.code = `wrong_role:${actualRole}`;
+  }
+}
 
 declare module "next-auth" {
   interface Session {
@@ -28,6 +39,7 @@ declare module "next-auth" {
 const credentialsSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8).max(128),
+  expectedRole: z.enum(PORTAL_KEYS).optional(),
 });
 
 const DEMO_PERSONA_EMAIL_SET = new Set<string>(DEMO_PERSONA_EMAILS);
@@ -45,6 +57,7 @@ const providers = [
     credentials: {
       email: { label: "Email", type: "email" },
       password: { label: "Password", type: "password" },
+      expectedRole: { label: "Expected Role", type: "text" },
     },
     async authorize(rawCreds, request) {
       const isIsolatedDemo = assertSafeRuntimeMode();
@@ -84,6 +97,14 @@ const providers = [
       // Enforce verified email in standard/production mode (P1-4 / FR-AUTH-01)
       if (!isIsolatedDemo && !row.emailVerifiedAt) {
         return null;
+      }
+
+      // Enforce portal-specific role separation AFTER password & email check
+      if (
+        parsed.data.expectedRole &&
+        !isRoleAllowedForPortal(row.role, parsed.data.expectedRole)
+      ) {
+        throw new WrongRoleCredentialsError(row.role);
       }
 
       return {

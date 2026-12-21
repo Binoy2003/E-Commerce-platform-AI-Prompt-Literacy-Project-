@@ -40,7 +40,7 @@ export default async function CustomerLoginPage({
         titleBn="ক্রেতা সাইন ইন"
         subtitleEn="Sign in to track orders, manage your Bangladesh delivery addresses, and check out faster."
         subtitleBn="অর্ডার ট্র্যাক করুন, আপনার বাংলাদেশ ডেলিভারি ঠিকানা পরিচালনা করুন এবং দ্রুত চেকআউট করুন।"
-        redirectTo={`/${safeLocale}/shop`}
+        redirectTo={`/${safeLocale}/account`}
       />
       <Footer locale={safeLocale} />
     </>
