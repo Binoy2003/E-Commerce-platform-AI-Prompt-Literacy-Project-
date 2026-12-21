@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 379
-- **Human prompts (`P-NNN`):** 135
+- **Entries in this file:** 380
+- **Human prompts (`P-NNN`):** 136
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-151 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 379 / 436
-- **Generated:** 2026-12-21 09:17 (+06:00)
+- **Entry IDs:** P-001 – P-152 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 380 / 437
+- **Generated:** 2026-12-21 09:28 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 379** — 135 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 380** — 136 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 135 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 136 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -33,8 +33,8 @@
 | `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana` | 70 |
 | `Gemini 4 Pro / Hydrogen Tiered XHigh` | 64 |
 | `Gemini 4 Hydrogen (Medium)` | 60 |
+| `gemini-helium` | 27 |
 | `gemini-4-neon-xhigh` | 26 |
-| `gemini-helium` | 26 |
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
@@ -48,7 +48,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 379 |
+| `Antigravity` | 380 |
 
 ### Counts by role (delegated prompts)
 
@@ -172,7 +172,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 41 |
+| `antigravity` | 42 |
 
 ### Counts by effort
 
@@ -181,7 +181,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 41 |
+| `medium` | 42 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -189,7 +189,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 135 |
+| `logged (human prompt)` | 136 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -312,7 +312,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 135
+## Human Prompts (`P-NNN`) — 136
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -1939,7 +1939,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > Fix the scrolling animation, it feels too much slow.
 
-**Outcome:** PENDING: inspecting and speeding up SmoothScroll.tsx and scroll-reveal animations
+**Outcome:** Sped up `SmoothScroll.tsx` from sluggish `WHEEL_SPEED_MULTIPLIER = 0.7` / `DAMPING_RATE = 6.0` to snappy `1.15` / `14.0` (~180ms settle instead of ~600ms drag). Verified `lint` & `typecheck` pass; committed and pushed `[push]` to `origin/main`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-152`)
+
+### P-152 · 2026-12-21 09:28 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> are we all done?
+
+**Outcome:** Gave honest inventory of everything built & pushed on main vs remaining optional items (Docker rebuild on :3005, live cloud/AI keys, Phase 5 benchmarks/autoresearch, Phase 6 demo video & final submission)
 
 ## Delegated Prompts (`SA-NNN`) — 244
 
