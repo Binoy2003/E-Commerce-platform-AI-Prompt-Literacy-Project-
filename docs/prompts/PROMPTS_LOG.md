@@ -1900,3 +1900,13 @@
 > i dont see the login and logout option for each roles. and also want this system on the header. and the header has too many options i think. the ask the hat should be a button on the right side of the page. it should be sticky.
 
 **Outcome:** Added `PortalAccountMenu.tsx` (compact header dropdown with Customer Sign In + 6 Partner & Staff Portals when signed out, and My Portal + Account + Log out when signed in), streamlined `SiteHeader.tsx` to 4 nav links (`Shop`, `Makers`, `Sell`, `Track`), added Log out inside `PortalOptionsNav.tsx`, moved Ask Haat to a sticky fixed right-side button in `VisualDemoStorefront.tsx`, rebuilt Next.js + local Docker on `PORT=3005`, and verified live HTTP 200. (Bifrost DeepSeek `SA-284` timed out upstream, so applied edits directly.)
+
+---
+
+### P-159 · 2026-12-21 10:33 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> look for the full project and find broken page or no connting pages... issues on the pages.... things can be added for more better experice etc thing
+
+**Outcome:** Completed full project audit: 37/37 live routes return HTTP 200 (and 404 works properly), 0 broken page routes, 0 TODO/FIXME/console.log hits; found 9 broken `#hash` anchor links in `PortalOptionsNav`, Ask Haat floating button only on homepage (missing on inner pages), duplicate headers between `VisualDemoStorefront` and `SiteHeader`, `/developers` & `/how-we-built-it` only linked from AdminPanel, and unreferenced `/api/ads/sponsored` + `/api/admin/dev-inbox`.
