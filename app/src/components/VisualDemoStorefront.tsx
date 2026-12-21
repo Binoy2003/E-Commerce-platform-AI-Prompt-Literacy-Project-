@@ -997,17 +997,6 @@ export function VisualDemoStorefront({
         />
       )}
 
-      {/* Sticky Right-Side Ask Haat Button */}
-      <button
-        type="button"
-        onClick={() => setConciergeOpen(true)}
-        aria-label={tNav("openConcierge")}
-        className="haat-press fixed right-4 bottom-24 z-40 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-primary/30 bg-primary px-4 text-xs font-semibold text-primary-fg shadow-lg hover:bg-primary-hover md:right-6 md:bottom-6"
-      >
-        <span className="h-2 w-2 rounded-full bg-marigold haat-badge-float" />
-        <span>{tNav("openConcierge")}</span>
-      </button>
-
       {/* Calm Editorial Haat Concierge Side Drawer */}
       {conciergeOpen && (
         <div

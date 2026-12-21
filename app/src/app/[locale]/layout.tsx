@@ -14,6 +14,9 @@ import "../globals.css";
 const BagDrawer = dynamic(() =>
   import("@/components/BagDrawer").then((m) => m.BagDrawer)
 );
+const FloatingConcierge = dynamic(() =>
+  import("@/components/FloatingConcierge").then((m) => m.FloatingConcierge)
+);
 
 // Self-hosted OFL Google Fonts (zero build/runtime dependency on fonts.googleapis.com; L-014)
 const fraunces = localFont({
@@ -140,6 +143,7 @@ export default async function LocaleLayout({
             <SmoothScroll />
             {children}
             <BagDrawer locale={safeLocale} />
+            <FloatingConcierge locale={safeLocale} />
           </BagProvider>
         </NextIntlClientProvider>
       </body>

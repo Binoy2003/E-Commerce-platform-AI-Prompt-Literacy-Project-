@@ -148,14 +148,14 @@
 - [x] Add active `#hash` tab highlighting inside `PortalOptionsNav.tsx`
 - [x] Connect `/how-we-built-it` and `/developers` from `Footer.tsx` (keeps header clean)
 - [x] Add subtle staff/partner portal hint on `/account` when signed out (keep `/login` customer-only)
-- [ ] Extract sticky right-side **Ask Haat** button + Concierge drawer into a shared `<FloatingConcierge />` mounted across storefront pages (currently homepage-only)
+- [x] Extract sticky right-side **Ask Haat** button + Concierge drawer into a shared `<FloatingConcierge />` mounted across storefront pages (currently homepage-only)
 - [ ] Unify homepage header (`VisualDemoStorefront.tsx`) with `SiteHeader.tsx` (remove duplicate header implementation)
 - [x] Fix missing `<SiteHeader />` & `<Footer />` on `/track` (order track page had zero navigation options)
 - [x] Document local demo credentials for all 9 seeded role accounts in `docs/trackers/DEMO_CREDENTIALS.md`
 - [ ] Replace simulated bKash/SSLCommerz checkout records with real sandbox gateway redirect + webhook verification
 - [ ] Wire real SMTP/Resend email delivery for standard mode (currently `isolated_demo` writes to `dev_emails` table)
-- [ ] Wire `/api/ads/sponsored` into `/shop` storefront so advertiser campaigns render live
-- [ ] Add admin/support UI trigger for `/api/admin/dev-inbox`
+- [x] Wire `/api/ads/sponsored` into `/shop` storefront so advertiser campaigns render live
+- [x] Add admin/support UI trigger for `/api/admin/dev-inbox`
 
 ---
 

@@ -29,6 +29,7 @@ import {
   type DemoProduct,
 } from "@/modules/catalog/demo-catalog";
 import { useBag } from "./BagContext";
+import { SponsoredAdsStrip } from "./SponsoredAdsStrip";
 import { VoiceSearchButton } from "./VoiceSearchButton";
 
 const ProductQuickViewModal = dynamic(
@@ -552,6 +553,8 @@ export function ShopCatalog({
             total: filtered.length,
           })}
         </p>
+
+        <SponsoredAdsStrip locale={locale} products={products} />
 
         {filtered.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-border bg-surface-warm/60 px-6 py-14 text-center">

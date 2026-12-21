@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { PortalOptionsNav } from "@/components/panels/PortalOptionsNav";
+import { AdminDevInboxCard } from "@/components/panels/AdminDevInboxCard";
 import {
   HAAT_ROLES,
   ROLE_PERMISSIONS,
@@ -895,6 +896,8 @@ export function AdminPanel({
           </ul>
         )}
       </section>
+
+      <AdminDevInboxCard locale={locale} />
     </main>
   );
 }

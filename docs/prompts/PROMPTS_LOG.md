@@ -1930,3 +1930,13 @@
 > many of the features are not working... find them. i think they are on the demo stage. and on the order track it dont have any negivation options. and give me signin credentials of the all roles in a file
 
 **Outcome:** Audited real vs demo-stage features (`mode: isolated_demo`), fixed missing `<SiteHeader />` & `<Footer />` on `/track`, documented all 9 live seeded role credentials in `docs/trackers/DEMO_CREDENTIALS.md`, updated `docs/trackers/TODO.md`, and rebuilt Docker on `PORT=3005`.
+
+---
+
+### P-162 · 2026-12-21 10:43 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> build this things... do the stuffs that dont need me. after you done tell me whats left. make sure they should be in the demo mode any more
+
+**Outcome:** Built global `FloatingConcierge.tsx` (mounted in `[locale]/layout.tsx`, hidden on role portals/logins), live `SponsoredAdsStrip.tsx` wired to `/api/ads/sponsored` inside `/shop`, and live `AdminDevInboxCard.tsx` wired to `/api/admin/dev-inbox` inside `AdminPanel`. Verified `typecheck`, `lint`, `next build` (0 errors/warnings), and live Docker on `PORT=3005`. Remaining items require human API keys (bKash/SSLCommerz, SMTP/Resend, production demo-mode flag).
