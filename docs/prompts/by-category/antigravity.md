@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 395
-- **Human prompts (`P-NNN`):** 151
+- **Entries in this file:** 396
+- **Human prompts (`P-NNN`):** 152
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-167 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 395 / 453
-- **Generated:** 2026-12-21 11:20 (+06:00)
+- **Entry IDs:** P-001 – P-168 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 396 / 454
+- **Generated:** 2026-12-21 11:26 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 395** — 151 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 396** — 152 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 151 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 152 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -35,8 +35,8 @@
 | `Gemini 4 Hydrogen (Medium)` | 60 |
 | `gemini-helium` | 28 |
 | `gemini-4-neon-xhigh` | 26 |
+| `Gemini Helium` | 15 |
 | `gemini-neon` | 15 |
-| `Gemini Helium` | 14 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 395 |
+| `Antigravity` | 396 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 57 |
+| `antigravity` | 58 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 57 |
+| `medium` | 58 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 151 |
+| `logged (human prompt)` | 152 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 151
+## Human Prompts (`P-NNN`) — 152
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2133,6 +2133,18 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > flow dont support 4:5 ratio
 
 **Outcome:** Updated docs/trackers/GOOGLE_FLOW_VIDEO_PROMPTS.md from 4:5 to 9:16 (supported by Google Flow) and added the exact ffmpeg center-crop command for crisp 4:5 cards.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-168`)
+
+### P-168 · 2026-12-21 11:26 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> int the downloads folder there all the videos... add them and put them to the project file
+
+**Outcome:** PENDING — inspecting ~/Downloads videos, cropping 9:16 maker clips to 4:5, transcoding WebM with audio, and rebuilding Docker.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

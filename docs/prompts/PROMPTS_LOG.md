@@ -1990,3 +1990,13 @@
 > flow dont support 4:5 ratio
 
 **Outcome:** Updated docs/trackers/GOOGLE_FLOW_VIDEO_PROMPTS.md from 4:5 to 9:16 (supported by Google Flow) and added the exact ffmpeg center-crop command for crisp 4:5 cards.
+
+---
+
+### P-168 · 2026-12-21 11:26 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> int the downloads folder there all the videos... add them and put them to the project file
+
+**Outcome:** Transcoded all 5 Google Flow 1080p videos from `~/Downloads` into web-optimized MP4 (H.264 + AAC) + WebM (VP9 + Opus) + WebP posters under `app/public/assets/videos/` (cropping the 3 maker videos from 9:16 to 4:5), confirmed `audio=aac` on all 5 MP4s, updated Docker on `PORT=3005`, and verified HTTP 200 on all live video URLs.
