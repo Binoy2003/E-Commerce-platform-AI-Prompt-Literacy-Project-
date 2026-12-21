@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 388
-- **Human prompts (`P-NNN`):** 144
+- **Entries in this file:** 389
+- **Human prompts (`P-NNN`):** 145
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-160 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 388 / 446
-- **Generated:** 2026-12-21 10:35 (+06:00)
+- **Entry IDs:** P-001 – P-161 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 389 / 447
+- **Generated:** 2026-12-21 10:39 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 388** — 144 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 389** — 145 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 144 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 145 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -38,8 +38,8 @@
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
+| `Gemini Helium` | 8 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 388 |
+| `Antigravity` | 389 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 50 |
+| `antigravity` | 51 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 50 |
+| `medium` | 51 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 144 |
+| `logged (human prompt)` | 145 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 144
+## Human Prompts (`P-NNN`) — 145
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2048,7 +2048,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > okk add them to the to do and start working on them
 
-**Outcome:** PENDING — adding audit items to docs/trackers/TODO.md and fixing missing anchors, Footer links, active portal tabs, and unified header.
+**Outcome:** Added 8 audit follow-ups to `docs/trackers/TODO.md` and completed the first 4: fixed all 9 missing `#hash` anchor IDs across the 6 portal panels (9/9 verified), added active `#hash` tab highlighting to `PortalOptionsNav.tsx`, connected `/how-we-built-it` and `/developers` in `Footer.tsx`, and added a subtle `/portals` hint on signed-out `/account`. `tsc --noEmit` and `eslint .` passed with 0 errors/0 warnings.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-161`)
+
+### P-161 · 2026-12-21 10:39 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> many of the features are not working... find them. i think they are on the demo stage. and on the order track it dont have any negivation options. and give me signin credentials of the all roles in a file
+
+**Outcome:** PENDING — auditing demo/stub features, fixing /track navigation, and documenting local seeded role credentials.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

@@ -1920,3 +1920,13 @@
 > okk add them to the to do and start working on them
 
 **Outcome:** Added 8 audit follow-ups to `docs/trackers/TODO.md` and completed the first 4: fixed all 9 missing `#hash` anchor IDs across the 6 portal panels (9/9 verified), added active `#hash` tab highlighting to `PortalOptionsNav.tsx`, connected `/how-we-built-it` and `/developers` in `Footer.tsx`, and added a subtle `/portals` hint on signed-out `/account`. `tsc --noEmit` and `eslint .` passed with 0 errors/0 warnings.
+
+---
+
+### P-161 · 2026-12-21 10:39 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> many of the features are not working... find them. i think they are on the demo stage. and on the order track it dont have any negivation options. and give me signin credentials of the all roles in a file
+
+**Outcome:** Audited real vs demo-stage features (`mode: isolated_demo`), fixed missing `<SiteHeader />` & `<Footer />` on `/track`, documented all 9 live seeded role credentials in `docs/trackers/DEMO_CREDENTIALS.md`, updated `docs/trackers/TODO.md`, and rebuilt Docker on `PORT=3005`.
