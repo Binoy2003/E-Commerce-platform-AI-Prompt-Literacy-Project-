@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 394
-- **Human prompts (`P-NNN`):** 150
+- **Entries in this file:** 395
+- **Human prompts (`P-NNN`):** 151
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-166 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 394 / 452
-- **Generated:** 2026-12-21 11:00 (+06:00)
+- **Entry IDs:** P-001 – P-167 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 395 / 453
+- **Generated:** 2026-12-21 11:20 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 394** — 150 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 395** — 151 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 150 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 151 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -36,7 +36,7 @@
 | `gemini-helium` | 28 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
-| `Gemini Helium` | 13 |
+| `Gemini Helium` | 14 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 394 |
+| `Antigravity` | 395 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 56 |
+| `antigravity` | 57 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 56 |
+| `medium` | 57 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 150 |
+| `logged (human prompt)` | 151 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 150
+## Human Prompts (`P-NNN`) — 151
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2120,7 +2120,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > make the story and videos using google flow and add them to the website
 
-**Outcome:** PENDING — documenting Google Flow storyboards & prompts and checking browser automation options for labs.google/fx/tools/flow.
+**Outcome:** Created `docs/trackers/GOOGLE_FLOW_VIDEO_PROMPTS.md` with ready-to-paste prompts, story lines, ambient audio cues, and exact file mappings for all 4 Google Flow videos. Explained that Google Flow requires the user's Google account session in Chrome (or downloaded `.mp4` files dropped into `app/public/assets/videos/`) before replacing the existing silent loops.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-167`)
+
+### P-167 · 2026-12-21 11:20 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> flow dont support 4:5 ratio
+
+**Outcome:** Updated docs/trackers/GOOGLE_FLOW_VIDEO_PROMPTS.md from 4:5 to 9:16 (supported by Google Flow) and added the exact ffmpeg center-crop command for crisp 4:5 cards.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

@@ -1980,3 +1980,13 @@
 > make the story and videos using google flow and add them to the website
 
 **Outcome:** Created `docs/trackers/GOOGLE_FLOW_VIDEO_PROMPTS.md` with ready-to-paste prompts, story lines, ambient audio cues, and exact file mappings for all 4 Google Flow videos. Explained that Google Flow requires the user's Google account session in Chrome (or downloaded `.mp4` files dropped into `app/public/assets/videos/`) before replacing the existing silent loops.
+
+---
+
+### P-167 · 2026-12-21 11:20 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> flow dont support 4:5 ratio
+
+**Outcome:** Updated docs/trackers/GOOGLE_FLOW_VIDEO_PROMPTS.md from 4:5 to 9:16 (supported by Google Flow) and added the exact ffmpeg center-crop command for crisp 4:5 cards.
