@@ -363,8 +363,11 @@ export function VisualDemoStorefront({
               <Link href="/makers" className="hover:text-ink transition-colors">
                 {tNav("makers")}
               </Link>
-              <Link href="/account" className="hover:text-ink transition-colors">
-                {tNav("account")}
+              <Link href="/sell" className="hover:text-ink transition-colors">
+                {tNav("sell")}
+              </Link>
+              <Link href="/track" className="hover:text-ink transition-colors">
+                {tNav("track")}
               </Link>
             </nav>
           </div>

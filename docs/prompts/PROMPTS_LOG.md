@@ -1840,3 +1840,13 @@
 > are we all done?
 
 **Outcome:** Gave honest inventory of everything built & pushed on main vs remaining optional items (Docker rebuild on :3005, live cloud/AI keys, Phase 5 benchmarks/autoresearch, Phase 6 demo video & final submission)
+
+---
+
+### P-153 · 2026-12-21 09:30 (+06:00) · Harness: `antigravity` · Model: `gemini-helium` · Effort: `medium` · Session `4505980c-9bc7-415c-ba1c-531829e7da22`
+
+**Prompt (verbatim):**
+
+> Can you rebuild the Dockerfile with the new updates? I don't see different user portals.I can still see the accounts on the header, which I don't need. Make it fully production-ready.
+
+**Outcome:** Found and removed the remaining unconditional `Account` link from `VisualDemoStorefront.tsx` header (replaced with `Sell` + `Track Order` matching `SiteHeader.tsx`). Since `registry-1.docker.io` timed out, built the fresh production Next.js standalone bundle offline (`55/55` static pages) and hot-deployed it directly into `ecommerceproject-app-1` on `:3005`. Verified all 16 live routes return `200`, zero prototype/demo banners on `/en`, and guest `<header>` shows only `Shop`, `Makers`, `Sell`, `Track Order`, and `Login` (zero `Account` or `Developers`).
