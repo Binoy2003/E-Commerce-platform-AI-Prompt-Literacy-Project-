@@ -1960,3 +1960,13 @@
 > and the seller can add real images for selling their products. and the product can be purchased... track order option will be demo when the order is placed. there should be cancel order options also
 
 **Outcome:** Built real seller image upload (`POST /api/seller/upload` with magic-byte check + `GET /api/uploads/[filename]`, updated `seller-product-schema.ts`, added Upload Real Image button in `ManualProductPanel.tsx`) and real order cancellation (`POST /api/orders/cancel` cancelling order + child shipments with auth/guest-token check + Cancel Order button on `/track`). Verified checkout links directly to `/track`, rebuilt Next.js & Docker on `PORT=3005`, and confirmed live responses (`health=200`, `upload_unauth=401`, `cancel_bad_origin=400`, `upload_missing=404`).
+
+---
+
+### P-165 · 2026-12-21 10:56 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> and make videos for the sections where they really need.. make a story there. add sound on of button there and they all should be auto play by deafult..no turn off options
+
+**Outcome:** Updated Hero & all 3 Maker documentary videos in `VisualDemoStorefront.tsx` to autoplay continuously by default with NO pause/turn-off buttons, added individual Sound On/Off toggles (muting sibling videos), added bilingual editorial story overlays (`01`, `02`, `03`), noted that existing `.mp4`/`.webm` assets currently have no embedded audio track, and rebuilt Docker on `PORT=3005`.

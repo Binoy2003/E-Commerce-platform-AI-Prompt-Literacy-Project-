@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 392
-- **Human prompts (`P-NNN`):** 148
+- **Entries in this file:** 393
+- **Human prompts (`P-NNN`):** 149
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-164 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 392 / 450
-- **Generated:** 2026-12-21 10:51 (+06:00)
+- **Entry IDs:** P-001 – P-165 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 393 / 451
+- **Generated:** 2026-12-21 10:56 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 392** — 148 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 393** — 149 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 148 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 149 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -36,7 +36,7 @@
 | `gemini-helium` | 28 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
-| `Gemini Helium` | 11 |
+| `Gemini Helium` | 12 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 392 |
+| `Antigravity` | 393 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 54 |
+| `antigravity` | 55 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 54 |
+| `medium` | 55 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 148 |
+| `logged (human prompt)` | 149 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 148
+## Human Prompts (`P-NNN`) — 149
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2096,7 +2096,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > and the seller can add real images for selling their products. and the product can be purchased... track order option will be demo when the order is placed. there should be cancel order options also
 
-**Outcome:** PENDING — inspecting seller product image upload, checkout confirmation track link, and adding cancel order API/UI.
+**Outcome:** Built real seller image upload (`POST /api/seller/upload` with magic-byte check + `GET /api/uploads/[filename]`, updated `seller-product-schema.ts`, added Upload Real Image button in `ManualProductPanel.tsx`) and real order cancellation (`POST /api/orders/cancel` cancelling order + child shipments with auth/guest-token check + Cancel Order button on `/track`). Verified checkout links directly to `/track`, rebuilt Next.js & Docker on `PORT=3005`, and confirmed live responses (`health=200`, `upload_unauth=401`, `cancel_bad_origin=400`, `upload_missing=404`).
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-165`)
+
+### P-165 · 2026-12-21 10:56 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> and make videos for the sections where they really need.. make a story there. add sound on of button there and they all should be auto play by deafult..no turn off options
+
+**Outcome:** PENDING — inspecting existing videos under app/public/assets/videos/ and updating hero/story video sections to autoplay with sound on/off toggles.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

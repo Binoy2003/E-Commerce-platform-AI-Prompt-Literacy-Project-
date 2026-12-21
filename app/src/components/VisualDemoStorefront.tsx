@@ -10,8 +10,6 @@ import {
   LayoutGrid,
   MapPin,
   MessageSquare,
-  Pause,
-  Play,
   Search,
   Send,
   ShieldCheck,
@@ -19,6 +17,8 @@ import {
   Star,
   Truck,
   User,
+  Volume2,
+  VolumeX,
   X,
   ZoomIn,
 } from "lucide-react";
@@ -140,31 +140,19 @@ export function VisualDemoStorefront({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const makerVideoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const makersSectionRef = useRef<HTMLElement | null>(null);
-  const [allowVideo, setAllowVideo] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const [makersPlaying, setMakersPlaying] = useState(false);
+  const [allowVideo, setAllowVideo] = useState(true);
+  const [heroSoundOn, setHeroSoundOn] = useState(false);
+  const [activeMakerSoundIdx, setActiveMakerSoundIdx] = useState<number | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [makersVisible, setMakersVisible] = useState(false);
+  const [makersVisible, setMakersVisible] = useState(true);
 
   useEffect(() => {
     const mobileMq = window.matchMedia("(max-width: 767px)");
     setIsMobileViewport(mobileMq.matches);
     const onMqChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
     mobileMq.addEventListener("change", onMqChange);
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const navConn = (
-      navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-      }
-    ).connection;
-    const saveData = Boolean(navConn?.saveData);
-    const slowNet = ["slow-2g", "2g", "3g"].includes(navConn?.effectiveType ?? "");
-    if (!prefersReduced && !saveData && !slowNet) {
-      setAllowVideo(true);
-      setVideoPlaying(true);
-      setMakersPlaying(true);
-    }
+    setAllowVideo(true);
+    setMakersVisible(true);
 
     return () => mobileMq.removeEventListener("change", onMqChange);
   }, []);
@@ -204,26 +192,34 @@ export function VisualDemoStorefront({
     };
   }, []);
 
-  function toggleHeroVideo() {
+  function toggleHeroSound() {
     const el = videoRef.current;
-    if (!el) return;
-    if (videoPlaying) {
-      el.pause();
-      setVideoPlaying(false);
-    } else {
+    const next = !heroSoundOn;
+    if (el) {
+      el.muted = !next;
       void el.play();
-      setVideoPlaying(true);
+    }
+    setHeroSoundOn(next);
+    if (next) {
+      setActiveMakerSoundIdx(null);
+      for (const mEl of makerVideoRefs.current) {
+        if (mEl) mEl.muted = true;
+      }
     }
   }
 
-  function toggleMakerVideos() {
-    const next = !makersPlaying;
-    for (const el of makerVideoRefs.current) {
-      if (!el) continue;
-      if (next) void el.play();
-      else el.pause();
+  function toggleMakerSound(idx: number) {
+    const nextIdx = activeMakerSoundIdx === idx ? null : idx;
+    if (nextIdx !== null && videoRef.current) {
+      videoRef.current.muted = true;
+      setHeroSoundOn(false);
     }
-    setMakersPlaying(next);
+    makerVideoRefs.current.forEach((el, i) => {
+      if (!el) return;
+      el.muted = i !== nextIdx;
+      if (i === nextIdx) void el.play();
+    });
+    setActiveMakerSoundIdx(nextIdx);
   }
 
   // Native <picture> art direction via Next.js getImageProps prevents mobile LCP double-download
@@ -495,11 +491,30 @@ export function VisualDemoStorefront({
             {allowVideo && (
               <button
                 type="button"
-                onClick={toggleHeroVideo}
-                aria-label={videoPlaying ? tHero("pauseFilm") : tHero("playFilm")}
-                className="haat-icon-btn absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/90 text-ink hover:bg-surface"
+                onClick={toggleHeroSound}
+                aria-pressed={heroSoundOn}
+                aria-label={
+                  heroSoundOn
+                    ? locale === "bn"
+                      ? "শব্দ বন্ধ করুন"
+                      : "Mute film sound"
+                    : locale === "bn"
+                      ? "শব্দ চালু করুন"
+                      : "Unmute film sound"
+                }
+                className="haat-icon-btn absolute bottom-4 right-4 z-20 inline-flex h-11 items-center gap-2 rounded-full border border-border bg-surface/90 px-4 text-xs font-semibold text-ink hover:bg-surface"
               >
-                {videoPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                {heroSoundOn ? (
+                  <>
+                    <Volume2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>{locale === "bn" ? "শব্দ চালু" : "Sound On"}</span>
+                  </>
+                ) : (
+                  <>
+                    <VolumeX className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                    <span>{locale === "bn" ? "শব্দ বন্ধ" : "Sound Off"}</span>
+                  </>
+                )}
               </button>
             )}
           </div>
@@ -845,27 +860,12 @@ export function VisualDemoStorefront({
                   {tMakers("subtitle")}
                 </p>
               </div>
-              {allowVideo && makersVisible && (
-                <button
-                  type="button"
-                  onClick={toggleMakerVideos}
-                  aria-pressed={!makersPlaying}
-                  className="haat-press inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-medium text-ink hover:bg-bg"
-                >
-                  {makersPlaying ? (
-                    <Pause className="h-3.5 w-3.5 text-primary" />
-                  ) : (
-                    <Play className="h-3.5 w-3.5 text-primary" />
-                  )}
-                  {makersPlaying
-                    ? locale === "bn"
-                      ? "কর্মশালার ভিডিও বিরতি"
-                      : "Pause workshop films"
-                    : locale === "bn"
-                      ? "কর্মশালার ভিডিও চালান"
-                      : "Play workshop films"}
-                </button>
-              )}
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink-muted">
+                <Volume2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                {locale === "bn"
+                  ? "অটো-প্লে কারিগর ডকুমেন্টারি · শব্দ চালু/বন্ধ করুন"
+                  : "Auto-playing workshop stories · tap Sound on any film"}
+              </span>
             </div>
 
             <div className="haat-stagger mt-10 grid gap-6 lg:grid-cols-3">
@@ -940,11 +940,11 @@ export function VisualDemoStorefront({
                         ref={(el) => {
                           makerVideoRefs.current[idx] = el;
                         }}
-                        autoPlay={makersPlaying}
-                        muted
+                        autoPlay
+                        muted={activeMakerSoundIdx !== idx}
                         loop
                         playsInline
-                        preload="none"
+                        preload="metadata"
                         poster={maker.poster}
                         aria-hidden="true"
                         className="absolute inset-0 h-full w-full object-cover"
@@ -953,6 +953,49 @@ export function VisualDemoStorefront({
                         <source src={maker.mp4} type="video/mp4" />
                       </video>
                     )}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent"
+                    />
+                    <div className="absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-2">
+                      <p className="max-w-[75%] text-xs font-medium leading-snug text-primary-fg">
+                        <span className="mr-1.5 rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-accent-fg">
+                          0{idx + 1}
+                        </span>
+                        {idx === 0
+                          ? locale === "bn"
+                            ? "ভোরের আলোয় তাঁতের খটখট শব্দে বোনা প্রতিটি শাড়ি।"
+                            : "Every saree begins at dawn with the rhythm of the handloom."
+                          : idx === 1
+                            ? locale === "bn"
+                              ? "প্রতিটি ফোঁড়ে বেঁচে থাকে প্রজন্মের পর প্রজন্মের গল্প।"
+                              : "Each running stitch preserves a story handed down for generations."
+                            : locale === "bn"
+                              ? "হাতুড়ির ছন্দে আগুনের আঁচে তৈরি খাঁটি পিতলের শিল্প।"
+                              : "Hand-hammered antique brass shaped over wood and flame."}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => toggleMakerSound(idx)}
+                        aria-pressed={activeMakerSoundIdx === idx}
+                        aria-label={
+                          activeMakerSoundIdx === idx
+                            ? locale === "bn"
+                              ? "শব্দ বন্ধ করুন"
+                              : "Mute story sound"
+                            : locale === "bn"
+                              ? "শব্দ চালু করুন"
+                              : "Unmute story sound"
+                        }
+                        className="haat-icon-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary-fg/30 bg-ink/60 text-primary-fg backdrop-blur-xs hover:bg-ink/80"
+                      >
+                        {activeMakerSoundIdx === idx ? (
+                          <Volume2 className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <VolumeX className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
