@@ -206,6 +206,14 @@ function hasAtMostTwoDecimalPlaces(value: number): boolean {
   return Math.abs(value * 100 - Math.round(value * 100)) < 1e-6;
 }
 
+export const UPLOADED_IMAGE_PATH_RE =
+  /^\/api\/uploads\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(png|jpg|webp)$/;
+
+const heroImageSchema = z.union([
+  z.enum(VERIFIED_HERO_IMAGE_PATHS),
+  z.string().regex(UPLOADED_IMAGE_PATH_RE, "Invalid uploaded image URL"),
+]);
+
 export const createSellerProductSchema = z
   .object({
     categorySlug: z.enum(SELLER_PRODUCT_CATEGORY_SLUGS),
@@ -230,7 +238,7 @@ export const createSellerProductSchema = z
       .max(100_000, "Stock quantity is too large"),
     variantLabelEn: z.string().trim().min(1).max(120),
     variantLabelBn: z.string().trim().min(1).max(120),
-    heroImage: z.enum(VERIFIED_HERO_IMAGE_PATHS),
+    heroImage: heroImageSchema,
     macroImage: z.enum(VERIFIED_MACRO_IMAGE_PATHS),
   })
   .strict();

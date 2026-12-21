@@ -70,9 +70,44 @@ export function ManualProductPanel({
   const [stockQty, setStockQty] = useState("");
   const [variantLabelEn, setVariantLabelEn] = useState("Standard");
   const [variantLabelBn, setVariantLabelBn] = useState("স্ট্যান্ডার্ড");
-  const [heroImage, setHeroImage] = useState<VerifiedHeroImage>(
+  const [heroImage, setHeroImage] = useState<string>(
     VERIFIED_HERO_ASSET_OPTIONS[0].path
   );
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  async function handleImageUpload(file: File | undefined) {
+    if (!file) return;
+    setUploadingImage(true);
+    setUploadError(null);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/seller/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await res.json()) as { url?: string; title?: string };
+      if (!res.ok || !data.url) {
+        setUploadError(
+          data.title ??
+            (locale === "bn"
+              ? "ছবি আপলোড করা যায়নি।"
+              : "Failed to upload image.")
+        );
+        return;
+      }
+      setHeroImage(data.url);
+    } catch {
+      setUploadError(
+        locale === "bn"
+          ? "ছবি আপলোডে নেটওয়ার্ক ত্রুটি।"
+          : "Network error while uploading image."
+      );
+    } finally {
+      setUploadingImage(false);
+    }
+  }
   const [macroImage, setMacroImage] = useState<VerifiedMacroImage>(
     VERIFIED_MACRO_ASSET_OPTIONS[0].path
   );
@@ -550,8 +585,53 @@ export function ManualProductPanel({
                 </div>
 
                 <div className="border-t border-border pt-6">
-                  <p className="text-xs font-medium text-ink">{t("heroImageLabel")}</p>
-                  <p className="mt-1 text-xs text-ink-muted">{t("heroImageHint")}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-medium text-ink">{t("heroImageLabel")}</p>
+                      <p className="mt-1 text-xs text-ink-muted">{t("heroImageHint")}</p>
+                    </div>
+                    <label className="haat-press inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-primary bg-primary/10 px-4 text-xs font-semibold text-primary hover:bg-primary/20">
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        disabled={uploadingImage}
+                        onChange={(e) => {
+                          void handleImageUpload(e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                        className="sr-only"
+                      />
+                      {uploadingImage
+                        ? locale === "bn"
+                          ? "আপলোড হচ্ছে…"
+                          : "Uploading…"
+                        : locale === "bn"
+                          ? "নিজের ছবি আপলোড করুন"
+                          : "Upload Real Image"}
+                    </label>
+                  </div>
+                  {uploadError && (
+                    <p className="mt-2 text-xs text-danger">{uploadError}</p>
+                  )}
+                  {heroImage.startsWith("/api/uploads/") && (
+                    <div className="mt-3 flex items-center gap-3 rounded-xl border border-primary/40 bg-surface-warm p-2.5">
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-surface">
+                        <Image
+                          src={heroImage}
+                          alt={locale === "bn" ? "আপলোডকৃত ছবি" : "Uploaded preview"}
+                          fill
+                          unoptimized
+                          sizes="56px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <p className="text-xs font-medium text-ink">
+                        {locale === "bn"
+                          ? "আপনার নিজস্ব ছবি নির্বাচিত হয়েছে"
+                          : "Your uploaded product photo is selected"}
+                      </p>
+                    </div>
+                  )}
                   <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6">
                     {VERIFIED_HERO_ASSET_OPTIONS.map((asset) => {
                       const selected = heroImage === asset.path;

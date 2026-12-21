@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 391
-- **Human prompts (`P-NNN`):** 147
+- **Entries in this file:** 392
+- **Human prompts (`P-NNN`):** 148
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-163 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 391 / 449
-- **Generated:** 2026-12-21 10:48 (+06:00)
+- **Entry IDs:** P-001 – P-164 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 392 / 450
+- **Generated:** 2026-12-21 10:51 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 391** — 147 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 392** — 148 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 147 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 148 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -36,9 +36,9 @@
 | `gemini-helium` | 28 |
 | `gemini-4-neon-xhigh` | 26 |
 | `gemini-neon` | 15 |
+| `Gemini Helium` | 11 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
-| `Gemini Helium` | 10 |
 | `claude-opus-5-5-high` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
@@ -49,7 +49,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 391 |
+| `Antigravity` | 392 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +173,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 53 |
+| `antigravity` | 54 |
 
 ### Counts by effort
 
@@ -182,7 +182,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 53 |
+| `medium` | 54 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +190,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 147 |
+| `logged (human prompt)` | 148 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +313,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 147
+## Human Prompts (`P-NNN`) — 148
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2084,7 +2084,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > keep the task for me on the todo. add some brands moving carousel which will be included trusted by use. and make sure the ask haat should be realtime workable...
 
-**Outcome:** PENDING — tagging human-blocked tasks in TODO.md, adding Trusted By brand marquee carousel, and verifying live Ask Haat API.
+**Outcome:** Tagged 3 `[USER ACTION]` credential/env tasks in `docs/trackers/TODO.md`, added smooth infinite `TrustedBrandsMarquee.tsx` carousel below homepage hero (`haat-marquee-track` in `globals.css`, pause-on-hover + reduced-motion), upgraded `FloatingConcierge.tsx` with product thumbnails, EN/BN quick-prompt chips, and auto-scroll, and verified live EN & BN `POST /api/concierge` against Postgres on Docker `PORT=3005`.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-164`)
+
+### P-164 · 2026-12-21 10:51 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> and the seller can add real images for selling their products. and the product can be purchased... track order option will be demo when the order is placed. there should be cancel order options also
+
+**Outcome:** PENDING — inspecting seller product image upload, checkout confirmation track link, and adding cancel order API/UI.
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

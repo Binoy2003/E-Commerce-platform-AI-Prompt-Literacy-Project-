@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Clock, Package, RotateCcw, Truck, XCircle } from "lucide-react";
 import { formatPaisaToBdt } from "@/lib/format";
@@ -35,13 +37,74 @@ function formatPaymentLabel(method: string, status: string, locale: "en" | "bn")
   return status ? `${methodLabel} (${status})` : methodLabel;
 }
 
+const CANCELLABLE_ORDER_STATUSES = new Set([
+  "pending_payment",
+  "paid",
+  "cod_confirmed",
+  "processing",
+]);
+
 export function TrackView({
   locale,
   orderData,
+  guestToken = "",
 }: {
   locale: "en" | "bn";
   orderData: OrderData | null;
+  guestToken?: string;
 }) {
+  const router = useRouter();
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
+  const [cancelledNow, setCancelledNow] = useState(false);
+
+  const canCancel = Boolean(
+    orderData &&
+      !cancelledNow &&
+      CANCELLABLE_ORDER_STATUSES.has(orderData.status)
+  );
+
+  async function handleCancelOrder() {
+    if (!orderData || cancelling) return;
+    const confirmed = window.confirm(
+      locale === "bn"
+        ? "আপনি কি নিশ্চিত যে আপনি এই অর্ডারটি বাতিল করতে চান?"
+        : "Are you sure you want to cancel this order?"
+    );
+    if (!confirmed) return;
+    setCancelling(true);
+    setCancelError(null);
+    try {
+      const res = await fetch("/api/orders/cancel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderNumber: orderData.number,
+          ...(guestToken ? { token: guestToken } : {}),
+        }),
+      });
+      const data = (await res.json()) as { title?: string };
+      if (!res.ok) {
+        setCancelError(
+          data.title ??
+            (locale === "bn"
+              ? "অর্ডার বাতিল করা যায়নি।"
+              : "Could not cancel order.")
+        );
+        return;
+      }
+      setCancelledNow(true);
+      router.refresh();
+    } catch {
+      setCancelError(
+        locale === "bn"
+          ? "অর্ডার বাতিল করতে নেটওয়ার্ক ত্রুটি হয়েছে।"
+          : "Network error while cancelling order."
+      );
+    } finally {
+      setCancelling(false);
+    }
+  }
   const tTrack = useTranslations("track");
   const tCatalog = useTranslations("catalog");
 
@@ -309,6 +372,46 @@ export function TrackView({
                 </div>
               ))}
             </div>
+          </section>
+        )}
+
+        {orderData && (canCancel || cancelledNow || cancelError) && (
+          <section className="haat-glass mt-6 rounded-2xl border p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg font-medium text-ink">
+                  {locale === "bn" ? "অর্ডার নিয়ন্ত্রণ" : "Order Actions"}
+                </h3>
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  {cancelledNow
+                    ? locale === "bn"
+                      ? "আপনার অর্ডারটি বাতিল করা হয়েছে এবং স্টক ফিরিয়ে দেওয়া হয়েছে।"
+                      : "This order has been cancelled and reserved stock was released."
+                    : locale === "bn"
+                      ? "শিপমেন্ট শুরু হওয়ার আগে অর্ডার বাতিল করতে পারবেন।"
+                      : "You can cancel this order before it ships."}
+                </p>
+              </div>
+              {canCancel && (
+                <button
+                  type="button"
+                  disabled={cancelling}
+                  onClick={() => void handleCancelOrder()}
+                  className="haat-press inline-flex min-h-[42px] items-center rounded-full border border-danger/40 bg-danger/10 px-5 text-xs font-semibold text-danger hover:bg-danger/20 disabled:opacity-50"
+                >
+                  {cancelling
+                    ? locale === "bn"
+                      ? "বাতিল হচ্ছে…"
+                      : "Cancelling…"
+                    : locale === "bn"
+                      ? "অর্ডার বাতিল করুন"
+                      : "Cancel Order"}
+                </button>
+              )}
+            </div>
+            {cancelError && (
+              <p className="mt-3 text-xs text-danger">{cancelError}</p>
+            )}
           </section>
         )}
       </main>

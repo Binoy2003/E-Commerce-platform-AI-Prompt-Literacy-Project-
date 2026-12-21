@@ -1950,3 +1950,13 @@
 > keep the task for me on the todo. add some brands moving carousel which will be included trusted by use. and make sure the ask haat should be realtime workable...
 
 **Outcome:** Tagged 3 `[USER ACTION]` credential/env tasks in `docs/trackers/TODO.md`, added smooth infinite `TrustedBrandsMarquee.tsx` carousel below homepage hero (`haat-marquee-track` in `globals.css`, pause-on-hover + reduced-motion), upgraded `FloatingConcierge.tsx` with product thumbnails, EN/BN quick-prompt chips, and auto-scroll, and verified live EN & BN `POST /api/concierge` against Postgres on Docker `PORT=3005`.
+
+---
+
+### P-164 · 2026-12-21 10:51 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium` · Effort: `medium` · Session `bded181e-44e1-4676-b580-af6deed5e093`
+
+**Prompt (verbatim):**
+
+> and the seller can add real images for selling their products. and the product can be purchased... track order option will be demo when the order is placed. there should be cancel order options also
+
+**Outcome:** Built real seller image upload (`POST /api/seller/upload` with magic-byte check + `GET /api/uploads/[filename]`, updated `seller-product-schema.ts`, added Upload Real Image button in `ManualProductPanel.tsx`) and real order cancellation (`POST /api/orders/cancel` cancelling order + child shipments with auth/guest-token check + Cancel Order button on `/track`). Verified checkout links directly to `/track`, rebuilt Next.js & Docker on `PORT=3005`, and confirmed live responses (`health=200`, `upload_unauth=401`, `cancel_bad_origin=400`, `upload_missing=404`).
